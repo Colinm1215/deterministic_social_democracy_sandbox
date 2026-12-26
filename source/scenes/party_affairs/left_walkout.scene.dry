@@ -1,0 +1,26 @@
+title: The Left Considers Its Future
+new-page: true
+is-card: true
+tags: party_affairs
+view-if: left_split = 0 and left_dissent >= 40 and time >= 4 and not rubicon and year < 1933
+card-image: img/left_wing.jpg
+frequency: 60
+
+# A way to leave the SPD deliberately, without waiting for events/left_split.
+
+= The Left Considers Its Future
+
+There is a meeting tonight, to which the party executive has not been invited. Those present have a question for us: how much longer? They would have a small party of their own, without ministers, and with no reason to be polite.
+
+Should we go with them, we give up the leadership of the <span style="color: #c00000;">**SPD**</span> for good, and lead the left on its own through the 1930s.
+
+- @prologue_thirties.found: We are leaving. <span style="color: #c00000;">Lead the left as a party of its own.</span>
+- @calm
+- @root: Not now.
+
+@calm
+title: Persuade them to stay.
+subtitle: Left dissent falls, reformist dissent rises.
+on-arrival: month_actions += 1; left_dissent -= 8; reformist_dissent += 5
+
+We promise them a debate at the next party congress. It is accepted, by eleven votes to nine.

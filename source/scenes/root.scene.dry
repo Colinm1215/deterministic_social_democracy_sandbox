@@ -37,6 +37,12 @@ Q.p_applied = 0;
 Q.p_rosa_kpd = 0;
 Q.p_rosa_spd = 0;
 Q.luxemburg_advisor = 0;
+// more leftists, see advisors/ and shuffle_leadership
+Q.liebknecht_advisor = 0;
+Q.zetkin_advisor = 0;
+Q.jogiches_advisor = 0;
+Q.ledebour_advisor = 0;
+Q.thalheimer_advisor = 0;
 // time elapsed (in months)
 Q.time = 1;
 Q.year = 1928;

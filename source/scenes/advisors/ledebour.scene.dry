@@ -1,0 +1,32 @@
+title: Georg Ledebour
+is-pinned-card: true
+tags: advisor, left
+card-image: img/reichstag.jpg
+view-if: ledebour_advisor = 1
+new-page: true
+
+= Georg Ledebour
+
+He led the <span style="color: #a0002a;">**USPD**</span> left in 1917, stood trial for the January rising of 1919, and talked the jury into acquitting him. He is close to eighty, and still interrupts.
+
+- @led_uspd
+- @led_speech
+- @root: Return to main
+
+@led_uspd
+title: The Spirit of the <span style="color: #a0002a;">**USPD**</span>
+subtitle: Bring the old Independents together. The left and center factions grow closer.
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+choose-if: advisor_action_timer = 0
+on-arrival: advisor_action_timer = 6; left_strength += 7; left_dissent -= 6; center_dissent -= 5; reformist_dissent += 4
+
+The reunion takes place at a beer hall in Neukölln. By the second hour, they have refounded three separate organisations.
+
+@led_speech
+title: A Speech in the Reichstag
+subtitle: Attack the emergency powers and the army budget. The left approves.
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+choose-if: advisor_action_timer = 0
+on-arrival: advisor_action_timer = 6; left_dissent -= 7; workers_spd += 1*(1-dissent); democratization += 1; kpd_relation += 3*(1-dissent); dvp_relation -= 3; z_relation -= 2
+
+He is called to order four times, twice before he starts.

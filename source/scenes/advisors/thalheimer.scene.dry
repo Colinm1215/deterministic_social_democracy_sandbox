@@ -1,0 +1,32 @@
+title: August Thalheimer
+is-pinned-card: true
+tags: advisor, left
+card-image: img/paper.jpg
+view-if: thalheimer_advisor = 1
+new-page: true
+
+= August Thalheimer
+
+Expelled from the <span style="color: #700000;">**KPD**</span> for being right too early, he and Heinrich Brandler lead the Communist Party Opposition, the KPO. They have come to the <span style="color: #c00000;">**SPD**</span> left with a pile of pamphlets and no illusions.
+
+- @tha_theory
+- @tha_works
+- @root: Return to main
+
+@tha_theory
+title: What Fascism Is
+subtitle: Teach the movement what it is up against.
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+choose-if: advisor_action_timer = 0
+on-arrival: advisor_action_timer = 6; nazi_urgency += 2; workers_nsdap -= 1; unemployed_nsdap -= 3; left_strength += 3; left_dissent -= 3
+
+"The open dictatorship of capital, exercised by people whom capital would not have in the house." It takes him two hundred pages. The poster manages with nine words.
+
+@tha_works
+title: The KPO in the Factories
+subtitle: Brandler's skilled workers join forces with ours in the works councils.
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+choose-if: advisor_action_timer = 0
+on-arrival: advisor_action_timer = 6; workers_spd += 2*(1-dissent); workers_kpd -= 2; labor_dissent -= 4; left_strength += 4; kpd_relation -= 4*(1-dissent)
+
+There are only a few thousand of them, and each seems to be the chairman of something.

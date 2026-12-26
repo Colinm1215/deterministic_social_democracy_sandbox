@@ -1,0 +1,32 @@
+title: Leo Jogiches
+is-pinned-card: true
+tags: advisor, left
+card-image: img/jail.jpg
+view-if: jogiches_advisor = 1
+new-page: true
+
+= Leo Jogiches
+
+He ran an illegal party out of a coat pocket for four years of war. Few people in this building know what he looks like, and he prefers it so.
+
+- @jog_net
+- @jog_unity
+- @root: Return to main
+
+@jog_net
+title: The Quiet Apparatus
+subtitle: Build a network that would survive a ban. Strengthens the Reichsbanner, weakens coup plots.
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+choose-if: advisor_action_timer = 0
+on-arrival: advisor_action_timer = 6; rb_militancy += 0.06; rb_strength += 40; coup_progress -= 1 if coup_progress >= 1; left_dissent -= 4
+
+He asks for one room, two typists and no minutes.
+
+@jog_unity
+title: Discipline of the Factions
+subtitle: He tells each faction, separately, what the others know about it. Reduces dissent.
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+choose-if: advisor_action_timer = 0
+on-arrival: advisor_action_timer = 6; left_dissent -= 10; center_dissent -= 4; labor_dissent -= 3; left_strength += 2
+
+Nobody can recall what was agreed. Everybody keeps to it.

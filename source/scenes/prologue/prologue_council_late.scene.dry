@@ -1,0 +1,425 @@
+title: The German Council Republic
+new-page: true
+
+# The council republic when the revolution wins in the 1930s (p_late = 1). Shares the turn loop, the actions,
+# the two defeats and a few events with prologue_council. Reached only through prologue.next.
+
+@constitution
+new-page: true
+face-image: img/barricades.jpg
+audio: shuffle music/1930_1933/Internationale-de_normalized.ogg music/1930_1933/Warszawianka.mp3 music/1930_1933/Einheitsfrontlied.mp3 music/1928_1933/arbeiter_marseille.mp3 music/communist/workers_of_vienna_normalized.mp3 music/communist/A_las_barricadas.ogg
+
+= The Second Chance
+
+In 1918 the councils had power for nine weeks, and voted to give it away. In the Reichstag tonight, there are people on the benches who were there, and they are being looked at.
+
+The SA and the Stahlhelm are gathering in the east, the Reichswehr has split, and there are six million unemployed who were promised something by breakfast. [? if p_rosa : "The first time, we were asked whether we wanted all the power," says Rosa Luxemburg. "We answered with a motion on procedure." ?]
+
+Who holds power?
+
+- @con_rosa
+- @con_lenin
+- @con_council
+- @con_mixed
+
+@con_rosa
+title: Freely elected councils, with every workers' party and a free press.
+subtitle: Luxemburg's line. Revolutionary democracy +16, mass support +8, counter-revolution +4
+on-arrival: p_pending = ""; p_model = "rosa"; p_dem += 16; p_mass += 8; p_threat += 4
+
+The <span style="color: #c00000;">**SPD**</span> wins a third of the seats. It takes them, protesting against the proceedings, and turns out to have the only people who understand the pension system.
+
+@con_lenin
+title: The party. We have seen what our enemies do with freedom.
+subtitle: The Bolshevik line. Army +12, counter-revolution -10, Moscow ties +8, revolutionary democracy -20
+on-arrival: p_pending = ""; p_model = "lenin"; p_army += 12; p_threat -= 10; p_moscow += 8; p_dem -= 20
+
+It is explained that this is temporary. Everyone in the room is old enough to have heard that before, and frightened enough to vote for it.
+
+@con_council
+title: The factory councils directly. No parties, no commissars.
+subtitle: The council communist line. Economy +8, revolutionary democracy +14, Moscow ties -10, army -4
+on-arrival: p_pending = ""; p_model = "council"; p_economy += 8; p_dem += 14; p_moscow -= 10; p_army -= 4
+
+The unemployed point out that they do not have a factory. After a night of argument, the labour exchanges are recognised as workplaces, and elect the most disciplined delegation in the congress.
+
+@con_mixed
+title: Councils and a Reichstag side by side, in a coalition of all workers' parties.
+subtitle: The united front in power. Mass support +12, counter-revolution -5, revolutionary democracy +8, world revolution -4
+on-arrival: p_pending = ""; p_model = "mixed"; p_mass += 12; p_threat -= 5; p_dem += 8; p_world -= 4
+
+The government has fourteen ministers from three parties. No two of them agree on what has just taken place, but they all know what would have happened otherwise.
+
+@army
+new-page: true
+face-image: img/Reichswehr.jpg
+
+= A Hundred Thousand Men
+
+The Reichswehr was built by General von Seeckt to be an army of future officers. About a third of it has come over to us, a third has gone home, and a third is in Pomerania, with four hundred thousand men of the SA.
+
+- @arm_regular
+- @arm_people
+- @arm_split
+
+@arm_regular
+title: Build a Red Army around the soldiers who came over.
+subtitle: Army +17, revolutionary democracy -5
+on-arrival: p_pending = ""; p_army += 17; p_dem -= 5
+
+A colonel who has spent six years illegally testing tanks at Kazan, with the Soviets, asks if that will count against him. It does not.
+
+@arm_people
+title: Merge the Reichsbanner, the Red Front and the police into a people's army.
+subtitle: Army +12, mass support +4, revolutionary democracy +3
+on-arrival: p_pending = ""; p_army += 12; p_mass += 4; p_dem += 3
+
+They have been fighting each other in stairwells for ten years, and know each other's tactics intimately.
+
+@arm_split
+title: Offer the SA's unemployed a job and a warm coat.
+subtitle: Counter-revolution -14, army +4, economy -2
+on-arrival: p_pending = ""; p_threat -= 14; p_army += 4; p_economy -= 2
+
+Whole companies change sides, and are known from then on as the beefsteaks: brown on the outside. Nobody asks how it had looked from the inside.
+
+@powers
+new-page: true
+face-image: img/france_map.jpg
+
+= The Powers
+
+Marshal Piłsudski has asked Paris whether it would care to join him in a preventive war. In London, the gold is moving, and *The Times* wonders if it is not a case for the League. There are still reparations to be paid, at least on paper.
+
+- @pow_debts
+- @pow_peace
+- @pow_strike
+
+@pow_debts
+title: Keep the frontiers, pay the small creditors, and wait for them to blink.
+subtitle: Food +10, economy +3, counter-revolution +2
+on-arrival: p_pending = ""; p_food += 10; p_economy += 3; p_threat += 2
+
+The bankers of the City find that a red Germany which pays is preferable to a white one which does not. The Foreign Office is left to explain it to the Marshal.
+
+@pow_peace
+title: Renounce every claim on Poland, and offer to disarm if the others will.
+subtitle: Requires mass support 45. World revolution +8, food +6, revolutionary democracy +4
+choose-if: p_mass >= 45
+unavailable-subtitle: It would be called treason at home. (mass support 45 needed, [+ p_mass +] now)
+on-arrival: p_pending = ""; p_world += 8; p_food += 6; p_dem += 4
+
+It is proposed in Geneva, by a turner. The French socialists carry the speech through Paris on placards a metre high.
+
+@pow_strike
+title: Cancel all debts, and call on the workers of Europe.
+subtitle: World revolution +13, food -8, counter-revolution +7
+on-arrival: p_pending = ""; p_world += 13; p_food -= 8; p_threat += 7
+
+The dockers of Antwerp, Rotterdam and Marseille answer. So does the Banque de France.
+
+@whites
+new-page: true
+face-image: img/stahlhelm.jpg
+
+= The Government at Königsberg
+
+A "National Government" has been proclaimed in Königsberg, with a prince, two field marshals and [? if p_hitler and not p_saved : a chancellor who had lasted for nine hours in Berlin ?][? if p_hitler and p_saved : a chancellor who had lasted for eleven days in Berlin ?][? if not p_hitler : a drummer from Munich who had hoped for more ?]. Bavaria has declared itself neutral, in its favour.
+
+- @whi_offensive
+- @whi_estates
+- @whi_hold
+
+@whi_offensive
+title: Strike before the winter.
+subtitle: Requires army 45. Counter-revolution -24, army -5
+choose-if: p_army >= 45
+unavailable-subtitle: The army cannot do it yet. (army 45 needed, [+ p_army +] now)
+on-arrival: p_pending = ""; p_threat -= 24; p_army -= 5; p_economy -= 2
+
+The columns go along the Baltic railway, singing in at least two different keys. At Elbing, it is the farmhands who open the sluices, in the right direction.
+
+@whi_estates
+title: Parcel out the Junkers' estates by decree.
+subtitle: Counter-revolution -13, food +7, mass support +4, economy -2
+on-arrival: p_pending = ""; p_threat -= 13; p_food += 7; p_mass += 4; p_economy -= 2
+
+For years the state had been paying the great estates not to go bankrupt. The list of recipients makes an excellent land register.
+
+@whi_hold
+title: Hold the Oder, and let them quarrel.
+subtitle: Counter-revolution -7, economy +3
+on-arrival: p_pending = ""; p_threat -= 7; p_economy += 3
+
+The prince wants a throne, the field marshals want a regency, and the third party wants everything. They have come to blows by Christmas.
+
+@peace
+new-page: true
+face-image: img/workers_2.jpg
+
+= The Last Shots
+
+It ends in a railway station in East Prussia, over the ownership of a stove. The white flag is a tablecloth.
+
+What is to be done with the ones who are left?
+
+- @pea_amnesty
+- @pea_tribunal
+- @pea_vigilance
+
+@pea_amnesty
+title: Amnesty for the followers.
+subtitle: Revolutionary democracy +8, mass support +6, counter-revolution +5
+on-arrival: p_pending = ""; p_cwar = 0; p_dem += 8; p_mass += 6; p_threat += 5; p_food += 10
+
+Eleven million people had voted for them. One can put them on trial, or one can live with them.
+
+@pea_tribunal
+title: Public trials for the leaders and for those who paid them.
+subtitle: Mass support +7
+on-arrival: p_pending = ""; p_cwar = 0; p_mass += 7; p_food += 10
+
+The account books are read out for eleven days. The public gallery had come to see monsters, and is given invoices.
+
+@pea_vigilance
+title: The security commission stays.
+subtitle: Counter-revolution -10, revolutionary democracy -10
+on-arrival: p_pending = ""; p_cwar = 0; p_threat -= 10; p_dem -= 10; p_food += 10
+
+It is offered the premises in the Prinz-Albrecht-Straße. There is something about the building that suits it.
+
+@jobless
+new-page: true
+face-image: img/unemployed.jpg
+
+= Six Million
+
+They voted for us, or for the others, for the sake of a single word. It was not "socialism". It was "work".
+
+- @job_hours
+- @job_build
+- @job_army
+
+@job_hours
+title: The thirty-hour week. Share the work that there is.
+subtitle: Mass support +8, revolutionary democracy +3, economy -2
+on-arrival: p_pending = ""; p_mass += 8; p_dem += 3; p_economy -= 2
+
+On Friday afternoons, the rivers and lakes around Berlin are full of people who are not entirely sure that this is allowed.
+
+@job_build
+title: Houses, railways, power. Print the money, and pour the concrete.
+subtitle: Economy +9, mass support +4
+on-arrival: p_pending = ""; p_economy += 9; p_mass += 4
+
+Woytinsky had drawn up the plan for the unions years ago, and had been told that it was irresponsible. An economist in Cambridge writes to ask for the figures.
+
+@job_army
+title: Labour brigades.
+subtitle: Economy +7, food +5, army +3, revolutionary democracy -7
+on-arrival: p_pending = ""; p_economy += 7; p_food += 5; p_army += 3; p_dem -= 7
+
+They have spades, uniforms and songs. Seen from a distance, it is a picture that people had expected from somebody else.
+
+@women
+new-page: true
+face-image: img/workers.jpg
+
+= Zetkin's List
+
+[? if p_year < 1933 or (p_year = 1933 and p_month < 6) : Clara Zetkin has a list. ?][? if p_year > 1933 or (p_year = 1933 and p_month >= 6) : Clara Zetkin has left us a list. ?] It has forty-one items, and was begun in 1889. The first woman to open a Reichstag did so with the hope of also opening, one day, the first congress of councils in a Soviet Germany.
+
+- @wom_all
+- @wom_work
+- @wom_later
+
+@wom_all
+title: Adopt it entire. Strike out paragraphs 218 and 175.
+subtitle: Mass support +7, revolutionary democracy +6, counter-revolution +4
+on-arrival: p_pending = ""; p_mass += 7; p_dem += 6; p_threat += 4; p_women = 2
+
+Magnus Hirschfeld's institute is given a second building. Its library now has forty thousand volumes, and a waiting list.
+
+@wom_work
+title: Equal pay, public crèches, public kitchens.
+subtitle: Economy +6, mass support +3
+on-arrival: p_pending = ""; p_economy += 6; p_mass += 3; p_women = 1
+
+The campaign against "double earners" had called for married women to be dismissed. The new decree is one sentence long, and does the reverse.
+
+@wom_later
+title: After the emergency.
+subtitle: Counter-revolution -5, mass support -4
+on-arrival: p_pending = ""; p_threat -= 5; p_mass -= 4
+
+It is entered in the minutes as item forty-two.
+
+@moscow
+new-page: true
+face-image: img/tractors.jpg
+
+= Two Red Flags
+
+Stalin congratulates us. He would like machine tools, a common foreign policy, and the extradition of eleven people. Our engineers in Kharkov write that there is no bread there, and that one must not write so.
+
+- @mos_bread
+- @mos_equal
+- @mos_yes
+
+@mos_bread
+title: Machines, yes, in exchange for an open border and relief trains.
+subtitle: Requires economy 45. Revolutionary democracy +7, world revolution +6, economy -5
+choose-if: p_economy >= 45
+unavailable-subtitle: We have nothing to bargain with. (economy 45 needed, [+ p_economy +] now)
+on-arrival: p_pending = ""; p_dem += 7; p_world += 6; p_economy -= 5; p_tractors = 1
+
+He needs the lathes more than he needs the silence. The trains have "From the workers of Germany" painted on them. In the villages, people come out to touch the letters.
+
+@mos_equal
+title: Trade, and nothing more. We are nobody's province.
+subtitle: Moscow ties -12, economy +4, revolutionary democracy +3
+on-arrival: p_pending = ""; p_moscow -= 12; p_economy += 4; p_dem += 3
+
+The eleven people are given flats in Charlottenburg. One of them is a small man with a goatee, who at once starts a newspaper against us.
+
+@mos_yes
+title: The Soviet Union is our elder brother.
+subtitle: Moscow ties +14, food +8, army +4, revolutionary democracy -12
+on-arrival: p_pending = ""; p_moscow += 14; p_food += 8; p_army += 4; p_dem -= 12; p_stalin = 1
+
+The eleven are put on a train. Nobody asks for the return halves of the tickets.
+
+@vienna
+new-page: true
+face-image: img/schutzbund.png
+
+= The Karl-Marx-Hof
+
+Dollfuss has turned his artillery on the workers' flats of Vienna. This time, there is a workers' republic on the other side of the border.
+
+- @vie_march
+- @vie_arms
+- @vie_not
+
+@vie_march
+title: Answer the call.
+subtitle: Requires army 40. World revolution +16, army -5, counter-revolution +3
+choose-if: p_army >= 40
+unavailable-subtitle: We have no divisions to spare. (army 40 needed, [+ p_army +] now)
+on-arrival: p_pending = ""; p_world += 16; p_army -= 5; p_threat += 3; p_vienna = 1
+
+Mussolini moves his troops to the Brenner, looks at who is standing on the other side, and moves them back. In Floridsdorf, they are hanging out of the shell holes to wave.
+
+@vie_arms
+title: Weapons, doctors, and a very stiff note.
+subtitle: World revolution +8, army -3
+on-arrival: p_pending = ""; p_world += 8; p_army -= 3
+
+It lasts for three weeks rather than four days, and it ends in an amnesty rather than on the gallows.
+
+@vie_not
+title: It would mean war with Italy.
+subtitle: Army +3, world revolution -7, mass support -3
+on-arrival: p_pending = ""; p_army += 3; p_world -= 7; p_mass -= 3
+
+On the fourth day the wireless goes off the air in the middle of a sentence.
+
+@spain
+new-page: true
+face-image: img/international.jpg
+
+= Spain
+
+The generals have risen in Morocco. In Barcelona and Madrid, the workers have broken into the barracks and armed themselves. Mussolini is lending the generals aeroplanes. There is no one in Berlin who will.
+
+- @spa_all
+- @spa_party
+- @spa_none
+
+@spa_all
+title: Everything, and to all of them: anarchists, socialists, communists.
+subtitle: World revolution +14, revolutionary democracy +4, army -4, economy -2
+on-arrival: p_pending = ""; p_world += 14; p_dem += 4; p_army -= 4; p_economy -= 2; p_spain = 1
+
+The Junkers transports fly to Spain that summer as well, but to the other side. The rising is over by October.
+
+@spa_party
+title: Arms, but only through reliable comrades.
+subtitle: World revolution +6, Moscow ties +6, revolutionary democracy -5
+on-arrival: p_pending = ""; p_world += 6; p_moscow += 6; p_dem -= 5
+
+The generals are beaten back. Then people begin to disappear in Barcelona.
+
+@spa_none
+title: Non-intervention.
+subtitle: Economy +4, world revolution -8
+on-arrival: p_pending = ""; p_economy += 4; p_world -= 8
+
+"The Germans sent us a telegram," says Durruti. "It was very well organised."
+
+@congress
+new-page: true
+face-image: img/workers_3.jpg
+
+= The Congress of [+ p_year +]
+
+The benches are full of people who have never been unemployed, and do not understand the jokes about it. [? if p_rosa : Rosa Luxemburg has refused a seat on the platform again. She is in the ninth row, and has a question. ?][? if not p_rosa : They rise for Rosa Luxemburg and Karl Liebknecht. A few of the oldest remain standing for a little longer. ?] [? if p_karl : Karl Liebknecht has brought eleven amendments. ?]
+
+There is one item on the agenda: what now?
+
+- @cong_young
+- @cong_hold
+- @cong_world
+
+@cong_young
+title: Hand over to the young, with an open vote on everything.
+subtitle: Revolutionary democracy +10, mass support +5
+on-arrival: p_pending = ""; p_dem += 10; p_mass += 5
+
+They thank us at considerable length, and then vote down our draft.
+
+@cong_hold
+title: The old guard remains until the work is done.
+subtitle: Organisation +5, revolutionary democracy -8, economy +4
+on-arrival: p_pending = ""; p_org += 5; p_dem -= 8; p_economy += 4
+
+The work, it is generally agreed, will take a while.
+
+@cong_world
+title: Socialism in one country is a contradiction. Outward!
+subtitle: World revolution +9
+on-arrival: p_pending = ""; p_world += 9
+
+There are delegations from thirty-one countries in the gallery, and for once the interpreters get the loudest applause.
+
+@ending
+new-page: true
+set-bg: img/map_3.jpg
+on-arrival: {!
+if (Q.p_world >= 70 && Q.p_dem >= 25) Q.p_ending = 'world';
+else if (Q.p_moscow >= 65 && Q.p_dem < 40) Q.p_ending = 'satellite';
+else if (Q.p_dem < 35) Q.p_ending = 'party';
+else if (Q.p_model == 'council' && Q.p_dem >= 60 && Q.p_economy >= 45) Q.p_ending = 'commune';
+else if (Q.p_dem >= 60 && Q.p_mass >= 45) Q.p_ending = 'rosa';
+else Q.p_ending = 'unfinished';
+!}
+
+= [? if p_ending = "world" : The International ?][? if p_ending = "satellite" : The Western Province ?][? if p_ending = "party" : The Party Is Always Right ?][? if p_ending = "commune" : The Free Association of Producers ?][? if p_ending = "rosa" : The Freedom of the One Who Thinks Differently ?][? if p_ending = "unfinished" : The Unfinished Revolution ?]
+
+[? if p_ending = "world" : They had expected a war in these years. The general staffs of five countries had plans for it, and the plans are in museums now, or in the hands of soldiers' councils. Berlin, Vienna, Barcelona, Paris: at each border, the customs house has become a reading room. The old order still has fleets, and an ocean to hide behind. It no longer has the initiative. ?]
+
+[? if p_ending = "satellite" : The first trial is held in Berlin in the autumn. The accused, all of them heroes of the revolution, confess to having been agents of the Gestapo, an organisation that had never been founded. [? if p_rosa : Rosa Luxemburg is asked to sign a statement. She corrects its grammar and sends it back unsigned. ?] The machine tools continue to leave punctually for the east. ?]
+
+[? if p_ending = "party" : There are no unemployed, no barons and no brown shirts. There are holidays by the sea, organised by district. There is one list at elections, and one opinion in the newspapers. We tell the young what it would have been like under the others. It is all true, and we need to say it more often every year. ?]
+
+[? if p_ending = "commune" : A commission of the League of Nations comes to establish who is in charge, and gives up after six weeks. The factories trade with each other through an exchange in Leipzig that has the atmosphere of a fish market. The unemployed councils, which had insisted on being recognised as workplaces, have dissolved for lack of members. That is recorded as the greatest success of the plan, by a statistical office which nobody can remember having set up. ?]
+
+[? if p_ending = "rosa" : In the elections to the Congress of Councils, we are beaten by a coalition of Social Democrats and the metalworkers' own list. There is a long silence in the headquarters. Then somebody laughs, and goes to find the keys. Twenty years ago, no one on earth would have believed that you could take power with a rifle in your hand and return it with a receipt. [? if p_rosa : "You see," says Rosa Luxemburg, "it was never so complicated." ?][? if not p_rosa : On the bridge over the Landwehr Canal, there is a plaque now. It is a very short one: *I shall be.* ?] ?]
+
+[? if p_ending = "unfinished" : It came fourteen years late, in a poor season, and nothing about it went according to the books. The factories are ours, more or less. The managers have been retrained, more or less. On Sundays, former enemies sit in the same allotment gardens and argue across the fence about what it was that they did. Nobody is marching anywhere. Those who are old enough to remember 1914 consider this to be sufficient, and those who are not old enough do not. ?]
+
+[? if p_hitler and not p_saved : **In this history, Adolf Hitler is Chancellor of Germany for one night.** ?][? if p_hitler and p_saved : **In this history, Adolf Hitler is Chancellor of Germany for eleven days.** ?][? if not p_hitler : **In this history, Adolf Hitler never becomes Chancellor of Germany.** ?] There is no second world war on the calendar.
+
+[? if p_women = 2 : Paragraphs 218 and 175 have been struck out of the penal code. ?] [? if p_vienna : Austria and Germany share a flag and, after some discussion, a recipe for schnitzel. ?] [? if p_spain : The Spanish generals are running a hotel in Tangier. ?] [? if p_tractors : The relief trains to the Ukraine ran for eleven months. ?]
+
+- @prologue.finish: Return to the title screen

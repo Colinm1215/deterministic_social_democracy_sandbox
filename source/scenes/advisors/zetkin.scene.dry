@@ -1,0 +1,32 @@
+title: Clara Zetkin
+is-pinned-card: true
+tags: advisor, left
+card-image: img/workers.jpg
+view-if: zetkin_advisor = 1
+new-page: true
+
+= Clara Zetkin
+
+She founded International Women's Day, and has outlived most of the men who told her that it could wait.
+
+- @zet_women
+- @zet_front
+- @root: Return to main
+
+@zet_women
+title: Women, Take the Floor
+subtitle: Win working women for the party.
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+choose-if: advisor_action_timer = 0
+on-arrival: advisor_action_timer = 6; workers_spd += 2*(1-dissent); catholics_spd += 1*(1-dissent); new_middle_spd += 1*(1-dissent); left_strength += 3; left_dissent -= 4
+
+The new women's paper has recipes on the back page, and on the front page the price of everything in them.
+
+@zet_front
+title: A Front of All Who Labour
+subtitle: Her old comrades in the <span style="color: #700000;">**KPD**</span> still listen to her. Improves relations.
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+choose-if: advisor_action_timer = 0
+on-arrival: advisor_action_timer = 6; kpd_relation += 8*(1-dissent); communist_coalition += 1; left_dissent -= 3; reformist_dissent += 4; nazi_urgency += 1
+
+In 1923, she had given the first serious report on fascism that the International ever heard. She sends both party executives a copy, with the date underlined.

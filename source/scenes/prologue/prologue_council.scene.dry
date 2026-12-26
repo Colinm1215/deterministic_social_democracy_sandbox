@@ -778,7 +778,7 @@ Oranges, at any rate, become affordable.
 
 @plot
 new-page: true
-face-image: img/reichswehr.jpg
+face-image: img/Reichswehr.jpg
 
 = The Colonels
 
@@ -906,6 +906,6 @@ on-arrival: p_ending = "overthrown"
 
 There is no battle. The councils are called to meet, and there is no quorum. The trams stop, then the power stations, and when the government appeals to the workers of Berlin to defend the revolution, they stay at home. They are tired and hungry, and they have heard it before.
 
-A provisional committee of trade unionists and Majority Socialists takes over the ministries with its hat in its hands, and promises elections. [? if p_rosa : "They are not wrong," says Rosa Luxemburg, clearing her desk. "That is the worst of it. One can only lose a revolution like this to one's own class." ?]
+A provisional committee of trade unionists and [? if p_late : Social Democrats ?][? if not p_late : Majority Socialists ?] takes over the ministries with its hat in its hands, and promises elections. [? if p_rosa : "They are not wrong," says Rosa Luxemburg, clearing her desk. "That is the worst of it. One can only lose a revolution like this to one's own class." ?]
 
 - @prologue.finish: Return to the title screen

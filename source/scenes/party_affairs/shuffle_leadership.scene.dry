@@ -216,6 +216,51 @@ go-to: rm_main_menu
 
 Luxemburg has been removed as an advisor. The Leftist faction is outraged.
 
+@remove_liebknecht
+title: Remove Liebknecht
+view-if: liebknecht_advisor = 1
+tags: remove_advisor
+on-arrival: liebknecht_advisor = 0; left_dissent += 10; n_advisors -= 1
+go-to: rm_main_menu
+
+Liebknecht has been removed as an advisor. The Leftist faction disapproves.
+
+@remove_zetkin
+title: Remove Zetkin
+view-if: zetkin_advisor = 1
+tags: remove_advisor
+on-arrival: zetkin_advisor = 0; left_dissent += 10; n_advisors -= 1
+go-to: rm_main_menu
+
+Zetkin has been removed as an advisor. The Leftist faction disapproves.
+
+@remove_jogiches
+title: Remove Jogiches
+view-if: jogiches_advisor = 1
+tags: remove_advisor
+on-arrival: jogiches_advisor = 0; left_dissent += 10; n_advisors -= 1
+go-to: rm_main_menu
+
+Jogiches has been removed as an advisor. The Leftist faction disapproves.
+
+@remove_ledebour
+title: Remove Ledebour
+view-if: ledebour_advisor = 1
+tags: remove_advisor
+on-arrival: ledebour_advisor = 0; left_dissent += 10; n_advisors -= 1
+go-to: rm_main_menu
+
+Ledebour has been removed as an advisor. The Leftist faction disapproves.
+
+@remove_thalheimer
+title: Remove Thalheimer
+view-if: thalheimer_advisor = 1
+tags: remove_advisor
+on-arrival: thalheimer_advisor = 0; left_dissent += 10; n_advisors -= 1
+go-to: rm_main_menu
+
+Thalheimer has been removed as an advisor. The Leftist faction disapproves.
+
 @remove_sender
 title: Remove Sender
 view-if: sender_advisor = 1
@@ -522,6 +567,66 @@ go-to: advisor_menu
 tags: left_advisor
 
 Rosa Luxemburg is now an advisor.
+
+@add_liebknecht
+title: Karl Liebknecht
+subtitle: He voted alone against the war in 1914, and has not changed his mind. {!<br><br>!}[? if difficulty < 0 : Actions - Whoever Has the Youth, The Main Enemy Is at Home ?]
+is-card: true
+card-image: img/spartakus.jpg
+view-if: p_done and p_rosa_spd and p_karl and liebknecht_advisor = 0 and n_advisors < 6 and left_split = 0
+on-arrival: liebknecht_advisor = 1; n_advisors += 1; left_strength += 5; left_dissent -= 7
+go-to: advisor_menu
+tags: left_advisor
+
+Karl Liebknecht is now an advisor.
+
+@add_zetkin
+title: Clara Zetkin
+subtitle: Clara Zetkin, founder of the socialist women's movement, has followed Luxemburg back into the party. {!<br><br>!}[? if difficulty < 0 : Actions - Women, Take the Floor, A Front of All Who Labour ?]
+is-card: true
+card-image: img/workers.jpg
+view-if: p_done and p_rosa_spd and zetkin_advisor = 0 and n_advisors < 6 and left_split = 0
+on-arrival: zetkin_advisor = 1; n_advisors += 1; left_strength += 5; left_dissent -= 7
+go-to: advisor_menu
+tags: left_advisor
+
+Clara Zetkin is now an advisor.
+
+@add_jogiches
+title: Leo Jogiches
+subtitle: Leo Jogiches ran the illegal organisation of the Spartacus League during the war. {!<br><br>!}[? if difficulty < 0 : Actions - The Quiet Apparatus, Discipline of the Factions ?]
+is-card: true
+card-image: img/jail.jpg
+view-if: p_done and p_rosa_spd and p_leo and jogiches_advisor = 0 and n_advisors < 6 and left_split = 0
+on-arrival: jogiches_advisor = 1; n_advisors += 1; left_strength += 5; left_dissent -= 7
+go-to: advisor_menu
+tags: left_advisor
+
+Leo Jogiches is now an advisor.
+
+@add_ledebour
+title: Georg Ledebour
+subtitle: Georg Ledebour was a leader of the <span style="color: #a0002a;">**USPD**</span>, and has been in no large party since. He would come back for a left that is worth it (left strength of at least 20). {!<br><br>!}[? if difficulty < 0 : Actions - The Spirit of the <span style="color: #a0002a;">**USPD**</span>, A Speech in the Reichstag ?]
+is-card: true
+card-image: img/reichstag.jpg
+view-if: left_strength >= 20 and ledebour_advisor = 0 and n_advisors < 6 and left_split = 0
+on-arrival: ledebour_advisor = 1; n_advisors += 1; left_strength += 5; left_dissent -= 7
+go-to: advisor_menu
+tags: left_advisor
+
+Georg Ledebour is now an advisor.
+
+@add_thalheimer
+title: August Thalheimer
+subtitle: August Thalheimer and Heinrich Brandler were expelled from the <span style="color: #700000;">**KPD**</span> for opposing its course, and founded the KPO. {!<br><br>!}[? if difficulty < 0 : Actions - What Fascism Is, The KPO in the Factories ?]
+is-card: true
+card-image: img/paper.jpg
+view-if: year >= 1929 and kpd_leader != "Conciliators" and thalheimer_advisor = 0 and n_advisors < 6 and left_split = 0
+on-arrival: thalheimer_advisor = 1; n_advisors += 1; left_strength += 5; left_dissent -= 7
+go-to: advisor_menu
+tags: left_advisor
+
+August Thalheimer is now an advisor.
 
 @add_sender
 title: Toni Sender

@@ -20,7 +20,7 @@ In 1891 the <span style="color: #c00000;">**SPD**</span> adopted a Marxist progr
 
 You lead the revolutionary left of German Social Democracy: Rosa Luxemburg, Karl Liebknecht, Clara Zetkin, Franz Mehring, Leo Jogiches, and whoever else you can bring with you. Each turn you take one action. History supplies the events, and your past choices decide which way they can go. Nothing is random: options state what they need. Gains shrink once a value passes 50.
 
-If the revolution is beaten, what survives of it is carried into the ordinary 1928 game. If it wins, you will have to govern a council republic up to 1934.
+If the revolution is beaten by 1928, you can carry what survives of it into the ordinary game as the <span style="color: #c00000;">**SPD**</span>, or go on leading the left through the 1930s. If it wins, you will have to govern a council republic.
 
 - @start_1912: January 1912: the red election
 - @start_1914: July 1914: the war credits
@@ -62,7 +62,7 @@ for (const k of Object.keys(Q)) {
     if (k.startsWith('p_seen_') || k.startsWith('p_cd_')) Q[k] = 0;
     if (k.startsWith('p_was_')) Q[k] = null;
 }
-for (const k of ['act', 'win', 'lose', 'since', 'rejected', 'early', 'split', 'ebert', 'elections', 'workers_gov', 'ruhr', 'cwar', 'peace_due', 'food', 'economy', 'army', 'threat', 'world', 'jan_lost', 'march_lost', 'oct_lost', 'hunger', 'endless', 'berlin_comintern', 'united', 'hungary', 'rosa_kpd', 'rosa_spd']) Q['p_' + k] = 0;
+for (const k of ['act', 'win', 'lose', 'since', 'rejected', 'early', 'split', 'ebert', 'elections', 'workers_gov', 'ruhr', 'cwar', 'peace_due', 'food', 'economy', 'army', 'threat', 'world', 'jan_lost', 'march_lost', 'oct_lost', 'hunger', 'endless', 'berlin_comintern', 'united', 'hungary', 'rosa_kpd', 'rosa_spd', 'late', 'front', 'nazi', 'prep', 'survivors_spd']) Q['p_' + k] = 0;
 Q.p_rosa = 1; Q.p_karl = 1; Q.p_leo = 1; Q.p_lenin = 1;
 Q.p_pending = ""; Q.p_model = "none"; Q.p_ending = "none";
 if (!Q.p_line || Q.p_phase == 0) Q.p_line = "opposition";
@@ -75,7 +75,7 @@ on-arrival: {!
 const D = (y, m) => y * 12 + m;
 // Gains above 50 count for less and less, so that nothing can be maxed out by repetition.
 const soften = () => {
-    for (const s of ['mass', 'org', 'arms', 'unrest', 'economy', 'army', 'world']) {
+    for (const s of ['mass', 'org', 'arms', 'unrest', 'economy', 'army', 'world', 'front']) {
         const k = 'p_' + s, was = Q['p_was_' + s];
         if (was !== undefined && was !== null && Q[k] > was && Q[k] > 50) {
             const base = Math.max(50, was);
@@ -84,14 +84,15 @@ const soften = () => {
     }
 };
 const clamp = () => {
-    for (const s of ['mass', 'org', 'arms', 'unrest', 'repress', 'dem', 'moscow', 'caucus', 'food', 'economy', 'army', 'threat', 'world']) {
+    for (const s of ['mass', 'org', 'arms', 'unrest', 'repress', 'dem', 'moscow', 'caucus', 'food', 'economy', 'army', 'threat', 'world', 'front', 'nazi']) {
         Q['p_' + s] = Math.max(0, Math.min(100, Math.round(Q['p_' + s] || 0)));
     }
 };
 clamp();
 
 // the revolution has just won: set up the council republic
-if (Q.p_win && Q.p_phase < 4) {
+if (Q.p_win && Q.p_phase != 4) {
+    Q.p_late = Q.p_phase == 5 ? 1 : 0;
     Q.p_phase = 4;
     Q.p_since = 0;
     Q.p_cwar = 1;
@@ -110,7 +111,11 @@ if (Q.p_act) {
     if (Q.p_phase == 2) step = 1;
     if (Q.p_phase == 3) step = 4;
     if (Q.p_phase == 4) {
-        step = Q.p_cwar ? 3 : (Q.p_year < 1924 ? 4 : 6);
+        step = Q.p_cwar ? 3 : ((Q.p_year < 1924 || Q.p_late) ? 4 : 6);
+        Q.p_since += 1;
+    }
+    if (Q.p_phase == 5) {
+        step = 2;
         Q.p_since += 1;
     }
     Q.p_month += step;
@@ -157,10 +162,19 @@ if (Q.p_act) {
             if (Q.p_army > 45) Q.p_army -= 1;
             Q.p_threat += Q.p_mass < 30 ? 4 : (Q.p_army < 25 ? 2 : 0);
         }
+    } else if (Q.p_phase == 5) {
+        // the depression feeds both the left and the Nazis
+        const d = D(Q.p_year, Q.p_month);
+        const slump = d >= D(1929, 11) && d <= D(1933, 3);
+        Q.p_unrest += slump ? 4 : (d > D(1933, 3) ? -1 : 0);
+        Q.p_nazi += slump ? (Q.p_unrest > 45 ? 4 : 3) : (d > D(1933, 3) ? -1 : 0);
+        Q.p_repress += Q.p_repress < 45 ? 1 : -1;
+        if (Q.p_nazi >= 50) Q.p_mass -= 1;
+        Q.p_front -= Q.p_front > 40 ? 1 : 0;
     }
-    if (Q.p_phase < 4) {
+    if (Q.p_phase != 4) {
         // people tire, are arrested, or are sent to the front
-        for (const s of ['mass', 'org', 'arms']) Q['p_' + s] -= Math.max(0, Q['p_' + s] - 25) / (Q.p_phase == 2 ? 24 : 13);
+        for (const s of ['mass', 'org', 'arms']) Q['p_' + s] -= Math.max(0, Q['p_' + s] - 25) / (Q.p_phase == 2 ? 24 : (Q.p_phase == 5 ? 18 : 13));
     }
 }
 soften();
@@ -169,14 +183,17 @@ clamp();
 if (Q.p_phase == 2 && D(Q.p_year, Q.p_month) >= D(1919, 7)) Q.p_phase = 3;
 if (Q.p_phase == 1 && D(Q.p_year, Q.p_month) >= D(1918, 11)) Q.p_phase = 2;
 
-for (const s of ['mass', 'org', 'arms', 'unrest', 'economy', 'army', 'world']) Q['p_was_' + s] = Q['p_' + s];
+for (const s of ['mass', 'org', 'arms', 'unrest', 'economy', 'army', 'world', 'front']) Q['p_was_' + s] = Q['p_' + s];
 
 // one number for whether an attempt at power can succeed
 Q.p_power = Math.max(0, Math.round((Q.p_mass + Q.p_org * 1.2 + Q.p_arms * 1.2 + Q.p_unrest * 0.8) / 4.2 - Q.p_repress * 0.15));
+// in the 1930s it also takes unity, and a plan
+if (Q.p_phase == 5) Q.p_power = Math.max(0, Math.round(Q.p_power + Q.p_front * 0.1 - Q.p_nazi * 0.08 + Q.p_prep * 2));
 
 const now = D(Q.p_year, Q.p_month);
 const n = Q.p_since;
-const W = 'prologue_war.', V = 'prologue_revolution.', R = 'prologue_republic.', C = 'prologue_council.';
+const W = 'prologue_war.', V = 'prologue_revolution.', R = 'prologue_republic.', C = 'prologue_council.', L = 'prologue_council_late.', T = 'prologue_thirties.';
+const early = !Q.p_late, late = !!Q.p_late, kpd = Q.p_party == 'kpd';
 // [scene, phase, first month, last month, extra condition]
 const events = [
     [W + 'red_election', 0, D(1912, 1), D(1912, 3)],
@@ -216,39 +233,70 @@ const events = [
     [R + 'hindenburg', 3, D(1925, 3), D(1925, 8)],
     [R + 'princes', 3, D(1926, 6), D(1926, 12)],
     [R + 'who_are_we', 3, D(1928, 1), D(1929, 1)],
-    [C + 'constitution', 4, 0, 1e9],
+    [C + 'constitution', 4, 0, 1e9, early],
     [C + 'socialisation', 4, 0, 1e9, n >= 1],
-    [C + 'red_army', 4, 0, 1e9, n >= 2],
-    [C + 'entente', 4, 0, 1e9, n >= 3],
-    [C + 'vendee', 4, 0, 1e9, n >= 4 && Q.p_cwar],
-    [C + 'peace', 4, 0, 1e9, !!Q.p_peace_due],
-    [C + 'hungary', 4, D(1919, 3), D(1919, 9)],
-    [C + 'poland', 4, D(1920, 6), D(1920, 12)],
-    [C + 'comintern', 4, D(1920, 7), 1e9, n >= 5],
-    [C + 'italy', 4, D(1920, 9), D(1921, 3)],
-    [C + 'kronstadt', 4, D(1921, 3), D(1921, 10)],
-    [C + 'women', 4, 0, 1e9, n >= 6],
+    [C + 'red_army', 4, 0, 1e9, early && n >= 2],
+    [C + 'entente', 4, 0, 1e9, early && n >= 3],
+    [C + 'vendee', 4, 0, 1e9, early && n >= 4 && Q.p_cwar],
+    [C + 'peace', 4, 0, 1e9, early && !!Q.p_peace_due],
+    [C + 'hungary', 4, D(1919, 3), D(1919, 9), early],
+    [C + 'poland', 4, D(1920, 6), D(1920, 12), early],
+    [C + 'comintern', 4, D(1920, 7), 1e9, early && n >= 5],
+    [C + 'italy', 4, D(1920, 9), D(1921, 3), early],
+    [C + 'kronstadt', 4, D(1921, 3), D(1921, 10), early],
+    [C + 'women', 4, 0, 1e9, early && n >= 6],
     [C + 'ruhr_strike', 4, 0, 1e9, n >= 8],
-    [C + 'plan', 4, 0, 1e9, n >= 10],
-    [C + 'culture', 4, 0, 1e9, n >= 12],
-    [C + 'lenin_dies', 4, D(1924, 1), D(1924, 12)],
-    [C + 'britain', 4, D(1926, 4), D(1926, 12)],
-    [C + 'china', 4, D(1927, 4), D(1927, 12)],
-    [C + 'bureaucracy', 4, D(1928, 1), D(1928, 12)],
-    [C + 'crash', 4, D(1929, 10), D(1930, 9)],
-    [C + 'collectivisation', 4, D(1930, 10), D(1931, 3)],
-    [C + 'spain', 4, D(1931, 4), D(1931, 12)],
-    [C + 'plot', 4, D(1932, 1), D(1932, 12)],
-    [C + 'last_congress', 4, D(1933, 7), 1e9],
+    [C + 'plan', 4, 0, 1e9, early && n >= 10],
+    [C + 'culture', 4, 0, 1e9, early && n >= 12],
+    [C + 'lenin_dies', 4, D(1924, 1), D(1924, 12), early],
+    [C + 'britain', 4, D(1926, 4), D(1926, 12), early],
+    [C + 'china', 4, D(1927, 4), D(1927, 12), early],
+    [C + 'bureaucracy', 4, D(1928, 1), D(1928, 12), early],
+    [C + 'crash', 4, D(1929, 10), D(1930, 9), early],
+    [C + 'collectivisation', 4, D(1930, 10), D(1931, 3), early],
+    [C + 'spain', 4, D(1931, 4), D(1931, 12), early],
+    [C + 'plot', 4, D(1932, 1), D(1932, 12), early],
+    [C + 'last_congress', 4, D(1933, 7), 1e9, early],
+    [L + 'constitution', 4, 0, 1e9, late],
+    [L + 'army', 4, 0, 1e9, late && n >= 2],
+    [L + 'powers', 4, 0, 1e9, late && n >= 3],
+    [L + 'whites', 4, 0, 1e9, late && n >= 4 && Q.p_cwar],
+    [L + 'peace', 4, 0, 1e9, late && !!Q.p_peace_due],
+    [L + 'jobless', 4, 0, 1e9, late && n >= 5],
+    [L + 'women', 4, 0, 1e9, late && n >= 6],
+    [L + 'moscow', 4, 0, 1e9, late && n >= 7],
+    [L + 'vienna', 4, D(1934, 2), D(1934, 6), late],
+    [L + 'spain', 4, D(1936, 7), D(1937, 6), late],
+    [L + 'congress', 4, 0, 1e9, late && ((n >= 14 && !Q.p_cwar) || n >= 20)],
+    [T + 'programme', 5, 0, 1e9],
+    [T + 'blutmai', 5, D(1929, 5), D(1929, 7)],
+    [T + 'crash', 5, D(1929, 10), D(1930, 2)],
+    [T + 'line', 5, D(1929, 1), 1e9, kpd && n >= 2],
+    [T + 'trotsky', 5, D(1929, 6), 1e9, !kpd && n >= 3],
+    [T + 'september', 5, D(1930, 9), D(1930, 11)],
+    [T + 'banks', 5, D(1931, 6), D(1931, 8)],
+    [T + 'referendum', 5, D(1931, 8), D(1931, 10)],
+    [T + 'iron_front', 5, D(1931, 12), D(1932, 2)],
+    [T + 'president', 5, D(1932, 3), D(1932, 5)],
+    [T + 'prussia', 5, D(1932, 7), D(1932, 9)],
+    [T + 'bvg', 5, D(1932, 11), D(1932, 12)],
+    [T + 'january', 5, D(1933, 1), D(1933, 3), Q.p_nazi >= 40],
+    [T + 'winter', 5, D(1933, 1), D(1933, 3), Q.p_nazi < 40 && !Q.p_hitler],
+    [T + 'vienna', 5, D(1934, 2), D(1934, 4)],
+    [T + 'fusion', 5, D(1934, 9), D(1934, 12)],
+    [T + 'lockout', 5, D(1935, 9), D(1935, 12)],
+    [T + 'summer36', 5, D(1936, 7), 1e9],
 ];
 
-Q.p_next = ['prologue.act_prewar', 'prologue.act_war', 'prologue.act_revolution', 'prologue.act_republic', 'prologue.act_council'][Q.p_phase];
+Q.p_next = ['prologue.act_prewar', 'prologue.act_war', 'prologue.act_revolution', 'prologue.act_republic', 'prologue.act_council', T + 'act_thirties'][Q.p_phase];
 if (Q.p_phase == 4 && Q.p_threat >= 100) {
     Q.p_next = C + 'white_terror';
 } else if (Q.p_phase == 4 && Q.p_mass <= 0) {
     Q.p_next = C + 'overthrown';
-} else if (Q.p_phase == 4 && Q.p_seen_last_congress) {
-    Q.p_next = C + 'ending';
+} else if (Q.p_phase == 4 && Q.p_seen_last_congress && !Q.p_pending) {
+    Q.p_next = (Q.p_late ? L : C) + 'ending';
+} else if (Q.p_phase == 5 && Q.p_mass <= 5) {
+    Q.p_next = T + 'crushed';
 } else if (Q.p_phase == 3 && Q.p_seen_prologue_republic_who_are_we && !Q.p_pending) {
     Q.p_next = 'prologue.handoff';
 } else if (Q.p_pending) {
@@ -266,7 +314,7 @@ if (Q.p_phase == 4 && Q.p_threat >= 100) {
         }
     }
 }
-if (Q.p_next == C + 'last_congress') Q.p_seen_last_congress = 1;
+if (Q.p_next == C + 'last_congress' || Q.p_next == L + 'congress') Q.p_seen_last_congress = 1;
 !}
 go-to-ref: p_next
 
@@ -747,7 +795,7 @@ choose-if: not p_cd_army
 unavailable-subtitle: This needs time before it can be repeated.
 on-arrival: p_act = 1; p_cd_army = 1; p_army += 8; p_economy -= 2
 
-Four years of war have left us no shortage of people who know how to do this.
+[? if not p_late : Four years of war have left us no shortage of people who know how to do this. ?][? if p_late : After ten years of street fighting, there is no shortage of volunteers. There is a shortage of people who can take cover quietly. ?]
 
 @cou_militia
 title: Rely on factory militias
@@ -841,8 +889,9 @@ Sixteen years of struggle have changed the ground on which the ordinary game beg
 
 [? if p_mass >= 55 : The revolutionary left has a mass following. ?][? if p_mass < 30 : The revolutionary left has been reduced to a sect. ?]
 
-From here on you play the <span style="color: #c00000;">**SPD**</span> as a whole. Your history will be applied on top of whichever mode you choose.
+You can now take over the <span style="color: #c00000;">**SPD**</span> as a whole, with your history applied on top of whichever mode you choose. If its left ever breaks away, you can follow it. Or you can stay with the revolutionary left, and lead it as a party of its own into the 1930s.
 
+- @prologue_thirties.enter_campaign: <span style="color: #c00000;">The Red Thirties</span>: go on leading the revolutionary left
 - @go_dynamic
 - @go_easy
 - @go_normal
