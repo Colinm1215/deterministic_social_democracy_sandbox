@@ -622,7 +622,7 @@ face-image: img/hindenburg_election.jpg
 
 = President, Until Death
 
-Paul von Hindenburg, 84, is standing again. The <span style="color: #c00000;">**SPD**</span> supports him, because otherwise Hitler will get it. [? if player_party = "kpd" : Thälmann is our natural candidate. ?] "Whoever votes for Hindenburg votes for Hitler, whoever votes for Hitler votes for war," says a poster that somebody has already printed.
+Paul von Hindenburg, 84, is standing again. The <span style="color: #c00000;">**SPD**</span> supports him, because otherwise [? if not l_st_nohitler : Hitler ?][? if l_st_nohitler : Hitler's general ?] will get it. [? if player_party = "kpd" : Thälmann is our natural candidate. ?] "Whoever votes for Hindenburg votes for Hitler, whoever votes for Hitler votes for war," says a poster that somebody has already printed.
 
 - @president_own
 - @president_unity
@@ -633,7 +633,7 @@ title: [? if player_party = "kpd" : Stand our own candidate. ?][? if player_part
 subtitle: Support among workers +2, support among the unemployed +3[? if player_party = "kpd" : , Moscow's confidence +6 ?], relations with the SPD -6[? if player_party = "uspd" : , relations with the [+ l_oth_name +] +12 ?], party unity +3
 on-arrival: l_pending = ""; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; l_moscow += 6 if player_party = "kpd"; l_spd -= 6; l_oth += 12 if player_party = "uspd"; l_unity += 3
 
-Hindenburg wins in the second round, with 53 percent. Hitler has 37. Thirteen million, says the wireless, and it says so twice.
+Hindenburg wins in the second round, with [? if not l_st_nohitler : 53 percent. Hitler has 37. Thirteen million, says the wireless, and it says so twice. ?][? if l_st_nohitler : 61 percent. Epp, whom Hitler has had to send in his place, has 26. ?]
 
 @president_unity
 title: Propose a candidate of all workers' parties: [? if l_rosa : Rosa Luxemburg. ?][? if not l_rosa : Käthe Kollwitz, or Heinrich Mann. ?]

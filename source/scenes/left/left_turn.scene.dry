@@ -18,6 +18,65 @@ for (const s of ['org', 'def', 'front', 'unrest', 'unity', 'dem', 'spd', 'oth', 
     }
 }
 
+// The states besides Prussia. w: millions of people; d: how much harder an alliance with the SPD is than elsewhere;
+// f: how the parties do there, compared with the Reich; v: elections; s0: Landtag in January 1928; g0: who governs then.
+const ST = {
+ saxony: {n: 'Saxony', w: 5, d: -6, big: 1, g0: 'mid', f: {spd: 1.27, kpd: 1.15, sapd: 1.6, z: 0.06, ddp: 0.9, dvp: 1.4, dnvp: 0.75, nsdap: 1.05, other: 1.3}, v: [[1929, 5], [1930, 6], [1934, 6]], s0: [32, 15, 0, 5, 12, 15, 2, 19]},
+ thuringia: {n: 'Thuringia', w: 1.7, d: -6, big: 1, brown: 1, g0: 'mid', f: {spd: 1.13, kpd: 1.15, sapd: 1.5, z: 0.08, ddp: 0.7, dvp: 1, dnvp: 0.6, nsdap: 1.2, other: 1.9}, v: [[1929, 12], [1932, 7]], s0: [32, 14, 0, 3, 9, 9, 4, 29]},
+ bavaria: {n: 'Bavaria', w: 7.4, d: 12, big: 1, g0: 'mid', f: {spd: 0.75, kpd: 0.45, sapd: 0.5, z: 2.3, ddp: 0.6, dvp: 0.4, dnvp: 0.5, nsdap: 0.95, other: 1.2}, v: [[1928, 5], [1932, 4]], s0: [18, 7, 33, 3, 2, 9, 14, 14]},
+ wurttemberg: {n: 'Württemberg', w: 2.6, d: 4, big: 1, g0: 'mid', f: {spd: 0.76, kpd: 0.75, sapd: 0.8, z: 1.4, ddp: 2, dvp: 0.6, dnvp: 0.5, nsdap: 0.72, other: 1.9}, v: [[1928, 5], [1932, 4]], s0: [16, 12, 21, 11, 5, 10, 4, 21]},
+ baden: {n: 'Baden', w: 2.3, d: 4, big: 1, g0: 'spd', f: {spd: 0.72, kpd: 0.6, sapd: 0.7, z: 2.35, ddp: 1.4, dvp: 0.9, dnvp: 0.3, nsdap: 1, other: 0.9}, v: [[1929, 10], [1933, 10]], s0: [22, 6, 38, 9, 9, 12, 1, 3]},
+ hesse: {n: 'Hesse', w: 1.35, d: -2, big: 1, g0: 'spd', f: {spd: 1.05, kpd: 0.85, sapd: 1.3, z: 1.1, ddp: 1.5, dvp: 1.1, dnvp: 0.25, nsdap: 1.12, other: 1}, v: [[1931, 11], [1932, 6]], s0: [33, 9, 18, 8, 11, 5, 0, 16]},
+ hamburg: {n: 'Hamburg', w: 1.2, d: 4, big: 1, g0: 'spd', f: {spd: 1.25, kpd: 1.35, sapd: 1.1, z: 0.1, ddp: 2.2, dvp: 1.3, dnvp: 0.8, nsdap: 0.85, other: 0.6}, v: [[1928, 2], [1931, 9], [1932, 4]], s0: [38, 17, 1, 11, 11, 15, 2, 5]},
+ brunswick: {n: 'Brunswick', w: 0.5, d: -6, big: 1, brown: 1, g0: 'spd', f: {spd: 1.45, kpd: 0.6, sapd: 1.2, z: 0.15, ddp: 0.7, dvp: 1.3, dnvp: 0.6, nsdap: 1.2, other: 1.3}, v: [[1930, 9]], s0: [46, 5, 1, 5, 14, 10, 4, 15]},
+ mecklenburg: {n: 'Mecklenburg-Schwerin', w: 0.7, d: 0, brown: 1, g0: 'spd', f: {spd: 1.25, kpd: 0.5, sapd: 0.8, z: 0.05, ddp: 0.6, dvp: 0.8, dnvp: 1.7, nsdap: 1.4, other: 1}, v: [[1929, 6], [1932, 6]], s0: [41, 5, 0, 5, 8, 22, 5, 14]},
+ strelitz: {n: 'Mecklenburg-Strelitz', w: 0.1, d: 0, g0: 'spd', f: {spd: 1.25, kpd: 0.75, sapd: 0.8, z: 0.05, ddp: 0.8, dvp: 0.7, dnvp: 2, nsdap: 0.8, other: 1}, v: [[1932, 3]], s0: [38, 9, 0, 9, 8, 24, 0, 12]},
+ oldenburg: {n: 'Oldenburg', w: 0.55, d: 4, brown: 1, g0: 'mid', f: {spd: 0.9, kpd: 0.45, sapd: 0.6, z: 1.3, ddp: 1.2, dvp: 0.8, dnvp: 0.5, nsdap: 1.35, other: 0.9}, v: [[1928, 5], [1931, 5], [1932, 5]], s0: [24, 4, 22, 14, 12, 12, 2, 10]},
+ anhalt: {n: 'Anhalt', w: 0.36, d: -4, brown: 1, g0: 'spd', f: {spd: 1.4, kpd: 0.65, sapd: 1.1, z: 0.1, ddp: 0.8, dvp: 1.3, dnvp: 0.8, nsdap: 1.2, other: 0.9}, v: [[1928, 5], [1932, 4]], s0: [41, 7, 0, 6, 17, 18, 2, 9]},
+ bremen: {n: 'Bremen', w: 0.35, d: 2, g0: 'spd', f: {spd: 1.3, kpd: 0.85, sapd: 1.3, z: 0.15, ddp: 1.5, dvp: 1.7, dnvp: 0.6, nsdap: 0.9, other: 0.7}, v: [[1930, 11]], s0: [41, 9, 2, 10, 15, 14, 0, 9]},
+ lubeck: {n: 'Lübeck', w: 0.13, d: 0, g0: 'spd', f: {spd: 1.45, kpd: 0.7, sapd: 1, z: 0.1, ddp: 0.8, dvp: 0.8, dnvp: 0.5, nsdap: 1.05, other: 1.4}, v: [[1929, 11]], s0: [43, 8, 1, 6, 8, 8, 2, 24]},
+ lippe: {n: 'Lippe', w: 0.17, d: 0, g0: 'spd', f: {spd: 1.25, kpd: 0.7, sapd: 0.8, z: 0.2, ddp: 0.9, dvp: 1, dnvp: 1.1, nsdap: 1.2, other: 1.1}, v: [[1929, 1], [1933, 1]], s0: [35, 6, 3, 8, 14, 21, 1, 12]},
+ schaumburg: {n: 'Schaumburg-Lippe', w: 0.05, d: 0, g0: 'spd', f: {spd: 1.5, kpd: 0.35, sapd: 0.7, z: 0.05, ddp: 1.8, dvp: 1, dnvp: 1, nsdap: 1.1, other: 0.7}, v: [[1928, 4], [1931, 5]], s0: [44, 3, 0, 14, 9, 14, 2, 14]},
+};
+const stN = v => (typeof v == 'number' && !isNaN(v)) ? v : 0;
+const stR = (s, p) => stN(Q['l_st_' + s + '_' + p]);
+const stOwn = Q.player_party == 'kpd' ? 'kpd' : 'sapd';
+// counts the votes of a state from the polls in the Reich; boost and brown are factors for us and for the NSDAP
+const stCount = (s, boost, brown) => {
+    const v = {spd: stN(Q.spd_votes), kpd: stN(Q.kpd_votes), sapd: Q.sapd_formed ? stN(Q.sapd_votes) : 0, z: stN(Q.z_votes), ddp: stN(Q.ddp_votes) + stN(Q.lvp_votes),
+        dvp: stN(Q.dvp_votes), dnvp: stN(Q.dnvp_votes) + stN(Q.dnf_votes) + stN(Q.kvp_votes), nsdap: stN(Q.nsdap_votes), other: stN(Q.other_votes)};
+    // Thuringia was a stronghold of theirs before the rest of the Reich
+    if (s == 'thuringia' && Q.year == 1929) v.nsdap *= 2.4;
+    let sum = 0;
+    for (const p in v) { v[p] *= ST[s].f[p] || 1; if (p == stOwn) v[p] *= boost || 1; if (p == 'nsdap') v[p] *= brown || 1; sum += v[p]; }
+    for (const p in v) { Q['l_st_' + s + '_old_' + p] = stR(s, p); Q['l_st_' + s + '_' + p] = Math.round(1000 * v[p] / sum) / 10; }
+};
+// who governs if we don't
+const stGov = s => {
+    const r = p => stR(s, p), wei = r('spd') + r('z') + r('ddp'), right = r('nsdap') + r('dnvp');
+    if (r('nsdap') >= 11 && (right >= 49 || (ST[s].brown && right + r('dvp') + r('other') >= 49))) return 'nazi';
+    if (ST[s].g0 == 'spd' && wei + r('dvp') >= 49) return 'spd';
+    if (r('z') + r('ddp') + r('dvp') + r('dnvp') + r('other') >= 49) return 'mid';
+    return wei + r('dvp') >= 49 ? 'spd' : 'caretaker';
+};
+// what we could get there at the moment: 'left', 'pop', 'tol' or nothing; and a sentence on what is missing
+const stOpt = s => {
+    const r = p => stR(s, p), d = ST[s].d, lf = r('spd') + r('kpd') + r('sapd'), wei = r('spd') + r('z') + r('ddp'), street = Q.l_front + Q.l_org, zd = s == 'bavaria' ? 10 : 0;
+    let o = '';
+    if (lf >= 50 && Q.l_spd >= 44 + d && street >= 70 && Q.l_line >= 1) o = 'left';
+    else if (lf + r('z') + r('ddp') >= 50 && Q.l_spd >= 40 + d && Q.l_z >= 26 + zd && Q.l_line >= 1) o = 'pop';
+    else if (wei < 50 && wei + r(stOwn) >= 50 && Q.l_spd >= 32 + d) o = 'tol';
+    const f = v => Math.round(v * 10) / 10;
+    Q['l_st_opt_' + s] = o; Q['l_st_ok_' + s] = o ? 1 : 0;
+    Q['l_st_txt_' + s] = {left: "a workers' government", pop: "a people's front", tol: 'tolerate an SPD cabinet', '': 'no majority for us'}[o];
+    Q['l_st_sub_' + s] = 'The left has ' + f(lf) + ' percent, with Center and democrats ' + f(lf + r('z') + r('ddp')) + '.' + (o ? '' : ' Relations with the SPD of ' + (32 + d) + ' are needed to tolerate it, of ' + (40 + d) + ' (and ' + (26 + zd) + ' with the Center) for a people\'s front, or of ' + (44 + d) + " and unity plus organisation of 70 for a workers' government.");
+    return o;
+};
+const stSet = (s, g) => {
+    Q['l_st_gov_' + s] = g; Q['l_st_in_' + s] = g == 'left' || g == 'pop' ? 1 : 0; Q['l_st_tol_' + s] = g == 'tol' ? 1 : 0;
+    Q['l_st_cab_' + s] = {left: 60, pop: 52, tol: 48}[g] || 0; Q['l_st_since_' + s] = Q.time;
+};
+const stLabel = {spd: 'SPD-led coalition', mid: 'bourgeois cabinet', caretaker: 'caretaker cabinet', nazi: 'NSDAP in government', reich: 'under a commissioner of the Reich', left: "workers' government, with us", pop: "people's front, with us", tol: 'SPD cabinet, tolerated by us'};
 const setGov = g => {
     for (const p of ['spd', 'kpd', 'z', 'ddp', 'dvp', 'dnvp', 'nsdap']) Q[p + '_in_government'] = 0;
     for (const c of ['right', 'weimar', 'grand', 'popular_front', 'left_front', 'center_right', 'spd_majority', 'minority', 'emergency_government']) {
@@ -70,6 +129,21 @@ const setPrussia = g => {
     Q.l_pname = {weimar: 'Weimar coalition (SPD, Center, democrats)', grand: 'Grand coalition (SPD to DVP)', caretaker: 'Caretaker cabinet, without a majority', tol: 'SPD and Center, tolerated by us',
         left: "Workers' government, with us", pop: "People's front, with us", right: 'Center and the right', nazi: 'NSDAP and DNVP', papen: 'Deposed by the Reich'}[g];
 };
+// The states. A new game, or a saved one from before they were playable, starts here.
+if (!Q.l_st_init) {
+    Q.l_st_init = 1; Q.l_st_news = "";
+    for (const k of ['focus', 'msg', 'pick', 'where', 'results', 'fallname', 'marchname', 'march', 'list', 'table']) Q['l_st_' + k] = "";
+    for (const k of ['talk', 'voting', 'many', 'drop', 'cabadd', 'reform', 'nohitler', 'last', 'nin', 'ntol', 'nok', 'nnazi', 'hold', 'inw', 'nzw']) Q['l_st_' + k] = 0;
+    for (const s in ST) {
+        ['spd', 'kpd', 'z', 'ddp', 'dvp', 'dnvp', 'nsdap', 'other'].forEach((p, i) => { Q['l_st_' + s + '_' + p] = ST[s].s0[i]; });
+        Q['l_st_' + s + '_sapd'] = 0; Q['l_st_v_' + s] = 0; Q['l_st_ok_' + s] = 0;
+        if (!kpd && Q.year == 1928 && Q.month < 3) { const b = 3 * ST[s].f.sapd; Q['l_st_' + s + '_sapd'] = b; Q['l_st_' + s + '_spd'] -= b * 0.7; Q['l_st_' + s + '_kpd'] -= b * 0.3; }
+        const voted = ST[s].v.some(d => D(d[0], d[1]) < now);
+        if (voted) stCount(s);
+        stSet(s, voted ? stGov(s) : ST[s].g0);
+        const nx = ST[s].v.find(d => D(d[0], d[1]) >= now); Q['l_st_next_' + s] = nx ? D(nx[0], nx[1]) : 0;
+    }
+}
 // saved games from before Prussia was playable
 if (Q.l_pgov === undefined) {
     for (const k of ['in', 'cab', 'police', 'reform', 'hold', 'rules', 'snap', 'since', 'mid', 'due', 'keep']) Q['l_p_' + k] = 0;
@@ -88,7 +162,7 @@ if (Q.time != Q.l_last_time) {
     to('org', kpd ? 28 : 22, 0.03); to('def', kpd ? 26 : 12, 0.03);
     to('front', 14 + Q.l_line * 9 + Q.l_spd * 0.12 + Math.min(12, Q.nsdap_votes * 0.4), 0.075);
     to('repress', ({marx: 26, muller: 27, bruning: 40, papen: 58, schleicher: 46, hitler: 95, tol: 16, pop: 12, left: 8}[Q.l_gov] || 30) + (kpd ? 8 : 0) - (Q.l_loyal || 0) * 2
-        + ({left: -8, pop: -8, tol: -3, papen: 5, nazi: 18}[Q.l_pgov] || 0), 0.09);
+        + ({left: -8, pop: -8, tol: -3, papen: 5, nazi: 18}[Q.l_pgov] || 0) - Math.min(7, Q.l_st_inw * 0.8) + Math.min(5, Q.l_st_nzw * 0.6), 0.09);
     to('unity', kpd ? 58 : 50, 0.03);
     to('spd', (kpd ? 14 : 30) + Q.l_line * 9 + (Q.nsdap_votes >= 18 ? 8 : 0) + (Q.l_in_gov ? 14 : 0), 0.05);
     to('oth', 25 + Q.l_line * 5, 0.02); to('z', 14 + Q.l_line * 6, 0.02);
@@ -101,7 +175,7 @@ if (Q.time != Q.l_last_time) {
     if (Q.l_unity < 25) Q['workers_' + own] -= 0.4;
     // Voters gained by campaigning drift back towards what the party's roots and the times will bear.
     const pull = (k, target, rate) => { Q[k] += (target - Q[k]) * rate; };
-    const crisisVote = Math.max(0, Q.unemployed - 10), gov = (Q.l_in_gov ? 3 + (Q.l_reform || 0) : 0) + (Q.l_p_in ? 1 + Math.min(8, Q.l_p_reform) * 0.4 : 0), joined = Q.l_merged == 2 ? 14 : (Q.l_merged ? 4 : 0);
+    const crisisVote = Math.max(0, Q.unemployed - 10), gov = (Q.l_in_gov ? 3 + (Q.l_reform || 0) : 0) + (Q.l_p_in ? 1 + Math.min(8, Q.l_p_reform) * 0.4 : 0) + Math.min(2, Q.l_st_inw * 0.12 + Math.min(8, Q.l_st_reform) * (Q.l_st_nin ? 0.1 : 0)), joined = Q.l_merged == 2 ? 14 : (Q.l_merged ? 4 : 0);
     if (kpd) {
         pull('workers_kpd', 17 + crisisVote * 0.35 + Q.l_org * 0.1 + gov + joined - (Q.l_free ? 2 : 0), 0.05);
         pull('unemployed_kpd', 42 + crisisVote * 0.6 + gov + joined, 0.05);
@@ -149,7 +223,56 @@ Q.l_p_cab = Math.max(0, Math.min(100, Q.l_p_cab)); Q.l_p_cab_disp = Math.round(Q
 Q.l_p_police = Math.max(0, Math.min(3, Q.l_p_police));
 Q.prussian_police_loyalty = Math.round(Math.max(0, Math.min(1, Q.prussian_police_loyalty)) * 100) / 100;
 // what we could put up against the Reich in Prussia
-Q.l_p_hold = Math.round(0.4 * Q.l_front + 0.4 * Q.l_org + 0.25 * Q.l_def + 0.2 * Q.l_spd + 8 * Q.l_p_police);
+Q.l_p_hold = Math.round(0.4 * Q.l_front + 0.4 * Q.l_org + 0.25 * Q.l_def + 0.2 * Q.l_spd + 8 * Q.l_p_police + Math.min(6, Q.l_st_inw * 0.7));
+
+// ---------------------------------------------------------------- the states
+if (Q.time != Q.l_st_last) {
+    Q.l_st_last = Q.time; Q.l_st_news = "";
+    const small = [], big = [], fell = [];
+    for (const s in ST) {
+        const g = 'l_st_gov_' + s, c = 'l_st_cab_' + s, ours = ['left', 'pop', 'tol'];
+        if (ours.includes(Q[g])) {
+            Q[c] -= {left: 1.9, pop: 2.2, tol: 2.3}[Q[g]];
+            if (Q[c] <= 0) { stSet(s, stGov(s)); fell.push(ST[s].n); }
+        }
+        if (Q[g] == 'reich' && (Q.l_in_gov || Q.l_gov == 'tol')) stSet(s, stGov(s));
+        if (Q.l_gov == 'hitler' && Q.time > Q.l_gov_since + 1) stSet(s, 'nazi');
+        if (Q['l_st_next_' + s] && now >= Q['l_st_next_' + s]) {
+            const nx = ST[s].v.find(d => D(d[0], d[1]) > now); Q['l_st_next_' + s] = nx ? D(nx[0], nx[1]) : 0;
+            if (Q.l_gov == 'hitler') continue;
+            if (ST[s].big || (s == 'lippe' && Q.year == 1933)) { Q['l_st_v_' + s] = 1; big.push(ST[s].n); }
+            else {
+                const was = Q[g], cab = Q[c]; stCount(s);
+                // our small governments go on if the numbers still allow it
+                if (ours.includes(was) && stOpt(s)) { stSet(s, Q['l_st_opt_' + s]); Q[c] = Math.max(cab, 30); } else stSet(s, stGov(s));
+                small.push(ST[s].n + ' has voted: SPD ' + stR(s, 'spd').toFixed(1) + ', ' + (kpd ? 'KPD ' : Q.l_name + ' ') + stR(s, own).toFixed(1) + ', NSDAP ' + stR(s, 'nsdap').toFixed(1) + ' percent (' + stLabel[Q[g]] + ').');
+            }
+        }
+    }
+    const and = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+    if (small.length) Q.l_st_news = small.join(' ');
+    if (big.length) { Q.l_st_where = and(big); Q.l_st_many = big.length > 1 ? 1 : 0; }
+    if (fell.length) Q.l_st_fallname = and(fell);
+}
+if (Q.l_st_drop && Q.l_st_march) { stSet(Q.l_st_march, 'reich'); Q.l_st_drop = 0; }
+{
+    const inn = [], names = []; Q.l_st_nin = Q.l_st_ntol = Q.l_st_nok = Q.l_st_nnazi = Q.l_st_inw = Q.l_st_nzw = 0; Q.l_st_march = Q.l_st_march || "";
+    let rows = '';
+    for (const s in ST) {
+        const g = Q['l_st_gov_' + s], mine = g == 'left' || g == 'pop';
+        if (Q.l_st_cabadd && (mine || g == 'tol')) Q['l_st_cab_' + s] = Math.max(1, Math.min(100, Q['l_st_cab_' + s] + Q.l_st_cabadd));
+        if (mine) { Q.l_st_nin += 1; Q.l_st_inw += ST[s].w; } else if (g == 'tol') Q.l_st_ntol += 1;
+        if (mine || g == 'tol') names.push(ST[s].n);
+        if (g == 'nazi') { Q.l_st_nnazi += 1; Q.l_st_nzw += ST[s].w; }
+        const o = stOpt(s); if (o && !mine && o != g && g != 'nazi' && g != 'reich') Q.l_st_nok += 1;
+        const nx = Q['l_st_next_' + s], cab = mine || g == 'tol' ? ', cohesion ' + Math.round(Q['l_st_cab_' + s]) : '';
+        rows += '<p><b>' + ST[s].n + '</b>: ' + (mine || g == 'tol' || g == 'nazi' ? '<b>' + stLabel[g] + '</b>' : stLabel[g]) + cab + '<br><small>SPD ' + Math.round(stR(s, 'spd')) + ', KPD ' + Math.round(stR(s, 'kpd')) + (stR(s, 'sapd') ? ', ' + (Q.sapd_name || 'SAPD') + ' ' + Math.round(stR(s, 'sapd')) : '') + ', NSDAP ' + Math.round(stR(s, 'nsdap')) + '%' + (nx ? '; votes ' + ((nx - 1) % 12 + 1) + '/' + Math.floor((nx - 1) / 12) : '') + '</small></p>';
+    }
+    Q.l_st_cabadd = 0; Q.l_st_table = rows;
+    Q.l_st_list = names.length < 2 ? names.join('') : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
+    Q.l_st_hold = Math.round(0.38 * Q.l_front + 0.38 * Q.l_org + 0.25 * Q.l_def + 0.2 * Q.l_spd + (Q.l_p_in ? 8 : 0));
+    if (!Q.l_seen_march) for (const s of ['bavaria', 'hamburg', 'hesse', 'brunswick', 'thuringia', 'saxony']) if (Q['l_st_gov_' + s] == 'left' && Q.time >= Q['l_st_since_' + s] + 3) { Q.l_st_march = s; Q.l_st_marchname = ST[s].n; }
+}
 
 // people who are no longer available
 const gone = {zetkin: now >= D(1933, 7), levi: now >= D(1930, 2), thalmann: Q.l_free || Q.l_wittorf == 'removed', neumann: Q.l_neumann_out, ulbricht: Q.l_free};
@@ -160,12 +283,12 @@ Q.l_eff = 0.5 + Q.l_unity / 200;
 Q.l_votes = Q[own + '_votes']; Q.l_r_disp = Math.round((Q[own + '_r'] || 0) * 10) / 10;
 Q.rfb_disp = Math.round(Q.rfb_strength); Q.sa_disp = Math.round(Q.sa_strength);
 Q.l_power = Math.round(0.2 * Q.l_org + 0.22 * Q.l_def + 0.2 * Q.l_front + 0.13 * Q.l_unrest + 0.45 * Math.min(30, Q.l_votes) + 3 * Q.l_prep
-    + 2 * Math.min(4, Q.l_loyal || 0) + (Q.l_council_law ? 6 : 0) + (Q.l_in_gov ? 5 : 0) + (Q.l_p_in ? 3 : 0) + 1.5 * Q.l_p_police + (Q.l_merged == 2 ? 5 : 0) - 0.06 * Q.l_repress);
-Q.l_need = Math.round((kpd ? 62 : 61) + 0.35 * Q.nsdap_votes + (Q.sa_banned ? -3 : 0) + (Q.l_pgov == 'nazi' ? 4 : 0));
+    + 2 * Math.min(4, Q.l_loyal || 0) + (Q.l_council_law ? 6 : 0) + (Q.l_in_gov ? 5 : 0) + (Q.l_p_in ? 3 : 0) + Math.min(3, Q.l_st_inw * 0.35) + 1.5 * Q.l_p_police + (Q.l_merged == 2 ? 5 : 0) - 0.06 * Q.l_repress);
+Q.l_need = Math.round((kpd ? 65 : 64) + 0.35 * Q.nsdap_votes + (Q.sa_banned ? -3 : 0) + (Q.l_pgov == 'nazi' ? 4 : 0));
 Q.l_need_min = Q.l_need - 12;
 
 // ---------------------------------------------------------------- the calendar
-const E = 'left_events.', G = 'left_government.', P = 'left_prussia.', ownP = Q.spd_prussia && !['papen', 'nazi', 'right'].includes(Q.l_pgov);
+const E = 'left_events.', G = 'left_government.', P = 'left_prussia.', S = 'left_states.', ownP = Q.spd_prussia && !['papen', 'nazi', 'right'].includes(Q.l_pgov);
 const crisis = ['bruning', 'papen', 'schleicher'].includes(Q.l_gov);
 const list = [
     [G + 'putsch', 0, 99999, Q.l_in_gov && Q.coup_progress >= 10, 1],
@@ -173,7 +296,13 @@ const list = [
     [G + 'flight', 0, 99999, Q.l_in_gov && Q.capital_strike_progress >= 10, 1],
     [P + 'falls', 0, 99999, (Q.l_p_in || Q.l_pgov == 'tol') && Q.l_p_cab <= 0, 1],
     [P + 'restored', 0, 99999, Q.l_pgov == 'papen' && (Q.l_in_gov || Q.l_gov == 'tol'), 1],
+    [S + 'falls', 0, 99999, !!Q.l_st_fallname, 1],
     [E + 'programme', 0, 99999, true],
+    [S + 'march', 0, 99999, Q.l_st_march && Q['l_st_gov_' + Q.l_st_march] == 'left' && ['bruning', 'papen', 'schleicher'].includes(Q.l_gov)],
+    [S + 'frick', D(1930, 1), D(1931, 3), Q.l_st_gov_thuringia == 'nazi'],
+    [S + 'boxheim', D(1931, 11), D(1932, 1), Q.nsdap_votes >= 12],
+    [S + 'citizenship', D(1932, 2), D(1932, 3), !Q.l_seen_president],
+    [S + 'uniforms', D(1932, 6), D(1932, 9), Q.l_gov == 'papen' && ['mid', 'spd', 'caretaker', 'left', 'pop', 'tol'].includes(Q.l_st_gov_bavaria)],
     [E + 'comintern_6', D(1928, 8), D(1928, 11), kpd && !Q.l_free],
     [E + 'cruiser', D(1928, 9), D(1928, 11), Q.l_gov == 'muller'],
     [E + 'wittorf', D(1928, 10), D(1929, 1), kpd && !Q.l_free],
@@ -221,6 +350,7 @@ if (Q.year > Q.next_election_year || (Q.year == Q.next_election_year && Q.month 
     if (!Q.l_pending) Q.l_pending = 'left_government.election';
 }
 if (!Q.l_pending && !['papen', 'nazi'].includes(Q.l_pgov) && (Q.year > Q.next_election_year_prussia || (Q.year == Q.next_election_year_prussia && Q.month >= Q.next_election_month_prussia))) Q.l_pending = 'left_prussia.election';
+if (!Q.l_pending && Q.l_gov != 'hitler' && Object.keys(ST).some(s => Q['l_st_v_' + s])) Q.l_pending = 'left_states.vote';
 if (!Q.l_pending) {
     for (const [id, a, b, ok, again] of list) {
         const seen = 'l_seen_' + id.split('.')[1];

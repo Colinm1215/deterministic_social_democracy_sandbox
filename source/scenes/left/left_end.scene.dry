@@ -50,7 +50,7 @@ face-image: img/weimar_flag.png
 
 We didn't win. Very few people will ever know what didn't happen, and it's our fault that they don't.
 
-[? if l_p_in or l_saved_prussia : And Prussia, of all places, held. Generals have written memoirs in order to explain it. ?][? if l_p_reform >= 6 : In Britz and Wedding they live in what we built, and argue about whose idea it was. ?]
+[? if l_p_in or l_saved_prussia : And Prussia, of all places, held. Generals have written memoirs in order to explain it. ?][? if l_st_nin >= 3 : In [+ l_st_list +], we're still in the government, and complain about the budget. ?][? if l_p_reform >= 6 : In Britz and Wedding they live in what we built, and argue about whose idea it was. ?]
 
 - @again
 

@@ -133,3 +133,9 @@ DNVP: [+ dnvp_r_prussia +]%
 <span style="color: #7A3C00;">**NSDAP**</span>: [+ nsdap_r_prussia +]%
 
 Others: [+ other_r_prussia +]%
+
+= The States
+
+[? if l_st_nin > 0 or l_st_ntol > 0 : We have a say in [+ l_st_list +]. ?]
+
+[+ l_st_table +]
