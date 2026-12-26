@@ -54,6 +54,20 @@ Chancellor: [+ chancellor +]
 
 [? if l_in_gov : Capital flight: [+ l_cap_disp +] of 10 ?]
 
+= Prussia
+
+Minister-President: [+ l_p_leader +]
+
+[+ l_pname +]
+
+[? if l_p_in or l_pgov = "tol" : Cohesion: [+ l_p_cab_disp +] ?]
+
+[? if l_p_in or l_p_police > 0 : Our hold on the police: [+ l_p_police +] of 3 ?]
+
+[? if l_p_in : Strength to hold Prussia against the Reich: [+ l_p_hold +] ?]
+
+[? if l_pgov != "papen" and l_pgov != "nazi" : Next Prussian election: [+ next_election_month_prussia : month +] [+ next_election_year_prussia +] ?]
+
 = Economy
 
 Unemployment: [+ unemployed_2 +]%
@@ -99,3 +113,23 @@ DNVP: [+ dnvp_r +]%
 <span style="color: #7A3C00;">**NSDAP**</span>: [+ nsdap_r +]%
 
 Others: [+ other_r +]%
+
+= The Prussian Landtag
+
+<span style="color: #c00000;">**SPD**</span>: [+ spd_r_prussia +]%
+
+<span style="color: #700000;">**KPD**</span>: [+ kpd_r_prussia +]%
+
+[? if sapd_formed : <span style="color: #9B0000;">**[+ sapd_name +]**</span>: [+ sapd_r_prussia +]% ?]
+
+<span style="color: #000000;">**Center**</span>: [+ z_r_prussia +]%
+
+DDP/DStP: [+ ddp_r_prussia +]%
+
+DVP: [+ dvp_r_prussia +]%
+
+DNVP: [+ dnvp_r_prussia +]%
+
+<span style="color: #7A3C00;">**NSDAP**</span>: [+ nsdap_r_prussia +]%
+
+Others: [+ other_r_prussia +]%

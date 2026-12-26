@@ -11,17 +11,20 @@ if (Q.l_shuffle <= 0) Q.pinnedCardsDescription += '\n- the committee can be chan
 
 [? if l_gov = "marx" : The <span style="color: #c00000;">**SPD**</span> is in opposition, the Center governs with the monarchists, and wages are going up. There'll be elections in May. ?][? if l_gov = "muller" : The <span style="color: #c00000;">**SPD**</span> heads a grand coalition with the party of heavy industry. Every fortnight something has to be swallowed. Mostly it's the <span style="color: #c00000;">**SPD**</span> that does the swallowing. ?][? if l_gov = "bruning" : Heinrich Brüning governs by Article 48. He cuts wages, prices, pensions and benefits, in that order of success. The <span style="color: #c00000;">**SPD**</span> tolerates him, for fear of something worse. ?][? if l_gov = "papen" : A gentleman rider has been made Chancellor. Of ten ministers seven are aristocrats. The ban on the SA has been lifted. ?][? if l_gov = "schleicher" : General von Schleicher governs, and negotiates with everyone: unions, Strasser, the Hohenzollern. Nobody has believed him yet. ?][? if l_gov = "tol" : An <span style="color: #c00000;">**SPD**</span> cabinet without a majority has to ask us before each vote. They hate it. It's done wonders for their attention. ?][? if l_gov = "pop" : A government from the **[+ l_name +]** to the Catholic workers. There are three opinions on each paragraph, but the Brown House in Munich has stopped laughing. ?][? if l_gov = "left" : A workers' government sits in the Wilhelmstraße. The doormen have been told to stop asking for calling cards. ?]
 
+[? if l_p_in : In Prussia, some of the ministers are ours. ?][? if l_pgov = "tol" : In Prussia, Otto Braun governs by our leave. ?][? if l_pgov = "papen" : Prussia has been taken over by the Reich. ?][? if l_pgov = "nazi" and l_gov != "hitler" : **In Prussia, Göring is Minister-President, and the SA is the police.** ?]
+
 [? if unemployed < 13 and year < 1930 : There is work, and credit from New York. ?][? if unemployed >= 13 and unemployed < 22 : Factories are closing. There are men on every corner, with nowhere to be. ?][? if unemployed >= 22 : Millions have no work. In the evenings, there's shooting somewhere in Berlin. ?] [? if nsdap_votes >= 15 and nsdap_votes < 30 : The <span style="color: #7A3C00;">**NSDAP**</span> is no longer a joke. ?][? if nsdap_votes >= 30 : **The <span style="color: #7A3C00;">**NSDAP**</span> is the strongest party of the right, and knows it.** ?] [? if nsdap_votes < 15 and year >= 1932 : The <span style="color: #7A3C00;">**NSDAP**</span> has been stopped. It's still well worth keeping an eye on it. ?]
 
 [? if year = 1928 and month < 5 : In the cinemas, they're showing <em>October</em>, with cuts. ?][? if year = 1928 and month >= 9 : <em>The Threepenny Opera</em> is sold out. The bourgeoisie sings along at the line about eating first and morals after. ?][? if year = 1929 and month < 5 : The coldest winter in living memory. In the tenements they're burning the banisters. ?][? if year = 1929 and month >= 6 and month < 10 : In Shanghai, Paris and Moscow they are discussing how imminent the final crisis is. In Berlin, it's a hot summer. ?][? if year = 1930 and month >= 4 and month < 7 : The Nazi Frick is a minister in Thuringia. He bans jazz. ?][? if year = 1931 and month < 7 : In Spain, the King has left by train, and nobody shot anybody. ?][? if year = 1932 and month < 5 : Six million are registered as unemployed. Those who aren't registered can't be counted. ?][? if year = 1933 and month >= 3 and l_gov != "hitler" : In Vienna, Dollfuß has sent the police to parliament to keep the deputies out. ?][? if year = 1934 and l_gov != "hitler" : In France there's been rioting by the leagues, then a strike by everybody else. People there are talking of the German example. ?]
 
-[? if player_party = "kpd" and not l_free and l_moscow < 25 : **Moscow is running out of patience with us.** ?] [? if l_unity < 28 : **The party is close to breaking apart.** ?] [? if l_in_gov and coup_progress >= 7 : **There are troop movements that the Ministry of Defence can't explain.** ?] [? if (l_in_gov or l_gov = "tol") and l_cab < 18 : **The government is close to collapse.** ?] [? if l_prep >= 3 : The organisation of the day is complete. Strength for a bid: **[+ l_power +]**, needed: **[+ l_need +]**. ?]
+[? if player_party = "kpd" and not l_free and l_moscow < 25 : **Moscow is running out of patience with us.** ?] [? if l_unity < 28 : **The party is close to breaking apart.** ?] [? if l_in_gov and coup_progress >= 7 : **There are troop movements that the Ministry of Defence can't explain.** ?] [? if (l_in_gov or l_gov = "tol") and l_cab < 18 : **The government is close to collapse.** ?] [? if (l_p_in or l_pgov = "tol") and l_p_cab < 14 : **The Prussian government is close to collapse.** ?] [? if l_prep >= 3 : The organisation of the day is complete. Strength for a bid: **[+ l_power +]**, needed: **[+ l_need +]**. ?]
 
 {!</div>!}
 
 - @deck_party
 - @deck_struggle
 - @deck_govt
+- @deck_prussia
 - #lp_advisor
 - @left_advisors.committee
 
@@ -47,3 +50,11 @@ is-deck: true
 view-if: l_in_gov or l_gov = "tol"
 
 - #left_govt
+
+@deck_prussia
+title: The Prussian Cabinet
+card-image: img/prussia_flag_old.png
+is-deck: true
+view-if: l_p_in or l_pgov = "tol"
+
+- #left_prussia

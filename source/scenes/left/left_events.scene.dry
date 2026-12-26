@@ -791,7 +791,7 @@ title: Call a general strike, together with the <span style="color: #c00000;">**
 subtitle: Workers' unity +6, support among workers +3, Nazi support -4, unrest +8
 choose-if: (l_front >= 52 and l_front + l_org >= 100 and l_spd >= 38)
 unavailable-subtitle: It'd be a strike of the unemployed. (Workers' unity 52, unity plus organisation 100, and relations with the <span style="color: #c00000;">**SPD**</span> of 38 are needed.)
-on-arrival: l_pending = ""; l_front += 6; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; workers_nsdap -= 2.4; unemployed_nsdap -= 4.0; new_middle_nsdap -= 2.4; old_middle_nsdap -= 2.4; rural_nsdap -= 2.4; catholics_nsdap -= 0.8; l_unrest += 8; l_saved_prussia = 1; prussia_leader = "Braun"; l_loyal += 2
+on-arrival: l_pending = ""; l_front += 6; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; workers_nsdap -= 2.4; unemployed_nsdap -= 4.0; new_middle_nsdap -= 2.4; old_middle_nsdap -= 2.4; rural_nsdap -= 2.4; catholics_nsdap -= 0.8; l_unrest += 8; l_saved_prussia = 1; l_loyal += 2
 go-to: left_government.form_mid
 
 At four, the trams stop. At five, it's the power stations. The <span style="color: #c00000;">**SPD**</span>'s executive is still in session when its own members march past the window. The Berlin police presidium declares that it knows of no change of government.
@@ -801,14 +801,14 @@ The Reichswehr counts its battalions, and then counts the railway stations. On F
 @prussia_alone
 title: Call it by ourselves.
 subtitle: Support among workers +1, support among the unemployed +2, unrest +6, repression +6, factory organisation -4
-on-arrival: l_pending = ""; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_unrest += 6; l_repress += 6; l_org -= 4; spd_prussia = 0; prussia_leader = "Papen"
+on-arrival: l_pending = ""; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_unrest += 6; l_repress += 6; l_org -= 4; l_newpgov = "papen"
 
 For three years we've called them social fascists, or fools, or both. The leaflet says "comrades". They read it, and go to work.
 
 @prussia_bitter
 title: "The Iron Front hasn't fired a shot."
 subtitle: Support among workers +3, SPD support among workers -5, support among the unemployed +2, relations with the SPD -5, workers' unity -3, Nazi support +2
-on-arrival: l_pending = ""; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; workers_spd -= 5; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_spd -= 5; l_front -= 3; workers_nsdap += 1.2; unemployed_nsdap += 2.0; new_middle_nsdap += 1.2; old_middle_nsdap += 1.2; rural_nsdap += 1.2; catholics_nsdap += 0.4; spd_prussia = 0; prussia_leader = "Papen"
+on-arrival: l_pending = ""; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; workers_spd -= 5; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_spd -= 5; l_front -= 3; workers_nsdap += 1.2; unemployed_nsdap += 2.0; new_middle_nsdap += 1.2; old_middle_nsdap += 1.2; rural_nsdap += 1.2; catholics_nsdap += 0.4; l_newpgov = "papen"
 
 It's true. Neither have we.
 

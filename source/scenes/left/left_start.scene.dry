@@ -59,13 +59,13 @@ on-arrival: {!
 const kpd = Q.player_party == 'kpd', st = Q.l_start, keep = {l_name: Q.l_name, l_start: st};
 for (const k of Object.keys(Q)) if (k.startsWith('l_')) Q[k] = 0;
 // everything the party game reads must exist from the start
-for (const k of ["bid", "cab", "cab_disp", "cap_disp", "changed", "council_law", "coup_disp", "crash", "def", "def_disp", "dem", "dem_disp", "eff", "end", "f1", "f1_disp", "f1_name", "f2", "f2_disp", "f2_name", "f3", "f3_disp", "f3_name", "form_due", "free", "front", "front_disp", "gov", "gov_since", "govname", "illegal", "in_gov", "january", "karl", "kpo", "last_time", "leo", "lf", "line", "loyal", "merged", "mid", "moscow", "moscow_disp", "n_adv", "need", "need_min", "neumann_out", "oppgov", "org", "org_disp", "oth", "oth_disp", "oth_name", "own_r", "pf", "power", "prep", "prep_guns", "prep_men", "prep_rails", "putsch", "r_disp", "reform", "repress", "repress_disp", "rgo", "rosa", "sapd_due", "saved_prussia", "shuffle", "spd", "spd_disp", "splinter_time", "split_kpd", "street", "tolsum", "unity", "unity_candidate", "unity_disp", "unrest", "unrest_disp", "votes", "wittorf", "z", "z_disp"]) Q['l_' + k] = 0;
-for (const k of ["lg_works", "lg_sa", "lg_army", "lg_own", "lg_land", "lg_councils", "lg_east", "lg_partner", "ls_strike", "ls_jobless", "ls_antifa", "ls_tribune", "ls_rent", "ls_soldiers", "ls_centre", "ls_novote", "ls_fusion", "ls_prep", "ls_rise", "ls_hq", "uc_press", "uc_shop", "uc_line", "uc_bridge", "uc_guard", "uc_money", "uc_currents", "uc_youth", "uc_minds", "uc_split", "uc_dissidents", "uc_women", "uc_country", "kc_press", "kc_cells", "kc_unions", "kc_line", "kc_moscow", "kc_rfb", "kc_money", "kc_cadres", "kc_culture", "kc_women", "kc_nation", "kc_villages", "kc_spd"]) Q['l_cd_' + k] = 0;
+for (const k of ["bid", "cab", "cab_disp", "cap_disp", "changed", "council_law", "coup_disp", "crash", "def", "def_disp", "dem", "dem_disp", "eff", "end", "f1", "f1_disp", "f1_name", "f2", "f2_disp", "f2_name", "f3", "f3_disp", "f3_name", "form_due", "free", "front", "front_disp", "gov", "gov_since", "govname", "illegal", "in_gov", "january", "karl", "kpo", "last_time", "leo", "lf", "line", "loyal", "merged", "mid", "moscow", "moscow_disp", "n_adv", "need", "need_min", "neumann_out", "oppgov", "org", "org_disp", "oth", "oth_disp", "oth_name", "own_r", "pf", "p_in", "p_cab", "p_cab_disp", "p_police", "p_reform", "p_hold", "p_rules", "p_snap", "p_since", "p_mid", "p_due", "p_keep", "p_own", "p_lf", "p_pf", "p_wei", "p_wei0", "p_tolsum", "p_far", "p_street", "power", "prep", "prep_guns", "prep_men", "prep_rails", "putsch", "r_disp", "reform", "repress", "repress_disp", "rgo", "rosa", "sapd_due", "saved_prussia", "shuffle", "spd", "spd_disp", "splinter_time", "split_kpd", "street", "tolsum", "unity", "unity_candidate", "unity_disp", "unrest", "unrest_disp", "votes", "wittorf", "z", "z_disp"]) Q['l_' + k] = 0;
+for (const k of ["lg_works", "lg_sa", "lg_army", "lg_own", "lg_land", "lg_councils", "lg_east", "lg_partner", "ls_strike", "ls_jobless", "ls_antifa", "ls_tribune", "ls_rent", "ls_soldiers", "ls_centre", "ls_novote", "ls_fusion", "ls_prep", "ls_rise", "ls_hq", "uc_press", "uc_shop", "uc_line", "uc_bridge", "uc_guard", "uc_money", "uc_currents", "uc_youth", "uc_minds", "uc_split", "uc_dissidents", "uc_women", "uc_country", "kc_press", "kc_cells", "kc_unions", "kc_line", "kc_moscow", "kc_rfb", "kc_money", "kc_cadres", "kc_culture", "kc_women", "kc_nation", "kc_villages", "kc_spd", "lp_talks", "lp_police", "lp_brown", "lp_houses", "lp_schools", "lp_estates", "lp_mines", "lp_partner"]) Q['l_cd_' + k] = 0;
 for (const k of ["thalmann", "zetkin", "munzenberg", "neumann", "ulbricht", "ewert", "pieck", "thalheimer", "theodor", "ledebour", "rosenfeld", "seydewitz", "sender", "siemsen", "levi", "walcher", "rosa", "karl", "jogiches"]) Q['l_adv_' + k] = 0;
 Object.assign(Q, keep);
 const n = (v, d) => (typeof v == 'number' && !isNaN(v)) ? v : d;
 Q.player_left = 1; Q.p_active = 0; Q.rubicon = 0; Q.difficulty = 0; Q.historical_mode = 0; Q.month_actions = 0;
-Q.l_pending = ""; Q.l_newgov = ""; Q.l_was_org = null;
+Q.l_pending = ""; Q.l_newgov = ""; Q.l_pgov = ""; Q.l_newpgov = ""; Q.l_was_org = null;
 const set = o => { for (const k in o) Q['l_' + k] = o[k]; };
 if (kpd) set({org: 30, def: 34, front: 15, unrest: 20, repress: 34, unity: 56, moscow: 62, dem: 30, spd: 22, oth: 20, z: 8, f1: 55, f2: 25, f3: 20, line: 1});
 else set({org: 24, def: 12, front: 28, unrest: 20, repress: 26, unity: 54, moscow: 0, dem: 68, spd: 38, oth: 34, z: 16, f1: 42, f2: 40, f3: 18, line: 1});
@@ -125,6 +125,14 @@ let g = {Marx: 'marx', 'Brüning': 'bruning', Papen: 'papen', Schleicher: 'schle
 if (st == 'split' && kpd && Q.in_left_front) g = 'left';
 if (st == 'split' && kpd && Q.in_popular_front) g = 'pop';
 Q.l_newgov = g; Q.l_last_time = Q.time;
+// Prussia as we find it
+const led = Q.prussia_leader;
+Q.l_newpgov = Q.in_far_right_coalition_prussia || led == 'Goring' ? 'nazi'
+    : (['Papen', 'Schleicher', 'Goerdeler', 'Strasser'].includes(led) ? 'papen'
+    : (Q.in_right_coalition_prussia || Q.in_center_right_coalition_prussia ? 'right'
+    : (Q.in_left_front_prussia ? 'left' : (Q.in_popular_front_prussia ? 'pop'
+    : (Q.in_minority_weimar_coalition_prussia || Q.in_minority_grand_coalition_prussia ? 'caretaker' : (Q.in_grand_coalition_prussia ? 'grand' : 'weimar'))))));
+Q.l_p_rules = 0; Q.sapd_r_prussia = Q.sapd_r_prussia || 0;
 if (Q.black_thursday_seen) Q.l_seen_crash = 1;
 Q.coup_progress = Math.min(Q.coup_progress, 5); Q.capital_strike_progress = Math.min(Q.capital_strike_progress, 5);
 !}

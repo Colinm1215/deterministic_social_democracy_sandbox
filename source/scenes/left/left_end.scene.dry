@@ -22,6 +22,8 @@ There was no council republic. There were councils, though, and they kept gettin
 
 Historians will quarrel over whether this was the revolution. The **[+ l_name +]** has a resolution on the matter. It was passed by eleven votes, after midnight.
 
+[? if l_p_in : In Prussia, too, there are ministers who come by tram. The eagle on the letterhead has been allowed to stay. ?]
+
 - @again
 
 @people
@@ -33,6 +35,8 @@ face-image: img/weimar_coalition_3.jpg
 *December 1934.* The Republic is fifteen years old, and has survived. That it would be saved by an alliance of Catholics, professors, Social Democrats and [? if player_party = "kpd" : communists ?][? if player_party = "uspd" : the **[+ l_name +]** ?] was predicted by nobody, except by Clara Zetkin, who was told that it wasn't the line.
 
 In Paris and Madrid, they're copying it out. The rich are still rich. The camps that some people had drawn plans for have not been built.
+
+[? if l_saved_prussia : On the twentieth of July, wreaths are laid every year at the power station in Klingenberg. ?]
 
 - @again
 
@@ -46,6 +50,8 @@ face-image: img/weimar_flag.png
 
 We didn't win. Very few people will ever know what didn't happen, and it's our fault that they don't.
 
+[? if l_p_in or l_saved_prussia : And Prussia, of all places, held. Generals have written memoirs in order to explain it. ?][? if l_p_reform >= 6 : In Britz and Wedding they live in what we built, and argue about whose idea it was. ?]
+
 - @again
 
 @grey
@@ -57,6 +63,8 @@ face-image: img/Reichswehr.jpg
 *December 1934.* The generals rule with one hand on the Constitution, and with the other in the <span style="color: #7A3C00;">**NSDAP**</span>'s pocket. Every party lives from ban to ban. The **[+ l_name +]** has its press in a cellar, and its people in the works.
 
 It could still go either way. That's not nothing. It's what one says when it isn't much.
+
+[? if l_pgov = "papen" : Prussia, once the Republic's fortress, is a department of the Chancellery. ?]
 
 - @again
 
