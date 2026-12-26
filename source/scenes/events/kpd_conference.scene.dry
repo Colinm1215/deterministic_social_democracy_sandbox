@@ -1,7 +1,7 @@
 title: <span style="color: #700000;">**KPD**</span> Party Conference
 subtitle: The <span style="color: #700000;">**KPD**</span> chooses their new central committee - will the Wittorf Affair have an influence on their choice?
 new-page: true
-view-if: kpd_relation >= 50 and wittorf_soviet_union = 1 and year = 1929 and month >= 6 and month <= 8
+view-if: kpd_relation >= 50 and wittorf_soviet_union = 1 and year = 1929 and month >= 6 and month <= 8 and kpd_leader != "Conciliators"
 max-visits: 1
 on-arrival: kpd_party_conference_seen = 1
 tags: event

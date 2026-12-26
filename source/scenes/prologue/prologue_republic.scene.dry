@@ -1,0 +1,387 @@
+title: The Republic Without Republicans
+new-page: true
+
+# Events 1920-1928, if the revolution of 1918-19 failed. Reached only through prologue.next.
+
+@kapp
+new-page: true
+face-image: img/stahlhelm2.jpg
+
+= The Kapp Putsch
+
+The Ehrhardt Brigade marches through the Brandenburg Gate with swastikas on its helmets. The army declines to help: "Reichswehr does not fire on Reichswehr." The government flees, calling for a general strike on its way out.
+
+Twelve million people obey. Nothing moves in Germany. After four days, the putsch is over, and in the Ruhr an army of fifty thousand armed workers is driving out the Freikorps.
+
+Our strength for a bid for power is **[+ p_power +]**.
+
+- @kapp_power
+- @kapp_government
+- @kapp_ruhr
+- @kapp_neutral
+
+@kapp_power
+title: The strike does not end. All power to the councils!
+subtitle: Requires strength 45.
+choose-if: p_power >= 45
+unavailable-subtitle: The strike is to defend the Republic, not to replace it. (strength 45 needed, [+ p_power +] now)
+on-arrival: p_pending = ""; p_win = 1; p_arms += 12; p_unrest += 6; p_mass += 6
+
+The generals started a civil war and forgot to win it. With the Ruhr Red Army on the Rhine, Saxony in the hands of its councils, and the railwaymen carrying only our people, the ministers in Stuttgart discover that nobody is waiting for them to come home.
+
+This is not 1918. This time, everybody knows what the generals are.
+
+@kapp_government
+title: Back Legien's proposal: a government of all the workers' parties.
+subtitle: Requires mass support 45. Mass support +9, repression -14
+choose-if: p_mass >= 45
+unavailable-subtitle: Nobody needs our consent. (mass support 45 needed, [+ p_mass +] now)
+on-arrival: p_pending = ""; p_workers_gov = 1; p_mass += 9; p_repress -= 14; p_org += 5; p_unrest -= 6; p_dem += 5
+
+The old union boss, of all people, demands it: a workers' cabinet, the army purged, the mines socialised. We promise to be a loyal opposition to it. For fourteen months, an <span style="color: #c00000;">**SPD**</span>-<span style="color: #a0002a;">**USPD**</span> government rules Germany. It retires 172 generals and puts the Freikorps on trial, before being voted out over the price of bread.
+
+It was not the revolution. But millions now remember that it was possible.
+
+@kapp_ruhr
+title: Support the Red Army of the Ruhr to the last.
+subtitle: Armed workers and soldiers +6, unrest +6, repression +8
+on-arrival: p_pending = ""; p_ruhr = 1; p_arms += 6; p_unrest += 6; p_repress += 8; p_mass += 2
+
+The government that the workers saved sends the same Freikorps, swastikas and all, to put them down. A thousand are killed. The survivors know everything about the Republic that they will ever need to.
+
+@kapp_neutral
+title: This is a quarrel between two counter-revolutions. Not a finger for Ebert.
+subtitle: The <span style="color: #700000;">**KPD**</span> leadership's first position. Mass support -7, Moscow ties +2
+on-arrival: p_pending = ""; p_mass -= 7; p_moscow += 2; p_org += 2
+
+It lasts about a day, until it becomes clear that our members are already on the barricades. The leadership joins the strike and does its best to look as though it had called it.
+
+@halle
+new-page: true
+face-image: img/international.jpg
+
+= Twenty-One Conditions
+
+The <span style="color: #a0002a;">**USPD**</span>, with 800,000 members, meets in Halle to decide whether to join the Communist International. Moscow has set twenty-one conditions: iron discipline, purges, a break with the unions' International, obedience.
+
+Zinoviev speaks for four hours. Martov answers him, too ill to read his own speech.
+
+- @halle_accept
+- @halle_own
+- @halle_refuse
+
+@halle_accept
+title: Accept the twenty-one conditions.
+subtitle: The historical course. Mass support +7, organisation +7, Moscow ties +12, revolutionary democracy -10
+on-arrival: p_pending = ""; p_mass += 7; p_org += 7; p_moscow += 12; p_dem -= 10; p_comintern = 1
+
+It passes, 236 to 156. Overnight, the <span style="color: #700000;">**KPD**</span> becomes a mass party with 350,000 members and a direct line to the Kremlin.
+
+@halle_own
+title: A mass communist party, but on our own conditions.
+subtitle: Requires revolutionary democracy 55. Mass support +10, organisation +5, Moscow ties -4
+choose-if: p_dem >= 55
+unavailable-subtitle: Our own delegates no longer see what we would object to. (revolutionary democracy 55 needed, [+ p_dem +] now)
+on-arrival: p_pending = ""; p_mass += 10; p_org += 5; p_moscow -= 4; p_dem += 5; p_own_terms = 1
+
+[? if p_rosa : "I have been expelled from better parties than this one," Rosa tells Zinoviev from the rostrum. ?][? if not p_rosa : Levi reads out the clause in the Spartacus programme on the will of the majority, and asks Zinoviev which of the twenty-one it falls foul of. ?] The hall roars. The united party joins the International as an ally, with its statutes and press intact. Moscow accepts this for now.
+
+@halle_refuse
+title: Remain independent of any International run by one state.
+subtitle: Revolutionary democracy +7, Moscow ties -12, mass support +2
+on-arrival: p_pending = ""; p_dem += 7; p_moscow -= 12; p_mass += 2
+
+With the Austrians and the French, we work for a Vienna union of socialist parties. The wits call it the Second-and-a-half International.
+
+@march_action
+new-page: true
+face-image: img/barricades.jpg
+
+= The March Action
+
+Béla Kun has arrived from Moscow with a theory of the offensive. If the workers will not rise, they must be provoked into it. The police occupation of the Mansfeld mines supplies the occasion. Max Hoelz, a Robin Hood with dynamite, supplies the publicity.
+
+- @ma_join
+- @ma_refuse
+- @ma_levi
+
+@ma_join
+title: Forward! Call for the armed uprising.
+subtitle: The historical course. Moscow ties +6, mass support -10, armed workers and soldiers -7, repression +8
+on-arrival: p_pending = ""; p_moscow += 6; p_mass -= 10; p_arms -= 7; p_repress += 8; p_unrest += 4
+
+The unemployed are sent to occupy factories against the people who work there. After a fortnight, 200,000 members have left the party.
+
+@ma_refuse
+title: Refuse to play at revolution. Put Kun on a train.
+subtitle: Requires Moscow ties below 50. Mass support +6, organisation +4, Moscow ties -8
+choose-if: p_moscow < 50
+unavailable-subtitle: The International's envoy gives the orders here. (Moscow ties below 50 needed, [+ p_moscow +] now)
+on-arrival: p_pending = ""; p_mass += 6; p_org += 4; p_moscow -= 8; p_dem += 3
+
+[? if p_rosa : "He has already lost one country," Rosa remarks. ?] Lenin, when he hears the details, calls Kun's theory a stupidity. He does so in private.
+
+@ma_levi
+title: Let it fail, then say so in public.
+subtitle: Revolutionary democracy +7, mass support -3, Moscow ties -5
+on-arrival: p_pending = ""; p_dem += 7; p_mass -= 3; p_moscow -= 5; p_repress += 4
+
+Paul Levi's *Our Path: Against Putschism* calls it "the greatest Bakuninist putsch in history". He is right in every particular, and expelled for breach of discipline.
+
+@rathenau
+new-page: true
+face-image: img/protest.jpg
+
+= The Enemy Stands on the Right
+
+Walther Rathenau, the foreign minister, has been murdered on his way to work by the same circle of officers who killed Erzberger. Millions march. In the Reichstag, Chancellor Wirth turns to the nationalist benches: "There stands the enemy, and there is no doubt: this enemy stands on the right!"
+
+- @rath_front
+- @rath_own
+- @rath_hundreds
+
+@rath_front
+title: Joint demonstrations with the <span style="color: #c00000;">**SPD**</span> and the unions.
+subtitle: Mass support +8, revolutionary democracy +3
+on-arrival: p_pending = ""; p_mass += 8; p_dem += 3; p_united += 2
+
+For the first time since 1914, there is one procession. The police count a million in Berlin. Nobody remembers who suggested that the two parties' banners be mixed up, but it was one of ours.
+
+@rath_own
+title: March separately. The Republic will use this law against us.
+subtitle: Organisation +4, mass support -2
+on-arrival: p_pending = ""; p_org += 4; p_mass -= 2
+
+We are perfectly right about the law. Being right does not fill the square.
+
+@rath_hundreds
+title: No more funerals. Arm.
+subtitle: Armed workers and soldiers +9, repression +3
+on-arrival: p_pending = ""; p_arms += 9; p_repress += 3
+
+The first proletarian hundreds parade in Thuringia, with red armbands and with the consent of the local minister of the interior.
+
+@ruhr
+new-page: true
+face-image: img/no_money.jpg
+
+= The Ruhr
+
+French troops have occupied the Ruhr. The government finances passive resistance by printing money. By summer, a tram ticket costs a million marks, and people are paid twice a day and run to the shops. The unions' funds are worthless, and so are everyone else's.
+
+- @ruhr_strike
+- @ruhr_both
+- @ruhr_schlageter
+
+@ruhr_strike
+title: Bring down Cuno with a strike from below.
+subtitle: Unrest +9, organisation +7
+on-arrival: p_pending = ""; p_unrest += 9; p_org += 7
+
+The printers who make the banknotes walk out. The government falls in a day. There has never been a shorter argument for the general strike.
+
+@ruhr_both
+title: "Smite Poincaré on the Ruhr and Cuno on the Spree!"
+subtitle: Mass support +8, unrest +4
+on-arrival: p_pending = ""; p_mass += 8; p_unrest += 4
+
+French communists go to prison for fraternising with German strikers. In Essen, French soldiers are given leaflets in decent French.
+
+@ruhr_schlageter
+title: Reach out to the nationalists, as Radek suggests.
+subtitle: Unrest +10, Moscow ties +5, mass support -4, revolutionary democracy -6
+on-arrival: p_pending = ""; p_unrest += 10; p_moscow += 5; p_mass -= 4; p_dem -= 6
+
+Our speakers praise the courage of the saboteur Schlageter to halls of students. A few officers come over to us. The question of who is using whom is left open.
+
+@german_october
+new-page: true
+face-image: img/redfront.jpg
+
+= The German October
+
+In Saxony and Thuringia, communists have entered <span style="color: #c00000;">**SPD**</span>-led governments. In Moscow, they have fixed a date. The hundreds are drilling, the couriers are ready, and the Reichswehr is marching on Dresden.
+
+At a conference in Chemnitz, delegates of the factories are asked to call the general strike. If they do, it is the signal.
+
+Our strength for a bid for power is **[+ p_power +]**.
+
+- @oct23_go
+- @oct23_front
+- @oct23_retreat
+- @oct23_hamburg
+
+@oct23_go
+title: Chemnitz votes yes. The rising begins.
+subtitle: Requires strength 46.
+choose-if: p_power >= 46
+unavailable-subtitle: The hall is silent, and the <span style="color: #c00000;">**SPD**</span> delegates will walk out. (strength 46 needed, [+ p_power +] now)
+on-arrival: p_pending = ""; p_win = 1; p_arms += 9; p_mass += 5; p_moscow += 5
+
+One hall in Saxony says yes, and by night it is a dozen cities. The state has no money that anyone will accept, and that turns out to include its soldiers. General Müller's column halts outside Zwickau because the railwaymen have taken away the railway.
+
+On 8 November, a man in a Munich beer hall announces a national revolution to an audience which has been listening to the news from Berlin. He is shot at the Feldherrnhalle the next day, by a unit that has changed sides twice that week.
+
+@oct23_front
+title: Defend the workers' governments in Saxony and Thuringia by a joint strike.
+subtitle: Requires a united front at least twice. Mass support +8, repression -5
+choose-if: p_united >= 2
+unavailable-subtitle: The <span style="color: #c00000;">**SPD**</span> workers do not trust us enough.
+on-arrival: p_pending = ""; p_oct_lost = 1; p_mass += 8; p_repress -= 5; p_dem += 4; p_saxony = 1; p_unrest -= 6
+
+Three days of general strike, called by both parties and by the unions. Stresemann decides that he would rather keep his coalition than Dresden. Zeigner's government survives, chastened and rather provincial, with a communist in charge of schools.
+
+@oct23_retreat
+title: Call it off.
+subtitle: The historical course. Organisation +3, unrest -8, Moscow ties -4
+on-arrival: p_pending = ""; p_oct_lost = 1; p_org += 3; p_unrest -= 8; p_moscow -= 4; p_repress += 4
+
+Heinrich Brandler looks at the hall and draws the conclusion. For this he will be held responsible for the next ten years by the people who had sent him the date.
+
+@oct23_hamburg
+title: Rise anyway.
+subtitle: Moscow ties +5, armed workers and soldiers -12, mass support -7, repression +10
+on-arrival: p_pending = ""; p_oct_lost = 1; p_moscow += 5; p_arms -= 12; p_mass -= 7; p_repress += 10; p_unrest -= 5
+
+In Hamburg-Barmbek, three hundred people hold off six thousand police for two days, waiting for the rest of Germany. A transport worker called Thälmann emerges from it with a legend.
+
+@lenin_dies
+new-page: true
+face-image: img/redfront.jpg
+
+= The Death of Lenin
+
+Lenin is dead at 53. In Moscow, they embalm him against his widow's wishes. Over the body, Zinoviev, Kamenev and Stalin have begun to dispose of Trotsky, and in the International, to "Bolshevise" every party that still elects its own leaders.
+
+- @len_bolshevise
+- @len_independent
+- @len_opposition
+
+@len_bolshevise
+title: Carry out Bolshevisation. Promote Thälmann.
+subtitle: Moscow ties +14, organisation +5, revolutionary democracy -14
+on-arrival: p_pending = ""; p_moscow += 14; p_org += 5; p_dem -= 14; p_thalmann = 1
+
+Ruth Fischer, before she is removed in her turn, compares "Luxemburgism" to a syphilis bacillus. The party's factions are abolished, along with its arguments.
+
+@len_independent
+title: No. The <span style="color: #700000;">**KPD**</span> elects its own leadership.
+subtitle: Requires revolutionary democracy 50. Revolutionary democracy +8, Moscow ties -14
+choose-if: p_dem >= 50
+unavailable-subtitle: The party has forgotten how. (revolutionary democracy 50 needed, [+ p_dem +] now)
+on-arrival: p_pending = ""; p_dem += 8; p_moscow -= 14; p_mass += 5; p_free_kpd = 1
+
+[? if p_rosa : Rosa has known Lenin for twenty-three years and disagreed with him in most of them. Her obituary is the only one in the communist press with a criticism in it, and the only one with any grief. ?] The subsidy stops. The members make most of it up, at ten pfennigs a week.
+
+@len_opposition
+title: Support Trotsky and the opposition.
+subtitle: Revolutionary democracy +4, organisation -2, Moscow ties -7
+on-arrival: p_pending = ""; p_dem += 4; p_org -= 2; p_moscow -= 7; p_trotsky = 1
+
+He never answers letters in time, and he never forgets who wrote them.
+
+@hindenburg
+new-page: true
+face-image: img/hindenburg_election.jpg
+
+= The Field Marshal
+
+Ebert has died, hounded by a libel court. In the second round for the presidency, the right puts up Paul von Hindenburg, 77, the victor of Tannenberg. The republican parties stand behind Wilhelm Marx of the Zentrum. The <span style="color: #700000;">**KPD**</span> has a candidate as well.
+
+- @hind_own
+- @hind_withdraw
+
+@hind_own
+title: Run to the end. "It is not the proletariat's task to select the smartest reactionary."
+subtitle: The historical course. Organisation +4, mass support -3
+on-arrival: p_pending = ""; p_org += 4; p_mass -= 3; p_hind_blame = 1
+
+Hindenburg wins by 900,000 votes. The <span style="color: #700000;">**KPD**</span> candidate polled 1.9 million. The <span style="color: #c00000;">**SPD**</span> will bring up this arithmetic at every meeting for eight years.
+
+@hind_withdraw
+title: Withdraw, and call for a vote against Hindenburg.
+subtitle: Mass support +6, revolutionary democracy +3, Moscow ties -4
+on-arrival: p_pending = ""; p_mass += 6; p_dem += 3; p_moscow -= 4; p_united += 1
+
+Too many of our voters will not vote for a Catholic judge, and too many Bavarian Catholics prefer a Protestant field marshal to a judge with <span style="color: #c00000;">**SPD**</span> support. Hindenburg wins by less than a hundred thousand. Nobody can say that it was our doing.
+
+@princes
+new-page: true
+face-image: img/campaign.jpg
+
+= Not a Penny for the Princes
+
+The former ruling houses are suing the Republic for their castles, forests and pensions. We propose to expropriate them without compensation, for the benefit of the unemployed, war invalids and tenants. The <span style="color: #c00000;">**SPD**</span> leadership hesitates, looks at its own members, and joins us.
+
+- @prin_joint
+- @prin_lead
+
+@prin_joint
+title: Put the common cause first, and share the platform.
+subtitle: Mass support +8, revolutionary democracy +3
+on-arrival: p_pending = ""; p_mass += 8; p_dem += 3; p_united += 2
+
+Fourteen and a half million vote yes. It is more than both parties have ever polled together. It falls short of the threshold, but for one summer, there was a united working class, and it was larger than anyone had thought.
+
+@prin_lead
+title: Use the campaign to expose the <span style="color: #c00000;">**SPD**</span> leaders.
+subtitle: Mass support +4, organisation +4
+on-arrival: p_pending = ""; p_mass += 4; p_org += 4
+
+Fourteen million vote yes. We win several thousand members, and lose the habit of being answered when we write to the <span style="color: #c00000;">**SPD**</span>.
+
+@who_are_we
+new-page: true
+face-image: img/left_wing.jpg
+
+= Who Are We Now?
+
+It is January 1928. There are jobs, cinemas and Reichstag elections in the spring. [? if p_rosa : Rosa Luxemburg is 56, her hair quite white. She teaches again, on Tuesdays, and the room is always full. ?][? if not p_rosa : In January the procession to Friedrichsfelde is as long as it was nine years ago. ?]
+
+There are two workers' parties in Germany. The history that you have made will decide how far apart they are.
+
+- @who_spd
+- @who_kpd
+- @who_dead_unity
+- @who_dead_kpd
+
+@who_spd
+title: Rosa returns to the <span style="color: #c00000;">**SPD**</span>, to win it back from within.
+subtitle: Luxemburg becomes an <span style="color: #c00000;">**SPD**</span> advisor. The left faction is strengthened.
+view-if: p_rosa
+on-arrival: p_pending = ""; p_rosa_spd = 1; p_rosa_kpd = 0
+
+It was her party before it was Ebert's. Some people at the Kiel headquarters resign on the day that she walks into the Lindenstraße, and some others, whom nobody had seen for ten years, turn up to ask if there is anything they can do.
+
+- @prologue.handoff: Begin 1928
+
+@who_kpd
+title: Rosa leads an independent <span style="color: #700000;">**KPD**</span>, and offers a united front.
+subtitle: Requires Moscow ties below 50. The <span style="color: #700000;">**KPD**</span> starts 1928 under its conciliatory wing.
+view-if: p_rosa
+choose-if: p_moscow < 50
+unavailable-subtitle: Moscow has already chosen the leadership. (Moscow ties below 50 needed, [+ p_moscow +] now)
+on-arrival: p_pending = ""; p_rosa_kpd = 1; p_rosa_spd = 0
+
+"Social fascism" is a phrase that will not appear in this party's press. When a young functionary tries it out in an article, it comes back from the editor with a question mark, and a reading list.
+
+- @prologue.handoff: Begin 1928
+
+@who_dead_unity
+title: The survivors of Spartacus rejoin the <span style="color: #c00000;">**SPD**</span> left.
+subtitle: Paul Levi and his circle strengthen the <span style="color: #c00000;">**SPD**</span> left faction.
+view-if: not p_rosa
+on-arrival: p_pending = ""; p_survivors_spd = 1
+
+They bring with them her papers, her arguments, and a certain impatience.
+
+- @prologue.handoff: Begin 1928
+
+@who_dead_kpd
+title: The <span style="color: #700000;">**KPD**</span> goes its own way.
+view-if: not p_rosa
+on-arrival: p_pending = ""; p_survivors_spd = 0
+
+Every January it carries her portrait past the <span style="color: #c00000;">**SPD**</span> headquarters. Neither side has found anything else to say.
+
+- @prologue.handoff: Begin 1928

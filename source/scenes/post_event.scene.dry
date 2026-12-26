@@ -1394,6 +1394,7 @@ if ((Q.month_actions >= 1 && !Q.rubicon) || (Q.month_actions >= 4 && Q.rubicon))
 
     Q.left_advisor_n = 0;
     if (Q.levi_advisor) Q.left_advisor_n += 1;
+    if (Q.luxemburg_advisor) Q.left_advisor_n += 1;
     if (Q.sender_advisor) Q.left_advisor_n += 1;
     if (Q.rosenfeld_advisor) Q.left_advisor_n += 1;
     if (Q.seydewitz_advisor) Q.left_advisor_n += 1;

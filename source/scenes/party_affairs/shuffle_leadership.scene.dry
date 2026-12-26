@@ -207,6 +207,15 @@ go-to: rm_main_menu
 
 Levi has been removed as an advisor. The Leftist faction disapproves.
 
+@remove_luxemburg
+title: Remove Luxemburg
+view-if: luxemburg_advisor = 1
+tags: remove_advisor
+on-arrival: luxemburg_advisor = 0; left_dissent += 14
+go-to: rm_main_menu
+
+Luxemburg has been removed as an advisor. The Leftist faction is outraged.
+
 @remove_sender
 title: Remove Sender
 view-if: sender_advisor = 1
@@ -501,6 +510,18 @@ go-to: advisor_menu
 tags: left_advisor
 
 Paul Levi is now an advisor.
+
+@add_luxemburg
+title: Rosa Luxemburg
+subtitle: Rosa Luxemburg has returned to the party that she fought for thirty years to change. She does not count against the advisor limit. {!<br><br>!}[? if difficulty < 0 : Actions - One Class, One Front, The Lesson of the Mass Strike, Freedom to Think Differently ?]
+is-card: true
+card-image: img/left_wing.jpg
+view-if: p_rosa_spd and luxemburg_advisor = 0 and n_advisors < 6 and left_split = 0
+on-arrival: luxemburg_advisor = 1; left_strength += 5; left_dissent -= 10
+go-to: advisor_menu
+tags: left_advisor
+
+Rosa Luxemburg is now an advisor.
 
 @add_sender
 title: Toni Sender

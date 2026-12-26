@@ -1,0 +1,41 @@
+title: "Socialism or Barbarism"
+subtitle: Rosa Luxemburg proposes a united front against fascism.
+new-page: true
+view-if: p_done and p_rosa and year >= 1930 and nsdap_votes >= 12 and not rubicon and not kpd_in_government
+max-visits: 1
+tags: event
+face-image: img/redfront.jpg
+
+# Carry-over from the 1912-1927 campaign.
+
+= "Socialism or Barbarism"
+
+"I wrote it as a figure of speech," says Rosa Luxemburg. "Now it has a party, with a membership of several hundred thousand."
+
+Her open letter, addressed to both parties and to the unions, proposes joint defence of meetings, workers' districts and union halls against the SA. There are to be no conditions and no programme, only a telephone number. [? if p_rosa_kpd : She can speak for the <span style="color: #700000;">**KPD**</span>. Moscow has called her a traitor for it, in four languages. ?][? if p_rosa_spd : She can no longer speak for the <span style="color: #700000;">**KPD**</span>, but there are plenty of people in it who will listen to her. ?]
+
+- @front_accept
+- @front_local
+- @front_decline
+
+@front_accept
+title: Accept. The Reichsbanner will stand with the red workers.
+subtitle: [? if p_rosa_kpd : Better relations with the <span style="color: #700000;">**KPD**</span>, a more militant Reichsbanner, and a bourgeoisie that is alarmed. ?][? if p_rosa_spd : Requires relations with the <span style="color: #700000;">**KPD**</span> of at least 35. ?]
+choose-if: p_rosa_kpd or kpd_relation >= 35
+unavailable-subtitle: The <span style="color: #700000;">**KPD**</span> leadership will not hear of it.
+on-arrival: kpd_relation += 12*(1-dissent); communist_coalition += 2; rb_militancy += 0.06; nazi_urgency += 2; left_dissent -= 6; reformist_dissent += 8; workers_nsdap -= 2; unemployed_nsdap -= 4; z_relation -= 5; ddp_relation -= 3; dvp_relation -= 6; coup_progress += 1
+
+In Wedding, a hundred and fifty SA men march to break up a union meeting, as they do most Fridays. This time, they find Reichsbanner on the left pavement and red armbands on the right. They march back again.
+
+@front_local
+title: Leave it to the local branches.
+subtitle: A smaller step.
+on-arrival: kpd_relation += 5*(1-dissent); rb_militancy += 0.03; nazi_urgency += 1; left_dissent -= 2; reformist_dissent += 2; unemployed_nsdap -= 2
+
+In some towns, there have been joint patrols for months, and nobody had thought to tell Berlin.
+
+@front_decline
+title: Decline. We defend the Republic with the Republic's police.
+on-arrival: kpd_relation -= 6; left_dissent += 9; reformist_dissent -= 3; z_relation += 3; ddp_relation += 2
+
+"The Republic's police," she writes back, "were most efficient in January 1919."

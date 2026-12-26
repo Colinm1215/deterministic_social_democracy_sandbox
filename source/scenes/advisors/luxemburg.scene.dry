@@ -1,0 +1,44 @@
+title: Rosa Luxemburg
+is-pinned-card: true
+tags: advisor, left
+card-image: img/left_wing.jpg
+view-if: luxemburg_advisor = 1
+new-page: true
+
+# Only available after a 1912-1927 campaign in which she survives and rejoins the SPD.
+
+= Rosa Luxemburg
+
+She was right in 1914 and nearly died of it in 1919. She now teaches on Tuesdays, writes on Wednesdays, and attends meetings of the party executive in order to be outvoted.
+
+- @lux_front
+- @lux_mass
+- @lux_debate
+- @root: Return to main
+
+@lux_front
+title: One Class, One Front
+subtitle: Appeal to <span style="color: #700000;">**KPD**</span> members over the heads of their leaders.
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+choose-if: advisor_action_timer = 0
+on-arrival: advisor_action_timer = 6; kpd_relation += 8*(1-dissent); workers_kpd -= 2; workers_spd += 3*(1-dissent); unemployed_spd += 2*(1-dissent); communist_coalition += 1; reformist_dissent += 5; left_dissent -= 4
+
+There is not a branch of the <span style="color: #700000;">**KPD**</span> without somebody who heard her speak in 1918. They come to listen, and some of them stay.
+
+@lux_mass
+title: The Lesson of the Mass Strike
+subtitle: Workers defend themselves by practising it. Prepare the unions and the Reichsbanner.
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+choose-if: advisor_action_timer = 0
+on-arrival: advisor_action_timer = 6; rb_militancy += 0.05; radicalization += 1; left_strength += 6; left_dissent -= 6; labor_dissent += 3; dvp_relation -= 4; z_relation -= 2
+
+She has made the same speech to the unions for twenty-five years. This is the first time that they have asked her to repeat it.
+
+@lux_debate
+title: Freedom to Think Differently
+subtitle: Open the party press to all factions. Reduces dissent everywhere.
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+choose-if: advisor_action_timer = 0
+on-arrival: advisor_action_timer = 6; left_dissent -= 7; center_dissent -= 4; labor_dissent -= 4; reformist_dissent -= 4; neorevisionist_dissent -= 4; democratization += 1
+
+Her own article is printed next to a reply by Wels, which she has corrected for grammar at his request.

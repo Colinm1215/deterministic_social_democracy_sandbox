@@ -203,9 +203,16 @@ window.disableGrayMode = function() {
     }
   };
 
+  // The 1912-1934 campaign has a single status page of its own.
+  window.inPrologue = function() {
+      return !!(dendryUI.dendryEngine.state.qualities.p_active && dendryUI.game.scenes['prologue_status']);
+  };
+
   window.updateSidebar = function() {
       $('#qualities').empty();
-      var scene = dendryUI.game.scenes[window.statusTab];
+      var prologue = window.inPrologue();
+      $('#stats_sidebar .tab_container, #stats_sidebar_right').css('visibility', prologue ? 'hidden' : '');
+      var scene = dendryUI.game.scenes[prologue ? 'prologue_status' : window.statusTab];
       dendryUI.dendryEngine._runActions(scene.onArrival);
       var displayContent = dendryUI.dendryEngine._makeDisplayContent(scene.content, true);
       $('#qualities').append(dendryUI.contentToHTML.convert(displayContent));

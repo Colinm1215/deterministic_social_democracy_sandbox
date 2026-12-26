@@ -58,6 +58,7 @@ Q.lvp_left += 1;
 Q.n_advisors_start = Q.n_advisors; 
 if (Q.levi_advisor == 1) Q.n_advisors -= 1; 
 Q.levi_advisor = 0; 
+Q.luxemburg_advisor = 0; 
 Q.kpd_relation -= 8; 
 
 if (Q.seydewitz_advisor == 1) Q.n_advisors -= 1; 

@@ -1,0 +1,874 @@
+title: The Long Revolution
+new-page: true
+go-to: next if p_active = 1; start_menu if p_active = 0
+
+# Core of the 1912-1934 campaign: start options, the turn loop, and the hand-off to the 1928 game.
+# Every variable is prefixed with p_ so nothing here collides with the 1928 game.
+# There is no randomness: every check compares visible numbers against a visible threshold.
+
+@start_menu
+new-page: true
+set-bg: img/spartakus.jpg
+
+= The Long Revolution
+
+> *"The masses are the decisive element, they are the rock on which the final victory of the revolution will be built."*
+
+>> Rosa Luxemburg, *Order Prevails in Berlin*, 14 January 1919
+
+In 1891 the <span style="color: #c00000;">**SPD**</span> adopted a Marxist programme promising the end of class society. By 1928 it is a party of ministers and municipal swimming pools. This campaign is about everything in between.
+
+You lead the revolutionary left of German Social Democracy: Rosa Luxemburg, Karl Liebknecht, Clara Zetkin, Franz Mehring, Leo Jogiches, and whoever else you can bring with you. Each turn you take one action. History supplies the events, and your past choices decide which way they can go. Nothing is random: options state what they need. Gains shrink once a value passes 50.
+
+If the revolution is beaten, what survives of it is carried into the ordinary 1928 game. If it wins, you will have to govern a council republic up to 1934.
+
+- @start_1912: January 1912: the red election
+- @start_1914: July 1914: the war credits
+- @start_1918: November 1918: the birth of the Republic
+- @root.start: Go back
+
+@start_1912
+subtitle: The full campaign. Two and a half years to prepare the party before the war.
+on-arrival: {!
+Q.p_active = 1; Q.p_done = 0; Q.p_phase = 0; Q.p_year = 1912; Q.p_month = 1; Q.p_start = 1912;
+Q.p_mass = 14; Q.p_org = 8; Q.p_arms = 0; Q.p_unrest = 8; Q.p_repress = 15;
+Q.p_dem = 60; Q.p_moscow = 10; Q.p_caucus = 15; Q.p_guard = 0;
+!}
+go-to: init
+
+@start_1914
+subtitle: Europe is weeks from war, and the party has to decide what it is.
+on-arrival: {!
+Q.p_active = 1; Q.p_done = 0; Q.p_phase = 0; Q.p_year = 1914; Q.p_month = 7; Q.p_start = 1914;
+Q.p_mass = 20; Q.p_org = 14; Q.p_arms = 3; Q.p_unrest = 14; Q.p_repress = 22;
+Q.p_dem = 60; Q.p_moscow = 12; Q.p_caucus = 26; Q.p_guard = 0;
+!}
+go-to: init
+
+@start_1918
+subtitle: The Kaiser has fallen. Begin with history as it happened up to this point.
+on-arrival: {!
+Q.p_active = 1; Q.p_done = 0; Q.p_phase = 2; Q.p_year = 1918; Q.p_month = 11; Q.p_start = 1918;
+Q.p_mass = 38; Q.p_org = 38; Q.p_arms = 32; Q.p_unrest = 66; Q.p_repress = 28;
+Q.p_dem = 60; Q.p_moscow = 25; Q.p_caucus = 15; Q.p_guard = 0; Q.p_line = "spartacus";
+!}
+go-to: init
+
+@init
+audio: shuffle music/1928_1933/arbeiter_marseille.mp3 music/1928_1933/ZurSonne_zurFreiheit.mp3 music/1928_1933/SozialistenMarsch.mp3 music/1930_1933/Internationale-de_normalized.ogg music/1930_1933/Warszawianka.mp3
+on-arrival: {!
+// forget everything from an earlier run of the campaign
+for (const k of Object.keys(Q)) {
+    if (k.startsWith('p_seen_') || k.startsWith('p_cd_')) Q[k] = 0;
+    if (k.startsWith('p_was_')) Q[k] = null;
+}
+for (const k of ['act', 'win', 'lose', 'since', 'rejected', 'early', 'split', 'ebert', 'elections', 'workers_gov', 'ruhr', 'cwar', 'peace_due', 'food', 'economy', 'army', 'threat', 'world', 'jan_lost', 'march_lost', 'oct_lost', 'hunger', 'endless', 'berlin_comintern', 'united', 'hungary', 'rosa_kpd', 'rosa_spd']) Q['p_' + k] = 0;
+Q.p_rosa = 1; Q.p_karl = 1; Q.p_leo = 1; Q.p_lenin = 1;
+Q.p_pending = ""; Q.p_model = "none"; Q.p_ending = "none";
+if (!Q.p_line || Q.p_phase == 0) Q.p_line = "opposition";
+!}
+go-to: next
+
+@next
+# The turn loop. Finishes the last action, then looks for a due event, then offers a new action.
+on-arrival: {!
+const D = (y, m) => y * 12 + m;
+// Gains above 50 count for less and less, so that nothing can be maxed out by repetition.
+const soften = () => {
+    for (const s of ['mass', 'org', 'arms', 'unrest', 'economy', 'army', 'world']) {
+        const k = 'p_' + s, was = Q['p_was_' + s];
+        if (was !== undefined && was !== null && Q[k] > was && Q[k] > 50) {
+            const base = Math.max(50, was);
+            Q[k] = base + (Q[k] - base) * (100 - base) / 65;
+        }
+    }
+};
+const clamp = () => {
+    for (const s of ['mass', 'org', 'arms', 'unrest', 'repress', 'dem', 'moscow', 'caucus', 'food', 'economy', 'army', 'threat', 'world']) {
+        Q['p_' + s] = Math.max(0, Math.min(100, Math.round(Q['p_' + s] || 0)));
+    }
+};
+clamp();
+
+// the revolution has just won: set up the council republic
+if (Q.p_win && Q.p_phase < 4) {
+    Q.p_phase = 4;
+    Q.p_since = 0;
+    Q.p_cwar = 1;
+    Q.p_food = 42 - (Q.p_early ? 8 : 0);
+    Q.p_economy = 34;
+    Q.p_army = Math.round(Q.p_arms * 0.6) + 5;
+    Q.p_threat = Math.round(48 + Q.p_repress * 0.3 - (Q.p_legit ? 8 : 0));
+    Q.p_world = 15 + (Q.p_early ? 8 : 0);
+    Q.p_act = 0;
+}
+
+if (Q.p_act) {
+    Q.p_act = 0;
+    let step = 3;
+    if (Q.p_phase == 1 && D(Q.p_year, Q.p_month) >= D(1918, 10)) step = 1;
+    if (Q.p_phase == 2) step = 1;
+    if (Q.p_phase == 3) step = 4;
+    if (Q.p_phase == 4) {
+        step = Q.p_cwar ? 3 : (Q.p_year < 1924 ? 4 : 6);
+        Q.p_since += 1;
+    }
+    Q.p_month += step;
+    while (Q.p_month > 12) { Q.p_month -= 12; Q.p_year += 1; }
+    for (const k of Object.keys(Q)) {
+        if (k.startsWith('p_cd_') && Q[k] > 0) Q[k] -= 1;
+    }
+    // drift
+    if (Q.p_phase == 0) {
+        Q.p_repress -= 1;
+    } else if (Q.p_phase == 1) {
+        // hunger and casualty lists do more than any leaflet
+        Q.p_unrest += Q.p_year >= 1917 ? 4 : (Q.p_year >= 1916 ? 3 : 1);
+        Q.p_repress += Q.p_repress < 50 ? 1 : -2;
+        if (Q.p_repress > 55) Q.p_org -= 2;
+    } else if (Q.p_phase == 2) {
+        // the old army recovers its nerve month by month
+        Q.p_unrest -= 2;
+        Q.p_repress += 3;
+        if (Q.p_repress > 50) Q.p_arms -= 2;
+    } else if (Q.p_phase == 3) {
+        // stabilisation, interrupted by inflation
+        const crisis = Q.p_year == 1923 || (Q.p_year == 1922 && Q.p_month > 6);
+        Q.p_unrest += crisis ? 9 : (Q.p_year >= 1924 ? -5 : -2);
+        Q.p_repress += Q.p_repress < 40 ? 1 : -2;
+        Q.p_arms -= 2;
+        if (Q.p_year >= 1924) Q.p_org -= 1;
+    } else if (Q.p_phase == 4) {
+        Q.p_food += Math.round(Q.p_economy / 20) - (Q.p_cwar ? 5 : 3);
+        if (Q.p_food < 20) Q.p_mass -= 4;
+        else if (Q.p_food > 50) Q.p_mass += 1;
+        if (Q.p_food <= 0) { Q.p_mass -= 6; Q.p_threat += 4; }
+        if (Q.p_dem < 30) { Q.p_mass -= 2; Q.p_threat -= 1; }
+        if (Q.p_dem > 70 && Q.p_cwar) Q.p_threat += 1;
+        Q.p_world -= Q.p_since % 2;
+        if (Q.p_cwar) {
+            Q.p_threat += Math.round((60 - Q.p_army) / 4);
+            // a civil war exhausts both sides
+            if (Q.p_since > 8) Q.p_threat -= Math.round((Q.p_since - 8) / 2);
+            Q.p_economy -= 1;
+            if (Q.p_threat <= 12 && Q.p_since >= 6) Q.p_peace_due = 1;
+        } else {
+            Q.p_economy += 1;
+            if (Q.p_army > 45) Q.p_army -= 1;
+            Q.p_threat += Q.p_mass < 30 ? 4 : (Q.p_army < 25 ? 2 : 0);
+        }
+    }
+    if (Q.p_phase < 4) {
+        // people tire, are arrested, or are sent to the front
+        for (const s of ['mass', 'org', 'arms']) Q['p_' + s] -= Math.max(0, Q['p_' + s] - 25) / (Q.p_phase == 2 ? 24 : 13);
+    }
+}
+soften();
+clamp();
+
+if (Q.p_phase == 2 && D(Q.p_year, Q.p_month) >= D(1919, 7)) Q.p_phase = 3;
+if (Q.p_phase == 1 && D(Q.p_year, Q.p_month) >= D(1918, 11)) Q.p_phase = 2;
+
+for (const s of ['mass', 'org', 'arms', 'unrest', 'economy', 'army', 'world']) Q['p_was_' + s] = Q['p_' + s];
+
+// one number for whether an attempt at power can succeed
+Q.p_power = Math.max(0, Math.round((Q.p_mass + Q.p_org * 1.2 + Q.p_arms * 1.2 + Q.p_unrest * 0.8) / 4.2 - Q.p_repress * 0.15));
+
+const now = D(Q.p_year, Q.p_month);
+const n = Q.p_since;
+const W = 'prologue_war.', V = 'prologue_revolution.', R = 'prologue_republic.', C = 'prologue_council.';
+// [scene, phase, first month, last month, extra condition]
+const events = [
+    [W + 'red_election', 0, D(1912, 1), D(1912, 3)],
+    [W + 'basel', 0, D(1912, 10), D(1913, 3)],
+    [W + 'army_bill', 0, D(1913, 4), D(1913, 9)],
+    [W + 'jena', 0, D(1913, 7), D(1913, 12)],
+    [W + 'rosa_trial', 0, D(1914, 1), D(1914, 4)],
+    [W + 'july_crisis', 0, D(1914, 7), D(1914, 8)],
+    [W + 'war_credits', 0, D(1914, 7), D(1914, 8)],
+    [W + 'liebknecht_vote', 1, D(1914, 10), D(1915, 3), !Q.p_rejected],
+    [W + 'patriots_split', 1, D(1914, 10), D(1915, 3), Q.p_rejected],
+    [W + 'junius', 1, D(1915, 4), D(1915, 9)],
+    [W + 'zimmerwald', 1, D(1915, 9), D(1916, 1)],
+    [W + 'spartacus', 1, D(1916, 1), D(1916, 4)],
+    [W + 'potsdamer', 1, D(1916, 4), D(1916, 9)],
+    [W + 'turnip', 1, D(1916, 12), D(1917, 3)],
+    [W + 'gotha', 1, D(1917, 4), D(1917, 9)],
+    [W + 'naval_mutiny', 1, D(1917, 7), D(1917, 12)],
+    [W + 'october', 1, D(1917, 10), D(1918, 3)],
+    [W + 'january_strike', 1, D(1918, 1), D(1918, 4)],
+    [W + 'last_autumn', 1, D(1918, 10), D(1918, 12)],
+    [V + 'november9', 2, D(1918, 11), D(1918, 12)],
+    [V + 'council_congress', 2, D(1918, 12), D(1919, 1), !Q.p_win],
+    [V + 'kpd_founding', 2, D(1918, 12), D(1919, 1)],
+    [V + 'january_uprising', 2, D(1919, 1), D(1919, 2)],
+    [V + 'fate', 2, D(1919, 1), D(1919, 3)],
+    [V + 'march_strike', 2, D(1919, 3), D(1919, 4)],
+    [V + 'bavaria', 2, D(1919, 4), D(1919, 6)],
+    [V + 'versailles', 3, D(1919, 7), D(1919, 12)],
+    [R + 'kapp', 3, D(1920, 3), D(1920, 6)],
+    [R + 'halle', 3, D(1920, 10), D(1921, 2)],
+    [R + 'march_action', 3, D(1921, 3), D(1921, 8)],
+    [R + 'rathenau', 3, D(1922, 7), D(1922, 12)],
+    [R + 'ruhr', 3, D(1923, 1), D(1923, 6)],
+    [R + 'german_october', 3, D(1923, 10), D(1924, 2)],
+    [R + 'lenin_dies', 3, D(1924, 1), D(1924, 8)],
+    [R + 'hindenburg', 3, D(1925, 3), D(1925, 8)],
+    [R + 'princes', 3, D(1926, 6), D(1926, 12)],
+    [R + 'who_are_we', 3, D(1928, 1), D(1929, 1)],
+    [C + 'constitution', 4, 0, 1e9],
+    [C + 'socialisation', 4, 0, 1e9, n >= 1],
+    [C + 'red_army', 4, 0, 1e9, n >= 2],
+    [C + 'entente', 4, 0, 1e9, n >= 3],
+    [C + 'vendee', 4, 0, 1e9, n >= 4 && Q.p_cwar],
+    [C + 'peace', 4, 0, 1e9, !!Q.p_peace_due],
+    [C + 'hungary', 4, D(1919, 3), D(1919, 9)],
+    [C + 'poland', 4, D(1920, 6), D(1920, 12)],
+    [C + 'comintern', 4, D(1920, 7), 1e9, n >= 5],
+    [C + 'italy', 4, D(1920, 9), D(1921, 3)],
+    [C + 'kronstadt', 4, D(1921, 3), D(1921, 10)],
+    [C + 'women', 4, 0, 1e9, n >= 6],
+    [C + 'ruhr_strike', 4, 0, 1e9, n >= 8],
+    [C + 'plan', 4, 0, 1e9, n >= 10],
+    [C + 'culture', 4, 0, 1e9, n >= 12],
+    [C + 'lenin_dies', 4, D(1924, 1), D(1924, 12)],
+    [C + 'britain', 4, D(1926, 4), D(1926, 12)],
+    [C + 'china', 4, D(1927, 4), D(1927, 12)],
+    [C + 'bureaucracy', 4, D(1928, 1), D(1928, 12)],
+    [C + 'crash', 4, D(1929, 10), D(1930, 9)],
+    [C + 'collectivisation', 4, D(1930, 10), D(1931, 3)],
+    [C + 'spain', 4, D(1931, 4), D(1931, 12)],
+    [C + 'plot', 4, D(1932, 1), D(1932, 12)],
+    [C + 'last_congress', 4, D(1933, 7), 1e9],
+];
+
+Q.p_next = ['prologue.act_prewar', 'prologue.act_war', 'prologue.act_revolution', 'prologue.act_republic', 'prologue.act_council'][Q.p_phase];
+if (Q.p_phase == 4 && Q.p_threat >= 100) {
+    Q.p_next = C + 'white_terror';
+} else if (Q.p_phase == 4 && Q.p_mass <= 0) {
+    Q.p_next = C + 'overthrown';
+} else if (Q.p_phase == 4 && Q.p_seen_last_congress) {
+    Q.p_next = C + 'ending';
+} else if (Q.p_phase == 3 && Q.p_seen_prologue_republic_who_are_we && !Q.p_pending) {
+    Q.p_next = 'prologue.handoff';
+} else if (Q.p_pending) {
+    // the player left an event for the library or sandbox: every answer clears p_pending
+
+    Q.p_next = Q.p_pending;
+} else {
+    for (const [id, phase, from, to, cond] of events) {
+        const key = 'p_seen_' + id.replace('.', '_');
+        if (phase == Q.p_phase && now >= from && now <= to && (cond === undefined || !!cond) && !Q[key]) {
+            Q[key] = 1;
+            Q.p_next = id;
+            Q.p_pending = id;
+            break;
+        }
+    }
+}
+if (Q.p_next == C + 'last_congress') Q.p_seen_last_congress = 1;
+!}
+go-to-ref: p_next
+
+# ---------------------------------------------------------------- 1912-14
+
+@act_prewar
+new-page: true
+set-bg: img/map_2.jpg
+
+= [+ p_month : month +] [+ p_year +]
+
+[? if p_caucus < 25 : In the caucus, the left is a tolerated nuisance. The trade union leaders and the "practical men" set the tone. ?][? if p_caucus >= 25 and p_caucus < 45 : The left has become a real force in the caucus. Kautsky's centre now has to answer it. ?][? if p_caucus >= 45 : The left and the anti-war centre between them could carry the caucus on a question of principle. ?]
+
+What do you work on for the next three months?
+
+- @pre_school
+- @pre_press
+- @pre_caucus
+- @pre_women
+- @pre_unions
+- @pre_barracks
+- @pre_strike
+- @pre_lenin
+
+@pre_school
+title: Teach at the party school
+subtitle: Organisation +4, caucus left +2
+choose-if: not p_cd_school
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_school = 3; p_org += 4; p_caucus += 2; p_mass += 1
+
+In the Lindenstraße, Rosa Luxemburg teaches political economy to metalworkers, printers and miners sent by their districts. She refuses to lecture at them. They go home able to argue with their own union secretary.
+
+@pre_press
+title: Carry the fight into the party press
+subtitle: Mass support +4, caucus left +1
+choose-if: not p_cd_press
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_press = 2; p_mass += 4; p_caucus += 1
+
+*Vorwärts* is wary of us and Kautsky no longer prints Rosa in the *Neue Zeit*. The *Leipziger Volkszeitung* and the Bremen paper still do. We write against imperialism, against the arms race, and against the idea that socialism will arrive by itself.
+
+@pre_caucus
+title: Win over the wavering deputies
+subtitle: Caucus left +6
+choose-if: not p_cd_caucus
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_caucus = 2; p_caucus += 6
+
+Hugo Haase, Georg Ledebour, Kurt Eisner: none of them are revolutionaries, but none of them will find it easy to vote for a war. We visit them one at a time, with the resolutions of the International in hand.
+
+@pre_women
+title: Organise with Clara Zetkin
+subtitle: Mass support +4, organisation +1
+choose-if: not p_cd_women
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_women = 3; p_mass += 4; p_org += 1
+
+*Die Gleichheit* reaches over a hundred thousand readers, most of whom may not vote. Zetkin builds the women's movement as an independent power inside the party, and it is the part of the party that hates the war-makers most.
+
+@pre_unions
+title: Build among the shop-floor radicals
+subtitle: Organisation +5
+choose-if: not p_cd_unions
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_unions = 2; p_org += 5
+
+The Berlin turners have little patience with the union executive's truces. We make sure that they know each other, and that they know us.
+
+@pre_barracks
+title: Liebknecht's anti-militarist campaign
+subtitle: Armed workers and soldiers +4, repression +3
+choose-if: not p_cd_barracks
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_barracks = 2; p_arms += 4; p_repress += 3; p_mass += 1
+
+Liebknecht has already served eighteen months for *Militarism and Anti-Militarism*. Now he exposes Krupp's bribery from the Reichstag rostrum and organises evenings for young men about to be conscripted.
+
+@pre_strike
+title: Campaign for the mass strike
+subtitle: Unrest +5, organisation +2, repression +1
+choose-if: not p_cd_strike
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_strike = 3; p_unrest += 5; p_org += 2; p_repress += 1
+
+The right to vote in Prussia is still weighted by income. We argue in packed halls that it will be won with the weapon the Belgian and Russian workers have shown us.
+
+@pre_lenin
+title: Deal with the Russians
+subtitle: Moscow ties +6, revolutionary democracy -2
+choose-if: not p_cd_lenin
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_lenin = 3; p_moscow += 6; p_dem -= 2; p_org += 1
+
+The Russian party's quarrels are unbearable, and Lenin is unbearable within them. But he is serious in a way that few people in Berlin are. Jogiches and he go on detesting each other by post.
+
+# ---------------------------------------------------------------- 1914-18
+
+@act_war
+new-page: true
+set-bg: img/spartakus.jpg
+
+= [+ p_month : month +] [+ p_year +]
+
+[? if p_unrest < 30 : The civil truce holds. The streets are quiet, and the trains to the front still have flowers on them. ?][? if p_unrest >= 30 and p_unrest < 55 : There are queues outside the bakeries before dawn. People have begun saying things aloud that they whispered a year ago. ?][? if p_unrest >= 55 : The country is hungry, cold and furious. Something is going to break. ?] [? if p_repress > 55 : The police are inside our organisation, and we lose people every week. ?]
+
+- @war_letters
+- @war_shop
+- @war_barracks
+- @war_queues
+- @war_strike
+- @war_cells
+- @war_deputies
+- @war_prison
+- @war_lenin
+
+@war_letters
+title: Print and circulate the Spartacus letters
+subtitle: Mass support +5, repression +2
+choose-if: not p_cd_letters
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_letters = 2; p_mass += 5; p_repress += 2
+
+They are typed first, then printed in back rooms, and carried in prams and lunch tins. To be caught with one means prison or the front.
+
+@war_shop
+title: Link up the shop stewards
+subtitle: Organisation +6
+choose-if: not p_cd_shop
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_shop = 2; p_org += 6
+
+Richard Müller's revolutionary stewards do not make speeches. Each represents a whole factory, and between them they can stop Berlin's munitions industry. They distrust our theatricals. We learn to be useful to them instead.
+
+@war_barracks
+title: Agitate among soldiers and sailors
+subtitle: Armed workers and soldiers +6, repression +3
+choose-if: not p_cd_barracks
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_barracks = 2; p_arms += 6; p_repress += 3
+
+Leaflets go to the front in field post parcels. In the idle battleships at Wilhelmshaven, stokers on turnip rations read the newspaper aloud below officers who dine in four courses.
+
+@war_queues
+title: Turn the bread queues into demonstrations
+subtitle: Unrest +6, mass support +2
+choose-if: not p_cd_queues
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_queues = 2; p_unrest += 6; p_mass += 2
+
+It is the women in the queues who move first. We are there with slogans, but they do not much need them.
+
+@war_strike
+title: Call a political strike
+subtitle: Requires organisation 30. Unrest +8, organisation +4, repression +5
+choose-if: p_org >= 30 and not p_cd_strike
+unavailable-subtitle: [? if p_org < 30 : We do not have the factories. ?][? if p_org >= 30 : The factories need time to recover. ?]
+on-arrival: p_act = 1; p_cd_strike = 4; p_unrest += 8; p_org += 4; p_repress += 5; p_mass += 2
+
+The lathes stop at nine o'clock. The army takes over the plants and sends the ringleaders to the front, where they turn out to be excellent agitators.
+
+@war_cells
+title: Go deeper underground
+subtitle: Repression -8, organisation +1
+choose-if: not p_cd_cells
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_cells = 2; p_repress -= 8; p_org += 1
+
+Leo Jogiches learned conspiracy in Vilna and Warsaw. He imposes it on Germans who are used to keeping membership lists: false papers, separate couriers, nothing in writing.
+
+@war_deputies
+title: Work on the anti-war deputies
+subtitle: Mass support +4, revolutionary democracy +1
+choose-if: not p_cd_deputies
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_deputies = 3; p_mass += 4; p_dem += 1; p_caucus += 4
+
+Haase and Ledebour want peace and dread a break. We push them toward the second for the sake of the first.
+
+@war_prison
+title: Smuggle out Luxemburg's prison writings
+subtitle: Revolutionary democracy +5, mass support +2
+choose-if: not p_cd_prison
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_prison = 3; p_dem += 5; p_mass += 2
+
+Between letters about birds and Goethe, she writes about what a revolution would have to be if it is not to become its own opposite. Mathilde Jacob carries the pages out beneath her coat.
+
+@war_lenin
+title: Strengthen the line to the Bolsheviks
+subtitle: Moscow ties +7, revolutionary democracy -3[? if p_year >= 1918 : , armed workers and soldiers +4 ?]
+choose-if: not p_cd_lenin
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_lenin = 2; p_moscow += 7; p_dem -= 3; p_arms += 4 if p_year >= 1918; p_org += 2
+
+[? if p_year < 1918 : The couriers go through Zürich and Stockholm. Lenin wants a new International, a new party, and a civil war in place of this one. ?][? if p_year >= 1918 : The Soviet embassy on Unter den Linden has a red flag, a large staff and diplomatic baggage that is very heavy for paper. ?]
+
+# ---------------------------------------------------------------- 1918-19
+
+@act_revolution
+new-page: true
+set-bg: img/barricades.jpg
+
+= [+ p_month : month +] [+ p_year +]
+
+Every week the councils meet, and every week more officers find their way to the new volunteer units forming outside Berlin.
+
+Our strength for a bid for power is **[+ p_power +]**.
+
+- @rev_fahne
+- @rev_councils
+- @rev_arm
+- @rev_sailors
+- @rev_demo
+- @rev_soldiers
+- @rev_stewards
+- @rev_guard
+- @rev_programme
+- @rev_radek
+
+@rev_fahne
+title: Put everything into Die Rote Fahne
+subtitle: Mass support +6
+choose-if: not p_cd_fahne
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_fahne = 2; p_mass += 6
+
+[? if p_rosa : Rosa sleeps in the editorial office, writes the leader, corrects the proofs, and goes back to the meetings. ?][? if not p_rosa : The paper still comes out, on whichever press will take the risk this week. ?]
+
+@rev_councils
+title: Deepen the workers' councils
+subtitle: Organisation +6, revolutionary democracy +1
+choose-if: not p_cd_councils
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_councils = 2; p_org += 6; p_dem += 1
+
+A council that only passes resolutions will be dissolved by one. We push them to take over food depots, wage books and factory gates.
+
+@rev_arm
+title: Arm the workers
+subtitle: Armed workers and soldiers +7, repression +3
+choose-if: not p_cd_arm
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_arm = 2; p_arms += 7; p_repress += 3
+
+The Spandau arsenals are poorly guarded, and the men guarding them have not been paid.
+
+@rev_sailors
+title: Win the People's Naval Division
+subtitle: Armed workers and soldiers +5, unrest +2
+choose-if: not p_cd_sailors
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_sailors = 4; p_arms += 5; p_unrest += 2
+
+A few hundred sailors are quartered in the palace stables. They are disorderly, unpaid and armed, and they do not like being given orders by a saddler named Ebert.
+
+@rev_demo
+title: Call the masses into the streets
+subtitle: Unrest +6, mass support +2, repression +1
+choose-if: not p_cd_demo
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_demo = 2; p_unrest += 6; p_mass += 2; p_repress += 1
+
+They come in columns from Wedding and Neukölln, all in dark coats, and stand until nightfall in the Siegesallee.
+
+@rev_soldiers
+title: Campaign to break the officer corps
+subtitle: Repression -7, armed workers and soldiers +2
+choose-if: not p_cd_soldiers
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_soldiers = 3; p_repress -= 7; p_arms += 2
+
+Elected officers, no insignia, command to the soldiers' councils. The Hamburg points were adopted by the congress of councils itself. We simply insist on them, regiment by regiment, faster than Groener can form new ones.
+
+@rev_stewards
+title: Come to terms with the shop stewards
+subtitle: Organisation +3, mass support +3
+choose-if: not p_cd_stewards
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_stewards = 3; p_org += 3; p_mass += 3
+
+Müller and Däumig find us reckless, and we find them slow. A joint committee makes each of us somewhat better.
+
+@rev_guard
+title: Protect the leaders
+subtitle: Safe houses and an armed guard. This matters when the Freikorps arrive.
+view-if: p_guard < 2
+choose-if: not p_cd_guard
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_guard = 1; p_guard += 1; p_repress -= 1
+
+Posters on the advertising columns read: *Kill their leaders!* Karl and Rosa object to being guarded. They are overruled.
+
+@rev_programme
+title: Publish What the Spartacus League Wants
+subtitle: Revolutionary democracy +6, mass support +3
+view-if: p_rosa
+choose-if: not p_cd_programme
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_programme = 5; p_dem += 6; p_mass += 3
+
+*"The Spartacus League will never take over governmental power except in response to the clear, unambiguous will of the great majority of the proletarian mass of all of Germany."* Not everyone in our own ranks is pleased to read it.
+
+@rev_radek
+title: Take Radek's advice
+subtitle: Moscow ties +7, armed workers and soldiers +4, revolutionary democracy -4
+choose-if: not p_cd_radek
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_radek = 2; p_moscow += 7; p_arms += 4; p_dem -= 4
+
+Karl Radek has crossed the border disguised as a prisoner of war. He brings funds, jokes and the experience of a party that has actually done this.
+
+# ---------------------------------------------------------------- 1919-27
+
+@act_republic
+new-page: true
+set-bg: img/street.jpg
+
+= [+ p_month : month +] [+ p_year +]
+
+[? if p_unrest >= 60 : The Republic is shaking. ?][? if p_unrest < 60 and p_unrest >= 35 : The Republic survives from one crisis to the next. ?][? if p_unrest < 35 : The Republic has settled down. There is work, there is credit, and fewer people come to meetings. ?] Our strength for a bid for power is **[+ p_power +]**.
+
+- @rep_front
+- @rep_works
+- @rep_hundreds
+- @rep_press
+- @rep_jobless
+- @rep_reichstag
+- @rep_relief
+- @rep_aid
+- @rep_autonomy
+- @rep_moscow
+
+@rep_front
+title: Offer a united front to the <span style="color: #c00000;">**SPD**</span> rank and file
+subtitle: Mass support +5, revolutionary democracy +1
+choose-if: not p_cd_front
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_front = 2; p_mass += 5; p_dem += 1; p_united += 1
+
+An open letter demands wages, pensions and the disarming of the right, and asks every workers' organisation to fight for them jointly. <span style="color: #c00000;">**SPD**</span> leaders decline. Their members notice.
+
+@rep_works
+title: Contest the factory council elections
+subtitle: Organisation +6
+choose-if: not p_cd_works
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_works = 2; p_org += 6
+
+The law of 1920 left works councils with little power. They are still the only elections in which the whole workforce votes, and we win more of them each year.
+
+@rep_hundreds
+title: Build proletarian defence units
+subtitle: Armed workers and soldiers +8, repression +3
+choose-if: not p_cd_hundreds
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_hundreds = 2; p_arms += 8; p_repress += 3
+
+They drill on Sundays with sticks. Not everything that they own is a stick.
+
+@rep_press
+title: Let Willi Münzenberg loose
+subtitle: Mass support +6
+choose-if: not p_cd_press
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_press = 3; p_mass += 6
+
+Illustrated weeklies, film evenings, a dozen committees with professors on their letterheads. Nobody knows how Münzenberg pays for it all, and the wise do not ask.
+
+@rep_jobless
+title: Organise the unemployed
+subtitle: Unrest +6, mass support +2
+choose-if: not p_cd_jobless
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_jobless = 2; p_unrest += 6; p_mass += 2
+
+The unions strike the jobless from their rolls when the dues stop. We do not.
+
+@rep_reichstag
+title: Use the Reichstag as a tribune
+subtitle: Mass support +3, repression -4
+choose-if: not p_cd_reichstag
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_reichstag = 2; p_mass += 3; p_repress -= 4
+
+Nothing said from the rostrum can be prosecuted, and all of it can be printed.
+
+@rep_relief
+title: Workers' relief and soup kitchens
+subtitle: Mass support +4, organisation +2
+choose-if: not p_cd_relief
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_relief = 3; p_mass += 4; p_org += 2
+
+A field kitchen wins an argument that three pamphlets could not.
+
+@rep_aid
+title: Red Aid for the prisoners
+subtitle: Repression -6, mass support +2
+choose-if: not p_cd_aid
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_aid = 2; p_repress -= 6; p_mass += 2
+
+Thousands are still in fortress prisons for 1919, 1920 and 1921. We pay for lawyers, feed families and agitate for an amnesty.
+
+@rep_autonomy
+title: Defend the party's right to think
+subtitle: Revolutionary democracy +7, Moscow ties -4
+choose-if: not p_cd_autonomy
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_autonomy = 2; p_dem += 7; p_moscow -= 4
+
+[? if p_rosa : Rosa insists that the International is a league of parties and not a chain of command. When Moscow's emissary objects, she corrects his quotation from Marx. ?][? if not p_rosa : We publish Rosa's prison manuscript on the Russian Revolution. Moscow had asked us to burn it. ?]
+
+@rep_moscow
+title: Accept Moscow's money and instructors
+subtitle: Moscow ties +7, organisation +4, armed workers and soldiers +3, revolutionary democracy -6
+choose-if: not p_cd_moscow
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_moscow = 2; p_moscow += 7; p_org += 4; p_arms += 3; p_dem -= 6
+
+The instructors are brave, experienced and quite certain. They reorganise the party by factory cell, and appoint people who used to be elected.
+
+# ---------------------------------------------------------------- the council republic
+
+@act_council
+new-page: true
+set-bg: img/workers_3.jpg
+
+= [+ p_month : month +] [+ p_year +]
+
+The German Council Republic. [? if p_cwar : The civil war goes on. ?][? if p_food < 20 : **People are starving.** ?][? if p_threat >= 75 : **The Whites are close to victory.** ?][? if p_mass < 20 : **We are losing the working class itself.** ?]
+
+- @cou_plan
+- @cou_villages
+- @cou_requisition
+- @cou_army
+- @cou_militia
+- @cou_cheka
+- @cou_elections
+- @cou_courts
+- @cou_homes
+- @cou_abroad
+- @cou_moscow
+- @cou_west
+
+@cou_plan
+title: Rebuild and plan industry
+subtitle: Economy +7
+choose-if: not p_cd_plan
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_plan = 2; p_economy += 7
+
+Engineers, stewards and statisticians argue in the former offices of AEG about how many locomotives a country needs. It is the first time that anyone has asked.
+
+@cou_villages
+title: Bargain with the villages
+subtitle: Food +9, economy -1
+choose-if: not p_cd_villages
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_villages = 2; p_food += 9; p_economy -= 1
+
+Tools, cloth and fertiliser go one way, rye and potatoes come the other. Farm labourers' councils on the great eastern estates are given seed and told to get on with it.
+
+@cou_requisition
+title: Requisition grain
+subtitle: Food +16, mass support -5, revolutionary democracy -4
+choose-if: not p_cd_requisition
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_requisition = 2; p_food += 16; p_mass -= 5; p_dem -= 4; p_threat += 2
+
+Armed columns leave for the countryside on Monday and return with carts. Sometimes they return with fewer men.
+
+@cou_army
+title: Expand the Red Army
+subtitle: Army +8, economy -2
+choose-if: not p_cd_army
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_army = 1; p_army += 8; p_economy -= 2
+
+Four years of war have left us no shortage of people who know how to do this.
+
+@cou_militia
+title: Rely on factory militias
+subtitle: Army +5, revolutionary democracy +3
+choose-if: not p_cd_militia
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_militia = 2; p_army += 5; p_dem += 3
+
+They elect their officers and go home at harvest. They cannot invade anyone, which some of us regard as a merit.
+
+@cou_cheka
+title: Unleash the security commission
+subtitle: Counter-revolution -12, revolutionary democracy -9
+choose-if: not p_cd_cheka
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_cheka = 2; p_threat -= 12; p_dem -= 9; p_mass -= 1
+
+It meets at night and keeps short minutes. The conspiracies that it uncovers are real, for the most part.
+
+@cou_elections
+title: Hold fresh council elections
+subtitle: Revolutionary democracy +7, mass support +4
+choose-if: not p_cd_elections
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_elections = 3; p_dem += 7; p_mass += 4; p_threat += 1
+
+Any delegate can be recalled at any time. This spring a good many are, including several of ours.
+
+@cou_courts
+title: Open courts, open newspapers
+subtitle: Revolutionary democracy +6, mass support +2, counter-revolution +3
+choose-if: not p_cd_courts
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_courts = 2; p_dem += 6; p_mass += 2; p_threat += 3
+
+Our opponents may print, meet and hire a lawyer. They use all three against us immediately.
+
+@cou_homes
+title: Homes, clinics, schools
+subtitle: Mass support +7, economy -3
+choose-if: not p_cd_homes
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_homes = 2; p_mass += 7; p_economy -= 3
+
+Families from the back courtyards of Wedding are moved into the villas of Dahlem. Bruno Taut is told that money is no longer the problem, though it turns out that bricks are.
+
+@cou_abroad
+title: Aid the revolution abroad
+subtitle: World revolution +7, economy -2, counter-revolution +2
+choose-if: not p_cd_abroad
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_abroad = 2; p_world += 7; p_economy -= 2; p_threat += 2
+
+Printing presses for Milan, a ship for Glasgow, a school in Hamburg where Chinese, Indian and Javanese comrades explain to us how small our map has been.
+
+@cou_moscow
+title: Bind ourselves closer to Soviet Russia
+subtitle: Food +7, economy +3, Moscow ties +7, revolutionary democracy -3
+choose-if: not p_cd_moscow
+unavailable-subtitle: This needs time before it can be repeated.
+on-arrival: p_act = 1; p_cd_moscow = 2; p_food += 7; p_economy += 3; p_moscow += 7; p_dem -= 3
+
+Machine tools go east, grain comes west. Along with the grain comes advice.
+
+@cou_west
+title: Trade with the capitalist powers
+subtitle: Food +4, economy +5, world revolution -3
+choose-if: not p_cwar and not p_cd_west
+unavailable-subtitle: [? if p_cwar : We are blockaded. ?][? if not p_cwar : This needs time before it can be repeated. ?]
+on-arrival: p_act = 1; p_cd_west = 2; p_economy += 5; p_food += 4; p_world -= 3
+
+British firms have found that a red government pays its bills. "They will sell us the rope," somebody says, and is asked to deal with the invoices.
+
+# ---------------------------------------------------------------- hand-off to 1928
+
+@handoff
+new-page: true
+set-bg: img/map_2.jpg
+
+= The Republic, 1928
+
+Sixteen years of struggle have changed the ground on which the ordinary game begins.
+
+[? if p_rosa_spd : **Rosa Luxemburg** sits on the <span style="color: #c00000;">**SPD**</span> left as an advisor, and does not count against your advisor limit. ?]
+
+[? if p_rosa_kpd : **Rosa Luxemburg** leads a <span style="color: #700000;">**KPD**</span> independent of Moscow. The party will count as being under Conciliator leadership from the start. ?]
+
+[? if not p_rosa : **Rosa Luxemburg** is dead, and the wound between the two workers' parties has not closed. ?]
+
+[? if p_workers_gov : The memory of the workers' government of 1920 has strengthened the <span style="color: #c00000;">**SPD**</span> left and the idea of governing together. ?]
+
+[? if p_mass >= 55 : The revolutionary left has a mass following. ?][? if p_mass < 30 : The revolutionary left has been reduced to a sect. ?]
+
+From here on you play the <span style="color: #c00000;">**SPD**</span> as a whole. Your history will be applied on top of whichever mode you choose.
+
+- @go_dynamic
+- @go_easy
+- @go_normal
+- @go_hard
+
+@go_dynamic
+title: Begin 1928 in <span style="color: #0077FF;">dynamic</span> mode
+on-arrival: p_active = 0; p_done = 1
+go-to: root.1928_mod_mode
+
+@go_easy
+title: Begin 1928 on <span style="color: #5B9A8D;">easy</span> difficulty
+on-arrival: p_active = 0; p_done = 1
+go-to: root.1928_easy
+
+@go_normal
+title: Begin 1928 on <span style="color: #C4B156;">normal</span> difficulty
+on-arrival: p_active = 0; p_done = 1
+go-to: root.1928_main
+
+@go_hard
+title: Begin 1928 on <span style="color: #A05252;">hard</span> difficulty
+on-arrival: p_active = 0; p_done = 1
+go-to: root.1928_hard
+
+@finish
+# leaving a finished council republic: back to the title screen
+on-arrival: p_active = 0; p_done = 0; started = 0
+go-to: root.start_menu

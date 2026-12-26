@@ -1,0 +1,47 @@
+title: The Long Revolution
+new-page: true
+is-special: true
+
+= Status
+
+[+ p_month : month +] [+ p_year +]
+
+[? if p_phase < 4 : The revolutionary left[? if p_line = "party" : in the illegal <span style="color: #c00000;">**SPD**</span> ?][? if p_line = "uspd" : in the <span style="color: #a0002a;">**USPD**</span> ?][? if p_line = "kpd" : as the <span style="color: #700000;">**KPD**</span> ?][? if p_line = "council" : in the works organisations ?] ?][? if p_phase = 4 : The Council Republic[? if p_cwar : - **civil war** ?] ?]
+
+[? if p_phase = 0 : Caucus left: [+ p_caucus +]% ?]
+
+Mass support: [+ p_mass +] ([+ p_mass : strength +])
+
+Organisation: [+ p_org +] ([+ p_org : strength +])
+
+[? if p_phase < 4 : Armed workers and soldiers: [+ p_arms +] ([+ p_arms : strength +]) ?]
+
+[? if p_phase < 4 : Unrest: [+ p_unrest +] ([+ p_unrest : strength +]) ?]
+
+[? if p_phase < 4 : Repression: [+ p_repress +] ?]
+
+[? if p_phase < 4 : **Strength for a bid for power: [+ p_power +]** ?]
+
+[? if p_phase = 4 : Army: [+ p_army +] ([+ p_army : strength +]) ?]
+
+[? if p_phase = 4 : Counter-revolution: [+ p_threat +] (we lose at 100[? if p_cwar : , the war is won at 12 ?]) ?]
+
+[? if p_phase = 4 : Food: [+ p_food +] ?]
+
+[? if p_phase = 4 : Economy: [+ p_economy +] ?]
+
+[? if p_phase = 4 : World revolution: [+ p_world +] ?]
+
+= Tendencies
+
+Revolutionary democracy: [+ p_dem +] [? if p_dem >= 60 : (Luxemburgist) ?][? if p_dem < 60 and p_dem >= 35 : (contested) ?][? if p_dem < 35 : (Leninist) ?]
+
+Moscow ties: [+ p_moscow +]
+
+= Comrades
+
+Rosa Luxemburg: [? if p_rosa : alive ?][? if not p_rosa : murdered, 15 January 1919 ?]
+
+Karl Liebknecht: [? if p_karl : alive ?][? if not p_karl : murdered, 15 January 1919 ?]
+
+Leo Jogiches: [? if p_leo : alive ?][? if not p_leo : murdered, 10 March 1919 ?]
