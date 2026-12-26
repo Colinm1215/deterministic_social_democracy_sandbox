@@ -1,0 +1,108 @@
+title: The end
+new-page: true
+
+# Endings of the party game for the USPD and KPD (and for an SPD that rose and lost).
+
+@finish_1934
+on-arrival: {!
+Q.l_pending = "";
+Q.l_end = Q.l_gov == 'left' ? 'workers' : (Q.l_gov == 'pop' ? 'people' : (Q.nsdap_votes < 20 ? 'saved' : 'grey'));
+!}
+go-to: workers if l_end = "workers"; people if l_end = "people"; saved if l_end = "saved"; grey if l_end = "grey"
+
+@workers
+new-page: true
+face-image: img/workers_3.jpg
+
+= The Workers' Government
+
+*December 1934.* A German government led by the parties of the workers has lasted for longer than anyone had bet on it. [? if l_reform >= 6 : Coal and steel, forty hours, the estates: a schoolchild could recite what's been done. ?][? if l_reform < 6 : It's done less than it promised, and more than its opponents say. ?]
+
+There was no council republic. There were councils, though, and they kept getting invited to things, and turning up. Hitler is writing a second volume, somewhere in Bavaria, for a smaller publisher.
+
+Historians will quarrel over whether this was the revolution. The **[+ l_name +]** has a resolution on the matter. It was passed by eleven votes, after midnight.
+
+- @again
+
+@people
+new-page: true
+face-image: img/weimar_coalition_3.jpg
+
+= The People's Front
+
+*December 1934.* The Republic is fifteen years old, and has survived. That it would be saved by an alliance of Catholics, professors, Social Democrats and [? if player_party = "kpd" : communists ?][? if player_party = "uspd" : the **[+ l_name +]** ?] was predicted by nobody, except by Clara Zetkin, who was told that it wasn't the line.
+
+In Paris and Madrid, they're copying it out. The rich are still rich. The camps that some people had drawn plans for have not been built.
+
+- @again
+
+@saved
+new-page: true
+face-image: img/weimar_flag.png
+
+= The Danger Passed
+
+*December 1934.* The Republic is still there, tired, grey, and ruled by gentlemen. But the brown wave broke. It broke on courtyards and works canteens, on eighteen-year-olds with whistles, on people who couldn't stand each other and stood in one doorway.
+
+We didn't win. Very few people will ever know what didn't happen, and it's our fault that they don't.
+
+- @again
+
+@grey
+new-page: true
+face-image: img/Reichswehr.jpg
+
+= A State of Suspension
+
+*December 1934.* The generals rule with one hand on the Constitution, and with the other in the <span style="color: #7A3C00;">**NSDAP**</span>'s pocket. Every party lives from ban to ban. The **[+ l_name +]** has its press in a cellar, and its people in the works.
+
+It could still go either way. That's not nothing. It's what one says when it isn't much.
+
+- @again
+
+@underground
+new-page: true
+face-image: img/reichstag_fire.jpg
+
+= Underground
+
+*Six weeks later.* [? if player_party = "kpd" : The party chair was arrested by eight constables from the local station. Ten thousand others in the same week. ?][? if player_party = "uspd" : The **[+ l_name +]** dissolved itself on paper, so as to be able to exist. Those who could got out by way of the Giant Mountains, on skis, in fishing boats. ?] [? if l_illegal >= 2 : The groups of five hold. The tobacconist's in the Lausitzer Straße stays open until 1936. ?][? if l_illegal < 2 : Too much was written down. They only needed to read the card index. ?]
+
+[? if l_front >= 50 : In the camp at Börgermoor, social democrats and communists sleep in the same bunk, one above the other, and write a song together. It's about peat, and spades, and about how winter can't go on for ever. ?][? if l_front < 50 : In the camp at Börgermoor social democrats and communists aren't on speaking terms, for the first three weeks. Then they are. ?]
+
+The Third Reich will last for twelve years.
+
+- @again
+
+@crushed
+new-page: true
+face-image: img/jail.jpg
+
+= Too Soon, or Too Late
+
+It takes until the evening. The factories that were to come out have waited for the others, and the others for them. In Berlin, two hundred people hold a brewery until noon of the next day.
+
+The courts-martial need eleven days. There's a law afterwards, and then another one, and the government finds that it can rule quite well with laws like that. When Hitler becomes Chancellor, he doesn't have to change much.
+
+On the wall of the brewery someone has written: *We'll be back.* It's been painted over four times.
+
+- @again
+
+@council
+new-page: true
+face-image: img/barricades.jpg
+
+= The Balcony
+
+It's cold on the balcony, and it smells of coffee substitute and wet coats. Below, there's a sea of caps, all the way to the Brandenburg Gate.
+
+In 1918 there'd been two balconies, two proclamations, and two republics within two hours. Tonight there's one.
+
+Nobody knows how it'll end. They're singing all the same, in four keys.
+
+- @again
+
+@again
+title: Return to the title screen.
+on-arrival: started = 0; player_left = 0; p_active = 0; p_done = 0; l_pending = ""
+go-to: root.start_menu

@@ -13,7 +13,7 @@ face-image: img/left_wing.jpg
 
 A hall in Berlin, rented in the name of a choral society. Delegates have come from Saxony, Thuringia, Breslau and Berlin's red districts, and none of them expects to be a member of the <span style="color: #c00000;">**SPD**</span> tomorrow. From here on you lead them, and leave the <span style="color: #c00000;">**SPD**</span> to its own devices.
 
-There is no parliamentary route back. There may be a way to a council republic.
+There may be a way to a council republic. There is certainly no way back.
 
 What will we be?
 
@@ -26,24 +26,46 @@ What will we be?
 title: The <span style="color: #a0002a;">**USPD**</span>. We take up the old banner of 1917.
 subtitle: Revolutionary democracy, no ties to Moscow, and a name that every worker over thirty knows. A small party, trusted by both sides.
 on-arrival: p_party = "uspd"; p_party_name = "USPD"
-go-to: enter
+go-to: how
 
 @found_sapd
 title: The <span style="color: #9B0000;">**SAPD**</span>. A new party for a new generation.
 subtitle: Like the <span style="color: #a0002a;">**USPD**</span>, but younger: weaker organisation at first, more fighters, and a better hearing among the unemployed.
 on-arrival: p_party = "sapd"; p_party_name = "SAPD"
-go-to: enter
+go-to: how
 
 @found_kpd
 title: Join the <span style="color: #700000;">**KPD**</span>, and fight for its leadership.
 subtitle: A mass party with an apparatus and an army, and a line made in Moscow.
 on-arrival: p_party = "kpd"; p_party_name = "KPD"
-go-to: enter
+go-to: how
 
 @found_back
 title: No. We belong in the <span style="color: #c00000;">**SPD**</span>.
 subtitle: Go on leading the <span style="color: #c00000;">**SPD**</span>.
 go-to: left_split.stay if left_split = 1; root if left_split != 1
+
+@how
+new-page: true
+face-image: img/flags.jpg
+
+= The **[+ p_party_name +]**
+
+How do you want to lead it?
+
+- @how_full
+- @how_quick
+- @found: Back
+
+@how_full
+title: The full game.
+subtitle: Month by month, from where we are now: cards, polls, elections, coalitions, and advisors of the party's own.
+go-to: left_start.from_split
+
+@how_quick
+title: The Red Thirties, in campaign style.
+subtitle: Shorter, with simpler numbers and one decision per turn, up to 1936.
+go-to: enter
 
 @enter
 # translate the state of the 1928 game into the campaign's numbers

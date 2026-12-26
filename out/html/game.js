@@ -212,7 +212,12 @@ window.disableGrayMode = function() {
       $('#qualities').empty();
       var prologue = window.inPrologue();
       $('#stats_sidebar .tab_container, #stats_sidebar_right').css('visibility', prologue ? 'hidden' : '');
-      var scene = dendryUI.game.scenes[prologue ? 'prologue_status' : window.statusTab];
+      var tab = window.statusTab;
+      // the USPD and the KPD have status pages of their own; polls and paramilitaries are shared
+      var left = !!dendryUI.dendryEngine.state.qualities.player_left && !prologue;
+      if (left && tab == 'status') tab = 'status_left';
+      if (left && tab == 'status.politics') tab = 'status_left.politics';
+      var scene = dendryUI.game.scenes[prologue ? 'prologue_status' : tab];
       dendryUI.dendryEngine._runActions(scene.onArrival);
       var displayContent = dendryUI.dendryEngine._makeDisplayContent(scene.content, true);
       $('#qualities').append(dendryUI.contentToHTML.convert(displayContent));

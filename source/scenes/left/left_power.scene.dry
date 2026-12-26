@@ -1,0 +1,113 @@
+title: The bid for power
+new-page: true
+
+# Used by the USPD, the KPD and a revolutionary SPD (party_affairs/spd_red_road).
+# l_power against l_need decides. Winning leads into the council republic of the campaign (phase 4, p_late).
+
+@bid
+new-page: true
+set-bg: img/street.jpg
+face-image: img/barricades.jpg
+on-arrival: {!
+Q.l_pending = "";
+Q.l_bid = Q.l_power >= Q.l_need ? 'won' : (Q.l_power >= Q.l_need - 7 ? 'beaten' : 'crushed');
+!}
+
+= At Six in the Morning
+
+At six in the morning, two hundred and six people go home.
+
+At a quarter past, the lights go out in the Bendlerstraße, and the telephone operators of the Army Ministry are very sorry. At seven there's a red flag on the Karl-Liebknecht-Haus, and one on the trade union house, where nobody had expected it. From the bay windows of Neukölln and Wedding, bedclothes are hung out, the red ones.
+
+Then everyone waits, to see who'll come over the bridges.
+
+- @won
+- @beaten
+- @crushed
+
+@won
+view-if: l_bid = "won"
+title: It's the workers from Siemens, with their sergeants.
+new-page: true
+face-image: img/generalstrike.jpg
+
+= All Power to the Councils
+
+They come in ranks of eight, straight across the Moabit bridge, and there are field-grey tunics amongst them. The police have been told to hold the bridge. They look, count, and make way. One salutes.
+
+By noon, a turner is reading out a list from the Reichstag's balcony, names for the councils to confirm, who are being elected at that moment. In the evening Hindenburg leaves for Neudeck by car. Nobody has been told to stop him, so nobody does.
+
+It isn't over. In Munich, in Pomerania, the brown and grey battalions are gathering. Someone'll have to feed Berlin on Monday.
+
+- @govern
+- @stop_here
+
+@stop_here
+title: End the story here, on the balcony.
+go-to: left_end.council
+
+@govern
+title: Govern the council republic.
+subtitle: Civil war, bread, and the question of who decides. From here on you play the council republic of the Long Revolution, with its own numbers and one decision per turn.
+on-arrival: {!
+const n = (v, d) => (typeof v == 'number' && !isNaN(v)) ? v : d, c = v => Math.max(5, Math.min(80, Math.round(v)));
+for (const k of Object.keys(Q)) {
+    if (k.startsWith('p_seen_') || k.startsWith('p_cd_')) Q[k] = 0;
+    if (k.startsWith('p_was_')) Q[k] = null;
+}
+for (const k of ['act', 'lose', 'since', 'early', 'legit', 'cwar', 'peace_due', 'late', 'prep', 'prep_weapons', 'prep_loyal', 'prep_rail', 'saved', 'hitler', 'women', 'spain', 'stalin', 'vienna', 'fused', 'rosa', 'karl', 'leo', 'rosa_kpd', 'rosa_spd', 'united', 'guard', 'china', 'tractors']) Q['p_' + k] = 0;
+const spd = !Q.player_left;
+if (spd) {
+    Q.p_rosa = Q.luxemburg_advisor ? 1 : 0; Q.p_karl = Q.liebknecht_advisor ? 1 : 0; Q.p_leo = Q.jogiches_advisor ? 1 : 0;
+    Q.p_party = "spd"; Q.p_party_name = "SPD"; Q.p_moscow = 14; Q.p_dem = 62;
+    Q.p_org = c(40 + n(Q.left_strength, 30) * 0.35); Q.p_arms = c(20 + n(Q.rb_strength, 1000) * n(Q.rb_militancy, 0.1) * 0.06);
+    Q.p_front = c(35 + n(Q.kpd_relation, 30) * 0.4); Q.p_unrest = c(20 + n(Q.unemployed, 10));
+    Q.p_mass = c(n(Q.spd_votes, 25) + (Q.l_merged ? 20 : 12)); Q.p_repress = 24; Q.p_free = 0;
+} else {
+    Q.p_rosa = Q.l_rosa || 0; Q.p_karl = Q.l_karl || 0; Q.p_leo = Q.l_leo || 0;
+    Q.p_party = Q.player_party; Q.p_party_name = Q.l_name; Q.p_moscow = c(Q.player_party == 'kpd' ? Q.l_moscow : 12); Q.p_dem = c(Q.l_dem);
+    Q.p_org = c(Q.l_org); Q.p_arms = c(Q.l_def); Q.p_front = c(Q.l_front); Q.p_unrest = c(Q.l_unrest);
+    Q.p_mass = c(28 + Q.l_votes * 0.7 + Q.l_front * 0.25); Q.p_repress = c(Q.l_repress); Q.p_free = Q.l_free || 0;
+}
+Q.p_line = Q.p_party; Q.p_nazi = c(n(Q.nsdap_votes, 10) * 1.2);
+Q.p_legit = (Q.l_in_gov || Q.spd_in_government) ? 1 : 0;
+Q.p_pending = ""; Q.p_model = "none"; Q.p_ending = "none";
+Q.p_year = Q.year; Q.p_month = Q.month; Q.p_phase = 5; Q.p_win = 1; Q.p_done = 1; Q.p_active = 1; Q.player_left = 0;
+!}
+go-to: prologue.next
+
+@beaten
+view-if: l_bid = "beaten"
+title: It's the Reichswehr, with artillery.
+new-page: true
+face-image: img/jail.jpg
+
+= Four Days
+
+We hold the east of Berlin for four days, Hamburg for three, and Mansfeld for a week. Then the shells come. They have more of those than we have of streets.
+
+The **[+ l_name +]** isn't destroyed. It's been banned, for the time being, and shot at, and has six thousand people in prison. In the other parties' cellars, there are some who wish they had come out, and some who are glad they didn't. Neither will say so for years.
+
+- @go_on
+
+@go_on
+title: Count who's left, and carry on.
+on-arrival: {!
+Q.l_prep = 0; Q.l_prep_guns = 0; Q.l_prep_men = 0; Q.l_prep_rails = 0; Q.month_actions += 1;
+if (Q.player_left) {
+    const o = Q.player_party == 'kpd' ? 'kpd' : 'sapd';
+    Q.l_def *= 0.35; Q.l_org *= 0.55; Q.l_front *= 0.7; Q.l_repress = 90; Q.l_unity -= 15; Q.l_loyal = 0; Q.l_spd -= 15;
+    Q['workers_' + o] *= 0.75; Q['unemployed_' + o] *= 0.85; Q.rfb_banned = 1;
+    for (const c of ['new_middle', 'old_middle', 'rural']) Q[c + '_nsdap'] += 5;
+    if (Q.l_in_gov) Q.l_newgov = 'papen';
+} else {
+    Q.rb_strength *= 0.4; Q.workers_spd -= 8; Q.new_middle_spd -= 5; Q.coup_progress += 5; Q.spd_red_prep = 0; Q.spd_red_cd = 12;
+    Q.reformist_dissent += 20; Q.left_dissent += 10;
+}
+!}
+go-to: root
+
+@crushed
+view-if: l_bid = "crushed"
+title: Nobody. The bridges are empty.
+go-to: left_end.crushed

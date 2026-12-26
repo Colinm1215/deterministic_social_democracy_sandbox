@@ -43,6 +43,14 @@ Q.zetkin_advisor = 0;
 Q.jogiches_advisor = 0;
 Q.ledebour_advisor = 0;
 Q.thalheimer_advisor = 0;
+// playing as the USPD or the KPD (see left/), and the SPD's own revolutionary road
+for (const k of Object.keys(Q)) {
+    if (k.startsWith('l_') || k.startsWith('spd_red')) Q[k] = 0;
+}
+Q.player_left = 0;
+Q.player_party = 'spd';
+Q.sapd_name = 'SAPD';
+Q.l_pending = "";
 // time elapsed (in months)
 Q.time = 1;
 Q.year = 1928;
@@ -713,7 +721,7 @@ Q.n_advisors = 3;
 // timer - this decrements by 1 every turn, and is set to 5 whenever an advisor action is used, so that you can only use one advisor action every 5 months.
 // let's just put all of the timers here...
 // most party affairs and government affairs cards are on a timer.
-Q.timers = ['advisor_action', 'confronting_nazis', 'crisis_program',
+Q.timers = ['spd_red', 'advisor_action', 'confronting_nazis', 'crisis_program',
     'fundraising', 'ideology',
     'inter_party_relationships', 'international_relations',
     'iron_front', 'media', 'enemies',
@@ -1233,6 +1241,7 @@ For more information on the politics and government of the German Republic, see 
 - @1928_hard: Begin (<span style="color: #A05252;">hard</span> difficulty)
 - @1928_historical: Begin (<span style="color: #611813;">historical</span> mode)
 - @prologue: <span style="color: #c00000;">The Long Revolution</span>: start in 1912, 1914 or 1918
+- @left_start.choose: Play as the <span style="color: #700000;">**KPD**</span> or the <span style="color: #a0002a;">**USPD**</span>
 - @1928_challenge: Custom Modes
 
 @1928_easy

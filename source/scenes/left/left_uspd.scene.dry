@@ -1,0 +1,530 @@
+title: Party cards of the USPD
+new-page: true
+
+# The deck of the USPD, or of the SAPD when the party was founded under that name.
+
+@uc_press
+title: A Newspaper of Our Own
+new-page: true
+is-card: true
+tags: uspd_party
+view-if: l_cd_uc_press <= 0 and (player_party = "uspd")
+card-image: img/vorwarts_2.jpg
+frequency: 100
+
+= A Newspaper of Our Own
+
+Circulation is modest, and the readers are immodest. Of every hundred copies, ninety are read by people who'd like to write for it.
+
+- @uc_press_appeal
+- @uc_press_weekly
+- @uc_press_jobless
+- @root: Not now.
+
+
+@uc_press_appeal
+title: Write for those who voted <span style="color: #c00000;">**SPD**</span> and regret it.
+subtitle: Support among workers +3, SPD support among workers -2, relations with the SPD -2
+on-arrival: month_actions += 1; l_cd_uc_press = 5; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; workers_spd -= 2; l_spd -= 2
+
+We print the <span style="color: #c00000;">**SPD**</span>'s election promises, with the date. There isn't a word of comment.
+
+@uc_press_weekly
+title: Launch a weekly for the thinking left.
+subtitle: Support among the new middle class +3, support among workers +1, party democracy +2, resources -1
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: month_actions += 1; l_cd_uc_press = 5; new_middle_kpd += 3*l_eff if player_party = "kpd"; new_middle_sapd += 3*l_eff if player_party = "uspd"; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_dem += 2; resources -= 1
+
+Tucholsky sends a poem, and Ossietzky something from prison. The subscription list includes three professors and, under a false name, a cabinet minister.
+
+@uc_press_jobless
+title: A one-pfennig sheet for the labour exchanges.
+subtitle: Support among the unemployed +4, unrest +2
+on-arrival: month_actions += 1; l_cd_uc_press = 5; unemployed_kpd += 4*l_eff if player_party = "kpd"; unemployed_sapd += 4*l_eff if player_party = "uspd"; l_unrest += 2
+
+On page one there's the price of bread, on page two there's who sets it, on page three there's a crossword.
+
+@uc_shop
+title: Trusted Names on the Shop Floor
+new-page: true
+is-card: true
+tags: uspd_party
+view-if: l_cd_uc_shop <= 0 and (player_party = "uspd")
+card-image: img/workers_2.jpg
+frequency: 110
+
+= Trusted Names on the Shop Floor
+
+We are small. But in Leipzig, in Zwickau, in the Berlin turbine halls, there are people who led the strikes of January 1918, and everybody knows them.
+
+- @uc_shop_stewards
+- @uc_shop_councils
+- @uc_shop_school
+- @root: Not now.
+
+
+@uc_shop_stewards
+title: Rebuild the network of revolutionary shop stewards.
+subtitle: Factory organisation +8, support among workers +1, resources -1
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: month_actions += 1; l_cd_uc_shop = 4; l_org += 8; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; resources -= 1
+
+Richard Müller made it work with fifty people and a back room. He builds houses now, and won't come. He lends us his address book.
+
+@uc_shop_councils
+title: Run joint left lists for the works councils.
+subtitle: Factory organisation +4, workers' unity +6, support among workers +1
+on-arrival: month_actions += 1; l_cd_uc_shop = 4; l_org += 4; l_front += 6; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"
+
+At one Saxon spinning mill the joint list gets 84 percent. The union secretary has a chair brought.
+
+@uc_shop_school
+title: Teach works council members to read a balance sheet.
+subtitle: Factory organisation +5, party democracy +3, support among the new middle class +1
+on-arrival: month_actions += 1; l_cd_uc_shop = 4; l_org += 5; l_dem += 3; new_middle_kpd += 1*l_eff if player_party = "kpd"; new_middle_sapd += 1*l_eff if player_party = "uspd"
+
+The directors of a machine works are asked about their hidden reserves, for the first time by someone who has found them.
+
+@uc_line
+title: What Kind of Party Are We?
+new-page: true
+is-card: true
+tags: uspd_party
+view-if: l_cd_uc_line <= 0 and (player_party = "uspd" and (time >= 3))
+card-image: img/arbeiterbew.jpg
+frequency: 100
+
+= What Kind of Party Are We?
+
+[? if l_line = 0 : We are the **party of the councils**, and treat ministers of every colour with equal suspicion. ?][? if l_line = 1 : We are the **party of the united front**, and say the same thing to <span style="color: #c00000;">**SPD**</span> and <span style="color: #700000;">**KPD**</span>. ?][? if l_line = 2 : We are the **party of a left government**, and mean to be in it. ?]
+
+- @uc_line_zero
+- @uc_line_one
+- @uc_line_two
+- @uc_line_keep
+- @root: Not now.
+
+
+@uc_line_zero
+title: The party of the councils.
+subtitle: Factory organisation +6, party democracy +5, support among the unemployed +2, relations with the [+ l_oth_name +] +3, relations with the SPD -5, relations with the Center -6, [+ l_f1_name +] +9
+choose-if: (l_line != 0)
+unavailable-subtitle: It is what we already are.
+on-arrival: month_actions += 1; l_cd_uc_line = 10; l_org += 6; l_dem += 5; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_oth += 3; l_spd -= 5; l_z -= 6; l_f1 += 9; l_line = 0
+
+"We have nothing against the Reichstag," the resolution begins. The next eleven pages concern what we have against it.
+
+@uc_line_one
+title: The party of the united front.
+subtitle: Workers' unity +8, relations with the SPD +4, relations with the [+ l_oth_name +] +4, support among workers +1, [+ l_f3_name +] +5
+choose-if: (l_line != 1)
+unavailable-subtitle: It is what we already are.
+on-arrival: month_actions += 1; l_cd_uc_line = 10; l_front += 8; l_spd += 4; l_oth += 4; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_f3 += 5; l_line = 1
+
+One text, two addressees. We send the same letter to both executives. Each replies by asking what the other has said.
+
+@uc_line_two
+title: The party of a left government.
+subtitle: Relations with the SPD +9, relations with the Center +6, support among the new middle class +3, support among workers +2, relations with the [+ l_oth_name +] -5, [+ l_f2_name +] +9, [+ l_f1_name +] -4, party unity -6
+choose-if: (l_line != 2)
+unavailable-subtitle: It is what we already are.
+on-arrival: month_actions += 1; l_cd_uc_line = 10; l_spd += 9; l_z += 6; new_middle_kpd += 3*l_eff if player_party = "kpd"; new_middle_sapd += 3*l_eff if player_party = "uspd"; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_oth -= 5; l_f2 += 9; l_f1 -= 4; l_unity -= 6; l_line = 2
+
+Kurt Rosenfeld has been a minister of justice, for a few weeks in 1918. He remembers where the light switches are.
+
+@uc_line_keep
+title: Confirm our course.
+subtitle: Party unity +7, party democracy +2
+on-arrival: month_actions += 1; l_cd_uc_line = 10; l_unity += 7; l_dem += 2
+
+Five amendments, four of them on commas.
+
+@uc_bridge
+title: The Bridge Builders
+new-page: true
+is-card: true
+tags: uspd_party
+view-if: l_cd_uc_bridge <= 0 and (player_party = "uspd")
+card-image: img/reichstag_1.jpg
+frequency: 110
+
+= The Bridge Builders
+
+Both sides will still sit at a table with us. Relations with the <span style="color: #c00000;">**SPD**</span>: **[+ l_spd_disp +]**. With the <span style="color: #700000;">**KPD**</span>: **[+ l_oth_disp +]**.
+
+- @uc_bridge_spd
+- @uc_bridge_kpd
+- @uc_bridge_both
+- @root: Not now.
+
+
+@uc_bridge_spd
+title: Tea with the <span style="color: #c00000;">**SPD**</span> left.
+subtitle: Relations with the SPD +9, support among workers +1, workers' unity +2, resources -1
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: month_actions += 1; l_cd_uc_bridge = 5; l_spd += 9; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_front += 2; resources -= 1
+
+Toni Sender says that half of the fraction agrees with us, up to the vote.
+
+@uc_bridge_kpd
+title: Beer with the <span style="color: #700000;">**KPD**</span> opposition.
+subtitle: Relations with the [+ l_oth_name +] +9, support among the unemployed +1, workers' unity +2
+on-arrival: month_actions += 1; l_cd_uc_bridge = 5; l_oth += 9; unemployed_kpd += 1*l_eff if player_party = "kpd"; unemployed_sapd += 1*l_eff if player_party = "uspd"; l_front += 2
+
+They check who's sitting by the door, first. Then they order.
+
+@uc_bridge_both
+title: Get them both into the same room.
+subtitle: Workers' unity +7, relations with the SPD +4, relations with the [+ l_oth_name +] +4, SPD-KPD relations +6, resources -1
+choose-if: resources >= 1 and (l_spd >= 30 and l_oth >= 30)
+unavailable-subtitle: One of them wouldn't come. (Relations of 30 with both are needed.) (Needs 1 resources.)
+on-arrival: month_actions += 1; l_cd_uc_bridge = 5; l_front += 7; l_spd += 4; l_oth += 4; kpd_relation += 6; resources -= 1
+
+The room belongs to the freethinkers' burial society. "Neutral ground," says Ledebour. The two delegations have brought their own water.
+
+@uc_guard
+title: The Protection League
+new-page: true
+is-card: true
+tags: uspd_party
+view-if: l_cd_uc_guard <= 0 and (player_party = "uspd")
+card-image: img/schutzbund.png
+frequency: 85
+
+= The Protection League
+
+We've no army. What we have are cyclists, wrestlers and members of the workers' Samaritan league.
+
+- @uc_guard_build
+- @uc_guard_joint
+- @uc_guard_legal
+- @root: Not now.
+
+
+@uc_guard_build
+title: Build a protection league.
+subtitle: Defence squads +8, repression +2, resources -1
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: month_actions += 1; l_cd_uc_guard = 5; l_def += 8; l_repress += 2; resources -= 1
+
+They have blue shirts, torches and a whistle signal. The first meeting they protect is a lecture on Spinoza.
+
+@uc_guard_joint
+title: Offer our squads to Reichsbanner and Red Front alike.
+subtitle: Defence squads +4, workers' unity +7, relations with the SPD +2, relations with the [+ l_oth_name +] +2
+on-arrival: month_actions += 1; l_cd_uc_guard = 5; l_def += 4; l_front += 7; l_spd += 2; l_oth += 2
+
+In Leipzig all three meet at the same corner by chance. After ten minutes' argument about who should lead, they go on together, in three columns.
+
+@uc_guard_legal
+title: Lawyers instead of truncheons.
+subtitle: Repression -8, support among the new middle class +2, defence squads +1
+on-arrival: month_actions += 1; l_cd_uc_guard = 5; l_repress -= 8; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"; l_def += 1
+
+Rosenfeld and Hans Litten defend for nothing. The public prosecutor has begun to look tired when they enter.
+
+@uc_money
+title: The Biscuit Tin
+new-page: true
+is-card: true
+tags: uspd_party
+view-if: l_cd_uc_money <= 0 and (player_party = "uspd" and (dues <= 7))
+card-image: img/no_money.jpg
+frequency: 80
+
+= The Biscuit Tin
+
+The treasury of the **[+ l_name +]** has been counted. It did not take long.
+
+- @uc_money_tour
+- @uc_money_dues
+- @uc_money_coop
+- @root: Not now.
+
+
+@uc_money_tour
+title: A lecture tour, with admission.
+subtitle: Resources +2, support among the new middle class +1
+on-arrival: month_actions += 1; l_cd_uc_money = 7; resources += 2; new_middle_kpd += 1*l_eff if player_party = "kpd"; new_middle_sapd += 1*l_eff if player_party = "uspd"
+
+"Marx and the Modern Woman", in thirty-one towns. In Plauen they have to use the riding hall.
+
+@uc_money_dues
+title: Ask the members for more.
+subtitle: Yearly dues +1, resources +1, party unity -3
+on-arrival: month_actions += 1; l_cd_uc_money = 7; dues += 1; resources += 1; l_unity -= 3
+
+They pay. They also ask for a detailed account, and get it, and correct it.
+
+@uc_money_coop
+title: Build cooperatives, loan funds and holiday homes.
+subtitle: Resources -1, support among workers +2, support among the unemployed +2, party unity +4, factory organisation +2
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: month_actions += 1; l_cd_uc_money = 7; resources -= 1; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_unity += 4; l_org += 2
+
+The children's republic at the lake has a parliament, a president aged eleven, and a scandal concerning jam.
+
+@uc_currents
+title: The Eleven Tendencies
+new-page: true
+is-card: true
+tags: uspd_party
+view-if: l_cd_uc_currents <= 0 and (player_party = "uspd")
+card-image: img/poster_2.jpg
+frequency: 80
+
+= The Eleven Tendencies
+
+Unity [+ l_unity_disp +]. The strongest are [+ l_f1_name +], [+ l_f2_name +], and [+ l_f3_name +]. There are eight others, one of which has two members and is said to be splitting.
+
+- @uc_currents_debate
+- @uc_currents_discipline
+- @uc_currents_pact
+- @root: Not now.
+
+
+@uc_currents_debate
+title: Let them argue it out, in public.
+subtitle: Party democracy +8, party unity -3, support among the new middle class +2
+on-arrival: month_actions += 1; l_cd_uc_currents = 7; l_dem += 8; l_unity -= 3; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"
+
+The conference lasts until four in the morning. The caretaker, who's been listening at the back, is elected to the programme commission.
+
+@uc_currents_discipline
+title: Majority decisions bind everyone.
+subtitle: Party unity +11, party democracy -6, factory organisation +2, support among the unemployed -1
+on-arrival: month_actions += 1; l_cd_uc_currents = 7; l_unity += 11; l_dem -= 6; l_org += 2; unemployed_kpd -= 1 if player_party = "kpd"; unemployed_sapd -= 1 if player_party = "uspd"
+
+There's applause from people who have been waiting for years to go home before midnight.
+
+@uc_currents_pact
+title: A leadership in which every current has a seat.
+subtitle: Party unity +6, party democracy +2, [+ l_f1_name +] +2, [+ l_f2_name +] +2, [+ l_f3_name +] +2
+on-arrival: month_actions += 1; l_cd_uc_currents = 7; l_unity += 6; l_dem += 2; l_f1 += 2; l_f2 += 2; l_f3 += 2
+
+Nobody is satisfied. That's thought to be a good sign.
+
+@uc_youth
+title: The Young Ones
+new-page: true
+is-card: true
+tags: uspd_party
+view-if: l_cd_uc_youth <= 0 and (player_party = "uspd")
+card-image: img/sangerbund.jpg
+frequency: 90
+
+= The Young Ones
+
+The youth wing is larger than the party, and doesn't conceal its opinion of it. In Lübeck there's a schoolboy called Herbert Frahm who writes better leaflets than the executive.
+
+- @uc_youth_lead
+- @uc_youth_camp
+- @uc_youth_street
+- @root: Not now.
+
+
+@uc_youth_lead
+title: Give them the platform.
+subtitle: Support among the unemployed +3, support among workers +1, defence squads +3, party democracy +3, party unity -2
+on-arrival: month_actions += 1; l_cd_uc_youth = 6; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_def += 3; l_dem += 3; l_unity -= 2
+
+Their first motion is to lower the average age of the executive. It's carried, against the votes of the executive.
+
+@uc_youth_camp
+title: Summer camps, with theory in the mornings.
+subtitle: Party unity +4, factory organisation +3, support among the new middle class +1
+on-arrival: month_actions += 1; l_cd_uc_youth = 6; l_unity += 4; l_org += 3; new_middle_kpd += 1*l_eff if player_party = "kpd"; new_middle_sapd += 1*l_eff if player_party = "uspd"
+
+"Imperialism" is on from nine to eleven. After that they learn to climb over walls.
+
+@uc_youth_street
+title: Send them after the Hitler Youth.
+subtitle: Defence squads +4, Nazi support -2, repression +2
+on-arrival: month_actions += 1; l_cd_uc_youth = 6; l_def += 4; workers_nsdap -= 1.2; unemployed_nsdap -= 2.0; new_middle_nsdap -= 1.2; old_middle_nsdap -= 1.2; rural_nsdap -= 1.2; catholics_nsdap -= 0.4; l_repress += 2
+
+A brown-shirted boy of fifteen is argued with for a whole night, by a girl of sixteen. In the morning he keeps the boots.
+
+@uc_minds
+title: Einstein Signs
+new-page: true
+is-card: true
+tags: uspd_party
+view-if: l_cd_uc_minds <= 0 and (player_party = "uspd")
+card-image: img/portraits/EinsteinAlbert.jpg
+frequency: 70
+
+= Einstein Signs
+
+Albert Einstein, Käthe Kollwitz and Heinrich Mann sign almost anything we put before them, provided it's true.
+
+- @uc_minds_unity
+- @uc_minds_peace
+- @uc_minds_science
+- @root: Not now.
+
+
+@uc_minds_unity
+title: An urgent appeal for unity of <span style="color: #c00000;">**SPD**</span> and <span style="color: #700000;">**KPD**</span>.
+subtitle: Workers' unity +9, SPD-KPD relations +4, support among the new middle class +3, support among workers +1
+on-arrival: month_actions += 1; l_cd_uc_minds = 8; l_front += 9; kpd_relation += 4; new_middle_kpd += 3*l_eff if player_party = "kpd"; new_middle_sapd += 3*l_eff if player_party = "uspd"; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"
+
+It's on every advertising pillar in Berlin. "Will you not at last stand together?" Someone writes underneath: *After you.*
+
+@uc_minds_peace
+title: A congress against the next war.
+subtitle: Support among the new middle class +3, support among Catholics +2, relations with the Center +3, relations with the SPD +2
+on-arrival: month_actions += 1; l_cd_uc_minds = 8; new_middle_kpd += 3*l_eff if player_party = "kpd"; new_middle_sapd += 3*l_eff if player_party = "uspd"; catholics_kpd += 2*l_eff if player_party = "kpd"; catholics_sapd += 2*l_eff if player_party = "uspd"; l_z += 3; l_spd += 2
+
+Clergymen, chemists and a former general. The general is the most radical of them.
+
+@uc_minds_science
+title: A plan for a planned economy.
+subtitle: Support among the new middle class +2, support among workers +2, support for socialism +2
+on-arrival: month_actions += 1; l_cd_uc_minds = 8; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; socialism += 2
+
+Fritz Sternberg proves over 600 pages that capitalism is finished. His publisher goes bankrupt, which he counts as further evidence.
+
+@uc_split
+title: An Open Door in the <span style="color: #c00000;">**SPD**</span>
+new-page: true
+is-card: true
+tags: uspd_party
+view-if: l_cd_uc_split <= 0 and (player_party = "uspd" and (l_gov != "left"))
+card-image: img/left_wing.jpg
+frequency: 90
+
+= An Open Door in the <span style="color: #c00000;">**SPD**</span>
+
+Their left has been outvoted again, on principle, and by the usual majority.
+
+- @uc_split_invite
+- @uc_split_inside
+- @root: Not now.
+
+
+@uc_split_invite
+title: Invite them over, branch by branch.
+subtitle: Support among workers +3, SPD support among workers -3, support among the new middle class +1, relations with the SPD -6, party unity -2
+on-arrival: month_actions += 1; l_cd_uc_split = 7; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; workers_spd -= 3; new_middle_kpd += 1*l_eff if player_party = "kpd"; new_middle_sapd += 1*l_eff if player_party = "uspd"; l_spd -= 6; l_unity -= 2
+
+All of Zwickau comes, with its treasury, its banner, and a debt to a brewery.
+
+@uc_split_inside
+title: Leave them where they are, and work together.
+subtitle: Relations with the SPD +6, workers' unity +5, SPD-KPD relations +3
+on-arrival: month_actions += 1; l_cd_uc_split = 7; l_spd += 6; l_front += 5; kpd_relation += 3
+
+An opposition within a party of a million people has a longer lever. "And a shorter patience," says Seydewitz.
+
+@uc_dissidents
+title: The Homeless Left
+new-page: true
+is-card: true
+tags: uspd_party
+view-if: l_cd_uc_dissidents <= 0 and (player_party = "uspd" and (year >= 1929))
+card-image: img/spartakus.jpg
+frequency: 80
+
+= The Homeless Left
+
+Brandler and Thalheimer's KPO, Trotsky's supporters, a council-communist group in Berlin: whoever's been thrown out of the <span style="color: #700000;">**KPD**</span> for being right too early ends up at our door.
+
+- @uc_dissidents_kpo
+- @uc_dissidents_trotsky
+- @uc_dissidents_careful
+- @root: Not now.
+
+
+@uc_dissidents_kpo
+title: Take in the KPO people.
+subtitle: Factory organisation +6, support among workers +2, [+ l_f3_name +] +9, relations with the [+ l_oth_name +] -6, party unity -3
+choose-if: (not l_kpo)
+unavailable-subtitle: They have already joined.
+on-arrival: month_actions += 1; l_cd_uc_dissidents = 8; l_org += 6; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_f3 += 9; l_oth -= 6; l_unity -= 3; l_kpo = 1
+
+They bring the best trade unionists in the country. They also bring a very complete archive on everything that everybody did wrong in 1923.
+
+@uc_dissidents_trotsky
+title: Publish Trotsky on Germany.
+subtitle: [+ l_f3_name +] +4, relations with the [+ l_oth_name +] -5, support among workers +1, support among the new middle class +1, Nazi support -2, workers' unity +3
+on-arrival: month_actions += 1; l_cd_uc_dissidents = 8; l_f3 += 4; l_oth -= 5; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; new_middle_kpd += 1*l_eff if player_party = "kpd"; new_middle_sapd += 1*l_eff if player_party = "uspd"; workers_nsdap -= 1.2; unemployed_nsdap -= 2.0; new_middle_nsdap -= 1.2; old_middle_nsdap -= 1.2; rural_nsdap -= 1.2; catholics_nsdap -= 0.4; l_front += 3
+
+"Worker-communists, you have no passports, there is nowhere for you to go..." We print fifty thousand. In the <span style="color: #700000;">**KPD**</span>'s districts they change hands inside the *Rote Fahne*.
+
+@uc_dissidents_careful
+title: Don't annoy the <span style="color: #700000;">**KPD**</span>'s leadership.
+subtitle: Relations with the [+ l_oth_name +] +6, [+ l_f3_name +] -3
+on-arrival: month_actions += 1; l_cd_uc_dissidents = 8; l_oth += 6; l_f3 -= 3
+
+It's prudent. Thalheimer finds a more exact word.
+
+@uc_women
+title: The Clinics
+new-page: true
+is-card: true
+tags: uspd_party
+view-if: l_cd_uc_women <= 0 and (player_party = "uspd")
+card-image: img/hirschfeld.jpg
+frequency: 70
+
+= The Clinics
+
+Our doctors run sexual advice clinics in working-class districts. Magnus Hirschfeld sends pamphlets, the bishop sends letters.
+
+- @uc_women_campaign
+- @uc_women_clinics
+- @root: Not now.
+
+
+@uc_women_campaign
+title: Repeal Paragraph 218, and 175 with it.
+subtitle: Support among the new middle class +3, support among workers +2, support among the unemployed +1, support among Catholics -2, relations with the Center -5
+on-arrival: month_actions += 1; l_cd_uc_women = 8; new_middle_kpd += 3*l_eff if player_party = "kpd"; new_middle_sapd += 3*l_eff if player_party = "uspd"; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; unemployed_kpd += 1*l_eff if player_party = "kpd"; unemployed_sapd += 1*l_eff if player_party = "uspd"; catholics_kpd -= 2 if player_party = "kpd"; catholics_sapd -= 2 if player_party = "uspd"; l_z -= 5; womens_rights += 1
+
+At the rally a midwife from Chemnitz speaks for four minutes. After her, nobody wants to.
+
+@uc_women_clinics
+title: Open more of them, and leave out the politics.
+subtitle: Support among workers +2, support among the unemployed +2, support among Catholics +1, resources -1
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: month_actions += 1; l_cd_uc_women = 8; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; catholics_kpd += 1*l_eff if player_party = "kpd"; catholics_sapd += 1*l_eff if player_party = "uspd"; resources -= 1
+
+A queue down the stairs. Somewhat later, it becomes political on its own.
+
+@uc_country
+title: Red Saxony, Red Thuringia
+new-page: true
+is-card: true
+tags: uspd_party
+view-if: l_cd_uc_country <= 0 and (player_party = "uspd")
+card-image: img/factory.jpg
+frequency: 80
+
+= Red Saxony, Red Thuringia
+
+Between Leipzig and Gera there are villages where the choir, the football club, the bakery and the mayor are all ours, or the <span style="color: #c00000;">**SPD**</span>'s, and until recently nobody asked which.
+
+- @uc_country_villages
+- @uc_country_mayors
+- @root: Not now.
+
+
+@uc_country_villages
+title: Win the mill villages.
+subtitle: Support among rural voters +3, support among workers +2, support among the old middle class +1
+on-arrival: month_actions += 1; l_cd_uc_country = 6; rural_kpd += 3*l_eff if player_party = "kpd"; rural_sapd += 3*l_eff if player_party = "uspd"; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; old_middle_kpd += 1*l_eff if player_party = "kpd"; old_middle_sapd += 1*l_eff if player_party = "uspd"
+
+Home weavers, toy makers, one-cow farmers. They've voted red since Bebel, and see no reason to discuss it.
+
+@uc_country_mayors
+title: Govern some town halls, together with everybody on the left.
+subtitle: Relations with the SPD +4, relations with the [+ l_oth_name +] +4, workers' unity +5, support for the republic +1
+on-arrival: month_actions += 1; l_cd_uc_country = 6; l_spd += 4; l_oth += 4; l_front += 5; pro_republic += 1
+
+The town of Zella-Mehlis cancels rent arrears. The state sends a commissioner. He can't find a room.

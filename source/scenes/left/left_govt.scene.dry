@@ -1,0 +1,302 @@
+title: In government
+new-page: true
+
+# Cards of a left cabinet (l_gov "left" or "pop"), and demands on an SPD cabinet that we tolerate (l_gov "tol").
+
+@lg_works
+title: Work and Bread
+new-page: true
+is-card: true
+tags: left_govt
+view-if: l_cd_lg_works <= 0 and (l_gov = "left" or l_gov = "pop" or l_gov = "tol")
+card-image: img/public_works.jpg
+frequency: 120
+
+= Work and Bread
+
+The Treasury has a list of reasons why nothing can be done. It's well drafted, and it has been in use since 1929.
+
+- @lg_works_big
+- @lg_works_dole
+- @lg_works_hours
+- @root: Not now.
+
+
+@lg_works_big
+title: Two billion for housing, roads and railways.
+subtitle: Unemployment -3, support among workers +3, support among the unemployed +4, Nazi support -5, capital flight +1, government cohesion -4
+choose-if: (l_gov != "tol")
+unavailable-subtitle: This isn't our cabinet.
+on-arrival: month_actions += 1; l_cd_lg_works = 6; unemployed -= 3; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; unemployed_kpd += 4*l_eff if player_party = "kpd"; unemployed_sapd += 4*l_eff if player_party = "uspd"; workers_nsdap -= 3.0; unemployed_nsdap -= 5.0; new_middle_nsdap -= 3.0; old_middle_nsdap -= 3.0; rural_nsdap -= 3.0; catholics_nsdap -= 1.0; capital_strike_progress += 1; l_cab -= 4; works_program += 1; l_reform += 1; budget -= 2; inflation += 1
+
+In Magdeburg, a bricklayer picks up his trowel after 31 months. He finds that he has to think about the first course.
+
+@lg_works_dole
+title: Restore unemployment benefits.
+subtitle: Support among the unemployed +5, support among workers +2, Nazi support -2, government cohesion -2
+on-arrival: month_actions += 1; l_cd_lg_works = 6; unemployed_kpd += 5*l_eff if player_party = "kpd"; unemployed_sapd += 5*l_eff if player_party = "uspd"; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; workers_nsdap -= 1.2; unemployed_nsdap -= 2.0; new_middle_nsdap -= 1.2; old_middle_nsdap -= 1.2; rural_nsdap -= 1.2; catholics_nsdap -= 0.4; l_cab -= 2; budget -= 1; l_reform += 1
+
+It's four marks fifty more a week. It's spent by Saturday noon, all of it, on food.
+
+@lg_works_hours
+title: Forty hours, with full pay.
+subtitle: Support among workers +4, support among the unemployed +2, unemployment -1, capital flight +1.5, government cohesion -3
+on-arrival: month_actions += 1; l_cd_lg_works = 6; workers_kpd += 4*l_eff if player_party = "kpd"; workers_sapd += 4*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; unemployed -= 1; capital_strike_progress += 1.5; l_cab -= 3; l_reform += 1
+
+The employers' federation predicts the end of the Occident.
+
+@lg_sa
+title: Disarm the Brown Army
+new-page: true
+is-card: true
+tags: left_govt
+view-if: l_cd_lg_sa <= 0 and (l_gov = "left" or l_gov = "pop" or l_gov = "tol")
+card-image: img/sa_rally_2.jpg
+frequency: 110
+
+= Disarm the Brown Army
+
+[+ sa_disp +] thousand storm troopers, with barracks, lorries and an order of battle for a march on Berlin.
+
+- @lg_sa_ban
+- @lg_sa_guard
+- @root: Not now.
+
+
+@lg_sa_ban
+title: Ban the SA and the SS, and confiscate their funds.
+subtitle: Nazi support -5, danger of a coup +1.5, support for the republic +2
+on-arrival: month_actions += 1; l_cd_lg_sa = 8; workers_nsdap -= 3.0; unemployed_nsdap -= 5.0; new_middle_nsdap -= 3.0; old_middle_nsdap -= 3.0; rural_nsdap -= 3.0; catholics_nsdap -= 1.0; coup_progress += 1.5; pro_republic += 2; sa_banned = 1; sa_strength *= 0.45; sa_militancy *= 0.6; l_reform += 1
+
+The Prussian police goes in at five in the morning. It turns out that it had been wanting to for some time.
+
+@lg_sa_guard
+title: Make our squads and the Reichsbanner a republican guard.
+subtitle: Defence squads +15, danger of a coup +2, workers' unity +6, government cohesion -6
+choose-if: (l_gov != "tol")
+unavailable-subtitle: This isn't our cabinet.
+on-arrival: month_actions += 1; l_cd_lg_sa = 8; l_def += 15; coup_progress += 2; l_front += 6; l_cab -= 6; l_reform += 1
+
+There's an argument about the cockade. It's finally left off.
+
+@lg_army
+title: The State within the State
+new-page: true
+is-card: true
+tags: left_govt
+view-if: l_cd_lg_army <= 0 and (l_gov = "left" or l_gov = "pop")
+card-image: img/reichswehr_skibidi.jpg
+frequency: 100
+
+= The State within the State
+
+General von Hammerstein is polite. General von Schleicher is charming. Neither has saluted.
+
+- @lg_army_purge
+- @lg_army_watch
+- @lg_army_friend
+- @root: Not now.
+
+
+@lg_army_purge
+title: Retire the generals. Promote sergeants.
+subtitle: Danger of a coup +3, repression -8
+on-arrival: month_actions += 1; l_cd_lg_army = 9; coup_progress += 3; l_repress -= 8; l_loyal += 2; l_reform += 1
+
+Forty-one farewells with full pension. The sergeants have been running the army in any case.
+
+@lg_army_watch
+title: Leave them their swords, and put our people in the telephone exchange.
+subtitle: Danger of a coup -1.5, government cohesion +2
+on-arrival: month_actions += 1; l_cd_lg_army = 9; coup_progress -= 1.5; l_cab += 2; l_loyal += 1
+
+It's surprising what generals will say on the telephone.
+
+@lg_army_friend
+title: Reassure them.
+subtitle: Danger of a coup -3, support among workers -2, support among the unemployed -1, government cohesion +4, party unity -5
+on-arrival: month_actions += 1; l_cd_lg_army = 9; coup_progress -= 3; workers_kpd -= 2 if player_party = "kpd"; workers_sapd -= 2 if player_party = "uspd"; unemployed_kpd -= 1 if player_party = "kpd"; unemployed_sapd -= 1 if player_party = "uspd"; l_cab += 4; l_unity -= 5
+
+We dine at the Bendlerstraße. The wine is excellent. In Wedding, they'll have heard of it by breakfast.
+
+@lg_own
+title: Who Owns the Ruhr?
+new-page: true
+is-card: true
+tags: left_govt
+view-if: l_cd_lg_own <= 0 and (l_gov = "left" or l_gov = "pop")
+card-image: img/industrialists.jpg
+frequency: 100
+
+= Who Owns the Ruhr?
+
+Flick, Krupp, Thyssen, and a coal syndicate that has met every Tuesday through five changes of the state form.
+
+- @lg_own_coal
+- @lg_own_banks
+- @lg_own_tax
+- @root: Not now.
+
+
+@lg_own_coal
+title: Socialise coal and steel.
+subtitle: Support among workers +5, support among the unemployed +2, capital flight +3, danger of a coup +1.5, government cohesion -9, support for socialism +4
+choose-if: (l_gov = "left" or l_cab >= 60)
+unavailable-subtitle: Our coalition partners would walk out. (Government cohesion 60 needed.)
+on-arrival: month_actions += 1; l_cd_lg_own = 9; workers_kpd += 5*l_eff if player_party = "kpd"; workers_sapd += 5*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; capital_strike_progress += 3; coup_progress += 1.5; l_cab -= 9; socialism += 4; l_reform += 2; nationalization_progress = 1
+
+The works council of the Gutehoffnungshütte takes over the boardroom. They keep the table, and have the portraits photographed for the archive before they're hung in the canteen.
+
+@lg_own_banks
+title: Take over the big banks.
+subtitle: Support among the new middle class +2, support among workers +2, capital flight +2, government cohesion -4, support for socialism +2
+on-arrival: month_actions += 1; l_cd_lg_own = 9; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; capital_strike_progress += 2; l_cab -= 4; socialism += 2; l_reform += 1
+
+After 1931 the state owns most of them in any case, says the ministry. Nobody had liked to mention it.
+
+@lg_own_tax
+title: Only a levy on great fortunes.
+subtitle: Support among workers +2, capital flight +1, government cohesion +1, resources +1
+on-arrival: month_actions += 1; l_cd_lg_own = 9; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; capital_strike_progress += 1; l_cab += 1; resources += 1; budget += 2
+
+Several great fortunes are found to have moved to Zürich, for their health.
+
+@lg_land
+title: The Estates
+new-page: true
+is-card: true
+tags: left_govt
+view-if: l_cd_lg_land <= 0 and (l_gov = "left" or l_gov = "pop")
+card-image: img/poorpeople.jpg
+frequency: 80
+
+= The Estates
+
+East of the Elbe, one percent of the owners hold nearly half of the land. One of them's the President.
+
+- @lg_land_divide
+- @lg_land_debts
+- @root: Not now.
+
+
+@lg_land_divide
+title: Divide the bankrupt estates among labourers and small farmers.
+subtitle: Support among rural voters +6, Nazi support -4, danger of a coup +2.5, government cohesion -4
+on-arrival: month_actions += 1; l_cd_lg_land = 10; rural_kpd += 6*l_eff if player_party = "kpd"; rural_sapd += 6*l_eff if player_party = "uspd"; workers_nsdap -= 2.4; unemployed_nsdap -= 4.0; new_middle_nsdap -= 2.4; old_middle_nsdap -= 2.4; rural_nsdap -= 2.4; catholics_nsdap -= 0.8; coup_progress += 2.5; l_cab -= 4; l_reform += 1; rural_dnvp -= 5
+
+It's Brüning's own settlement plan, with one sentence changed. Hindenburg's neighbours write to him, on heavy paper.
+
+@lg_land_debts
+title: Cancel small farmers' debts.
+subtitle: Support among rural voters +4, support among the old middle class +2, Nazi support -3
+on-arrival: month_actions += 1; l_cd_lg_land = 10; rural_kpd += 4*l_eff if player_party = "kpd"; rural_sapd += 4*l_eff if player_party = "uspd"; old_middle_kpd += 2*l_eff if player_party = "kpd"; old_middle_sapd += 2*l_eff if player_party = "uspd"; workers_nsdap -= 1.8; unemployed_nsdap -= 3.0; new_middle_nsdap -= 1.8; old_middle_nsdap -= 1.8; rural_nsdap -= 1.8; catholics_nsdap -= 0.6; budget -= 1; l_reform += 1
+
+In Holstein, someone paints over the black flag on a barn. He's used red. "It was what we had," he says.
+
+@lg_councils
+title: A Law on Workers' Councils
+new-page: true
+is-card: true
+tags: left_govt
+view-if: l_cd_lg_councils <= 0 and (l_gov = "left" or (l_gov = "pop" and l_cab >= 55))
+card-image: img/workers_3.jpg
+frequency: 110
+
+= A Law on Workers' Councils
+
+Article 165 of the constitution promises councils, right up to a Reich Council of Workers. It was put in, in 1919, to get people off the street. It has never been repealed.
+
+- @lg_councils_law
+- @lg_councils_slow
+- @root: Not now.
+
+
+@lg_councils_law
+title: Carry out Article 165.
+subtitle: Factory organisation +14, support among workers +3, party democracy +8, danger of a coup +2, government cohesion -8
+choose-if: (not l_council_law)
+unavailable-subtitle: It's already law.
+on-arrival: month_actions += 1; l_cd_lg_councils = 10; l_org += 14; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; l_dem += 8; coup_progress += 2; l_cab -= 8; l_council_law = 1; l_reform += 2
+
+Elections in forty thousand works. A constitutional lawyer states that the Republic now has two kinds of power. He's asked which is the stronger one, and says that he'd need to see it tried.
+
+@lg_councils_slow
+title: Pilot councils in the state railways.
+subtitle: Factory organisation +6, government cohesion +2
+on-arrival: month_actions += 1; l_cd_lg_councils = 10; l_org += 6; l_cab += 2
+
+The timetable improves.
+
+@lg_east
+title: Moscow, Paris, Geneva
+new-page: true
+is-card: true
+tags: left_govt
+view-if: l_cd_lg_east <= 0 and (l_gov = "left" or l_gov = "pop")
+card-image: img/lausanne.jpg
+frequency: 60
+
+= Moscow, Paris, Geneva
+
+The world is watching a government of the German left, some of it through binoculars.
+
+- @lg_east_soviet
+- @lg_east_paris
+- @root: Not now.
+
+
+@lg_east_soviet
+title: A trade agreement with the Soviet Union: machines for grain.
+subtitle: Unemployment -1.5[? if player_party = "kpd" : , Moscow's confidence +8 ?], support among workers +2, government cohesion -3, relations with the Center -4
+on-arrival: month_actions += 1; l_cd_lg_east = 9; unemployed -= 1.5; l_moscow += 8 if player_party = "kpd"; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_cab -= 3; l_z -= 4; soviet_relation += 1
+
+Orders for turbines arrive at the Berlin works. They hadn't built one for eleven months.
+
+@lg_east_paris
+title: An understanding with France. Strike out the reparations.
+subtitle: Support among the new middle class +2, support among Catholics +2, relations with the Center +5, Nazi support -3[? if player_party = "kpd" : , Moscow's confidence -6 ?], government cohesion +3
+on-arrival: month_actions += 1; l_cd_lg_east = 9; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"; catholics_kpd += 2*l_eff if player_party = "kpd"; catholics_sapd += 2*l_eff if player_party = "uspd"; l_z += 5; workers_nsdap -= 1.8; unemployed_nsdap -= 3.0; new_middle_nsdap -= 1.8; old_middle_nsdap -= 1.8; rural_nsdap -= 1.8; catholics_nsdap -= 0.6; l_moscow -= 6 if player_party = "kpd"; l_cab += 3
+
+Léon Blum comes to Berlin, and is cheered on Unter den Linden. That's something to have seen.
+
+@lg_partner
+title: The Coalition Committee
+new-page: true
+is-card: true
+tags: left_govt
+view-if: l_cd_lg_partner <= 0 and (l_gov = "left" or l_gov = "pop" or l_gov = "tol")
+card-image: img/weimar_coalition_3.jpg
+frequency: 110
+
+= The Coalition Committee
+
+Government cohesion: **[+ l_cab_disp +]**. They've been sitting since eight. The ashtrays were emptied twice.
+
+- @lg_partner_give
+- @lg_partner_street
+- @lg_partner_deal
+- @root: Not now.
+
+
+@lg_partner_give
+title: Give way this time.
+subtitle: Government cohesion +13, relations with the SPD +4, support among workers -1, party unity -4[? if player_party = "kpd" : , Moscow's confidence -3 ?]
+on-arrival: month_actions += 1; l_cd_lg_partner = 4; l_cab += 13; l_spd += 4; workers_kpd -= 1 if player_party = "kpd"; workers_sapd -= 1 if player_party = "uspd"; l_unity -= 4; l_moscow -= 3 if player_party = "kpd"
+
+There is a formula. There is always a formula.
+
+@lg_partner_street
+title: Let the street speak to them.
+subtitle: Government cohesion -5, workers' unity +4, factory organisation +3, unrest +4, support among workers +2
+on-arrival: month_actions += 1; l_cd_lg_partner = 4; l_cab -= 5; l_front += 4; l_org += 3; l_unrest += 4; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"
+
+Two hundred thousand in the Lustgarten, in favour of the government, and of rather more than the government has proposed.
+
+@lg_partner_deal
+title: Trade a ministry for a reform.
+subtitle: Government cohesion +7, resources -1
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: month_actions += 1; l_cd_lg_partner = 4; l_cab += 7; resources -= 1; l_reform += 1
+
+They get Posts. We get school meals. Everybody thinks they have been clever.

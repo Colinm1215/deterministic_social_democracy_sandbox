@@ -1,0 +1,131 @@
+title: Lead the left
+new-page: true
+
+# Sets up a game as the USPD or the KPD (player_left = 1) in the ordinary 1928 engine.
+
+@choose
+new-page: true
+set-bg: img/map_2.jpg
+face-image: img/flags.jpg
+
+= Which Party?
+
+Two other parties of the workers remember 1918, and you can lead either of them. Polls, classes, elections and the economy work as they do for the <span style="color: #c00000;">**SPD**</span>. The cards, comrades, choices and dangers are different ones.
+
+- @new_kpd
+- @new_uspd
+- @root.start: Back
+
+@new_kpd
+title: The <span style="color: #700000;">**KPD**</span>, Communist Party of Germany
+subtitle: A mass party with an army, a press empire, and a telephone line to Moscow. Follow the line, bend it, or cut the line. Difficulty: normal.
+on-arrival: player_party = "kpd"; l_name = "KPD"; l_start = "1928"
+go-to: begin
+
+@new_uspd
+title: The <span style="color: #a0002a;">**USPD**</span>, the Independent Social Democrats
+subtitle: A small party, trusted by both sides. It'll hardly govern alone, but might bring the others together. Difficulty: hard.
+on-arrival: player_party = "uspd"; l_name = "USPD"; l_start = "1928"
+go-to: begin
+
+@from_split
+on-arrival: {! Q.l_start = "split"; Q.player_party = Q.p_party == "kpd" ? "kpd" : "uspd"; Q.l_name = Q.p_party_name; !}
+go-to: begin
+
+@from_campaign
+new-page: true
+face-image: img/flags.jpg
+
+= January 1928
+
+Which party has the revolutionary left become?
+
+- @camp_kpd
+- @camp_uspd
+- @prologue.handoff: Back
+
+@camp_kpd
+title: The <span style="color: #700000;">**KPD**</span>[? if p_rosa_kpd : , independent of Moscow, with Rosa Luxemburg ?]
+on-arrival: player_party = "kpd"; l_name = "KPD"; l_start = "campaign"
+go-to: begin
+
+@camp_uspd
+title: The <span style="color: #a0002a;">**USPD**</span>[? if p_rosa_spd : , with Rosa Luxemburg ?]
+on-arrival: player_party = "uspd"; l_name = "USPD"; l_start = "campaign"
+go-to: begin
+
+@begin
+on-arrival: {!
+const kpd = Q.player_party == 'kpd', st = Q.l_start, keep = {l_name: Q.l_name, l_start: st};
+for (const k of Object.keys(Q)) if (k.startsWith('l_')) Q[k] = 0;
+// everything the party game reads must exist from the start
+for (const k of ["bid", "cab", "cab_disp", "cap_disp", "changed", "council_law", "coup_disp", "crash", "def", "def_disp", "dem", "dem_disp", "eff", "end", "f1", "f1_disp", "f1_name", "f2", "f2_disp", "f2_name", "f3", "f3_disp", "f3_name", "form_due", "free", "front", "front_disp", "gov", "gov_since", "govname", "illegal", "in_gov", "january", "karl", "kpo", "last_time", "leo", "lf", "line", "loyal", "merged", "mid", "moscow", "moscow_disp", "n_adv", "need", "need_min", "neumann_out", "oppgov", "org", "org_disp", "oth", "oth_disp", "oth_name", "own_r", "pf", "power", "prep", "prep_guns", "prep_men", "prep_rails", "putsch", "r_disp", "reform", "repress", "repress_disp", "rgo", "rosa", "sapd_due", "saved_prussia", "shuffle", "spd", "spd_disp", "splinter_time", "split_kpd", "street", "tolsum", "unity", "unity_candidate", "unity_disp", "unrest", "unrest_disp", "votes", "wittorf", "z", "z_disp"]) Q['l_' + k] = 0;
+for (const k of ["lg_works", "lg_sa", "lg_army", "lg_own", "lg_land", "lg_councils", "lg_east", "lg_partner", "ls_strike", "ls_jobless", "ls_antifa", "ls_tribune", "ls_rent", "ls_soldiers", "ls_centre", "ls_novote", "ls_fusion", "ls_prep", "ls_rise", "ls_hq", "uc_press", "uc_shop", "uc_line", "uc_bridge", "uc_guard", "uc_money", "uc_currents", "uc_youth", "uc_minds", "uc_split", "uc_dissidents", "uc_women", "uc_country", "kc_press", "kc_cells", "kc_unions", "kc_line", "kc_moscow", "kc_rfb", "kc_money", "kc_cadres", "kc_culture", "kc_women", "kc_nation", "kc_villages", "kc_spd"]) Q['l_cd_' + k] = 0;
+for (const k of ["thalmann", "zetkin", "munzenberg", "neumann", "ulbricht", "ewert", "pieck", "thalheimer", "theodor", "ledebour", "rosenfeld", "seydewitz", "sender", "siemsen", "levi", "walcher", "rosa", "karl", "jogiches"]) Q['l_adv_' + k] = 0;
+Object.assign(Q, keep);
+const n = (v, d) => (typeof v == 'number' && !isNaN(v)) ? v : d;
+Q.player_left = 1; Q.p_active = 0; Q.rubicon = 0; Q.difficulty = 0; Q.historical_mode = 0; Q.month_actions = 0;
+Q.l_pending = ""; Q.l_newgov = ""; Q.l_was_org = null;
+const set = o => { for (const k in o) Q['l_' + k] = o[k]; };
+if (kpd) set({org: 30, def: 34, front: 15, unrest: 20, repress: 34, unity: 56, moscow: 62, dem: 30, spd: 22, oth: 20, z: 8, f1: 55, f2: 25, f3: 20, line: 1});
+else set({org: 24, def: 12, front: 28, unrest: 20, repress: 26, unity: 54, moscow: 0, dem: 68, spd: 38, oth: 34, z: 16, f1: 42, f2: 40, f3: 18, line: 1});
+set(kpd ? {f1_name: "Thälmann's followers", f2_name: 'conciliators', f3_name: 'ultra-left', oth_name: 'SAPD and the small left'}
+        : {f1_name: 'council socialists', f2_name: 'left parliamentarians', f3_name: 'opposition communists', oth_name: 'KPD'});
+Q.advisor_action_timer = 0; Q.dues = kpd ? 3 : 2; Q.base_dues = Q.dues;
+
+// the USPD uses the poll slot that the base game keeps for the SAPD
+const form = (w, u, m, fromSpd, fromKpd) => {
+    if (!Q.sapd_formed) {
+        Q.sapd_formed = 1;
+        if (!Q.parties.includes('sapd')) Q.parties.push('sapd');
+        if (!Q.parties_graph.includes('sapd')) Q.parties_graph.push('sapd');
+        for (const c of Q.classes) { Q[c + '_sapd'] = 0; Q['old_' + c + '_sapd_display'] = 0; }
+        Q.sapd_r = 0; Q.old_sapd_r = 0; Q.sapd_votes = 0;
+        for (const r of Q.election_records.concat(Q.party_support_records)) r.sapd = 0;
+    }
+    Q.workers_sapd += w; Q.unemployed_sapd += u; Q.new_middle_sapd += m; Q.catholics_sapd += w * 0.15; Q.rural_sapd += w * 0.1;
+    Q.workers_spd -= fromSpd; Q.unemployed_spd -= fromSpd * 0.6; Q.new_middle_spd -= m * 0.6; Q.workers_kpd -= fromKpd; Q.unemployed_kpd -= fromKpd;
+};
+Q.sapd_name = kpd ? 'SAPD' : Q.l_name;
+let adv = kpd ? ['thalmann', 'pieck', 'munzenberg'] : ['theodor', 'ledebour', 'levi'];
+if (st == '1928') { if (!kpd) form(7, 6, 3, 4, 2); }
+if (st == 'campaign') {
+    const m = n(Q.p_mass, 35);
+    Q.p_applied = 1;
+    Q.l_rosa = Q.p_rosa ? 1 : 0; Q.l_karl = Q.p_karl ? 1 : 0; Q.l_leo = Q.p_leo ? 1 : 0;
+    Q.l_org = Math.min(55, 18 + n(Q.p_org, 25) * 0.4); Q.l_def = Math.min(50, 10 + n(Q.p_arms, 20) * 0.5);
+    Q.l_front += n(Q.p_united, 0) * 4 + (Q.p_workers_gov ? 6 : 0); Q.l_spd += n(Q.p_united, 0) * 2;
+    Q.l_dem = Math.min(85, n(Q.p_dem, 50));
+    if (kpd) {
+        const d = Math.max(-8, Math.min(9, (m - 40) * 0.25)); Q.workers_kpd += d; Q.unemployed_kpd += d;
+        if (Q.p_rosa_kpd) { Q.l_free = 1; Q.l_moscow = 0; Q.l_line = 2; Q.l_f1 = 22; Q.l_f2 = 60; Q.l_f3 = 18; Q.l_spd += 12; adv = ['rosa', 'zetkin', 'ewert']; }
+        else Q.l_moscow = Math.max(45, Math.min(75, n(Q.p_moscow, 60)));
+    } else form(Math.max(5, m * 0.22), Math.max(4, m * 0.18), 4, 6, 3);
+    if (Q.l_rosa && !adv.includes('rosa')) adv[2] = 'rosa';
+    if (Q.l_karl) { adv[1] = 'karl'; }
+}
+if (st == 'split') {
+    const s = n(Q.left_strength, 20) * (Q.left_split ? 2 : 1), w = Math.max(6, Math.min(22, s * 0.32));
+    if (Q.p_done) { Q.l_rosa = Q.p_rosa ? 1 : 0; Q.l_karl = Q.p_karl ? 1 : 0; Q.l_leo = Q.p_leo ? 1 : 0; }
+    Q.left_split = 1; Q.left_strength = Math.min(Q.left_strength, 10); Q.left_dissent = 10;
+    if (kpd) {
+        Q.workers_kpd += w * 0.7; Q.unemployed_kpd += w * 0.6; Q.workers_spd -= w * 0.7; Q.l_f2 += 14; Q.l_spd = 18; Q.l_org += 6; adv = ['zetkin', 'ewert', 'pieck'];
+        if (Q.kpd_leader == 'Conciliators') { Q.l_line = 2; Q.l_moscow = 44; Q.l_f2 += 12; } else if (Q.year * 12 + Q.month > 1928 * 12 + 8) Q.l_line = 0;
+    } else {
+        form(w, w * 0.6, w * 0.35, w * 0.7, 1); Q.l_org += s * 0.2; Q.l_spd = 34; adv = ['rosenfeld', 'seydewitz', 'ledebour'];
+        Q.sapd_r = Math.min(3.5, Q.sapd_r + s * 0.05); Q.spd_r -= Math.min(3, s * 0.05);
+    }
+    if (Q.l_rosa) adv[2] = 'rosa';
+    Q.l_unrest = Math.min(70, 8 + Q.unemployed * 1.5);
+}
+for (const a of adv) Q['l_adv_' + a] = 1;
+if (kpd) Q.rfb_strength = Math.max(Q.rfb_strength, 100);
+Q.l_wittorf = "none";
+let g = {Marx: 'marx', 'Brüning': 'bruning', Papen: 'papen', Schleicher: 'schleicher'}[Q.chancellor] || (Q.year < 1930 || Q.spd_in_government ? 'muller' : 'bruning');
+if (st == 'split' && kpd && Q.in_left_front) g = 'left';
+if (st == 'split' && kpd && Q.in_popular_front) g = 'pop';
+Q.l_newgov = g; Q.l_last_time = Q.time;
+if (Q.black_thursday_seen) Q.l_seen_crash = 1;
+Q.coup_progress = Math.min(Q.coup_progress, 5); Q.capital_strike_progress = Math.min(Q.capital_strike_progress, 5);
+!}
+go-to: post_event

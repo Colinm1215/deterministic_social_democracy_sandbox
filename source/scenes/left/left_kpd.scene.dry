@@ -1,0 +1,547 @@
+title: Party cards of the KPD
+new-page: true
+
+# The KPD's own deck. Generated layout: every card costs a month and has a cooldown (l_cd_*).
+
+@kc_press
+title: The Red Press
+new-page: true
+is-card: true
+tags: kpd_party
+view-if: l_cd_kc_press <= 0 and (player_party = "kpd")
+card-image: img/paper.jpg
+frequency: 100
+
+= The Red Press
+
+*Die Rote Fahne* is banned for a fortnight about four times a year. Willi Münzenberg, who has never been banned from anything for long, runs two dailies, a film company and an illustrated weekly that outsells most of what is printed in Germany.
+
+- @kc_press_aiz
+- @kc_press_fahne
+- @kc_press_line
+- @root: Not now.
+
+
+@kc_press_aiz
+title: Put Münzenberg's illustrated weekly in every kitchen.
+subtitle: Support among workers +2, support among the unemployed +1, support among the new middle class +1, resources -1
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: month_actions += 1; l_cd_kc_press = 5; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; unemployed_kpd += 1*l_eff if player_party = "kpd"; unemployed_sapd += 1*l_eff if player_party = "uspd"; new_middle_kpd += 1*l_eff if player_party = "kpd"; new_middle_sapd += 1*l_eff if player_party = "uspd"; resources -= 1
+
+John Heartfield, with scissors and glue, does more harm to the government in one page than the fraction does in a session. Half a million people buy it. Some even cut out the covers.
+
+@kc_press_fahne
+title: Make the *Rote Fahne* readable.
+subtitle: Support among workers +2, party democracy +3, party unity +2
+on-arrival: month_actions += 1; l_cd_kc_press = 5; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_dem += 3; l_unity += 2
+
+The sentence "The objective situation is ripening" is forbidden for a month. Nobody knows how to start an article.
+
+@kc_press_line
+title: Print the line, and nothing but the line.
+subtitle: Moscow's confidence +6, party unity +4, party democracy -4, support among the unemployed +1
+on-arrival: month_actions += 1; l_cd_kc_press = 5; l_moscow += 6; l_unity += 4; l_dem -= 4; unemployed_kpd += 1*l_eff if player_party = "kpd"; unemployed_sapd += 1*l_eff if player_party = "uspd"
+
+Every worker can now read what the plenum has resolved. Every worker has something else to do.
+
+@kc_cells
+title: Factory Cells
+new-page: true
+is-card: true
+tags: kpd_party
+view-if: l_cd_kc_cells <= 0 and (player_party = "kpd")
+card-image: img/factory.jpg
+frequency: 110
+
+= Factory Cells
+
+Four out of five members have a street cell and no factory. The party can fill the Lustgarten on a Sunday, but on Monday it is outside the gates, handing in leaflets.
+
+- @kc_cells_cells
+- @kc_cells_councils
+- @kc_cells_red
+- @root: Not now.
+
+
+@kc_cells_cells
+title: Build the cells, shop by shop.
+subtitle: Factory organisation +7, support among workers +1, resources -1
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: month_actions += 1; l_cd_kc_cells = 4; l_org += 7; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; resources -= 1
+
+Siemens, AEG, Leuna. A cell of nine people, of whom three talk, two distribute, and one writes the paper that is found in the washrooms.
+
+@kc_cells_councils
+title: Stand honest candidates for the works councils.
+subtitle: Factory organisation +5, workers' unity +4[? if player_party = "kpd" : , Moscow's confidence -1 ?]
+on-arrival: month_actions += 1; l_cd_kc_cells = 4; l_org += 5; l_front += 4; l_moscow -= 1 if player_party = "kpd"
+
+A communist who gets the ventilation repaired is listened to on the subject of Shanghai.
+
+@kc_cells_red
+title: Throw the cells into every dispute at once.
+subtitle: Unrest +6, factory organisation +3, repression +4, support among workers +1
+on-arrival: month_actions += 1; l_cd_kc_cells = 4; l_unrest += 6; l_org += 3; l_repress += 4; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"
+
+There are eleven strikes in the district in one month. Two were won. The blacklist has grown by four hundred names.
+
+@kc_unions
+title: The Trade Union Question
+new-page: true
+is-card: true
+tags: kpd_party
+view-if: l_cd_kc_unions <= 0 and (player_party = "kpd")
+card-image: img/union_2.jpg
+frequency: 90
+
+= The Trade Union Question
+
+Our people are being expelled from the unions for splitting them, and some would like to deserve it. The Revolutionary Trade Union Opposition (the RGO) could become a union federation of its own.
+
+- @kc_unions_rgo
+- @kc_unions_inside
+- @kc_unions_both
+- @root: Not now.
+
+
+@kc_unions_rgo
+title: Build red unions of our own.
+subtitle: Factory organisation +4, Moscow's confidence +7, support among the unemployed +2, workers' unity -7, relations with the SPD -6, [+ l_f3_name +] +4
+on-arrival: month_actions += 1; l_cd_kc_unions = 8; l_org += 4; l_moscow += 7; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_front -= 7; l_spd -= 6; l_f3 += 4; l_rgo = 1
+
+The red metalworkers' union has a flag, a strike fund and a resolution. It hasn't many metalworkers.
+
+@kc_unions_inside
+title: Stay in the unions, and win them from inside.
+subtitle: Factory organisation +5, workers' unity +6, support among workers +1, Moscow's confidence -6, [+ l_f2_name +] +5
+on-arrival: month_actions += 1; l_cd_kc_unions = 8; l_org += 5; l_front += 6; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_moscow -= 6; l_f2 += 5; l_rgo = 0
+
+It means sitting through the treasurer's report. The conciliators say that this is what the working class looks like from the inside.
+
+@kc_unions_both
+title: Say the first, and do the second.
+subtitle: Factory organisation +3, workers' unity +2, Moscow's confidence +1, party unity -3
+on-arrival: month_actions += 1; l_cd_kc_unions = 8; l_org += 3; l_front += 2; l_moscow += 1; l_unity -= 3
+
+The instructors come back from the districts with excellent reports, which they've written themselves.
+
+@kc_line
+title: The General Line
+new-page: true
+is-card: true
+tags: kpd_party
+view-if: l_cd_kc_line <= 0 and (player_party = "kpd" and (time >= 3))
+card-image: img/international.jpg
+frequency: 100
+
+= The General Line
+
+[? if l_line = 0 : The line is **class against class**. Social democracy is "social fascism", and the main enemy. ?][? if l_line = 1 : The line is a **united front from below**: with the <span style="color: #c00000;">**SPD**</span>'s workers, against its leaders. ?][? if l_line = 2 : The line is a **united front**, with the <span style="color: #c00000;">**SPD**</span> itself, whatever Moscow makes of it. ?]
+
+[? if not l_free : The Comintern has its own view on what the German party thinks, and a representative in Berlin who brings it. ?][? if l_free : Nobody will be telephoning from Moscow. We have to work this out ourselves. ?]
+
+- @kc_line_zero
+- @kc_line_one
+- @kc_line_two
+- @kc_line_keep
+- @root: Not now.
+
+
+@kc_line_zero
+title: Class against class.
+subtitle: Moscow's confidence +12, support among the unemployed +3, support among workers -1, relations with the SPD -10, workers' unity -8, [+ l_f3_name +] +6, [+ l_f1_name +] +3, party unity +3
+choose-if: (l_line != 0)
+unavailable-subtitle: It is already our line.
+on-arrival: month_actions += 1; l_cd_kc_line = 10; l_moscow += 12; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; workers_kpd -= 1 if player_party = "kpd"; workers_sapd -= 1 if player_party = "uspd"; l_spd -= 10; l_front -= 8; l_f3 += 6; l_f1 += 3; l_unity += 3; l_line = 0
+
+A new word goes into the leaflets. In the housing blocks in Wedding, neighbours who have shared a landing for ten years look at each other over the coal.
+
+@kc_line_one
+title: A united front from below.
+subtitle: Moscow's confidence -3, support among workers +1, workers' unity +5, [+ l_f1_name +] +3
+choose-if: (l_line != 1)
+unavailable-subtitle: It is already our line.
+on-arrival: month_actions += 1; l_cd_kc_line = 10; l_moscow -= 3; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_front += 5; l_f1 += 3; l_line = 1
+
+We'll fight beside every social democrat who will fight, and tell them every evening what we think of Wels.
+
+@kc_line_two
+title: An honest united front, from below and above.
+subtitle: Workers' unity +12, relations with the SPD +12, support among workers +2, [+ l_f2_name +] +10, [+ l_f3_name +] -5, party unity -10, Moscow's confidence -22
+choose-if: (l_f2 >= 30 or l_free = 1)
+unavailable-subtitle: The conciliators are too weak in the party. ([+ l_f2_name +] must reach 30; now [+ l_f2_disp +].)
+on-arrival: month_actions += 1; l_cd_kc_line = 10; l_front += 12; l_spd += 12; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_f2 += 10; l_f3 -= 5; l_unity -= 10; l_moscow -= 22; l_line = 2
+
+An open letter goes to the <span style="color: #c00000;">**SPD**</span> executive, containing seven proposals and no insults. They look for the trap for a week. "It would be cheaper to believe us," says Ewert.
+
+@kc_line_keep
+title: Explain the line we have.
+subtitle: Party unity +7, factory organisation +2
+on-arrival: month_actions += 1; l_cd_kc_line = 10; l_unity += 7; l_org += 2
+
+Evening schools, forty districts. By the third week the questions are better than the answers.
+
+@kc_moscow
+title: A Telegram from Moscow
+new-page: true
+is-card: true
+tags: kpd_party
+view-if: l_cd_kc_moscow <= 0 and (player_party = "kpd" and (l_free = 0))
+card-image: img/spartakus.jpg
+frequency: 80
+
+= A Telegram from Moscow
+
+The Comintern's money pays for the presses. Its advice arrives in the same envelope.
+
+[? if l_moscow < 35 : The tone has become cool. Comrades who were in Moscow report being asked about us by people they'd never met. ?][? if l_moscow >= 70 : Our delegation is seated near the front. ?]
+
+- @kc_moscow_money
+- @kc_moscow_plead
+- @kc_moscow_loyal
+- @kc_moscow_break
+- @root: Not now.
+
+
+@kc_moscow_money
+title: Accept the subsidy, and the instructors.
+subtitle: Resources +3, Moscow's confidence +4, party democracy -5, party unity +2
+on-arrival: month_actions += 1; l_cd_kc_moscow = 7; resources += 3; l_moscow += 4; l_dem -= 5; l_unity += 2
+
+The instructor is called Alfred this time. He's never seen the Ruhr, and has a plan for it.
+
+@kc_moscow_plead
+title: Send Zetkin to argue for the German party's right to judge German conditions.
+subtitle: Moscow's confidence -7, party democracy +6, [+ l_f2_name +] +5, party unity +2
+on-arrival: month_actions += 1; l_cd_kc_moscow = 7; l_moscow -= 7; l_dem += 6; l_f2 += 5; l_unity += 2
+
+She is seventy, and she tells them so. Stalin fills his pipe. The transcript is not circulated.
+
+@kc_moscow_loyal
+title: Praise the Five-Year Plan, and adopt their resolution.
+subtitle: Moscow's confidence +12, [+ l_f1_name +] +4, party democracy -3, support among the unemployed +1
+on-arrival: month_actions += 1; l_cd_kc_moscow = 7; l_moscow += 12; l_f1 += 4; l_dem -= 3; unemployed_kpd += 1*l_eff if player_party = "kpd"; unemployed_sapd += 1*l_eff if player_party = "uspd"
+
+We pass it unanimously, at 23:40, with the tram strike still to be discussed.
+
+@kc_moscow_break
+title: Declare the <span style="color: #700000;">**KPD**</span> independent of the Comintern.
+subtitle: Party democracy +14, relations with the SPD +12, workers' unity +8, [+ l_f2_name +] +14, [+ l_f1_name +] -10, [+ l_f3_name +] -8, party unity -22, resources -2
+view-if: l_f2 >= 25
+choose-if: resources >= 2 and (l_f2 >= 42 and l_unity >= 40)
+unavailable-subtitle: The party would break in two. ([+ l_f2_name +] 42 and party unity 40 needed; now [+ l_f2_disp +] and [+ l_unity_disp +].) (Needs 2 resources.)
+on-arrival: month_actions += 1; l_cd_kc_moscow = 7; l_dem += 14; l_spd += 12; l_front += 8; l_f2 += 14; l_f1 -= 10; l_f3 -= 8; l_unity -= 22; resources -= 2; l_free = 1; l_moscow = 0; l_line = 2 if l_line = 0; kpd_leader = "Conciliators"
+
+The central committee votes by a show of hands, eighteen to eleven. The eleven leave and found another <span style="color: #700000;">**KPD**</span>, which holds the keys to the better printing press.
+
+"Well," says Clara Zetkin in the silence afterwards, "now it'll be our own fault."
+
+@kc_rfb
+title: The Red Front Fighters
+new-page: true
+is-card: true
+tags: kpd_party
+view-if: l_cd_kc_rfb <= 0 and (player_party = "kpd")
+card-image: img/redfront.jpg
+frequency: 90
+
+= The Red Front Fighters
+
+[? if not rfb_banned : [+ rfb_disp +] thousand people in grey tunics, with shawms and a clenched fist for a badge. ?][? if rfb_banned : The league has been banned. It now consists of hiking clubs, choral societies and an implausible number of chess players. ?]
+
+- @kc_rfb_drill
+- @kc_rfb_recruit
+- @kc_rfb_workers
+- @root: Not now.
+
+
+@kc_rfb_drill
+title: Train the best of them properly.
+subtitle: Defence squads +7, repression +3, [+ l_f3_name +] +1, resources -1
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: month_actions += 1; l_cd_kc_rfb = 5; l_def += 7; l_repress += 3; l_f3 += 1; resources -= 1
+
+The instructors come from Hamburg, where they learned it in 1923. The most difficult lesson is not to sing on the way home.
+
+@kc_rfb_recruit
+title: Recruit in the unemployment queues.
+subtitle: Defence squads +4, RFB +15 thousand, support among the unemployed +2, repression +2
+on-arrival: month_actions += 1; l_cd_kc_rfb = 5; l_def += 4; rfb_strength += 15; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_repress += 2
+
+They come for the company and the soup, and stay for the band.
+
+@kc_rfb_workers
+title: Turn it into a self-defence force for the whole neighbourhood.
+subtitle: Defence squads +5, workers' unity +6, relations with the SPD +2, repression -1, Moscow's confidence -2
+on-arrival: month_actions += 1; l_cd_kc_rfb = 5; l_def += 5; l_front += 6; l_spd += 2; l_repress -= 1; l_moscow -= 2
+
+On the Kösliner Straße the watch is one communist, one social democrat, and one man who belongs to a pigeon-breeding society and is six foot four.
+
+@kc_money
+title: Red Aid and Red Ink
+new-page: true
+is-card: true
+tags: kpd_party
+view-if: l_cd_kc_money <= 0 and (player_party = "kpd" and (dues <= 7))
+card-image: img/no_money.jpg
+frequency: 70
+
+= Red Aid and Red Ink
+
+The treasurer has two sets of books, in case of a police raid, and has begun to confuse them.
+
+- @kc_money_collect
+- @kc_money_dues
+- @kc_money_aid
+- @root: Not now.
+
+
+@kc_money_collect
+title: A press festival, with collecting tins.
+subtitle: Resources +2, support among workers +1
+on-arrival: month_actions += 1; l_cd_kc_money = 8; resources += 2; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"
+
+There is a tombola. First prize is a trip to the Soviet Union. Second prize is a bicycle, and is fought over.
+
+@kc_money_dues
+title: Raise the dues.
+subtitle: Yearly dues +1, resources +1, support among the unemployed -3
+on-arrival: month_actions += 1; l_cd_kc_money = 8; dues += 1; resources += 1; unemployed_kpd -= 3 if player_party = "kpd"; unemployed_sapd -= 3 if player_party = "uspd"
+
+The unemployed pay ten pfennigs. That is two rolls.
+
+@kc_money_aid
+title: Give it away: Red Aid for prisoners' families.
+subtitle: Resources -1, support among the unemployed +3, support among workers +1, party unity +4, repression -2
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: month_actions += 1; l_cd_kc_money = 8; resources -= 1; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_unity += 4; l_repress -= 2
+
+A woman whose husband is in Sonnenburg gets eight marks a month and a visit at Christmas. She'll remember who came.
+
+@kc_cadres
+title: The Life of the Party
+new-page: true
+is-card: true
+tags: kpd_party
+view-if: l_cd_kc_cadres <= 0 and (player_party = "kpd")
+card-image: img/kpd_2.jpg
+frequency: 80
+
+= The Life of the Party
+
+Unity [+ l_unity_disp +]. Three currents share the building: [+ l_f1_name +], [+ l_f2_name +], and [+ l_f3_name +], who eat at separate tables.
+
+- @kc_cadres_open
+- @kc_cadres_expel
+- @kc_cadres_school
+- @root: Not now.
+
+
+@kc_cadres_open
+title: Open the discussion columns.
+subtitle: Party democracy +10, party unity -2, [+ l_f2_name +] +4, Moscow's confidence -4
+on-arrival: month_actions += 1; l_cd_kc_cadres = 7; l_dem += 10; l_unity -= 2; l_f2 += 4; l_moscow -= 4
+
+Letters arrive by the sack. A quarter are from the police.
+
+@kc_cadres_expel
+title: Expel the troublemakers.
+subtitle: Party unity +10, party democracy -10, support among workers -2, Moscow's confidence +4, [+ l_f2_name +] -7
+on-arrival: month_actions += 1; l_cd_kc_cadres = 7; l_unity += 10; l_dem -= 10; workers_kpd -= 2 if player_party = "kpd"; workers_sapd -= 2 if player_party = "uspd"; l_moscow += 4; l_f2 -= 7
+
+A commission with three members, a table and a stove. Afterwards some of the best metalworkers in Halle are playing cards on weekday evenings.
+
+@kc_cadres_school
+title: Send them to the Marxist Workers' School.
+subtitle: Party unity +3, party democracy +4, factory organisation +2, support among the new middle class +1
+on-arrival: month_actions += 1; l_cd_kc_cadres = 7; l_unity += 3; l_dem += 4; l_org += 2; new_middle_kpd += 1*l_eff if player_party = "kpd"; new_middle_sapd += 1*l_eff if player_party = "uspd"
+
+Einstein lectures there, on what a worker should know about relativity. There is standing room only. Nobody's asked him about the line.
+
+@kc_culture
+title: Songs, Films, Football
+new-page: true
+is-card: true
+tags: kpd_party
+view-if: l_cd_kc_culture <= 0 and (player_party = "kpd")
+card-image: img/Kollwitz_Weavers.jpg
+frequency: 80
+
+= Songs, Films, Football
+
+Red sport, red choirs, a proletarian anti-chess-monopoly league. Whoever wants to can be a communist from the cradle to the crematorium without having to meet anyone else.
+
+- @kc_culture_film
+- @kc_culture_agit
+- @kc_culture_open
+- @root: Not now.
+
+
+@kc_culture_film
+title: Make a film about the unemployed.
+subtitle: Support among the unemployed +2, support among workers +1, support among the new middle class +2, resources -1
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: month_actions += 1; l_cd_kc_culture = 6; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"; resources -= 1
+
+Brecht writes it, Eisler sets it to music, Busch sings it. The censor bans it, for insulting the President, the judiciary and religion. That sells more tickets than we'd printed.
+
+@kc_culture_agit
+title: Send the agitprop troupes round the backyards.
+subtitle: Support among the unemployed +2, support among workers +1, unrest +2
+on-arrival: month_actions += 1; l_cd_kc_culture = 6; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_unrest += 2
+
+"The Red Megaphone" performs a six-minute play about rent. The caretaker calls the police after four.
+
+@kc_culture_open
+title: Open the clubs to everyone on the left.
+subtitle: Workers' unity +5, support among workers +1, relations with the SPD +3, party democracy +2
+on-arrival: month_actions += 1; l_cd_kc_culture = 6; l_front += 5; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_spd += 3; l_dem += 2
+
+The joint football match in Neukölln ends 3:3, after negotiations.
+
+@kc_women
+title: Your Body Belongs to You
+new-page: true
+is-card: true
+tags: kpd_party
+view-if: l_cd_kc_women <= 0 and (player_party = "kpd")
+card-image: img/Kollwitz_Hospital.jpg
+frequency: 70
+
+= Your Body Belongs to You
+
+Paragraph 218 sends women to prison for ending a pregnancy. A million do it every year, on kitchen tables. Thousands die.
+
+- @kc_women_campaign
+- @kc_women_delegates
+- @root: Not now.
+
+
+@kc_women_campaign
+title: A mass campaign against Paragraph 218.
+subtitle: Support among workers +2, support among the new middle class +2, support among the unemployed +2, support among Catholics -1, relations with the Center -4
+on-arrival: month_actions += 1; l_cd_kc_women = 9; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; catholics_kpd -= 1 if player_party = "kpd"; catholics_sapd -= 1 if player_party = "uspd"; l_z -= 4; womens_rights += 1
+
+The doctors Friedrich Wolf and Else Kienle are arrested in Stuttgart. When they're released, the Sportpalast is full to the roof, and two-thirds of it are women.
+
+@kc_women_delegates
+title: Women's delegate meetings in the textile mills.
+subtitle: Factory organisation +4, support among workers +2, party democracy +3, resources -1
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: month_actions += 1; l_cd_kc_women = 9; l_org += 4; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_dem += 3; resources -= 1
+
+Saxony and the Münsterland. In the Münsterland they meet in the vestry, because it is heated.
+
+@kc_nation
+title: The National Question
+new-page: true
+is-card: true
+tags: kpd_party
+view-if: l_cd_kc_nation <= 0 and (player_party = "kpd" and (year >= 1930))
+card-image: img/propaganda.jpg
+frequency: 60
+
+= The National Question
+
+The <span style="color: #7A3C00;">**NSDAP**</span> is winning hundreds of thousands with Versailles. Heinz Neumann has the draft of a "Programme for the National and Social Liberation of the German People", and he is rather proud of it.
+
+- @kc_nation_adopt
+- @kc_nation_refuse
+- @root: Not now.
+
+
+@kc_nation_adopt
+title: Outbid them.
+subtitle: Support among the unemployed +2, support among the old middle class +1, support among rural voters +1, Nazi support -2, workers' unity -4, relations with the SPD -4, [+ l_f3_name +] +6, Moscow's confidence +5, party democracy -2
+on-arrival: month_actions += 1; l_cd_kc_nation = 10; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; old_middle_kpd += 1*l_eff if player_party = "kpd"; old_middle_sapd += 1*l_eff if player_party = "uspd"; rural_kpd += 1*l_eff if player_party = "kpd"; rural_sapd += 1*l_eff if player_party = "uspd"; workers_nsdap -= 1.2; unemployed_nsdap -= 2.0; new_middle_nsdap -= 1.2; old_middle_nsdap -= 1.2; rural_nsdap -= 1.2; catholics_nsdap -= 0.4; l_front -= 4; l_spd -= 4; l_f3 += 6; l_moscow += 5; l_dem -= 2
+
+It isn't easy to say who has been converted by whom. A Reichswehr lieutenant called Scheringer comes over to us in prison, with a statement. It is a great success. Its successors are fewer than expected.
+
+@kc_nation_refuse
+title: Answer them as internationalists.
+subtitle: Workers' unity +4, support among workers +1, party democracy +4, [+ l_f2_name +] +5, Moscow's confidence -4, Nazi support -1
+on-arrival: month_actions += 1; l_cd_kc_nation = 10; l_front += 4; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_dem += 4; l_f2 += 5; l_moscow -= 4; workers_nsdap -= 0.6; unemployed_nsdap -= 1.0; new_middle_nsdap -= 0.6; old_middle_nsdap -= 0.6; rural_nsdap -= 0.6; catholics_nsdap -= 0.2
+
+"The main enemy is at home." It's Karl Liebknecht's sentence, and it fits on a wall.
+
+@kc_villages
+title: Bread and Land
+new-page: true
+is-card: true
+tags: kpd_party
+view-if: l_cd_kc_villages <= 0 and (player_party = "kpd")
+card-image: img/tractors.jpg
+frequency: 60
+
+= Bread and Land
+
+There is a bailiff in every second village in Schleswig-Holstein. The farmers have begun throwing bombs at tax offices, and the <span style="color: #7A3C00;">**NSDAP**</span> has begun to hold their coats.
+
+- @kc_villages_aid
+- @kc_villages_labour
+- @root: Not now.
+
+
+@kc_villages_aid
+title: A peasants' aid programme: cancel the debts.
+subtitle: Support among rural voters +3, support among the old middle class +1, Nazi support -2
+on-arrival: month_actions += 1; l_cd_kc_villages = 7; rural_kpd += 3*l_eff if player_party = "kpd"; rural_sapd += 3*l_eff if player_party = "uspd"; old_middle_kpd += 1*l_eff if player_party = "kpd"; old_middle_sapd += 1*l_eff if player_party = "uspd"; workers_nsdap -= 1.2; unemployed_nsdap -= 2.0; new_middle_nsdap -= 1.2; old_middle_nsdap -= 1.2; rural_nsdap -= 1.2; catholics_nsdap -= 0.4
+
+Our speaker is a printer from Kiel who has read up on pigs. The audience listens with growing respect, until he gets to the feeding.
+
+@kc_villages_labour
+title: Organise the farm labourers of the great estates.
+subtitle: Support among rural voters +2, factory organisation +3, unrest +3, repression +2
+on-arrival: month_actions += 1; l_cd_kc_villages = 7; rural_kpd += 2*l_eff if player_party = "kpd"; rural_sapd += 2*l_eff if player_party = "uspd"; l_org += 3; l_unrest += 3; l_repress += 2
+
+East of the Elbe one still says "gracious lord". In the evenings, behind the stables, one says other things.
+
+@kc_spd
+title: Our Neighbours, the Social Democrats
+new-page: true
+is-card: true
+tags: kpd_party
+view-if: l_cd_kc_spd <= 0 and (player_party = "kpd" and (l_gov != "left"))
+card-image: img/social_fascist.jpg
+frequency: 100
+
+= Our Neighbours, the Social Democrats
+
+Eight million people vote for the <span style="color: #c00000;">**SPD**</span>. They work at the next bench. Relations between the parties: **[+ l_spd_disp +]**.
+
+- @kc_spd_local
+- @kc_spd_attack
+- @kc_spd_talks
+- @root: Not now.
+
+
+@kc_spd_local
+title: Local pacts: evictions, wage cuts, the SA.
+subtitle: Workers' unity +7, relations with the SPD +4, support among workers +1[? if player_party = "kpd" : , Moscow's confidence -3 ?], resources -1
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: month_actions += 1; l_cd_kc_spd = 6; l_front += 7; l_spd += 4; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_moscow -= 3 if player_party = "kpd"; resources -= 1
+
+In Braunschweig the two local chairmen shake hands in public. Both of them receive a letter from Berlin.
+
+@kc_spd_attack
+title: Expose Severing, Zörgiebel and the armoured cruiser.
+subtitle: Support among workers +2, SPD support among workers -3, relations with the SPD -7, workers' unity -3, Moscow's confidence +3
+on-arrival: month_actions += 1; l_cd_kc_spd = 6; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; workers_spd -= 3; l_spd -= 7; l_front -= 3; l_moscow += 3
+
+It isn't difficult to find material. It's all true, and it doesn't bring one of their members nearer.
+
+@kc_spd_talks
+title: Talk to their executive in confidence.
+subtitle: Relations with the SPD +9, workers' unity +3, Moscow's confidence -7, [+ l_f2_name +] +3
+choose-if: (l_line >= 1)
+unavailable-subtitle: They won't talk to people who call them fascists. (Change the general line first.)
+on-arrival: month_actions += 1; l_cd_kc_spd = 6; l_spd += 9; l_front += 3; l_moscow -= 7; l_f2 += 3
+
+A back room in Tegel. Someone from their side has brought cigars. Rosa Luxemburg's name is mentioned after two hours, by them.

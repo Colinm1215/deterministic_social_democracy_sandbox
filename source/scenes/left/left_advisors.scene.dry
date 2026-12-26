@@ -1,0 +1,1051 @@
+title: Leading comrades
+new-page: true
+
+# Pinned advisors of the USPD and KPD, and the scene that chooses them (at most three).
+
+@committee
+title: The Leading Committee
+new-page: true
+is-pinned-card: true
+card-image: img/vorwarts_2.jpg
+view-if: l_shuffle <= 0
+
+= The Leading Committee
+
+Three people can run the daily business of the **[+ l_name +]**. We have chosen **[+ l_n_adv +]**. Whoever we change now, we'll have to work with for some months.
+
+- #left_add
+- #left_rm
+- @committee_done
+- @root: Leave it as it is.
+
+@committee_done
+title: That's settled.
+view-if: l_changed
+on-arrival: l_shuffle = 6; l_changed = 0
+go-to: root
+
+@add_thalmann
+title: Ernst Thälmann
+subtitle: A docker from Hamburg, with fists and a cap. He speaks badly, and the workers believe him.
+is-card: true
+card-image: img/portraits/ThälmannErnst.jpg
+tags: left_add
+view-if: l_adv_thalmann != 1 and l_n_adv < 3 and (l_wittorf != "removed" and not l_free and player_party = "kpd")
+on-arrival: l_adv_thalmann = 1; l_n_adv += 1; l_changed = 1
+go-to: committee
+
+@rm_thalmann
+title: Thank Ernst Thälmann for the work, and let someone else do it.
+tags: left_rm
+view-if: l_adv_thalmann = 1
+on-arrival: l_adv_thalmann = 0; l_n_adv -= 1; l_changed = 1
+go-to: committee
+
+@add_zetkin
+title: Clara Zetkin
+subtitle: Seventy years old and nearly blind. She founded Women's Day, and is afraid of nobody in Moscow.
+is-card: true
+card-image: img/workers.jpg
+tags: left_add
+view-if: l_adv_zetkin != 1 and l_n_adv < 3 and (year < 1933 or (year = 1933 and month < 7))
+on-arrival: l_adv_zetkin = 1; l_n_adv += 1; l_changed = 1
+go-to: committee
+
+@rm_zetkin
+title: Thank Clara Zetkin for the work, and let someone else do it.
+tags: left_rm
+view-if: l_adv_zetkin = 1
+on-arrival: l_adv_zetkin = 0; l_n_adv -= 1; l_changed = 1
+go-to: committee
+
+@add_munzenberg
+title: Willi Münzenberg
+subtitle: The red press baron. He's got committees, newspapers, and friends who don't know that they are his friends.
+is-card: true
+card-image: img/paper.jpg
+tags: left_add
+view-if: l_adv_munzenberg != 1 and l_n_adv < 3 and (player_party = "kpd")
+on-arrival: l_adv_munzenberg = 1; l_n_adv += 1; l_changed = 1
+go-to: committee
+
+@rm_munzenberg
+title: Thank Willi Münzenberg for the work, and let someone else do it.
+tags: left_rm
+view-if: l_adv_munzenberg = 1
+on-arrival: l_adv_munzenberg = 0; l_n_adv -= 1; l_changed = 1
+go-to: committee
+
+@add_neumann
+title: Heinz Neumann
+subtitle: Twenty-six, brilliant, fluent in Russian, and the inventor of the slogan "Beat the fascists wherever you meet them".
+is-card: true
+card-image: img/redfront.jpg
+tags: left_add
+view-if: l_adv_neumann != 1 and l_n_adv < 3 and (player_party = "kpd" and l_neumann_out != 1)
+on-arrival: l_adv_neumann = 1; l_n_adv += 1; l_changed = 1
+go-to: committee
+
+@rm_neumann
+title: Thank Heinz Neumann for the work, and let someone else do it.
+tags: left_rm
+view-if: l_adv_neumann = 1
+on-arrival: l_adv_neumann = 0; l_n_adv -= 1; l_changed = 1
+go-to: committee
+
+@add_ulbricht
+title: Walter Ulbricht
+subtitle: A cabinetmaker from Leipzig with a card index. Nobody likes him. Nobody can find anything without him.
+is-card: true
+card-image: img/kpd_poster.jpg
+tags: left_add
+view-if: l_adv_ulbricht != 1 and l_n_adv < 3 and (player_party = "kpd" and not l_free)
+on-arrival: l_adv_ulbricht = 1; l_n_adv += 1; l_changed = 1
+go-to: committee
+
+@rm_ulbricht
+title: Thank Walter Ulbricht for the work, and let someone else do it.
+tags: left_rm
+view-if: l_adv_ulbricht = 1
+on-arrival: l_adv_ulbricht = 0; l_n_adv -= 1; l_changed = 1
+go-to: committee
+
+@add_ewert
+title: Arthur Ewert
+subtitle: Leader of the conciliators, a saddler's apprentice who emigrated to Canada and came back. He thinks that the <span style="color: #c00000;">**SPD**</span>'s workers are workers.
+is-card: true
+card-image: img/workers_3.jpg
+tags: left_add
+view-if: l_adv_ewert != 1 and l_n_adv < 3 and (player_party = "kpd" and (l_free = 1 or l_f2 >= 12))
+on-arrival: l_adv_ewert = 1; l_n_adv += 1; l_changed = 1
+go-to: committee
+
+@rm_ewert
+title: Thank Arthur Ewert for the work, and let someone else do it.
+tags: left_rm
+view-if: l_adv_ewert = 1
+on-arrival: l_adv_ewert = 0; l_n_adv -= 1; l_changed = 1
+go-to: committee
+
+@add_pieck
+title: Wilhelm Pieck
+subtitle: A carpenter, everyone's uncle. He was there on the night when Karl and Rosa were killed, and does not like to be asked about it.
+is-card: true
+card-image: img/poster_1.png
+tags: left_add
+view-if: l_adv_pieck != 1 and l_n_adv < 3 and (player_party = "kpd")
+on-arrival: l_adv_pieck = 1; l_n_adv += 1; l_changed = 1
+go-to: committee
+
+@rm_pieck
+title: Thank Wilhelm Pieck for the work, and let someone else do it.
+tags: left_rm
+view-if: l_adv_pieck = 1
+on-arrival: l_adv_pieck = 0; l_n_adv -= 1; l_changed = 1
+go-to: committee
+
+@add_thalheimer
+title: August Thalheimer
+subtitle: Philologist, theoretician, thrown out of the <span style="color: #700000;">**KPD**</span> for having been right.
+is-card: true
+card-image: img/arbeiterbew.jpg
+tags: left_add
+view-if: l_adv_thalheimer != 1 and l_n_adv < 3 and (l_free = 1 or l_kpo = 1 or player_party = "uspd" and year >= 1929)
+on-arrival: l_adv_thalheimer = 1; l_n_adv += 1; l_changed = 1
+go-to: committee
+
+@rm_thalheimer
+title: Thank August Thalheimer for the work, and let someone else do it.
+tags: left_rm
+view-if: l_adv_thalheimer = 1
+on-arrival: l_adv_thalheimer = 0; l_n_adv -= 1; l_changed = 1
+go-to: committee
+
+@add_theodor
+title: Theodor Liebknecht
+subtitle: Karl's elder brother, a lawyer, who has kept the <span style="color: #a0002a;">**USPD**</span>'s nameplate polished through six years in which nobody rang.
+is-card: true
+card-image: img/jail.jpg
+tags: left_add
+view-if: l_adv_theodor != 1 and l_n_adv < 3 and (player_party = "uspd" and not l_karl)
+on-arrival: l_adv_theodor = 1; l_n_adv += 1; l_changed = 1
+go-to: committee
+
+@rm_theodor
+title: Thank Theodor Liebknecht for the work, and let someone else do it.
+tags: left_rm
+view-if: l_adv_theodor = 1
+on-arrival: l_adv_theodor = 0; l_n_adv -= 1; l_changed = 1
+go-to: committee
+
+@add_ledebour
+title: Georg Ledebour
+subtitle: Seventy-eight. He voted against the war credits, took part in January 1919, and defended himself in court until he was acquitted.
+is-card: true
+card-image: img/left_wing.jpg
+tags: left_add
+view-if: l_adv_ledebour != 1 and l_n_adv < 3 and (player_party = "uspd")
+on-arrival: l_adv_ledebour = 1; l_n_adv += 1; l_changed = 1
+go-to: committee
+
+@rm_ledebour
+title: Thank Georg Ledebour for the work, and let someone else do it.
+tags: left_rm
+view-if: l_adv_ledebour = 1
+on-arrival: l_adv_ledebour = 0; l_n_adv -= 1; l_changed = 1
+go-to: committee
+
+@add_rosenfeld
+title: Kurt Rosenfeld
+subtitle: The best defence lawyer of the left: he has defended Rosa Luxemburg, and Carl von Ossietzky.
+is-card: true
+card-image: img/portraits/RosenfeldKurt.jpg
+tags: left_add
+view-if: l_adv_rosenfeld != 1 and l_n_adv < 3 and (player_party = "uspd")
+on-arrival: l_adv_rosenfeld = 1; l_n_adv += 1; l_changed = 1
+go-to: committee
+
+@rm_rosenfeld
+title: Thank Kurt Rosenfeld for the work, and let someone else do it.
+tags: left_rm
+view-if: l_adv_rosenfeld = 1
+on-arrival: l_adv_rosenfeld = 0; l_n_adv -= 1; l_changed = 1
+go-to: committee
+
+@add_seydewitz
+title: Max Seydewitz
+subtitle: Editor from Zwickau, and publisher of the *Class Struggle*, the journal of the Marxist opposition.
+is-card: true
+card-image: img/portraits/SeydewitzMax.jpg
+tags: left_add
+view-if: l_adv_seydewitz != 1 and l_n_adv < 3 and (player_party = "uspd")
+on-arrival: l_adv_seydewitz = 1; l_n_adv += 1; l_changed = 1
+go-to: committee
+
+@rm_seydewitz
+title: Thank Max Seydewitz for the work, and let someone else do it.
+tags: left_rm
+view-if: l_adv_seydewitz = 1
+on-arrival: l_adv_seydewitz = 0; l_n_adv -= 1; l_changed = 1
+go-to: committee
+
+@add_sender
+title: Toni Sender
+subtitle: Metalworkers' editor, Reichstag deputy, once chair of a workers' council in Frankfurt. The Nazis have written a pamphlet about her.
+is-card: true
+card-image: img/portraits/SenderToni.jpg
+tags: left_add
+view-if: l_adv_sender != 1 and l_n_adv < 3 and (player_party = "uspd")
+on-arrival: l_adv_sender = 1; l_n_adv += 1; l_changed = 1
+go-to: committee
+
+@rm_sender
+title: Thank Toni Sender for the work, and let someone else do it.
+tags: left_rm
+view-if: l_adv_sender = 1
+on-arrival: l_adv_sender = 0; l_n_adv -= 1; l_changed = 1
+go-to: committee
+
+@add_siemsen
+title: Anna Siemsen
+subtitle: Professor of education in Jena, until the Nazi minister Frick dismisses her.
+is-card: true
+card-image: img/portraits/SiemsenAnna.jpg
+tags: left_add
+view-if: l_adv_siemsen != 1 and l_n_adv < 3 and (player_party = "uspd")
+on-arrival: l_adv_siemsen = 1; l_n_adv += 1; l_changed = 1
+go-to: committee
+
+@rm_siemsen
+title: Thank Anna Siemsen for the work, and let someone else do it.
+tags: left_rm
+view-if: l_adv_siemsen = 1
+on-arrival: l_adv_siemsen = 0; l_n_adv -= 1; l_changed = 1
+go-to: committee
+
+@add_levi
+title: Paul Levi
+subtitle: Rosa Luxemburg's lawyer, and the <span style="color: #700000;">**KPD**</span>'s leader after her. He collects Chinese porcelain and lost causes.
+is-card: true
+card-image: img/portraits/LeviPaul.jpg
+tags: left_add
+view-if: l_adv_levi != 1 and l_n_adv < 3 and (player_party = "uspd" and (year < 1930 or (year = 1930 and month < 2)))
+on-arrival: l_adv_levi = 1; l_n_adv += 1; l_changed = 1
+go-to: committee
+
+@rm_levi
+title: Thank Paul Levi for the work, and let someone else do it.
+tags: left_rm
+view-if: l_adv_levi = 1
+on-arrival: l_adv_levi = 0; l_n_adv -= 1; l_changed = 1
+go-to: committee
+
+@add_walcher
+title: Jacob Walcher
+subtitle: A turner from Swabia, Spartacist, and co-founder of the <span style="color: #700000;">**KPD**</span>. He comes to us by way of the KPO.
+is-card: true
+card-image: img/union_2.jpg
+tags: left_add
+view-if: l_adv_walcher != 1 and l_n_adv < 3 and (player_party = "uspd" and (year >= 1932 or l_kpo))
+on-arrival: l_adv_walcher = 1; l_n_adv += 1; l_changed = 1
+go-to: committee
+
+@rm_walcher
+title: Thank Jacob Walcher for the work, and let someone else do it.
+tags: left_rm
+view-if: l_adv_walcher = 1
+on-arrival: l_adv_walcher = 0; l_n_adv -= 1; l_changed = 1
+go-to: committee
+
+@add_rosa
+title: Rosa Luxemburg
+subtitle: She is nearly sixty and walks with a stick. She's been declared dead politically by three parties.
+is-card: true
+card-image: img/spartakus.jpg
+tags: left_add
+view-if: l_adv_rosa != 1 and l_n_adv < 3 and (l_rosa = 1)
+on-arrival: l_adv_rosa = 1; l_n_adv += 1; l_changed = 1
+go-to: committee
+
+@rm_rosa
+title: Thank Rosa Luxemburg for the work, and let someone else do it.
+tags: left_rm
+view-if: l_adv_rosa = 1
+on-arrival: l_adv_rosa = 0; l_n_adv -= 1; l_changed = 1
+go-to: committee
+
+@add_karl
+title: Karl Liebknecht
+subtitle: He's been imprisoned by an emperor and three presidents of police.
+is-card: true
+card-image: img/barricades.jpg
+tags: left_add
+view-if: l_adv_karl != 1 and l_n_adv < 3 and (l_karl = 1)
+on-arrival: l_adv_karl = 1; l_n_adv += 1; l_changed = 1
+go-to: committee
+
+@rm_karl
+title: Thank Karl Liebknecht for the work, and let someone else do it.
+tags: left_rm
+view-if: l_adv_karl = 1
+on-arrival: l_adv_karl = 0; l_n_adv -= 1; l_changed = 1
+go-to: committee
+
+@add_jogiches
+title: Leo Jogiches
+subtitle: The conspirator. For forty years he's kept others' secrets, and one or two of his own.
+is-card: true
+card-image: img/jail.jpg
+tags: left_add
+view-if: l_adv_jogiches != 1 and l_n_adv < 3 and (l_leo = 1)
+on-arrival: l_adv_jogiches = 1; l_n_adv += 1; l_changed = 1
+go-to: committee
+
+@rm_jogiches
+title: Thank Leo Jogiches for the work, and let someone else do it.
+tags: left_rm
+view-if: l_adv_jogiches = 1
+on-arrival: l_adv_jogiches = 0; l_n_adv -= 1; l_changed = 1
+go-to: committee
+
+
+
+
+@thalmann
+title: Ernst Thälmann
+new-page: true
+is-pinned-card: true
+tags: lp_advisor
+card-image: img/portraits/ThälmannErnst.jpg
+view-if: l_adv_thalmann = 1 and (l_wittorf != "removed" and not l_free and player_party = "kpd")
+
+= Ernst Thälmann
+
+He gets lost in his subordinate clauses, and comes out on the other side with the hall on its feet.
+
+- @thalmann_hall
+- @thalmann_party
+- @root: Return to main
+
+
+@thalmann_hall
+title: Fill the Sportpalast.
+subtitle: Support among workers +3, support among the unemployed +3, party unity +3
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; l_unity += 3
+
+"The other parties have speakers," says a woman in the fourteenth row. "We've got somebody from here."
+
+@thalmann_party
+title: Close the ranks.
+subtitle: Party unity +9, [+ l_f1_name +] +6, Moscow's confidence +5, party democracy -3
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; l_unity += 9; l_f1 += 6; l_moscow += 5; l_dem -= 3
+go-to: root
+
+
+
+@zetkin
+title: Clara Zetkin
+new-page: true
+is-pinned-card: true
+tags: lp_advisor
+card-image: img/workers.jpg
+view-if: l_adv_zetkin = 1 and (year < 1933 or (year = 1933 and month < 7))
+
+= Clara Zetkin
+
+She may still open the Reichstag one day, as its oldest member. She's been working on the speech.
+
+- @zetkin_women
+- @zetkin_front
+- @root: Return to main
+
+
+@zetkin_women
+title: "Not a favour. A right."
+subtitle: Support among workers +3, support among Catholics +1, support among the new middle class +1, party democracy +3
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; catholics_kpd += 1*l_eff if player_party = "kpd"; catholics_sapd += 1*l_eff if player_party = "uspd"; new_middle_kpd += 1*l_eff if player_party = "kpd"; new_middle_sapd += 1*l_eff if player_party = "uspd"; l_dem += 3
+go-to: root
+
+
+
+@zetkin_front
+title: Appeal for a united front of all who labour.
+subtitle: Workers' unity +8, relations with the SPD +5, [+ l_f2_name +] +4[? if player_party = "kpd" : , Moscow's confidence -4 ?]
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; l_front += 8; l_spd += 5; l_f2 += 4; l_moscow -= 4 if player_party = "kpd"
+go-to: root
+
+
+
+@munzenberg
+title: Willi Münzenberg
+new-page: true
+is-pinned-card: true
+tags: lp_advisor
+card-image: img/paper.jpg
+view-if: l_adv_munzenberg = 1 and (player_party = "kpd")
+
+= Willi Münzenberg
+
+He sleeps four hours, and dictates in the car.
+
+- @munzenberg_committee
+- @munzenberg_funds
+- @root: Return to main
+
+
+@munzenberg_committee
+title: A committee of famous names.
+subtitle: Support among the new middle class +4, repression -5, workers' unity +2
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; new_middle_kpd += 4*l_eff if player_party = "kpd"; new_middle_sapd += 4*l_eff if player_party = "uspd"; l_repress -= 5; l_front += 2
+
+Three novelists, an actress and a count. The count is genuine.
+
+@munzenberg_funds
+title: A little something on the side.
+subtitle: Resources +2, [+ l_f2_name +] +2
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; resources += 2; l_f2 += 2
+go-to: root
+
+
+
+@neumann
+title: Heinz Neumann
+new-page: true
+is-pinned-card: true
+tags: lp_advisor
+card-image: img/redfront.jpg
+view-if: l_adv_neumann = 1 and (player_party = "kpd" and l_neumann_out != 1)
+
+= Heinz Neumann
+
+He plays chess against three people at a time, and politics likewise.
+
+- @neumann_beat
+- @neumann_pen
+- @root: Return to main
+
+
+@neumann_beat
+title: "Beat them wherever you meet them."
+subtitle: Defence squads +8, Nazi support -2, SA -10 thousand, repression +6, [+ l_f3_name +] +5
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; l_def += 8; workers_nsdap -= 1.2; unemployed_nsdap -= 2.0; new_middle_nsdap -= 1.2; old_middle_nsdap -= 1.2; rural_nsdap -= 1.2; catholics_nsdap -= 0.4; sa_strength -= 10; l_repress += 6; l_f3 += 5
+go-to: root
+
+
+
+@neumann_pen
+title: A pamphlet by Friday.
+subtitle: Support among the unemployed +3, Moscow's confidence +4, relations with the SPD -4
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; l_moscow += 4; l_spd -= 4
+go-to: root
+
+
+
+@ulbricht
+title: Walter Ulbricht
+new-page: true
+is-pinned-card: true
+tags: lp_advisor
+card-image: img/kpd_poster.jpg
+view-if: l_adv_ulbricht = 1 and (player_party = "kpd" and not l_free)
+
+= Walter Ulbricht
+
+He asks how many cells there are in Lichtenberg, and he knows already.
+
+- @ulbricht_cells
+- @ulbricht_index
+- @root: Return to main
+
+
+@ulbricht_cells
+title: Reorganise the Berlin district.
+subtitle: Factory organisation +9, party democracy -3
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; l_org += 9; l_dem -= 3
+go-to: root
+
+
+
+@ulbricht_index
+title: Consult the card index.
+subtitle: Party unity +7, repression -3, [+ l_f2_name +] -4
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; l_unity += 7; l_repress -= 3; l_f2 -= 4
+go-to: root
+
+
+
+@ewert
+title: Arthur Ewert
+new-page: true
+is-pinned-card: true
+tags: lp_advisor
+card-image: img/workers_3.jpg
+view-if: l_adv_ewert = 1 and (player_party = "kpd" and (l_free = 1 or l_f2 >= 12))
+
+= Arthur Ewert
+
+He doesn't raise his voice, which in this building makes people nervous.
+
+- @ewert_talk
+- @ewert_count
+- @root: Return to main
+
+
+@ewert_talk
+title: Speak to the <span style="color: #c00000;">**SPD**</span> opposition.
+subtitle: Relations with the SPD +8, workers' unity +5, Moscow's confidence -4
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; l_spd += 8; l_front += 5; l_moscow -= 4
+go-to: root
+
+
+
+@ewert_count
+title: Do the arithmetic for the central committee.
+subtitle: [+ l_f2_name +] +8, party democracy +4, Moscow's confidence -5
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; l_f2 += 8; l_dem += 4; l_moscow -= 5
+go-to: root
+
+
+
+@pieck
+title: Wilhelm Pieck
+new-page: true
+is-pinned-card: true
+tags: lp_advisor
+card-image: img/poster_1.png
+view-if: l_adv_pieck = 1 and (player_party = "kpd")
+
+= Wilhelm Pieck
+
+He's been a member of the Prussian parliament, and of every commission.
+
+- @pieck_uncle
+- @pieck_red_aid
+- @root: Return to main
+
+
+@pieck_uncle
+title: Go round the districts.
+subtitle: Party unity +8, factory organisation +3
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; l_unity += 8; l_org += 3
+go-to: root
+
+
+
+@pieck_red_aid
+title: Run the Red Aid.
+subtitle: Support among the unemployed +2, support among workers +2, repression -3
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_repress -= 3
+go-to: root
+
+
+
+@thalheimer
+title: August Thalheimer
+new-page: true
+is-pinned-card: true
+tags: lp_advisor
+card-image: img/arbeiterbew.jpg
+view-if: l_adv_thalheimer = 1 and (l_free = 1 or l_kpo = 1 or player_party = "uspd" and year >= 1929)
+
+= August Thalheimer
+
+He's got the only analysis of fascism that will still be read in fifty years. It has some footnotes.
+
+- @thalheimer_theory
+- @thalheimer_brandler
+- @root: Return to main
+
+
+@thalheimer_theory
+title: Explain what fascism is, and what it isn't.
+subtitle: Nazi support -3, workers' unity +4, party democracy +3, [+ l_f3_name +] +2
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; workers_nsdap -= 1.8; unemployed_nsdap -= 3.0; new_middle_nsdap -= 1.8; old_middle_nsdap -= 1.8; rural_nsdap -= 1.8; catholics_nsdap -= 0.6; l_front += 4; l_dem += 3; l_f3 += 2
+go-to: root
+
+
+
+@thalheimer_brandler
+title: Ask Brandler to go through the works with you.
+subtitle: Factory organisation +7, support among workers +1
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; l_org += 7; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"
+go-to: root
+
+
+
+@theodor
+title: Theodor Liebknecht
+new-page: true
+is-pinned-card: true
+tags: lp_advisor
+card-image: img/jail.jpg
+view-if: l_adv_theodor = 1 and (player_party = "uspd" and not l_karl)
+
+= Theodor Liebknecht
+
+He is investigating his brother's murder, on his own, and has got further than the state prosecutor.
+
+- @theodor_court
+- @theodor_flame
+- @root: Return to main
+
+
+@theodor_court
+title: Name the murderers in open court.
+subtitle: Support among workers +3, repression -4, SPD support among workers -1, [+ l_f1_name +] +4
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; l_repress -= 4; workers_spd -= 1; l_f1 += 4
+go-to: root
+
+
+
+@theodor_flame
+title: Keep the flame.
+subtitle: Party unity +8, party democracy +2
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; l_unity += 8; l_dem += 2
+go-to: root
+
+
+
+@ledebour
+title: Georg Ledebour
+new-page: true
+is-pinned-card: true
+tags: lp_advisor
+card-image: img/left_wing.jpg
+view-if: l_adv_ledebour = 1 and (player_party = "uspd")
+
+= Georg Ledebour
+
+He's never yet let a chairman finish.
+
+- @ledebour_interrupt
+- @ledebour_old
+- @root: Return to main
+
+
+@ledebour_interrupt
+title: Interrupt the Reichstag.
+subtitle: Support among workers +2, support among the unemployed +2, support among the new middle class +1
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; new_middle_kpd += 1*l_eff if player_party = "kpd"; new_middle_sapd += 1*l_eff if player_party = "uspd"
+go-to: root
+
+
+
+@ledebour_old
+title: Visit the old shop stewards.
+subtitle: Factory organisation +6, workers' unity +4, [+ l_f1_name +] +3
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; l_org += 6; l_front += 4; l_f1 += 3
+go-to: root
+
+
+
+@rosenfeld
+title: Kurt Rosenfeld
+new-page: true
+is-pinned-card: true
+tags: lp_advisor
+card-image: img/portraits/RosenfeldKurt.jpg
+view-if: l_adv_rosenfeld = 1 and (player_party = "uspd")
+
+= Kurt Rosenfeld
+
+He reads every paragraph twice, the second time from the end.
+
+- @rosenfeld_defend
+- @rosenfeld_speak
+- @root: Return to main
+
+
+@rosenfeld_defend
+title: Defend them all, without a fee.
+subtitle: Repression -9, support among the new middle class +2
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; l_repress -= 9; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"
+go-to: root
+
+
+
+@rosenfeld_speak
+title: Speak with the <span style="color: #c00000;">**SPD**</span> left.
+subtitle: Relations with the SPD +8, [+ l_f2_name +] +4
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; l_spd += 8; l_f2 += 4
+go-to: root
+
+
+
+@seydewitz
+title: Max Seydewitz
+new-page: true
+is-pinned-card: true
+tags: lp_advisor
+card-image: img/portraits/SeydewitzMax.jpg
+view-if: l_adv_seydewitz = 1 and (player_party = "uspd")
+
+= Max Seydewitz
+
+He has the largest district organisation in Germany behind him, and has begun to do sums.
+
+- @seydewitz_saxony
+- @seydewitz_journal
+- @root: Return to main
+
+
+@seydewitz_saxony
+title: Bring Saxony over.
+subtitle: Support among workers +4, SPD support among workers -3, relations with the SPD -3, factory organisation +3
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; workers_kpd += 4*l_eff if player_party = "kpd"; workers_sapd += 4*l_eff if player_party = "uspd"; workers_spd -= 3; l_spd -= 3; l_org += 3
+go-to: root
+
+
+
+@seydewitz_journal
+title: The *Class Struggle*, twice a month.
+subtitle: Support among the new middle class +3, party democracy +3, [+ l_f1_name +] +2
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; new_middle_kpd += 3*l_eff if player_party = "kpd"; new_middle_sapd += 3*l_eff if player_party = "uspd"; l_dem += 3; l_f1 += 2
+go-to: root
+
+
+
+@sender
+title: Toni Sender
+new-page: true
+is-pinned-card: true
+tags: lp_advisor
+card-image: img/portraits/SenderToni.jpg
+view-if: l_adv_sender = 1 and (player_party = "uspd")
+
+= Toni Sender
+
+She answers it in Dresden, in a hall full of Nazis, by herself.
+
+- @sender_dresden
+- @sender_metal
+- @root: Return to main
+
+
+@sender_dresden
+title: Go to Dresden again.
+subtitle: Nazi support -3, support among workers +2, support among Catholics +1
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; workers_nsdap -= 1.8; unemployed_nsdap -= 3.0; new_middle_nsdap -= 1.8; old_middle_nsdap -= 1.8; rural_nsdap -= 1.8; catholics_nsdap -= 0.6; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; catholics_kpd += 1*l_eff if player_party = "kpd"; catholics_sapd += 1*l_eff if player_party = "uspd"
+go-to: root
+
+
+
+@sender_metal
+title: Speak to the metalworkers.
+subtitle: Factory organisation +6, support among workers +2
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; l_org += 6; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"
+go-to: root
+
+
+
+@siemsen
+title: Anna Siemsen
+new-page: true
+is-pinned-card: true
+tags: lp_advisor
+card-image: img/portraits/SiemsenAnna.jpg
+view-if: l_adv_siemsen = 1 and (player_party = "uspd")
+
+= Anna Siemsen
+
+She believes that people can be taught to rule themselves, and has the timetable.
+
+- @siemsen_school
+- @siemsen_peace
+- @root: Return to main
+
+
+@siemsen_school
+title: Free schools, free people.
+subtitle: Support among the new middle class +4, party democracy +5
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; new_middle_kpd += 4*l_eff if player_party = "kpd"; new_middle_sapd += 4*l_eff if player_party = "uspd"; l_dem += 5
+go-to: root
+
+
+
+@siemsen_peace
+title: Write to the Christians and the pacifists.
+subtitle: Relations with the Center +6, support among Catholics +2, support among the new middle class +1
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; l_z += 6; catholics_kpd += 2*l_eff if player_party = "kpd"; catholics_sapd += 2*l_eff if player_party = "uspd"; new_middle_kpd += 1*l_eff if player_party = "kpd"; new_middle_sapd += 1*l_eff if player_party = "uspd"
+go-to: root
+
+
+
+@levi
+title: Paul Levi
+new-page: true
+is-pinned-card: true
+tags: lp_advisor
+card-image: img/portraits/LeviPaul.jpg
+view-if: l_adv_levi = 1 and (player_party = "uspd" and (year < 1930 or (year = 1930 and month < 2)))
+
+= Paul Levi
+
+He's the finest speaker in the Reichstag, and he can't sleep.
+
+- @levi_jorns
+- @levi_open
+- @root: Return to main
+
+
+@levi_jorns
+title: Take on the Reich prosecutor Jorns.
+subtitle: Repression -7, support among the new middle class +3, support among workers +2
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; l_repress -= 7; new_middle_kpd += 3*l_eff if player_party = "kpd"; new_middle_sapd += 3*l_eff if player_party = "uspd"; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"
+
+He shows in open court how the prosecutor helped the murderers of Luxemburg and Liebknecht to escape. It's the speech of his life.
+
+@levi_open
+title: "What have we learned?" An open letter.
+subtitle: Party democracy +6, workers' unity +4, relations with the [+ l_oth_name +] -3, [+ l_f3_name +] +3
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; l_dem += 6; l_front += 4; l_oth -= 3; l_f3 += 3
+go-to: root
+
+
+
+@walcher
+title: Jacob Walcher
+new-page: true
+is-pinned-card: true
+tags: lp_advisor
+card-image: img/union_2.jpg
+view-if: l_adv_walcher = 1 and (player_party = "uspd" and (year >= 1932 or l_kpo))
+
+= Jacob Walcher
+
+He explains politics as if it were a machine, one that he'd be able to repair.
+
+- @walcher_union
+- @walcher_cadre
+- @root: Return to main
+
+
+@walcher_union
+title: Win a union branch.
+subtitle: Factory organisation +8, workers' unity +3
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; l_org += 8; l_front += 3
+go-to: root
+
+
+
+@walcher_cadre
+title: Train cadres for hard times.
+subtitle: Defence squads +4, repression -4
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; l_def += 4; l_repress -= 4; l_illegal += 1
+go-to: root
+
+
+
+@rosa
+title: Rosa Luxemburg
+new-page: true
+is-pinned-card: true
+tags: lp_advisor
+card-image: img/spartakus.jpg
+view-if: l_adv_rosa = 1 and (l_rosa = 1)
+
+= Rosa Luxemburg
+
+"Freedom is always the freedom of the one who thinks differently." She's tired of being quoted. She'd rather be read.
+
+- @rosa_speak
+- @rosa_write
+- @root: Return to main
+
+
+@rosa_speak
+title: She speaks.
+subtitle: Support among workers +4, support among the unemployed +2, workers' unity +6, party democracy +5
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; workers_kpd += 4*l_eff if player_party = "kpd"; workers_sapd += 4*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_front += 6; l_dem += 5
+
+"They'll tell you that you have a choice between two evils," she says. "They offered it to me before, in 1914."
+
+@rosa_write
+title: She writes.
+subtitle: Support among the new middle class +3, party democracy +8, [+ l_f2_name +] +4, party unity +4[? if player_party = "kpd" : , Moscow's confidence -6 ?]
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; new_middle_kpd += 3*l_eff if player_party = "kpd"; new_middle_sapd += 3*l_eff if player_party = "uspd"; l_dem += 8; l_f2 += 4; l_unity += 4; l_moscow -= 6 if player_party = "kpd"
+go-to: root
+
+
+
+@karl
+title: Karl Liebknecht
+new-page: true
+is-pinned-card: true
+tags: lp_advisor
+card-image: img/barricades.jpg
+view-if: l_adv_karl = 1 and (l_karl = 1)
+
+= Karl Liebknecht
+
+He still can't be made to leave a demonstration before the end.
+
+- @karl_youth
+- @karl_street
+- @root: Return to main
+
+
+@karl_youth
+title: Lead the youth.
+subtitle: Defence squads +7, support among the unemployed +3, repression +3
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; l_def += 7; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; l_repress += 3
+go-to: root
+
+
+
+@karl_street
+title: Call them out onto the street.
+subtitle: Unrest +7, support among workers +3, workers' unity +3
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; l_unrest += 7; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; l_front += 3
+go-to: root
+
+
+
+@jogiches
+title: Leo Jogiches
+new-page: true
+is-pinned-card: true
+tags: lp_advisor
+card-image: img/jail.jpg
+view-if: l_adv_jogiches = 1 and (l_leo = 1)
+
+= Leo Jogiches
+
+"How long's all this supposed to last?" somebody asks him. "Longer than them," he says.
+
+- @jogiches_under
+- @jogiches_print
+- @root: Return to main
+
+
+@jogiches_under
+title: New couriers, new addresses.
+subtitle: Repression -10, factory organisation +3
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; l_repress -= 10; l_org += 3; l_illegal += 1
+go-to: root
+
+
+
+@jogiches_print
+title: A press behind the coal merchant's.
+subtitle: Support among workers +2, party unity +5
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
+on-arrival: advisor_action_timer = 6; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_unity += 5
+go-to: root
+
+

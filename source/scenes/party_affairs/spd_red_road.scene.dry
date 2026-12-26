@@ -1,0 +1,101 @@
+title: The Red Road
+new-page: true
+is-card: true
+tags: party_affairs
+view-if: left_split = 0 and spd_red_timer <= 0 and left_strength >= 28 and time >= 3 and (not l_merged or spd_red >= 2)
+card-image: img/arbeiterbew.jpg
+frequency: 110
+on-arrival: {!
+// how a revolutionary SPD would fare; see left/left_power
+const n = v => (typeof v == 'number' && !isNaN(v)) ? v : 0;
+Q.l_name = "SPD";
+Q.l_power = Math.round(0.25 * n(Q.left_strength) + 0.5 * Math.min(45, n(Q.spd_votes)) + Math.min(18, n(Q.rb_strength) * n(Q.rb_militancy) / 13)
+    + 0.14 * n(Q.kpd_relation) + (Q.l_merged ? 8 : 0) + 4 * n(Q.spd_red_prep) + 0.25 * n(Q.unemployed) + (Q.spd_in_government ? 4 : 0) + (Q.spd_prussia ? 3 : 0));
+Q.l_need = Math.round(66 + Math.max(0, 15 - n(Q.unemployed)) + 0.35 * n(Q.nsdap_votes) + (Q.reformists_resigned ? 0 : 5));
+Q.l_need_min = Q.l_need - 12;
+Q.left_strength_disp = Math.round(Q.left_strength); Q.kpd_relation_disp = Math.round(Q.kpd_relation);
+!}
+
+# The SPD turns to revolutionary socialism without a split: spd_red 1 = Marxist programme, 2 = the left leads the
+# party, l_merged = one party with the KPD's workers. Ends in the bid for power, like the USPD's and the KPD's.
+
+= The Red Road
+
+[? if spd_red = 0 : In the Heidelberg Programme of 1925, it still says that private property in the means of production must become common property. It's on page two, and hardly anyone has read as far. The left asks what would happen if we meant it. ?][? if spd_red = 1 : We've got a Marxist programme again. We've also got an executive that regards it as poetry. ?][? if spd_red >= 2 and not l_merged : The left leads the <span style="color: #c00000;">**SPD**</span>. It's the biggest workers' party in the world, and for the first time since 1914, nobody is quite sure what it'll do next. ?][? if l_merged : One party, from the old <span style="color: #c00000;">**SPD**</span> to the <span style="color: #700000;">**KPD**</span>'s shop stewards. In the works they've stopped asking who comes from where. ?]
+
+Strength of the left in the party: **[+ left_strength_disp +]**. Relations with the <span style="color: #700000;">**KPD**</span>: **[+ kpd_relation_disp +]**. [? if spd_red >= 2 : Strength for a bid for power: **[+ l_power +]**. Needed: **[+ l_need +]**. ?]
+
+- @programme
+- @leadership
+- @action
+- @councils
+- @unity
+- @bid
+- @root: Not now.
+- @easy_discard
+
+@programme
+title: Adopt a revolutionary Marxist programme.
+subtitle: Workers and the unemployed gain hope, the middle class loses it. The left grows. Reformist dissent rises sharply. -1 resource
+view-if: spd_red = 0
+choose-if: left_strength >= 30 and resources >= 1
+unavailable-subtitle: Needs 1 resource, and a left strength of 30 (now [+ left_strength_disp +]).
+on-arrival: month_actions += 1; spd_red_timer = 4; spd_red = 1; resources -= 1; left_strength += 8; left_dissent -= 15; reformist_dissent += 14; labor_dissent += 5; center_dissent -= 4; workers_spd += 3*(1-dissent); unemployed_spd += 4*(1-dissent); new_middle_spd -= 3; old_middle_spd -= 1; workers_kpd -= 1; kpd_relation += 6; z_relation -= 6; ddp_relation -= 8; dvp_relation -= 10; socialism += 2; radicalization += 1
+
+"The Social Democratic Party strives for the conquest of political power by the working class." So it said in 1891, and so it says again. Otto Wels asks for it to be noted that he voted against. Two rows behind him an old woman from Chemnitz is crying. She'd thought that she wouldn't live to see it.
+
+@leadership
+title: The left takes over the executive.
+subtitle: The left leads the party. The reformists may walk out. Coalitions with bourgeois parties become difficult.
+view-if: spd_red = 1
+choose-if: left_strength >= 42
+unavailable-subtitle: Needs a left strength of 42 (now [+ left_strength_disp +]).
+on-arrival: month_actions += 1; spd_red_timer = 4; spd_red = 2; left_strength += 10; reformist_strength -= 8; left_dissent -= 20; reformist_dissent += 22; labor_dissent += 9; center_dissent += 6; workers_spd += 3*(1-dissent); unemployed_spd += 6*(1-dissent); new_middle_spd -= 3; catholics_spd -= 2; kpd_relation += 9; z_relation -= 10; ddp_relation -= 12; dvp_relation -= 14; hindenburg_angry += 8; coup_progress += 1; radicalization += 1
+
+It happens at the party congress in Leipzig, in the zoo's banqueting hall, by 211 votes to 187. Wels goes to the platform and hands over the keys. He says that he wishes us luck, and that he'll be holding it against us if we haven't any.
+
+@action
+title: Unity of action with the <span style="color: #700000;">**KPD**</span>, district by district.
+subtitle: Relations with the KPD improve, the Reichsbanner becomes more militant. -1 resource
+view-if: spd_red >= 1 and not l_merged
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: month_actions += 1; spd_red_timer = 3; resources -= 1; kpd_relation += 9*(1-dissent); communist_coalition += 1; rb_militancy += 0.03; left_strength += 3; left_dissent -= 5; reformist_dissent += 5; workers_nsdap -= 1; unemployed_nsdap -= 2
+
+A joint strike committee, a joint soup kitchen, a joint guard before the trade union house. The <span style="color: #700000;">**KPD**</span>'s leaders explain that it's a manoeuvre. Their members say that they don't mind, so long as it goes on.
+
+@councils
+title: Prepare the works, the railways and the Reichsbanner for the day.
+subtitle: Preparation [+ spd_red_prep +] of 3. The Reichsbanner grows in strength and militancy. -1 resource
+view-if: spd_red >= 2 and spd_red_prep < 3
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: month_actions += 1; spd_red_timer = 2; resources -= 1; spd_red_prep += 1; rb_strength += 120; rb_militancy += 0.04; left_strength += 2; reformist_dissent += 5; coup_progress += 0.5; pro_republic -= 1
+
+[? if spd_red_prep = 1 : First the councils. Our party has four-fifths of all works councillors in the country, and has never asked them for anything. ?][? if spd_red_prep = 2 : Then the railways, the power stations, the telephones. There's a list of two hundred and six people. All of them are <span style="color: #c00000;">**SPD**</span>, all have been for twenty years, and none of them had expected to be asked. ?][? if spd_red_prep >= 3 : Finally the Reichsbanner and the Prussian police. Many an officer has our party book in his drawer. Some of them have begun to carry it in their breast pocket. ?]
+
+@unity
+title: A unity congress with the <span style="color: #700000;">**KPD**</span>.
+subtitle: Most of the KPD's voters join us. A Moscow-loyal rump remains.
+view-if: spd_red >= 2 and not l_merged
+choose-if: kpd_relation >= 58 and left_strength >= 45
+unavailable-subtitle: Needs relations with the KPD of 58 (now [+ kpd_relation_disp +]) and a left strength of 45 (now [+ left_strength_disp +]).
+on-arrival: {!
+Q.month_actions += 1; Q.spd_red_timer = 6; Q.l_merged = 1;
+for (const c of Q.classes) { const x = Q[c + '_kpd'] * 0.62; Q[c + '_kpd'] -= x; Q[c + '_spd'] += x * 0.9; }
+const s = Math.round(Q.kpd_r * 5) / 10; Q.kpd_r = Math.round((Q.kpd_r - s) * 10) / 10; Q.spd_r = Math.round((Q.spd_r + s) * 10) / 10;
+Q.new_middle_spd -= 2; Q.catholics_spd -= 2; Q.left_strength += 8; Q.reformist_dissent += 10; Q.rb_strength += Q.rfb_strength * 0.5; Q.rfb_strength *= 0.5; Q.rb_militancy += 0.04;
+Q.z_relation -= 8; Q.dvp_relation -= 10; Q.ddp_relation -= 8; Q.hindenburg_angry += 6; Q.coup_progress += 1; Q.soviet_relation -= 1; Q.kpd_relation -= 8;
+!}
+
+Gotha, in the same hall as in 1875. Halfway through the second day somebody proposes a minute's silence for Rosa Luxemburg, Karl Liebknecht, Hugo Haase, and "all those whom we killed or let be killed". It lasts for longer than a minute.
+
+Moscow calls it treason, and keeps a small party of its own for the purpose of saying so.
+
+@bid
+title: Proclaim the council republic!
+subtitle: Strength [+ l_power +] against [+ l_need +]. The Weimar Republic ends today, or we do.
+view-if: spd_red >= 2 and spd_red_prep >= 3
+choose-if: l_power >= l_need_min
+unavailable-subtitle: It'd be a massacre. (Strength [+ l_power +], and at least [+ l_need_min +] would be needed to dare it.)
+go-to: left_power.bid

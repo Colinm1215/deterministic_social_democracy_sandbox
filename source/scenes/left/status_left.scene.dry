@@ -1,0 +1,101 @@
+title: Status
+new-page: true
+is-special: true
+on-arrival: {!
+Q.unemployed_2 = Q.unemployed.toFixed(1); Q.inflation_2 = Q.inflation.toFixed(1); Q.economic_growth_2 = Q.economic_growth.toFixed(1);
+Q.l_coup_disp = Math.max(0, Math.round(Q.coup_progress)); Q.l_cap_disp = Math.max(0, Math.round(Q.capital_strike_progress));
+!}
+
+= [+ l_name +]
+
+[+ month : month +] [+ year +]
+
+Resources: [+ resources +] (+[+ dues +] a year)
+
+Support in the polls: **[+ l_votes +]%**
+
+Seats: [+ l_r_disp +]%
+
+Party unity: [+ l_unity_disp +]
+
+Party democracy: [+ l_dem_disp +]
+
+[? if player_party = "kpd" and not l_free : Moscow's confidence: [+ l_moscow_disp +] ?][? if player_party = "kpd" and l_free : Independent of Moscow ?]
+
+Line: [? if player_party = "kpd" and l_line = 0 : class against class ?][? if player_party = "kpd" and l_line = 1 : united front from below ?][? if player_party = "kpd" and l_line = 2 : united front ?][? if player_party = "uspd" and l_line = 0 : party of the councils ?][? if player_party = "uspd" and l_line = 1 : party of the united front ?][? if player_party = "uspd" and l_line = 2 : party of a left government ?]
+
+= The Class
+
+Factory organisation: [+ l_org_disp +]
+
+Defence squads: [+ l_def_disp +]
+
+Workers' unity: [+ l_front_disp +]
+
+Unrest: [+ l_unrest_disp +]
+
+Repression: [+ l_repress_disp +]
+
+Strength for a bid for power: **[+ l_power +]** (needed: [+ l_need +])
+
+Preparations: [+ l_prep +] of 3
+
+= Government
+
+President: [+ president +]
+
+Chancellor: [+ chancellor +]
+
+[+ l_govname +]
+
+[? if l_in_gov or l_gov = "tol" : Government cohesion: [+ l_cab_disp +] ?]
+
+[? if l_in_gov : Danger of a coup: [+ l_coup_disp +] of 10 ?]
+
+[? if l_in_gov : Capital flight: [+ l_cap_disp +] of 10 ?]
+
+= Economy
+
+Unemployment: [+ unemployed_2 +]%
+
+Inflation: [+ inflation_2 +]%
+
+Growth: [+ economic_growth_2 +]%
+
+@politics
+
+= Relations
+
+<span style="color: #c00000;">**SPD**</span>: [+ l_spd : relationships +] [+ l_spd_disp +]
+
+[? if player_party = "uspd" : <span style="color: #700000;">**KPD**</span>: ?][? if player_party = "kpd" : [+ l_oth_name +]: ?] [+ l_oth : relationships +] [+ l_oth_disp +]
+
+<span style="color: #000000;">**Center**</span>: [+ l_z : relationships +] [+ l_z_disp +]
+
+= Currents in the party
+
+[+ l_f1_name +]: [+ l_f1_disp +]%
+
+[+ l_f2_name +]: [+ l_f2_disp +]%
+
+[+ l_f3_name +]: [+ l_f3_disp +]%
+
+= The Reichstag
+
+<span style="color: #c00000;">**SPD**</span>: [+ spd_r +]%
+
+<span style="color: #700000;">**KPD**</span>: [+ kpd_r +]%
+
+[? if sapd_formed : <span style="color: #9B0000;">**[+ sapd_name +]**</span>: [+ sapd_r +]% ?]
+
+<span style="color: #000000;">**Center**</span> + BVP: [+ z_r +]%
+
+DDP/DStP: [+ ddp_r +]%
+
+DVP: [+ dvp_r +]%
+
+DNVP: [+ dnvp_r +]%
+
+<span style="color: #7A3C00;">**NSDAP**</span>: [+ nsdap_r +]%
+
+Others: [+ other_r +]%

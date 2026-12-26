@@ -1,0 +1,179 @@
+title: The left's turn
+new-page: true
+go-to-ref: l_next
+on-arrival: {!
+// Runs after post_event whenever the player leads the USPD or the KPD (player_left = 1).
+// post_event keeps on simulating polls, economy and paramilitaries. This scene plays the other parties,
+// forms and topples cabinets, applies monthly drift, and hands out due events. Events wait in l_pending.
+const D = (y, m) => y * 12 + m, now = D(Q.year, Q.month);
+const own = Q.player_party == 'kpd' ? 'kpd' : 'sapd', kpd = own == 'kpd';
+const meters = ['org', 'def', 'front', 'unrest', 'repress', 'unity', 'moscow', 'dem', 'spd', 'oth', 'z', 'f1', 'f2', 'f3', 'cab'];
+
+// gains above 50 count for less and less
+for (const s of ['org', 'def', 'front', 'unrest', 'unity', 'dem', 'spd', 'oth', 'z', 'moscow']) {
+    const k = 'l_' + s, was = Q['l_was_' + s];
+    if (typeof was == 'number' && Q[k] > was && Q[k] > 50) {
+        const b = Math.max(50, was);
+        Q[k] = b + (Q[k] - b) * (100 - b) / 60;
+    }
+}
+
+const setGov = g => {
+    for (const p of ['spd', 'kpd', 'z', 'ddp', 'dvp', 'dnvp', 'nsdap']) Q[p + '_in_government'] = 0;
+    for (const c of ['right', 'weimar', 'grand', 'popular_front', 'left_front', 'center_right', 'spd_majority', 'minority', 'emergency_government']) {
+        Q['in_' + c] = 0; Q['in_' + c + '_coalition'] = 0;
+    }
+    Q.spd_toleration = 0;
+    const set = (c, p, ...ps) => { Q.chancellor = c; Q.chancellor_party = p; for (const x of ps) Q[x + '_in_government'] = 1; };
+    const spdHead = Q.year < 1931 ? 'Müller' : 'Braun';
+    if (g == 'marx') { set('Marx', 'Z', 'z', 'dvp', 'dnvp'); Q.in_right_coalition = 1; }
+    if (g == 'muller') { set(spdHead, 'SPD', 'spd', 'z', 'ddp', 'dvp'); Q.in_grand_coalition = 1; }
+    if (g == 'bruning') { set('Brüning', 'Z', 'z', 'ddp', 'dvp'); if (now >= D(1930, 9)) Q.spd_toleration = 1; }
+    if (g == 'papen') set('Papen', 'I', 'dnvp');
+    if (g == 'schleicher') set('Schleicher', 'I');
+    if (g == 'hitler') set('Hitler', 'NSDAP', 'nsdap', 'dnvp');
+    if (g == 'tol') set(spdHead, 'SPD', 'spd', 'ddp');
+    if (g == 'pop') { set('Wirth', 'Z', 'spd', 'z', 'ddp'); Q.in_popular_front = 1; if (kpd) Q.kpd_in_government = 1; }
+    if (g == 'left') {
+        const lead = Q[own + '_r'] > Q.spd_r;
+        set(lead ? (kpd ? (Q.l_free ? 'Ewert' : 'Thälmann') : 'Rosenfeld') : spdHead, lead ? Q.l_name : 'SPD', 'spd');
+        Q.in_left_front = 1; if (kpd || Q.l_oth >= 35) Q.kpd_in_government = 1;
+    }
+    Q.l_gov = g; Q.l_gov_since = Q.time; Q.l_newgov = "";
+    Q.l_in_gov = (g == 'left' || g == 'pop') ? 1 : 0;
+    if (Q.l_in_gov || g == 'tol') Q.l_cab = g == 'left' ? 60 : (g == 'pop' ? 52 : 48);
+    Q.l_govname = {marx: 'Bourgeois bloc (Center, DVP, DNVP)', muller: 'Grand Coalition (SPD to DVP)', bruning: 'Presidential cabinet, by emergency decree',
+        papen: 'The cabinet of barons', schleicher: 'The cabinet of the generals', hitler: 'Hitler and the conservatives',
+        tol: 'SPD minority, tolerated by us', pop: "People's front, with us", left: "Workers' government, with us"}[g];
+};
+if (Q.l_newgov) setGov(Q.l_newgov);
+
+if (Q.time != Q.l_last_time) {
+    Q.l_last_time = Q.time;
+    for (const k of Object.keys(Q)) if (k.startsWith('l_cd_') && Q[k] > 0) Q[k] -= 1;
+    if (Q.l_shuffle > 0) Q.l_shuffle -= 1;
+    const to = (k, target, rate) => { Q['l_' + k] += (target - Q['l_' + k]) * rate; };
+    to('unrest', Math.min(85, 6 + Q.unemployed * 1.5) - (Q.l_in_gov ? 10 : 0), 0.12);
+    to('org', kpd ? 28 : 22, 0.03); to('def', kpd ? 26 : 12, 0.03);
+    to('front', 14 + Q.l_line * 9 + Q.l_spd * 0.12 + Math.min(12, Q.nsdap_votes * 0.4), 0.075);
+    to('repress', ({marx: 26, muller: 27, bruning: 40, papen: 58, schleicher: 46, hitler: 95, tol: 16, pop: 12, left: 8}[Q.l_gov] || 30) + (kpd ? 8 : 0) - (Q.l_loyal || 0) * 2, 0.09);
+    to('unity', kpd ? 58 : 50, 0.03);
+    to('spd', (kpd ? 14 : 30) + Q.l_line * 9 + (Q.nsdap_votes >= 18 ? 8 : 0) + (Q.l_in_gov ? 14 : 0), 0.05);
+    to('oth', 25 + Q.l_line * 5, 0.02); to('z', 14 + Q.l_line * 6, 0.02);
+    if (kpd && !Q.l_free) Q.l_moscow += [0.7, -0.4, -1.6][Q.l_line] - (Q.l_in_gov ? 0.6 : 0);
+    const eff = 0.5 + Q.l_unity / 200;
+    // hard times and bad neighbours
+    if (Q.l_unrest > 45) Q['unemployed_' + own] += 0.18 * eff;
+    if (Q.spd_toleration || Q.l_gov == 'muller') { Q['workers_' + own] += 0.10 * eff; Q.workers_spd -= 0.08; }
+    if (Q.l_front > 45) for (const c of ['workers', 'unemployed', 'new_middle', 'rural']) Q[c + '_nsdap'] -= (Q.l_front - 45) * 0.008;
+    if (Q.l_unity < 25) Q['workers_' + own] -= 0.4;
+    // Voters gained by campaigning drift back towards what the party's roots and the times will bear.
+    const pull = (k, target, rate) => { Q[k] += (target - Q[k]) * rate; };
+    const crisisVote = Math.max(0, Q.unemployed - 10), gov = Q.l_in_gov ? 3 + (Q.l_reform || 0) : 0, joined = Q.l_merged == 2 ? 14 : (Q.l_merged ? 4 : 0);
+    if (kpd) {
+        pull('workers_kpd', 17 + crisisVote * 0.35 + Q.l_org * 0.1 + gov + joined - (Q.l_free ? 2 : 0), 0.05);
+        pull('unemployed_kpd', 42 + crisisVote * 0.6 + gov + joined, 0.05);
+        pull('new_middle_kpd', 1 + Q.l_front * 0.03 + Q.l_dem * 0.02 + joined * 0.4, 0.04);
+        for (const c of ['old_middle', 'rural', 'catholics']) pull(c + '_kpd', 1.5 + gov * 0.5, 0.04);
+    } else {
+        pull('workers_sapd', 4 + Q.l_org * 0.07 + Q.l_front * 0.07 + crisisVote * 0.15 + (Q.l_sapd_due ? 2 : 0) + gov + joined, 0.055);
+        pull('unemployed_sapd', 4 + Q.l_front * 0.05 + crisisVote * 0.2 + gov + joined, 0.055);
+        pull('new_middle_sapd', 2 + Q.l_dem * 0.05 + joined * 0.5, 0.04);
+        for (const c of ['old_middle', 'rural', 'catholics']) pull(c + '_sapd', 1 + gov * 0.5, 0.04);
+        pull('workers_kpd', 22 + crisisVote * 0.4, 0.03); pull('unemployed_kpd', 46 + crisisVote * 0.5, 0.03);
+    }
+    // the SPD looks after itself
+    const late = Q.year >= 1931 ? 1 : 0;
+    pull('workers_spd', 56 - late * 6 - (Q.spd_toleration ? 3 : 0) - (joined > 5 ? 20 : 0) - (kpd ? 0 : 4), 0.07);
+    pull('unemployed_spd', 21 - (joined > 5 ? 9 : 0), 0.06); pull('new_middle_spd', 11, 0.07); pull('catholics_spd', 21, 0.05); pull('rural_spd', 10, 0.07); pull('old_middle_spd', 4, 0.04);
+    // the slump, and those who live off it
+    if (Q.l_crash || Q.black_thursday_seen) {
+        const idle = Q.l_in_gov || Q.l_gov == 'tol' ? 20 : (Q.year < 1931 ? 22 : (Q.year < 1932 ? 30 : (now < D(1933, 4) ? 35 : 26)));
+        if (Q.unemployed < idle) Q.unemployed += (idle - Q.unemployed) * 0.05;
+        if (Q.unemployed > idle + 2) Q.unemployed -= 0.2;
+    }
+    if (now >= D(1930, 1) && now < D(1932, 9) && !Q.l_in_gov) {
+        const wave = (Q.year == 1930 ? 1.1 : 0.55) * (1.25 - Q.l_front / 100) * (Q.l_gov == 'tol' ? 0.85 : 1);
+        for (const [c, w] of [['workers', 0.35], ['unemployed', 0.9], ['new_middle', 1.1], ['old_middle', 1.4], ['rural', 1.5], ['catholics', 0.35]]) Q[c + '_nsdap'] += wave * w;
+    }
+    if (Q.l_in_gov || Q.l_gov == 'tol') {
+        Q.l_cab -= {left: 2.2, pop: 2.8, tol: 3}[Q.l_gov];
+        if (Q.l_in_gov) Q.coup_progress += (Q.l_gov == 'left' ? 0.3 : 0.18) - Math.min(0.15, (Q.l_loyal || 0) * 0.04);
+        for (const c of ['workers', 'unemployed', 'new_middle', 'old_middle', 'rural']) Q[c + '_nsdap'] -= 0.12 * (Q.l_reform || 0);
+    }
+}
+if (Q.l_free) { Q.l_moscow = 0; Q.kpd_leader = "Conciliators"; }
+if (kpd) Q.kpd_relation = Q.l_spd;
+for (const s of meters) Q['l_' + s] = Math.max(0, Math.min(100, Q['l_' + s] || 0));
+const fs = Q.l_f1 + Q.l_f2 + Q.l_f3 || 1;
+for (const s of ['f1', 'f2', 'f3']) Q['l_' + s] = 100 * Q['l_' + s] / fs;
+for (const s of meters) { Q['l_was_' + s] = Q['l_' + s]; Q['l_' + s + '_disp'] = Math.round(Q['l_' + s]); }
+Q.resources = Math.max(0, Q.resources);
+
+// people who are no longer available
+const gone = {zetkin: now >= D(1933, 7), levi: now >= D(1930, 2), thalmann: Q.l_free || Q.l_wittorf == 'removed', neumann: Q.l_neumann_out, ulbricht: Q.l_free};
+for (const n in gone) if (gone[n] && Q['l_adv_' + n]) { Q['l_adv_' + n] = 0; Q.l_shuffle = 0; }
+Q.l_n_adv = Object.keys(Q).filter(k => k.startsWith('l_adv_') && Q[k]).length;
+
+Q.l_eff = 0.5 + Q.l_unity / 200;
+Q.l_votes = Q[own + '_votes']; Q.l_r_disp = Math.round((Q[own + '_r'] || 0) * 10) / 10;
+Q.rfb_disp = Math.round(Q.rfb_strength); Q.sa_disp = Math.round(Q.sa_strength);
+Q.l_power = Math.round(0.2 * Q.l_org + 0.22 * Q.l_def + 0.2 * Q.l_front + 0.13 * Q.l_unrest + 0.45 * Math.min(30, Q.l_votes) + 3 * Q.l_prep
+    + 2 * Math.min(4, Q.l_loyal || 0) + (Q.l_council_law ? 6 : 0) + (Q.l_in_gov ? 5 : 0) + (Q.l_merged == 2 ? 5 : 0) - 0.06 * Q.l_repress);
+Q.l_need = Math.round((kpd ? 62 : 59) + 0.35 * Q.nsdap_votes + (Q.sa_banned ? -3 : 0));
+Q.l_need_min = Q.l_need - 12;
+
+// ---------------------------------------------------------------- the calendar
+const E = 'left_events.', G = 'left_government.';
+const crisis = ['bruning', 'papen', 'schleicher'].includes(Q.l_gov);
+const list = [
+    [G + 'putsch', 0, 99999, Q.l_in_gov && Q.coup_progress >= 10, 1],
+    [G + 'falls', 0, 99999, (Q.l_in_gov || Q.l_gov == 'tol') && Q.l_cab <= 0, 1],
+    [G + 'flight', 0, 99999, Q.l_in_gov && Q.capital_strike_progress >= 10, 1],
+    [E + 'programme', 0, 99999, true],
+    [E + 'comintern_6', D(1928, 8), D(1928, 11), kpd && !Q.l_free],
+    [E + 'cruiser', D(1928, 9), D(1928, 11), Q.l_gov == 'muller'],
+    [E + 'wittorf', D(1928, 10), D(1929, 1), kpd && !Q.l_free],
+    [E + 'ruhr', D(1928, 11), D(1929, 2), true],
+    [E + 'brandler', D(1928, 12), D(1929, 4), !Q.l_free],
+    [E + 'blutmai', D(1929, 5), D(1929, 6), ['muller', 'bruning', 'marx'].includes(Q.l_gov)],
+    [E + 'levi', D(1930, 2), D(1930, 4), !kpd],
+    [E + 'crash', D(1929, 11), D(1930, 3), true],
+    [E + 'young', D(1929, 12), D(1930, 2), true],
+    [E + 'muller_falls', D(1930, 3), D(1930, 6), Q.l_gov == 'muller' || Q.l_gov == 'marx'],
+    [E + 'dissolved', D(1930, 7), D(1930, 9), Q.l_gov == 'bruning'],
+    [E + 'metal', D(1930, 10), D(1931, 1), true],
+    [E + 'rosa_works', D(1931, 1), D(1931, 4), Q.l_rosa],
+    [E + 'banks', D(1931, 7), D(1931, 10), true],
+    [E + 'referendum', D(1931, 8), D(1931, 10), Q.spd_prussia],
+    [E + 'harzburg', D(1931, 10), D(1932, 1), true],
+    [E + 'sapd', D(1931, 11), D(1932, 3), true],
+    [E + 'president', D(1932, 2), D(1932, 4), true],
+    [E + 'neumann', D(1932, 5), D(1932, 9), kpd && !Q.l_free],
+    [E + 'antifa', D(1932, 5), D(1932, 8), true],
+    [E + 'papen', D(1932, 6), D(1932, 8), Q.l_gov == 'bruning'],
+    [E + 'altona', D(1932, 7), D(1932, 9), Q.l_gov == 'papen'],
+    [E + 'prussia', D(1932, 7), D(1932, 10), Q.l_gov == 'papen'],
+    [E + 'zetkin_speech', D(1932, 8), D(1932, 11), Q.next_election_year > 1932],
+    [E + 'transport', D(1932, 11), D(1933, 1), Q.l_gov == 'papen'],
+    [E + 'schleicher', D(1932, 12), D(1933, 1), Q.l_gov == 'papen'],
+    [E + 'january', D(1933, 1), D(1934, 9), crisis && Q.nsdap_r >= 22],
+    [E + 'no_january', D(1933, 1), D(1934, 9), crisis && Q.nsdap_r < 22],
+    [E + 'vienna', D(1934, 2), D(1934, 6), Q.l_gov != 'hitler'],
+    [E + 'fire', 0, 99999, Q.l_gov == 'hitler' && Q.time > Q.l_gov_since],
+    [E + 'ultimatum', 0, 99999, kpd && !Q.l_free && Q.l_moscow < 12],
+    [E + 'splinter', 0, 99999, Q.l_unity < 20 && Q.time > (Q.l_splinter_time || 0) + 10, 1],
+    ['left_end.finish_1934', D(1934, 12), 99999, true, 1],
+];
+if (Q.year == 1928 && Q.month >= 2 && Q.n_elections <= 1) { Q.next_election_month = 5; Q.next_election_time = 5; }
+if (Q.year > Q.next_election_year || (Q.year == Q.next_election_year && Q.month >= Q.next_election_month)) {
+    if (!Q.l_pending) Q.l_pending = 'left_government.election';
+}
+if (!Q.l_pending) {
+    for (const [id, a, b, ok, again] of list) {
+        const seen = 'l_seen_' + id.split('.')[1];
+        if (ok && now >= a && now <= b && (again || !Q[seen])) { Q[seen] = 1; Q.l_pending = id; break; }
+    }
+}
+Q.l_next = Q.l_pending || 'left_main';
+!}

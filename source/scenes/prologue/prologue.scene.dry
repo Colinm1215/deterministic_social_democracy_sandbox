@@ -891,7 +891,8 @@ Sixteen years of struggle have changed the ground on which the ordinary game beg
 
 You can now take over the <span style="color: #c00000;">**SPD**</span> as a whole, with your history applied on top of whichever mode you choose. If its left ever breaks away, you can follow it. Or you can stay with the revolutionary left, and lead it as a party of its own into the 1930s.
 
-- @prologue_thirties.enter_campaign: <span style="color: #c00000;">The Red Thirties</span>: go on leading the revolutionary left
+- @left_start.from_campaign: <span style="color: #c00000;">Lead the KPD or the USPD</span> from 1928, in the full game
+- @prologue_thirties.enter_campaign: <span style="color: #c00000;">The Red Thirties</span>: the same in campaign style, shorter and simpler
 - @go_dynamic
 - @go_easy
 - @go_normal

@@ -1,0 +1,231 @@
+title: Elections and cabinets
+new-page: true
+
+# Elections as the USPD or KPD, and what comes of them. The count itself is events/election_1928.
+
+@election
+title: Elections to the Reichstag
+new-page: true
+face-image: img/Rothe_Wahlen_1903.jpg
+
+= Elections, [+ month : month +] [+ year +]
+
+Germany votes. In the polls we have [+ l_votes +] percent. The <span style="color: #c00000;">**SPD**</span> has [+ spd_votes +], the <span style="color: #7A3C00;">**NSDAP**</span> [+ nsdap_votes +].
+
+What do we go to the voters with?
+
+- @el_bread
+- @el_unity
+- @el_nazi
+- @el_power
+
+@el_bread
+title: Work, bread, and children's meals instead of cruisers.
+subtitle: Support among workers and the unemployed rises.
+on-arrival: workers_kpd += 3*l_eff if player_party = "kpd"; unemployed_kpd += 4*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; unemployed_sapd += 4*l_eff if player_party = "uspd"
+go-to: vote
+
+@el_unity
+title: One class, one front.
+subtitle: Workers' unity +6, relations with the SPD +5, support among workers rises.
+on-arrival: l_front += 6; l_spd += 5; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"
+go-to: vote
+
+@el_nazi
+title: Whoever votes for Hitler votes for war.
+subtitle: Nazi support falls. Support among the new middle class rises.
+on-arrival: workers_nsdap -= 2; unemployed_nsdap -= 4; new_middle_nsdap -= 3; old_middle_nsdap -= 1; rural_nsdap -= 1; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 3*l_eff if player_party = "uspd"
+go-to: vote
+
+@el_power
+title: Don't expect anything of parliament. Organise!
+subtitle: Factory organisation +5, unrest +4, support among the unemployed rises.
+on-arrival: l_org += 5; l_unrest += 4; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"
+go-to: vote
+
+@vote
+on-arrival: l_pending = ""; in_election = 0; next_election_year = year + 4; next_election_month = month; n_elections += 1; next_election_time = time + 48; election_boycott = 0; l_mid = 0; l_form_due = 1
+set-jump: election_1928.post_election_1928
+go-to: election_algorithm
+
+@form_mid
+new-page: true
+face-image: img/reichstag_3.jpg
+on-arrival: l_mid = 1
+go-to: form
+
+# reached from election_1928 after the results, or from the card "Bring Down the Cabinet"
+@form
+on-arrival: {!
+const own = Q.player_party == 'kpd' ? 'kpd' : 'sapd', r = v => Math.round((v || 0) * 10) / 10;
+Q.l_lf = r(Q.spd_r + Q.kpd_r + (Q.sapd_r || 0));
+Q.l_pf = r(Q.l_lf + Q.z_r + Q.ddp_r);
+Q.l_tolsum = r(Q.spd_r + Q.ddp_r + Q[own + '_r'] + (own == 'sapd' && Q.l_oth >= 35 ? Q.kpd_r : 0) + (own == 'kpd' ? (Q.sapd_r || 0) : 0) + (Q.l_z >= 30 ? Q.z_r : 0));
+Q.l_own_r = r(Q[own + '_r']);
+Q.l_street = Math.round(Q.l_front + Q.l_org);
+if (!Q.l_mid) { Q['l_seen_election_' + Q.n_elections] = 1; }
+!}
+
+= Who Will Govern?
+
+[? if l_mid : Tonight the cabinet can be brought down. Before that, we'd like to know what comes after it. ?][? if not l_mid : The **[+ l_name +]** has [+ l_own_r +] percent of the seats. [? if l_own_r >= 10 : In the corridors, people who used to look through us are saying good morning. ?][? if l_own_r < 4 : We fit into two rows, and make ourselves heard. ?] ?]
+
+<span style="color: #c00000;">**SPD**</span>, <span style="color: #700000;">**KPD**</span>[? if sapd_formed : and <span style="color: #9B0000;">**SAPD**</span>/USPD ?] together have **[+ l_lf +]** percent of the seats. With the <span style="color: #000000;">**Center**</span> and the democrats added, it's **[+ l_pf +]**.
+
+- @take_left
+- @take_pop
+- @take_tol
+- @take_opp
+
+@take_left
+title: A workers' government: <span style="color: #c00000;">**SPD**</span>, <span style="color: #700000;">**KPD**</span> and all of the left.
+subtitle: [? if player_party = "kpd" and not l_free : Moscow's confidence -18. ?] President Hindenburg won't appoint it, unless the street leaves him no choice.
+choose-if: l_lf >= 46 and l_spd >= 50 and l_line >= 1 and l_street >= 90
+unavailable-subtitle: Needed: 46 percent of the seats (now [+ l_lf +]), relations with the SPD 50 (now [+ l_spd_disp +]), a line of united front, and workers' unity plus factory organisation of 90 (now [+ l_street +]), to impress the President.
+on-arrival: l_newgov = "left"; coup_progress += 2; capital_strike_progress += 2; l_moscow -= 18 if player_party = "kpd"; l_form_due = 0
+
+Hindenburg makes them wait for an hour and forty minutes. Outside the window, the Wilhelmstraße is black with people. They aren't shouting. They've brought sandwiches.
+
+"So," says the President finally, and signs, without offering them a chair.
+
+[? if player_party = "kpd" : The first communist ministers of a European great power go to their offices by underground. ?][? if player_party = "uspd" : For the second time, there are Independents in a German government. The first time it lasted for seven weeks. Ledebour has drawn up a list of what was done wrong, and hands it out. ?]
+
+@take_pop
+title: A people's front, from us to the <span style="color: #000000;">**Center**</span>.
+subtitle: [? if player_party = "kpd" and not l_free : Moscow's confidence -14. ?] Broad, slow, and hard for the President to refuse.
+choose-if: l_pf >= 50 and l_spd >= 42 and l_z >= 32 and l_line >= 1
+unavailable-subtitle: Needed: 50 percent of the seats (now [+ l_pf +]), relations with the SPD 42 (now [+ l_spd_disp +]) and with the Center 32 (now [+ l_z_disp +]), and a line of united front or left government.
+on-arrival: l_newgov = "pop"; coup_progress += 1; l_moscow -= 14 if player_party = "kpd"; l_unity -= 6; l_form_due = 0
+
+Joseph Wirth becomes Chancellor again, because nobody has anything worse against him than against each other. The coalition agreement has nineteen points. Eleven of them say that the matter will be studied.
+
+But the SA will be dealt with, the dole won't be cut, and there will be houses. It's not the revolution. In the courtyards, they're dancing all the same.
+
+@take_tol
+title: Tolerate an <span style="color: #c00000;">**SPD**</span> minority cabinet, at a price.
+subtitle: No ministers. We can make demands, and pull the rug away. Support among workers +2[? if player_party = "kpd" and not l_free : , Moscow's confidence -8 ?]
+choose-if: l_tolsum >= 45 and l_spd >= 38
+unavailable-subtitle: Needed: 45 percent of the seats for it (now [+ l_tolsum +]), and relations with the SPD of 38 (now [+ l_spd_disp +]). With better relations, the Center would let it pass as well.
+on-arrival: l_newgov = "tol"; l_moscow -= 8 if player_party = "kpd"; workers_kpd += 2 if player_party = "kpd"; workers_sapd += 2 if player_party = "uspd"; l_form_due = 0
+
+We hand them a list. They read it standing up. "It's our own programme," says one of them at last, "from 1891."
+
+"Yes," we say.
+
+@take_opp
+title: Into opposition.
+subtitle: Party unity +4, factory organisation +3
+on-arrival: {!
+Q.l_unity += 4; Q.l_org += 3; Q.l_form_due = 0;
+const g = Q.l_gov, grand = Q.spd_r + Q.z_r + Q.ddp_r + Q.dvp_r;
+if (g == 'left' || g == 'pop' || g == 'tol' || g == 'marx') {
+    if (Q.year < 1930 || (Q.year == 1930 && Q.month < 3)) Q.l_newgov = grand >= 50 ? 'muller' : 'marx';
+    else Q.l_newgov = Q.year * 12 + Q.month >= 1932 * 12 + 6 ? 'papen' : 'bruning';
+} else if (Q.l_mid) Q.l_mid = 2;
+Q.l_oppgov = Q.l_newgov || g;
+!}
+
+[? if l_mid = 2 : The motion is withdrawn. One of the <span style="color: #c00000;">**SPD**</span>'s negotiators says that it has been a useful conversation. ?][? if l_mid != 2 and l_oppgov = "muller" : Hermann Müller forms a grand coalition, from his own <span style="color: #c00000;">**SPD**</span> to the party of Rhenish industry. We wish them joy of each other. ?][? if l_mid != 2 and l_oppgov = "marx" : The bourgeois parties muddle along, with borrowed votes. ?][? if l_mid != 2 and l_oppgov = "bruning" : Brüning goes on without a majority. He has the President, the Article and a stomach ailment. The <span style="color: #c00000;">**SPD**</span> has decided to look away, for the sake of something greater. ?][? if l_mid != 2 and (l_oppgov = "papen" or l_oppgov = "schleicher") : There's no majority for anything. The cabinet stays on, as the President's private possession. ?]
+
+We take our seats on the far left, and somebody tests whether the desk lids still bang.
+
+
+@falls
+title: The Coalition Is Finished
+new-page: true
+face-image: img/reichstag_1.jpg
+
+= The Coalition Is Finished
+
+At a quarter past two in the morning, [? if l_gov = "tol" : the <span style="color: #c00000;">**SPD**</span> declares that it can no longer govern on our leash. ?][? if l_gov = "pop" : the <span style="color: #000000;">**Center**</span> discovers that its conscience won't permit another compromise. ?][? if l_gov = "left" : the <span style="color: #c00000;">**SPD**</span>'s ministers stand up, all at once, as if they'd practised it. ?] We've governed, more or less, for some months. [? if l_reform >= 3 : There are things that will stay: roads, laws, a wage that was higher. ?]
+
+- @falls_blame
+- @falls_door
+
+@falls_blame
+title: We won't forgive them.
+subtitle: Support among workers +2, relations with the SPD -10, workers' unity -4
+on-arrival: l_pending = ""; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_spd -= 10; l_front -= 4; l_newgov = "bruning" if year < 1932 or (year = 1932 and month < 6); l_newgov = "papen" if year > 1932 or (year = 1932 and month >= 6); l_newgov = "muller" if year < 1930
+
+The leaflet is ready before the ministers have cleared their desks.
+
+@falls_door
+title: We'll be back, together.
+subtitle: Workers' unity +4, relations with the SPD +3, support among workers -1
+on-arrival: l_pending = ""; l_front += 4; l_spd += 3; workers_kpd -= 1 if player_party = "kpd"; workers_sapd -= 1 if player_party = "uspd"; l_newgov = "bruning" if year < 1932 or (year = 1932 and month < 6); l_newgov = "papen" if year > 1932 or (year = 1932 and month >= 6); l_newgov = "muller" if year < 1930
+
+Both sides shake hands. It is dark, and the photographers have gone home.
+
+@putsch
+title: The Generals Move
+new-page: true
+face-image: img/hindenburg_gang_rise_up.jpg
+
+= The Generals Move
+
+Potsdam, four in the morning. The Ninth Infantry Regiment gets into its lorries. The President has signed a paper by which the government no longer exists. The government reads of it at breakfast.
+
+- @putsch_strike
+- @putsch_fight
+- @putsch_resign
+
+@putsch_strike
+title: General strike. Everyone out.
+subtitle: Workers' unity +5
+choose-if: (l_front + l_org + 10*l_loyal >= 95)
+unavailable-subtitle: The strike would crumble. (Workers' unity, organisation and ten times our friends in uniform must make 95.)
+on-arrival: l_pending = ""; l_front += 5; l_putsch = 2; coup_progress = 2; l_loyal += 2
+
+It's 1920 again. The lights go out in the Bendlerstraße. A regiment stands in the Tiergarten without orders, soup or petrol. By evening, sergeants are asking at the trade union house to whom they might surrender.
+
+The President, it is announced, had been misinformed.
+
+@putsch_fight
+title: Open the arsenals to the squads.
+subtitle: Defence squads -15
+choose-if: (l_def >= 55)
+unavailable-subtitle: We've too few trained people. (Defence squads 55; now [+ l_def_disp +].)
+on-arrival: l_pending = ""; l_def -= 15; l_putsch = 2; coup_progress = 3; l_unrest += 15
+
+Three days of fighting, from the Alexanderplatz to the Spree. The government stays. Two hundred and eleven people are buried in Friedrichsfelde, with a minister carrying each coffin.
+
+@putsch_resign
+title: Give way, to avoid bloodshed.
+subtitle: Support among workers -5, support among the unemployed -4, party unity -15, workers' unity -8
+on-arrival: l_pending = ""; workers_kpd -= 5 if player_party = "kpd"; workers_sapd -= 5 if player_party = "uspd"; unemployed_kpd -= 4 if player_party = "kpd"; unemployed_sapd -= 4 if player_party = "uspd"; l_unity -= 15; l_front -= 8; l_newgov = "papen"; coup_progress = 0
+
+A lieutenant and ten men come to the Chancellery. It turns out that that's enough. We've heard since that they had no ammunition.
+
+@flight
+title: The Suitcases
+new-page: true
+face-image: img/bankrun.jpg
+
+= The Suitcases
+
+On the night train to Basel, there are no berths left. The mark is falling, credit has been withdrawn, and the directors of four large works regret that they'll have to close.
+
+- @flight_control
+- @flight_calm
+- @flight_take
+
+@flight_control
+title: Exchange controls, and workers' control.
+subtitle: Factory organisation +7, support among workers +2, government cohesion -8, danger of a coup +1
+on-arrival: l_pending = ""; l_org += 7; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_cab -= 8; coup_progress += 1; capital_strike_progress = 3; l_reform += 1
+
+At the border in Lörrach, a works council delegation helps customs officers with their enquiries. In one cello case, they find 600,000 Reichsmarks. In another, a cello.
+
+@flight_calm
+title: Reassure the markets.
+subtitle: Support among workers -3, support among the unemployed -3, government cohesion +5, party unity -6, unemployment +1
+on-arrival: l_pending = ""; workers_kpd -= 3 if player_party = "kpd"; workers_sapd -= 3 if player_party = "uspd"; unemployed_kpd -= 3 if player_party = "kpd"; unemployed_sapd -= 3 if player_party = "uspd"; l_cab += 5; l_unity -= 6; unemployed += 1; capital_strike_progress = 2
+
+The finance minister speaks on the wireless. Shares go up. He is congratulated by people he's never wished to please.
+
+@flight_take
+title: Then we'll take over what they leave behind.
+subtitle: Support among workers +4, support for socialism +3, government cohesion -14, danger of a coup +2.5
+on-arrival: l_pending = ""; workers_kpd += 4*l_eff if player_party = "kpd"; workers_sapd += 4*l_eff if player_party = "uspd"; socialism += 3; l_cab -= 14; coup_progress += 2.5; capital_strike_progress = 0; nationalization_progress = 1; l_reform += 2
+
+The keys are on the porter's desk, with a note about the boiler.
