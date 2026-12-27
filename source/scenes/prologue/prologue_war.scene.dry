@@ -515,7 +515,7 @@ It is not a revolutionary slogan. But no government in Europe can grant it and s
 
 @gotha
 new-page: true
-face-image: img/campaign.jpg
+face-image: img/workers.jpg
 
 = The Split
 
@@ -530,7 +530,7 @@ The Tsar has fallen. In Petrograd, a council of workers and soldiers sits in the
 
 @gotha_uspd
 title: Join the <span style="color: #a0002a;">**USPD**</span>, and keep our own organisation within it.
-subtitle: The historical course. Mass support +8, organisation +3
+subtitle: **Path: the USPD.** Mass support grows by itself. The historical course. Mass support +8, organisation +3
 view-if: not p_rejected
 on-arrival: p_pending = ""; p_line = "uspd"; p_mass += 8; p_org += 3
 
@@ -538,7 +538,7 @@ on-arrival: p_pending = ""; p_line = "uspd"; p_mass += 8; p_org += 3
 
 @gotha_party
 title: Stay one party. Its majority is ours to win.
-subtitle: Mass support +8, organisation +4, revolutionary democracy +3
+subtitle: **Path: the Red SPD.** Mass support grows by itself. Mass support +8, organisation +4, revolutionary democracy +3
 view-if: p_rejected
 on-arrival: p_pending = ""; p_mass += 8; p_org += 4; p_dem += 3
 
@@ -546,14 +546,14 @@ It is noisy and it leaks, but it is the only organisation in Germany in which a 
 
 @gotha_kpd
 title: Found a Communist Party now, on Lenin's model.
-subtitle: Moscow ties +10, organisation +7, mass support -3, revolutionary democracy -7
-on-arrival: p_pending = ""; p_line = "kpd"; p_moscow += 10; p_org += 7; p_mass -= 3; p_dem -= 7
+subtitle: **Path: the KPD.** Organisation and arms grow by themselves, or mass support, if its revolutionary democracy is 50 or more. Moscow ties +10, organisation +7, mass support -3, revolutionary democracy -14
+on-arrival: p_pending = ""; p_line = "kpd"; p_moscow += 10; p_org += 7; p_mass -= 3; p_dem -= 14
 
 A small party of professional revolutionaries, twenty months ahead of its time. Lenin, on his way across Germany in a sealed train, is delighted. Rosa, from prison, is not.
 
 @gotha_left
 title: No parties. Build from the workplaces: the councils are the thing.
-subtitle: Organisation +10, revolutionary democracy +5, mass support -2
+subtitle: **Path: the council movement.** Organisation and unrest grow by themselves. Organisation +10, revolutionary democracy +5, mass support -2
 on-arrival: p_pending = ""; p_line = "council"; p_org += 10; p_dem += 5; p_mass -= 2; p_moscow -= 4
 
 The Bremen left, and Otto Rühle in Dresden, have been saying it for years. Leaders, parties and unions are all built in the image of the state. The council is not.
@@ -658,9 +658,9 @@ Our strength for a bid for power is **[+ p_power +]**.
 
 @jan_insurrection
 title: This is the moment. Turn the strike into a revolution!
-subtitle: Requires strength 46. The war would end nine months early.
-choose-if: p_power >= 46
-unavailable-subtitle: It would be a massacre. (strength 46 needed, [+ p_power +] now)
+subtitle: Requires strength 50. The war would end nine months early.
+choose-if: p_power >= 50
+unavailable-subtitle: It would be a massacre. (strength 50 needed, [+ p_power +] now)
 on-arrival: p_pending = ""; p_early = 1; p_win = 1; p_unrest += 8; p_arms += 8; p_mass += 6
 
 On the fourth day, the garrison is ordered to clear Treptow park. Two battalions refuse, and then a third turns round. By midnight, the telegraph office, the war ministry and the Schloss are in the hands of the action committee. In Kiel and Wilhelmshaven, red flags go up without a shot.

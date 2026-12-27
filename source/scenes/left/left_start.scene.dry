@@ -33,24 +33,21 @@ on-arrival: {! Q.l_start = "split"; Q.player_party = Q.p_party == "kpd" ? "kpd" 
 go-to: begin
 
 @from_campaign
-new-page: true
-face-image: img/flags.jpg
+view-if: p_lead != "spd"
+on-arrival: {! Q.l_start = "campaign"; Q.player_party = Q.p_lead == "uspd" ? "uspd" : "kpd"; Q.l_name = Q.player_party.toUpperCase(); !}
+go-to: begin
 
-= January 1928
-
-Which party has the revolutionary left become?
-
+# only seen by saved games that were waiting here
 - @camp_kpd
 - @camp_uspd
-- @prologue.handoff: Back
 
 @camp_kpd
-title: The <span style="color: #700000;">**KPD**</span>[? if p_rosa_kpd : , independent of Moscow, with Rosa Luxemburg ?]
+title: The <span style="color: #700000;">**KPD**</span>
 on-arrival: player_party = "kpd"; l_name = "KPD"; l_start = "campaign"
 go-to: begin
 
 @camp_uspd
-title: The <span style="color: #a0002a;">**USPD**</span>[? if p_rosa_spd : , with Rosa Luxemburg ?]
+title: The <span style="color: #a0002a;">**USPD**</span>
 on-arrival: player_party = "uspd"; l_name = "USPD"; l_start = "campaign"
 go-to: begin
 
@@ -98,9 +95,10 @@ if (st == 'campaign') {
     Q.l_dem = Math.min(85, n(Q.p_dem, 50));
     if (kpd) {
         const d = Math.max(-8, Math.min(9, (m - 40) * 0.25)); Q.workers_kpd += d; Q.unemployed_kpd += d;
-        if (Q.p_rosa_kpd) { Q.l_free = 1; Q.l_moscow = 0; Q.l_line = 2; Q.l_f1 = 22; Q.l_f2 = 60; Q.l_f3 = 18; Q.l_spd += 12; adv = ['rosa', 'zetkin', 'ewert']; }
+        if (Q.p_council_in) Q.l_org += 8;
+        if (Q.p_rosa_kpd || Q.p_free_kpd) { Q.l_free = 1; Q.l_moscow = 0; Q.l_line = 2; Q.l_f1 = 22; Q.l_f2 = 60; Q.l_f3 = 18; Q.l_spd += 12; adv = [Q.l_rosa ? 'rosa' : 'thalheimer', 'zetkin', 'ewert']; }
         else Q.l_moscow = Math.max(45, Math.min(75, n(Q.p_moscow, 60)));
-    } else form(Math.max(5, m * 0.22), Math.max(4, m * 0.18), 4, 6, 3);
+    } else { if (Q.p_council_in) Q.l_org += 8; form(Math.max(5, m * 0.22), Math.max(4, m * 0.18), 4, 6, 3); }
     if (Q.l_rosa && !adv.includes('rosa')) adv[2] = 'rosa';
     if (Q.l_karl) { adv[1] = 'karl'; }
 }

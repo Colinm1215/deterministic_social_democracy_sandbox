@@ -211,13 +211,17 @@ window.disableGrayMode = function() {
   window.updateSidebar = function() {
       $('#qualities').empty();
       var prologue = window.inPrologue();
-      $('#stats_sidebar .tab_container, #stats_sidebar_right').css('visibility', prologue ? 'hidden' : '');
+      // two tabs: status and paths
+      $('#stats_sidebar_right').css('visibility', prologue ? 'hidden' : '');
+      $('#paramilitary_tab, #poll_tab').css('display', prologue ? 'none' : '');
+      $('#politics_tab').text(prologue ? 'Paths' : 'Politics');
       var tab = window.statusTab;
+      if (prologue) $('#stats_sidebar .tab_button').removeClass('active').filter(tab == 'status.politics' ? '#politics_tab' : '#main_tab').addClass('active');
       // the USPD and the KPD have status pages of their own; polls and paramilitaries are shared
       var left = !!dendryUI.dendryEngine.state.qualities.player_left && !prologue;
       if (left && tab == 'status') tab = 'status_left';
       if (left && tab == 'status.politics') tab = 'status_left.politics';
-      var scene = dendryUI.game.scenes[prologue ? 'prologue_status' : tab];
+      var scene = dendryUI.game.scenes[prologue ? (tab == 'status.politics' ? 'prologue_status.paths' : 'prologue_status') : tab];
       dendryUI.dendryEngine._runActions(scene.onArrival);
       var displayContent = dendryUI.dendryEngine._makeDisplayContent(scene.content, true);
       $('#qualities').append(dendryUI.contentToHTML.convert(displayContent));

@@ -1,7 +1,7 @@
 title: Karl Liebknecht
 is-pinned-card: true
 tags: advisor, left
-card-image: img/spartakus.jpg
+card-image: img/portraits/LiebknechtKarl.jpg
 view-if: liebknecht_advisor = 1
 new-page: true
 

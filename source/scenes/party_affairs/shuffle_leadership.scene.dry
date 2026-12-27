@@ -560,7 +560,7 @@ Paul Levi is now an advisor.
 title: Rosa Luxemburg
 subtitle: Rosa Luxemburg has returned to the party that she fought for thirty years to change. She does not count against the advisor limit. {!<br><br>!}[? if difficulty < 0 : Actions - One Class, One Front, The Lesson of the Mass Strike, Freedom to Think Differently ?]
 is-card: true
-card-image: img/left_wing.jpg
+card-image: img/portraits/LuxemburgRosa.jpg
 view-if: p_rosa_spd and luxemburg_advisor = 0 and n_advisors < 6 and left_split = 0
 on-arrival: luxemburg_advisor = 1; left_strength += 5; left_dissent -= 10
 go-to: advisor_menu
@@ -572,7 +572,7 @@ Rosa Luxemburg is now an advisor.
 title: Karl Liebknecht
 subtitle: He voted alone against the war in 1914, and has not changed his mind. {!<br><br>!}[? if difficulty < 0 : Actions - Whoever Has the Youth, The Main Enemy Is at Home ?]
 is-card: true
-card-image: img/spartakus.jpg
+card-image: img/portraits/LiebknechtKarl.jpg
 view-if: p_done and p_rosa_spd and p_karl and liebknecht_advisor = 0 and n_advisors < 6 and left_split = 0
 on-arrival: liebknecht_advisor = 1; n_advisors += 1; left_strength += 5; left_dissent -= 7
 go-to: advisor_menu
@@ -584,7 +584,7 @@ Karl Liebknecht is now an advisor.
 title: Clara Zetkin
 subtitle: Clara Zetkin, founder of the socialist women's movement, has followed Luxemburg back into the party. {!<br><br>!}[? if difficulty < 0 : Actions - Women, Take the Floor, A Front of All Who Labour ?]
 is-card: true
-card-image: img/workers.jpg
+card-image: img/portraits/ZetkinClara.jpg
 view-if: p_done and p_rosa_spd and zetkin_advisor = 0 and n_advisors < 6 and left_split = 0
 on-arrival: zetkin_advisor = 1; n_advisors += 1; left_strength += 5; left_dissent -= 7
 go-to: advisor_menu
@@ -596,7 +596,7 @@ Clara Zetkin is now an advisor.
 title: Leo Jogiches
 subtitle: Leo Jogiches ran the illegal organisation of the Spartacus League during the war. {!<br><br>!}[? if difficulty < 0 : Actions - The Quiet Apparatus, Discipline of the Factions ?]
 is-card: true
-card-image: img/jail.jpg
+card-image: img/portraits/JogichesLeo.jpg
 view-if: p_done and p_rosa_spd and p_leo and jogiches_advisor = 0 and n_advisors < 6 and left_split = 0
 on-arrival: jogiches_advisor = 1; n_advisors += 1; left_strength += 5; left_dissent -= 7
 go-to: advisor_menu

@@ -1,0 +1,738 @@
+title: Leading comrades
+new-page: true
+
+# Pinned advisors of the 1912-1928 campaign and of the council republic, and the scene that chooses them (at most three).
+# Generated from camp.txt by gen_camp.py.
+
+@committee
+title: Shuffle Leadership
+new-page: true
+is-pinned-card: true
+card-image: img/vorwarts_2.jpg
+view-if: p_shuffle <= 0
+
+= Shuffle Leadership
+
+Three people can sit on the leading committee. Each of them has actions of their own, which don't use up a turn. We have chosen **[+ p_n_adv +]** of 3. After a change, the committee stays as it is for three turns.
+
+- #lr_add
+- #lr_rm
+- @committee_done
+- @committee_leave
+
+@committee_leave
+title: Leave it as it is.
+view-if: not p_adv_changed
+go-to: root
+
+@committee_done
+title: That's settled.
+view-if: p_adv_changed
+on-arrival: p_shuffle = 3; p_adv_changed = 0
+go-to: root
+
+@add_luxemburg
+title: Rosa Luxemburg
+subtitle: Economist, speaker, and the best head since Marx. For mass action, against party commands.
+card-image: img/portraits/LuxemburgRosa.jpg
+tags: lr_add
+view-if: p_adv_luxemburg != 1 and p_n_adv < 3 and (p_rosa)
+on-arrival: p_adv_luxemburg = 1; p_n_adv += 1; p_adv_changed = 1
+go-to: committee
+
+@rm_luxemburg
+title: Thank Rosa Luxemburg for the work, and let someone else do it.
+tags: lr_rm
+view-if: p_adv_luxemburg = 1
+on-arrival: p_adv_luxemburg = 0; p_n_adv -= 1; p_adv_changed = 1
+go-to: committee
+
+@add_liebknecht
+title: Karl Liebknecht
+subtitle: A lawyer who has never been able to walk past an injustice, or a rostrum. The soldiers know his name.
+card-image: img/portraits/LiebknechtKarl.jpg
+tags: lr_add
+view-if: p_adv_liebknecht != 1 and p_n_adv < 3 and (p_karl)
+on-arrival: p_adv_liebknecht = 1; p_n_adv += 1; p_adv_changed = 1
+go-to: committee
+
+@rm_liebknecht
+title: Thank Karl Liebknecht for the work, and let someone else do it.
+tags: lr_rm
+view-if: p_adv_liebknecht = 1
+on-arrival: p_adv_liebknecht = 0; p_n_adv -= 1; p_adv_changed = 1
+go-to: committee
+
+@add_jogiches
+title: Leo Jogiches
+subtitle: The conspirator. He's organised two illegal parties, and nobody has ever seen him write anything down.
+card-image: img/portraits/JogichesLeo.jpg
+tags: lr_add
+view-if: p_adv_jogiches != 1 and p_n_adv < 3 and (p_leo)
+on-arrival: p_adv_jogiches = 1; p_n_adv += 1; p_adv_changed = 1
+go-to: committee
+
+@rm_jogiches
+title: Thank Leo Jogiches for the work, and let someone else do it.
+tags: lr_rm
+view-if: p_adv_jogiches = 1
+on-arrival: p_adv_jogiches = 0; p_n_adv -= 1; p_adv_changed = 1
+go-to: committee
+
+@add_zetkin
+title: Clara Zetkin
+subtitle: Editor, organiser, founder of Women's Day. The women's movement goes wherever she does.
+card-image: img/portraits/ZetkinClara.jpg
+tags: lr_add
+view-if: p_adv_zetkin != 1 and p_n_adv < 3 and (p_year < 1933 or (p_year = 1933 and p_month < 7))
+on-arrival: p_adv_zetkin = 1; p_n_adv += 1; p_adv_changed = 1
+go-to: committee
+
+@rm_zetkin
+title: Thank Clara Zetkin for the work, and let someone else do it.
+tags: lr_rm
+view-if: p_adv_zetkin = 1
+on-arrival: p_adv_zetkin = 0; p_n_adv -= 1; p_adv_changed = 1
+go-to: committee
+
+@add_mehring
+title: Franz Mehring
+subtitle: Historian and satirist, almost seventy. He has made enemies of three generations of Prussian ministers.
+card-image: img/portraits/MehringFranz.jpg
+tags: lr_add
+view-if: p_adv_mehring != 1 and p_n_adv < 3 and (p_year < 1919)
+on-arrival: p_adv_mehring = 1; p_n_adv += 1; p_adv_changed = 1
+go-to: committee
+
+@rm_mehring
+title: Thank Franz Mehring for the work, and let someone else do it.
+tags: lr_rm
+view-if: p_adv_mehring = 1
+on-arrival: p_adv_mehring = 0; p_n_adv -= 1; p_adv_changed = 1
+go-to: committee
+
+@add_rmuller
+title: Richard Müller
+subtitle: A turner, and the leader of the Revolutionary Shop Stewards. He doesn't make speeches. He counts factories.
+card-image: img/workers_2.jpg
+tags: lr_add
+view-if: p_adv_rmuller != 1 and p_n_adv < 3 and (p_year >= 1914)
+on-arrival: p_adv_rmuller = 1; p_n_adv += 1; p_adv_changed = 1
+go-to: committee
+
+@rm_rmuller
+title: Thank Richard Müller for the work, and let someone else do it.
+tags: lr_rm
+view-if: p_adv_rmuller = 1
+on-arrival: p_adv_rmuller = 0; p_n_adv -= 1; p_adv_changed = 1
+go-to: committee
+
+@add_ledebour
+title: Georg Ledebour
+subtitle: The most feared heckler in the Reichstag. He belongs to no one, and votes against war every time.
+card-image: img/reichstag.jpg
+tags: lr_add
+view-if: p_adv_ledebour != 1 and p_n_adv < 3 and (p_line != "kpd" or p_phase = 4)
+on-arrival: p_adv_ledebour = 1; p_n_adv += 1; p_adv_changed = 1
+go-to: committee
+
+@rm_ledebour
+title: Thank Georg Ledebour for the work, and let someone else do it.
+tags: lr_rm
+view-if: p_adv_ledebour = 1
+on-arrival: p_adv_ledebour = 0; p_n_adv -= 1; p_adv_changed = 1
+go-to: committee
+
+@add_levi
+title: Paul Levi
+subtitle: Luxemburg's lawyer, clever, elegant, and proud of both. He'd rather win the majority than a skirmish.
+card-image: img/portraits/LeviPaul.jpg
+tags: lr_add
+view-if: p_adv_levi != 1 and p_n_adv < 3 and (p_year >= 1914 and (not p_late or p_year < 1930))
+on-arrival: p_adv_levi = 1; p_n_adv += 1; p_adv_changed = 1
+go-to: committee
+
+@rm_levi
+title: Thank Paul Levi for the work, and let someone else do it.
+tags: lr_rm
+view-if: p_adv_levi = 1
+on-arrival: p_adv_levi = 0; p_n_adv -= 1; p_adv_changed = 1
+go-to: committee
+
+@add_munzenberg
+title: Willi Münzenberg
+subtitle: Leader of the Socialist Youth, and soon of a red press empire. He can turn anything into a campaign.
+card-image: img/portraits/MunzenbergWilli.jpg
+tags: lr_add
+view-if: p_adv_munzenberg != 1 and p_n_adv < 3 and (p_year >= 1918)
+on-arrival: p_adv_munzenberg = 1; p_n_adv += 1; p_adv_changed = 1
+go-to: committee
+
+@rm_munzenberg
+title: Thank Willi Münzenberg for the work, and let someone else do it.
+tags: lr_rm
+view-if: p_adv_munzenberg = 1
+on-arrival: p_adv_munzenberg = 0; p_n_adv -= 1; p_adv_changed = 1
+go-to: committee
+
+@add_thalheimer
+title: August Thalheimer
+subtitle: The theoretician from Stuttgart. With his friend Brandler, he prefers sound organisation to loud slogans.
+card-image: img/portraits/ThalheimerAugust.jpg
+tags: lr_add
+view-if: p_adv_thalheimer != 1 and p_n_adv < 3 and (p_year >= 1918)
+on-arrival: p_adv_thalheimer = 1; p_n_adv += 1; p_adv_changed = 1
+go-to: committee
+
+@rm_thalheimer
+title: Thank August Thalheimer for the work, and let someone else do it.
+tags: lr_rm
+view-if: p_adv_thalheimer = 1
+on-arrival: p_adv_thalheimer = 0; p_n_adv -= 1; p_adv_changed = 1
+go-to: committee
+
+@luxemburg
+title: Rosa Luxemburg
+new-page: true
+is-pinned-card: true
+tags: lr_advisor
+view-if: p_adv_luxemburg = 1 and (p_rosa)
+card-image: img/portraits/LuxemburgRosa.jpg
+
+= Rosa Luxemburg
+
+[? if p_phase = 0 : She lives in Südende with a cat named Mimi, and has just finished six hundred pages on the accumulation of capital. ?][? if p_phase = 1 and p_rosa_jail : She is in prison. She feeds the titmice, and her articles leave the building under a visitor's coat. ?][? if p_phase = 1 and not p_rosa_jail : She has a conviction, a stack of leaflets, and no time at all. ?][? if p_phase = 2 : Her hair has turned white in prison. She writes the leading article, and then rewrites everyone else's. ?][? if p_phase = 3 : She limps to the lectern, and the hall falls silent before she has said anything. ?][? if p_phase >= 4 : She has been offered eleven posts, and has accepted a desk at the newspaper. ?]
+
+- @luxemburg_speak
+- @luxemburg_write
+- @luxemburg_teach
+- @luxemburg_freedom
+- @luxemburg_world
+- @root: Return to main
+
+@luxemburg_speak
+title: She speaks.
+subtitle: Mass support +4, unrest +2
+view-if: p_phase < 4
+choose-if: p_adv_timer <= 0 and (not p_rosa_jail)
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?][? if p_adv_timer <= 0 : She's in prison. ?]
+on-arrival: p_adv_timer = 3; p_mass += 4; p_unrest += 2
+
+She needs a box to stand on, and no microphone. The police officer whose job it is to break up the meeting forgets to, until she has finished.
+
+@luxemburg_write
+title: She writes.
+subtitle: Revolutionary democracy +5, mass support +2
+view-if: p_phase < 4
+choose-if: p_adv_timer <= 0
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?]
+on-arrival: p_adv_timer = 3; p_dem += 5; p_mass += 2
+
+"Freedom only for the supporters of the government is no freedom at all." The typesetter reads it twice, then sets it in bold.
+
+@luxemburg_teach
+title: She teaches.
+subtitle: Organisation +4, revolutionary democracy +1
+view-if: p_phase < 4
+choose-if: p_adv_timer <= 0 and (not p_rosa_jail)
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?][? if p_adv_timer <= 0 : She's in prison. ?]
+on-arrival: p_adv_timer = 3; p_org += 4; p_dem += 1
+
+She answers questions with questions. After three weeks, her pupils do the same with their union secretaries.
+
+@luxemburg_freedom
+title: "Without a free press, life dies out in every institution."
+subtitle: Revolutionary democracy +6, mass support +2
+view-if: p_phase = 4
+choose-if: p_adv_timer <= 0
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?]
+on-arrival: p_adv_timer = 3; p_dem += 6; p_mass += 2
+
+The commission responsible for paper allocations finds some more paper.
+
+@luxemburg_world
+title: A speech over the wireless, in four languages.
+subtitle: World revolution +4, mass support +2
+view-if: p_phase = 4
+choose-if: p_adv_timer <= 0
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?]
+on-arrival: p_adv_timer = 3; p_world += 4; p_mass += 2
+
+In Turin, they've put a receiver in the window of the co-operative.
+
+@liebknecht
+title: Karl Liebknecht
+new-page: true
+is-pinned-card: true
+tags: lr_advisor
+view-if: p_adv_liebknecht = 1 and (p_karl)
+card-image: img/portraits/LiebknechtKarl.jpg
+
+= Karl Liebknecht
+
+[? if p_karl_jail : He is in the penitentiary at Luckau, making paper bags. ?][? if not p_karl_jail : He has three meetings today, in three districts, and is late for all of them. ?]
+
+- @liebknecht_barracks
+- @liebknecht_street
+- @liebknecht_letters
+- @liebknecht_army
+- @liebknecht_cross
+- @root: Return to main
+
+@liebknecht_barracks
+title: Talk to the soldiers.
+subtitle: Armed workers and soldiers +5, repression +2
+view-if: p_phase < 4
+choose-if: p_adv_timer <= 0 and (not p_karl_jail)
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?][? if p_adv_timer <= 0 : He's in prison. ?]
+on-arrival: p_adv_timer = 3; p_arms += 5; p_repress += 2
+
+"Your main enemy is in your own country." Somebody has chalked it up on the wall of the guardroom.
+
+@liebknecht_street
+title: Call them out onto the street.
+subtitle: Unrest +6, mass support +1
+view-if: p_phase < 4
+choose-if: p_adv_timer <= 0 and (not p_karl_jail)
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?][? if p_adv_timer <= 0 : He's in prison. ?]
+on-arrival: p_adv_timer = 3; p_unrest += 6; p_mass += 1
+
+He climbs up on a car, a lamp post, or a balcony, depending on what there is.
+
+@liebknecht_letters
+title: Letters from prison.
+subtitle: Mass support +4
+view-if: p_phase < 4 and p_karl_jail
+choose-if: p_adv_timer <= 0
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?]
+on-arrival: p_adv_timer = 3; p_mass += 4
+
+They're copied by hand, and some are read out in the trenches. "Hold out" means something different, in his letters.
+
+@liebknecht_army
+title: Take the oath of a new regiment.
+subtitle: Army +6, mass support +1
+view-if: p_phase = 4
+choose-if: p_adv_timer <= 0
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?]
+on-arrival: p_adv_timer = 3; p_army += 6; p_mass += 1
+
+They swear it to one another, and not to him. He had insisted on that.
+
+@liebknecht_cross
+title: Go across to the other side, and talk to their soldiers.
+subtitle: Counter-revolution -6
+view-if: p_phase = 4
+choose-if: p_adv_timer <= 0
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?]
+on-arrival: p_adv_timer = 3; p_threat -= 6
+
+He comes back after two days, without his hat, and with a company of Bavarians.
+
+@jogiches
+title: Leo Jogiches
+new-page: true
+is-pinned-card: true
+tags: lr_advisor
+view-if: p_adv_jogiches = 1 and (p_leo)
+card-image: img/portraits/JogichesLeo.jpg
+
+= Leo Jogiches
+
+He has nine names. Even his friends are told only two of them.
+
+- @jogiches_under
+- @jogiches_press
+- @jogiches_guard
+- @jogiches_plots
+- @root: Return to main
+
+@jogiches_under
+title: New couriers, new addresses.
+subtitle: Repression -7, organisation +2
+view-if: p_phase < 4
+choose-if: p_adv_timer <= 0
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?]
+on-arrival: p_adv_timer = 3; p_repress -= 7; p_org += 2
+
+Everybody is given one address, and is told to forget the previous one. They complain, and are not arrested.
+
+@jogiches_press
+title: A printing press behind the coal merchant's.
+subtitle: Mass support +3, organisation +2
+view-if: p_phase < 4
+choose-if: p_adv_timer <= 0
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?]
+on-arrival: p_adv_timer = 3; p_mass += 3; p_org += 2
+
+It prints four thousand sheets an hour. The coal merchant plays the gramophone, and has gone right off waltzes.
+
+@jogiches_guard
+title: Safe houses for Karl and Rosa.
+subtitle: Protection of the leaders +1 (of 2), repression -1
+view-if: p_phase = 2
+choose-if: p_adv_timer <= 0 and (p_guard < 2)
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?][? if p_adv_timer <= 0 : They're guarded as well as it can be done. ?]
+on-arrival: p_adv_timer = 3; p_guard += 1; p_repress -= 1
+
+"She'll be angry," he says. "She has been angry with me since 1890. She was alive the whole time."
+
+@jogiches_plots
+title: Find out who's meeting in Potsdam.
+subtitle: Counter-revolution -7, revolutionary democracy -1
+view-if: p_phase = 4
+choose-if: p_adv_timer <= 0
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?]
+on-arrival: p_adv_timer = 3; p_threat -= 7; p_dem -= 1
+
+Six colonels and a bishop. He's known the coachman since 1905.
+
+@zetkin
+title: Clara Zetkin
+new-page: true
+is-pinned-card: true
+tags: lr_advisor
+view-if: p_adv_zetkin = 1 and (p_year < 1933 or (p_year = 1933 and p_month < 7))
+card-image: img/portraits/ZetkinClara.jpg
+
+= Clara Zetkin
+
+She's been told twice by doctors to rest, and once by the party executive. She has listened to neither.
+
+- @zetkin_women
+- @zetkin_inter
+- @zetkin_clinics
+- @root: Return to main
+
+@zetkin_women
+title: Speak to the women workers.
+subtitle: Mass support +4, organisation +1
+view-if: p_phase < 4
+choose-if: p_adv_timer <= 0
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?]
+on-arrival: p_adv_timer = 3; p_mass += 4; p_org += 1
+
+By now, it's mostly women who are standing at the machines, and they've never been asked for their opinion. Today they give it for three hours.
+
+@zetkin_inter
+title: Use her contacts throughout Europe.
+subtitle: Revolutionary democracy +2, mass support +1, repression -3
+view-if: p_phase < 4
+choose-if: p_adv_timer <= 0
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?]
+on-arrival: p_adv_timer = 3; p_dem += 2; p_mass += 1; p_repress -= 3
+
+Bern, Stockholm, Paris: wherever a protest is needed, she knows a woman there who has a hall.
+
+@zetkin_clinics
+title: Clinics, crèches, and equal pay.
+subtitle: Mass support +5, economy -1
+view-if: p_phase = 4
+choose-if: p_adv_timer <= 0
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?]
+on-arrival: p_adv_timer = 3; p_mass += 5; p_economy -= 1
+
+The decree has four paragraphs. Bebel had needed five hundred pages, but he had to begin with the Stone Age.
+
+@mehring
+title: Franz Mehring
+new-page: true
+is-pinned-card: true
+tags: lr_advisor
+view-if: p_adv_mehring = 1 and (p_year < 1919)
+card-image: img/portraits/MehringFranz.jpg
+
+= Franz Mehring
+
+He's writing the life of Karl Marx, and breaks off now and then in order to insult somebody.
+
+- @mehring_satire
+- @mehring_friends
+- @mehring_bebel
+- @root: Return to main
+
+@mehring_satire
+title: An article against the patriots.
+subtitle: Mass support +3, revolutionary democracy +1
+choose-if: p_adv_timer <= 0
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?]
+on-arrival: p_adv_timer = 3; p_mass += 3; p_dem += 1
+
+It's so elegantly rude that the censor lets it pass, and is transferred to Posen.
+
+@mehring_friends
+title: Remind the old comrades of what they used to say.
+subtitle: Caucus left +4
+view-if: p_phase = 0
+choose-if: p_adv_timer <= 0
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?]
+on-arrival: p_adv_timer = 3; p_caucus += 4
+
+He has kept all of their speeches, in order, since 1891.
+
+@mehring_bebel
+title: Tell the young about the Anti-Socialist Law.
+subtitle: Organisation +3, repression -2
+view-if: p_phase > 0
+choose-if: p_adv_timer <= 0
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?]
+on-arrival: p_adv_timer = 3; p_org += 3; p_repress -= 2
+
+"We smuggled the newspaper in cheeses," he says. "Swiss ones. It was a bad time for the cheese."
+
+@rmuller
+title: Richard Müller
+new-page: true
+is-pinned-card: true
+tags: lr_advisor
+view-if: p_adv_rmuller = 1 and (p_year >= 1914)
+card-image: img/workers_2.jpg
+
+= Richard Müller
+
+He's got a list in his head: eighty works, two hundred stewards, and what each of them can do by nine in the morning.
+
+- @rmuller_stewards
+- @rmuller_strike
+- @rmuller_plan
+- @root: Return to main
+
+@rmuller_stewards
+title: Extend the network of stewards.
+subtitle: Organisation +5
+view-if: p_phase < 4
+choose-if: p_adv_timer <= 0
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?]
+on-arrival: p_adv_timer = 3; p_org += 5
+
+"One reliable man in each shop," he says. "Or woman," says the steward from the fuse factory. He corrects the list.
+
+@rmuller_strike
+title: Bring the big works out, for one day.
+subtitle: Unrest +5, organisation +1, repression +1
+view-if: p_phase < 4
+choose-if: p_adv_timer <= 0 and (p_org >= 25)
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?][? if p_adv_timer <= 0 : The factories wouldn't follow yet. (organisation 25 needed) ?]
+on-arrival: p_adv_timer = 3; p_unrest += 5; p_org += 1; p_repress += 1
+
+At ten past nine, you can hear the birds in Siemensstadt.
+
+@rmuller_plan
+title: Let the works councils run production.
+subtitle: Economy +5, revolutionary democracy +1
+view-if: p_phase = 4
+choose-if: p_adv_timer <= 0
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?]
+on-arrival: p_adv_timer = 3; p_economy += 5; p_dem += 1
+
+He has drawn up a chart with circles and arrows. For the first time in history, somebody follows it.
+
+@ledebour
+title: Georg Ledebour
+new-page: true
+is-pinned-card: true
+tags: lr_advisor
+view-if: p_adv_ledebour = 1 and (p_line != "kpd" or p_phase = 4)
+card-image: img/reichstag.jpg
+
+= Georg Ledebour
+
+He's got a white moustache, and a voice that carries as far as the diplomats' box.
+
+- @ledebour_caucus
+- @ledebour_heckle
+- @ledebour_old
+- @ledebour_oppose
+- @root: Return to main
+
+@ledebour_caucus
+title: Work on the caucus.
+subtitle: Caucus left +5
+view-if: p_phase = 0
+choose-if: p_adv_timer <= 0
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?]
+on-arrival: p_adv_timer = 3; p_caucus += 5
+
+He takes them aside in the lobby, one by one, and doesn't let go of their lapels.
+
+@ledebour_heckle
+title: Interrupt the Reichstag.
+subtitle: Mass support +3, repression -3
+view-if: p_phase > 0 and p_phase < 4
+choose-if: p_adv_timer <= 0
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?]
+on-arrival: p_adv_timer = 3; p_mass += 3; p_repress -= 3
+
+He's called to order eleven times. The eleven interjections are printed as a leaflet.
+
+@ledebour_old
+title: Visit the old members.
+subtitle: Organisation +3, mass support +1
+view-if: p_phase < 4
+choose-if: p_adv_timer <= 0
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?]
+on-arrival: p_adv_timer = 3; p_org += 3; p_mass += 1
+
+Coffee, and a cake with very little in it. By the evening, four branches have come over.
+
+@ledebour_oppose
+title: Let him speak for the opposition.
+subtitle: Revolutionary democracy +4, mass support +2
+view-if: p_phase = 4
+choose-if: p_adv_timer <= 0
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?]
+on-arrival: p_adv_timer = 3; p_dem += 4; p_mass += 2
+
+"I object!" he says, and there's applause even from those to whom he objects.
+
+@levi
+title: Paul Levi
+new-page: true
+is-pinned-card: true
+tags: lr_advisor
+view-if: p_adv_levi = 1 and (p_year >= 1914 and (not p_late or p_year < 1930))
+card-image: img/portraits/LeviPaul.jpg
+
+= Paul Levi
+
+He collects Chinese porcelain, and defends mutineers.
+
+- @levi_court
+- @levi_front
+- @levi_warn
+- @levi_law
+- @root: Return to main
+
+@levi_court
+title: Defend our people in court.
+subtitle: Repression -6, mass support +1
+view-if: p_phase < 4
+choose-if: p_adv_timer <= 0
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?]
+on-arrival: p_adv_timer = 3; p_repress -= 6; p_mass += 1
+
+The public prosecutor asks for a recess. It isn't the first time.
+
+@levi_front
+title: An offer to the other workers' parties.
+subtitle: United front +1, mass support +3, revolutionary democracy +2
+view-if: p_phase = 3
+choose-if: p_adv_timer <= 0
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?]
+on-arrival: p_adv_timer = 3; p_mass += 3; p_dem += 2; p_united += 1
+
+"Not because we love them," he says. "Because there are more of them than there are of us."
+
+@levi_warn
+title: Warn against adventures.
+subtitle: Organisation +3, revolutionary democracy +2
+view-if: p_phase < 4
+choose-if: p_adv_timer <= 0
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?]
+on-arrival: p_adv_timer = 3; p_org += 3; p_dem += 2
+
+Nobody likes to hear it. Some of those who don't like to hear it are alive a year later.
+
+@levi_law
+title: A legal code for the council republic.
+subtitle: Revolutionary democracy +4, counter-revolution -3
+view-if: p_phase = 4
+choose-if: p_adv_timer <= 0
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?]
+on-arrival: p_adv_timer = 3; p_dem += 4; p_threat -= 3
+
+Every accused person gets a lawyer. Several of the lawyers used to be the accused.
+
+@munzenberg
+title: Willi Münzenberg
+new-page: true
+is-pinned-card: true
+tags: lr_advisor
+view-if: p_adv_munzenberg = 1 and (p_year >= 1918)
+card-image: img/portraits/MunzenbergWilli.jpg
+
+= Willi Münzenberg
+
+He's got no office yet, but there are already four committees that meet in it.
+
+- @munzenberg_campaign
+- @munzenberg_youth
+- @munzenberg_relief
+- @root: Return to main
+
+@munzenberg_campaign
+title: A campaign, by Friday.
+subtitle: Mass support +5
+view-if: p_phase < 4
+choose-if: p_adv_timer <= 0
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?]
+on-arrival: p_adv_timer = 3; p_mass += 5
+
+Posters, a film, a professor. The professor is surprised to find himself on the poster.
+
+@munzenberg_youth
+title: Organise the young.
+subtitle: Organisation +3, armed workers and soldiers +2
+view-if: p_phase < 4
+choose-if: p_adv_timer <= 0
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?]
+on-arrival: p_adv_timer = 3; p_org += 3; p_arms += 2
+
+They have more energy than caution, and they own bicycles.
+
+@munzenberg_relief
+title: International workers' relief.
+subtitle: Food +4, world revolution +3
+view-if: p_phase = 4
+choose-if: p_adv_timer <= 0
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?]
+on-arrival: p_adv_timer = 3; p_food += 4; p_world += 3
+
+Condensed milk from Chicago, and herring from Bergen. Each tin has a slogan on it, and most of them have been eaten before anyone reads it.
+
+@thalheimer
+title: August Thalheimer
+new-page: true
+is-pinned-card: true
+tags: lr_advisor
+view-if: p_adv_thalheimer = 1 and (p_year >= 1918)
+card-image: img/portraits/ThalheimerAugust.jpg
+
+= August Thalheimer
+
+He speaks Sanskrit, and can explain surplus value to a bricklayer in ten minutes. He's timed it.
+
+- @thalheimer_theory
+- @thalheimer_brandler
+- @thalheimer_balance
+- @root: Return to main
+
+@thalheimer_theory
+title: Political schooling for the officials.
+subtitle: Organisation +3, revolutionary democracy +2
+view-if: p_phase < 4
+choose-if: p_adv_timer <= 0
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?]
+on-arrival: p_adv_timer = 3; p_org += 3; p_dem += 2
+
+There's a chapter on what to do after a defeat. It is the one with the most pencil marks.
+
+@thalheimer_brandler
+title: Let Brandler organise the defence of the works.
+subtitle: Armed workers and soldiers +4, organisation +2
+view-if: p_phase < 4
+choose-if: p_adv_timer <= 0
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?]
+on-arrival: p_adv_timer = 3; p_arms += 4; p_org += 2
+
+Brandler's a bricklayer. He builds an organisation as he would a wall: slowly, and it stays up.
+
+@thalheimer_balance
+title: Draw up an honest balance sheet.
+subtitle: Economy +4, revolutionary democracy +1
+view-if: p_phase = 4
+choose-if: p_adv_timer <= 0
+unavailable-subtitle: [? if p_adv_timer > 0 : [+ p_adv_timer +] turns before the next advisor action. ?]
+on-arrival: p_adv_timer = 3; p_economy += 4; p_dem += 1
+
+In the column headed "mistakes", there are fourteen entries. In Moscow's version, that column has been left out.

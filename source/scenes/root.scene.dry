@@ -1612,6 +1612,8 @@ if (Q.p_done && !Q.p_applied) {
         Q.kpd_relation -= 4;
         if (Q.p_survivors_spd) Q.left_strength += 8;
     }
+    // the left never lost its hold on the old party
+    if (Q.p_red_spd) { Q.left_strength += 8; Q.radicalization += 1; }
     Q.kpd_relation = Math.max(5, Math.min(70, Math.round(Q.kpd_relation)));
 }
 Q.p_applied = Q.p_done;

@@ -392,7 +392,7 @@ title: Clara Zetkin
 new-page: true
 is-pinned-card: true
 tags: lp_advisor
-card-image: img/workers.jpg
+card-image: img/portraits/ZetkinClara.jpg
 view-if: l_adv_zetkin = 1 and (year < 1933 or (year = 1933 and month < 7))
 
 = Clara Zetkin
@@ -429,7 +429,7 @@ title: Willi Münzenberg
 new-page: true
 is-pinned-card: true
 tags: lp_advisor
-card-image: img/paper.jpg
+card-image: img/portraits/MunzenbergWilli.jpg
 view-if: l_adv_munzenberg = 1 and (player_party = "kpd")
 
 = Willi Münzenberg
@@ -539,7 +539,7 @@ title: Arthur Ewert
 new-page: true
 is-pinned-card: true
 tags: lp_advisor
-card-image: img/workers_3.jpg
+card-image: img/portraits/EwertArthur.jpg
 view-if: l_adv_ewert = 1 and (player_party = "kpd" and (l_free = 1 or l_f2 >= 12))
 
 = Arthur Ewert
@@ -613,7 +613,7 @@ title: August Thalheimer
 new-page: true
 is-pinned-card: true
 tags: lp_advisor
-card-image: img/arbeiterbew.jpg
+card-image: img/portraits/ThalheimerAugust.jpg
 view-if: l_adv_thalheimer = 1 and (l_free = 1 or l_kpo = 1 or player_party = "uspd" and year >= 1929)
 
 = August Thalheimer
@@ -650,7 +650,7 @@ title: Theodor Liebknecht
 new-page: true
 is-pinned-card: true
 tags: lp_advisor
-card-image: img/jail.jpg
+card-image: img/portraits/LiebknechtTheodor.jpg
 view-if: l_adv_theodor = 1 and (player_party = "uspd" and not l_karl)
 
 = Theodor Liebknecht
@@ -945,7 +945,7 @@ title: Rosa Luxemburg
 new-page: true
 is-pinned-card: true
 tags: lp_advisor
-card-image: img/spartakus.jpg
+card-image: img/portraits/LuxemburgRosa.jpg
 view-if: l_adv_rosa = 1 and (l_rosa = 1)
 
 = Rosa Luxemburg
@@ -981,7 +981,7 @@ title: Karl Liebknecht
 new-page: true
 is-pinned-card: true
 tags: lp_advisor
-card-image: img/barricades.jpg
+card-image: img/portraits/LiebknechtKarl.jpg
 view-if: l_adv_karl = 1 and (l_karl = 1)
 
 = Karl Liebknecht
@@ -1018,7 +1018,7 @@ title: Leo Jogiches
 new-page: true
 is-pinned-card: true
 tags: lp_advisor
-card-image: img/jail.jpg
+card-image: img/portraits/JogichesLeo.jpg
 view-if: l_adv_jogiches = 1 and (l_leo = 1)
 
 = Leo Jogiches

@@ -1,9 +1,8 @@
 title: The Red Thirties
 new-page: true
 
-# Phase 5 of the campaign: the left outside the SPD, from its break with the party to 1936.
-# Entered from the ordinary 1928 game (events/left_split, party_affairs/left_walkout) or straight from the end
-# of the 1912-1927 campaign (prologue.handoff). Winning leads into the council republic (phase 4, p_late = 1).
+# Leaving the SPD in the ordinary 1928 game (events/left_split, party_affairs/left_walkout) starts at @found and goes on in
+# left/left_start. The rest is the older, simplified version of the 1930s: it is no longer offered, and only finishes saved games.
 
 @found
 new-page: true
@@ -11,7 +10,7 @@ face-image: img/left_wing.jpg
 
 = The Left Walks Out
 
-A hall in Berlin, rented in the name of a choral society. Delegates have come from Saxony, Thuringia, Breslau and Berlin's red districts, and none of them expects to be a member of the <span style="color: #c00000;">**SPD**</span> tomorrow. From here on you lead them, and leave the <span style="color: #c00000;">**SPD**</span> to its own devices.
+A hall in Berlin, rented in the name of a choral society. Delegates have come from Saxony, Thuringia, Breslau and Berlin's red districts, and none of them expects to be a member of the <span style="color: #c00000;">**SPD**</span> tomorrow. From here on you lead them, month by month, and leave the <span style="color: #c00000;">**SPD**</span> to its own devices.
 
 There may be a way to a council republic. There is certainly no way back.
 
@@ -26,107 +25,24 @@ What will we be?
 title: The <span style="color: #a0002a;">**USPD**</span>. We take up the old banner of 1917.
 subtitle: Revolutionary democracy, no ties to Moscow, and a name that every worker over thirty knows. A small party, trusted by both sides.
 on-arrival: p_party = "uspd"; p_party_name = "USPD"
-go-to: how
+go-to: left_start.from_split
 
 @found_sapd
 title: The <span style="color: #9B0000;">**SAPD**</span>. A new party for a new generation.
 subtitle: Like the <span style="color: #a0002a;">**USPD**</span>, but younger: weaker organisation at first, more fighters, and a better hearing among the unemployed.
 on-arrival: p_party = "sapd"; p_party_name = "SAPD"
-go-to: how
+go-to: left_start.from_split
 
 @found_kpd
 title: Join the <span style="color: #700000;">**KPD**</span>, and fight for its leadership.
 subtitle: A mass party with an apparatus and an army, and a line made in Moscow.
 on-arrival: p_party = "kpd"; p_party_name = "KPD"
-go-to: how
+go-to: left_start.from_split
 
 @found_back
 title: No. We belong in the <span style="color: #c00000;">**SPD**</span>.
 subtitle: Go on leading the <span style="color: #c00000;">**SPD**</span>.
 go-to: left_split.stay if left_split = 1; root if left_split != 1
-
-@how
-new-page: true
-face-image: img/flags.jpg
-
-= The **[+ p_party_name +]**
-
-How do you want to lead it?
-
-- @how_full
-- @how_quick
-- @found: Back
-
-@how_full
-title: The full game.
-subtitle: Month by month, from where we are now: cards, polls, elections, coalitions, and advisors of the party's own.
-go-to: left_start.from_split
-
-@how_quick
-title: The Red Thirties, in campaign style.
-subtitle: Shorter, with simpler numbers and one decision per turn, up to 1936.
-go-to: enter
-
-@enter
-# translate the state of the 1928 game into the campaign's numbers
-on-arrival: {!
-const num = (v, d) => (typeof v == 'number' && !isNaN(v)) ? v : d;
-for (const k of Object.keys(Q)) {
-    if (k.startsWith('p_seen_') || k.startsWith('p_cd_')) Q[k] = 0;
-    if (k.startsWith('p_was_')) Q[k] = null;
-}
-for (const k of ['act', 'win', 'lose', 'since', 'early', 'legit', 'cwar', 'peace_due', 'late', 'prep', 'prep_weapons', 'prep_loyal', 'prep_rail', 'saved', 'hitler', 'free', 'women', 'spain', 'stalin', 'vienna', 'fused']) Q['p_' + k] = 0;
-if (!Q.p_done) {
-    // no campaign before this: history as it happened
-    for (const k of ['rosa', 'karl', 'leo', 'rosa_kpd', 'rosa_spd', 'united', 'guard', 'china', 'tractors']) Q['p_' + k] = 0;
-}
-Q.p_active = 1; Q.p_phase = 5; Q.p_pending = ""; Q.p_model = "none"; Q.p_ending = "none"; Q.p_line = Q.p_party;
-Q.p_year = Q.year; Q.p_month = Q.month;
-const left = num(Q.left_strength, 20) * (Q.left_split ? 2 : 1);
-const total = Q.workers_spd + Q.workers_kpd + Q.workers_nsdap + Q.workers_other + Q.workers_dnvp + Q.workers_z;
-const kpd = 100 * num(Q.workers_kpd / total, 0.15);
-const conciliators = Q.kpd_leader == "Conciliators";
-if (Q.p_party == "kpd") {
-    Q.p_mass = 14 + kpd * 0.6 + left * 0.12;
-    Q.p_org = 28 + left * 0.1;
-    Q.p_arms = 10 + num(Q.rfb_strength, 80) * 0.08;
-    Q.p_moscow = conciliators ? 38 : 60;
-    Q.p_dem = conciliators ? 50 : 34;
-    Q.p_front = 8 + num(Q.kpd_relation, 15) * 0.4;
-    Q.p_free = conciliators ? 1 : 0;
-} else {
-    Q.p_mass = 16 + left * 0.35;
-    Q.p_org = (Q.p_party == "uspd" ? 20 : 16) + left * 0.25;
-    Q.p_arms = (Q.p_party == "uspd" ? 6 : 11) + num(Q.rb_militancy, 0.1) * 15;
-    Q.p_moscow = 10;
-    Q.p_dem = 66;
-    Q.p_front = 26 + num(Q.kpd_relation, 15) * 0.3;
-}
-if (Q.p_rosa) { Q.p_mass += 5; Q.p_dem += 5; Q.p_front += 4; }
-if (Q.p_karl) { Q.p_arms += 4; Q.p_mass += 2; }
-if (Q.p_leo) Q.p_org += 4;
-Q.p_unrest = 14 + num(Q.unemployed, 8) * 1.0;
-Q.p_repress = 28;
-Q.p_nazi = Math.min(60, 10 + num(Q.nsdap_votes, 3) * 1.1);
-for (const s of ['mass', 'org', 'arms', 'unrest', 'moscow', 'dem', 'front']) Q['p_' + s] = Math.min(72, Q['p_' + s]);
-!}
-go-to: prologue.next
-
-@enter_campaign
-# straight on from January 1928, without playing the SPD
-on-arrival: {!
-for (const k of ['act', 'win', 'legit', 'cwar', 'late', 'prep', 'prep_weapons', 'prep_loyal', 'prep_rail', 'saved', 'hitler', 'vienna', 'fused']) Q['p_' + k] = 0;
-Q.p_phase = 5; Q.p_since = 0; Q.p_pending = ""; Q.p_done = 1;
-Q.p_party = (Q.p_rosa_spd || Q.p_survivors_spd) ? "uspd" : "kpd";
-Q.p_party_name = Q.p_party.toUpperCase();
-Q.p_line = Q.p_party;
-Q.p_free = (Q.p_party == "kpd" && Q.p_rosa_kpd) ? 1 : 0;
-if (Q.p_party == "uspd") Q.p_moscow = Math.min(Q.p_moscow, 25);
-Q.p_front = Math.min(55, 14 + Q.p_united * 5 + (Q.p_workers_gov ? 8 : 0) + (Q.p_party == "uspd" ? 10 : 0));
-Q.p_unrest = Math.min(Q.p_unrest, 24);
-Q.p_nazi = 12;
-!}
-go-to: prologue.next
 
 # ---------------------------------------------------------------- actions
 
@@ -1020,3 +936,8 @@ The end does not come with a raid. The rent on the hall falls due, and there is 
 Those who had stayed to the last meeting stack the chairs. "Next time," says one of them, and it is hard to say whether that is a promise, or an old habit.
 
 - @prologue.finish: Return to the title screen
+
+# saved games that were waiting at the old choice between two styles of play
+@how
+
+- @left_start.from_split: Continue

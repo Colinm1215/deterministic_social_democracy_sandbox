@@ -22,9 +22,9 @@ Our strength for a bid for power is **[+ p_power +]**.
 
 @kapp_power
 title: The strike does not end. All power to the councils!
-subtitle: Requires strength 45.
-choose-if: p_power >= 45
-unavailable-subtitle: The strike is to defend the Republic, not to replace it. (strength 45 needed, [+ p_power +] now)
+subtitle: Requires strength 50.
+choose-if: p_power >= 50
+unavailable-subtitle: The strike is to defend the Republic, not to replace it. (strength 50 needed, [+ p_power +] now)
 on-arrival: p_pending = ""; p_win = 1; p_arms += 12; p_unrest += 6; p_mass += 6
 
 The generals started a civil war and forgot to win it. With the Ruhr Red Army on the Rhine, Saxony in the hands of its councils, and the railwaymen carrying only our people, the ministers in Stuttgart discover that nobody is waiting for them to come home.
@@ -62,7 +62,7 @@ face-image: img/international.jpg
 
 = Twenty-One Conditions
 
-The <span style="color: #a0002a;">**USPD**</span>, with 800,000 members, meets in Halle to decide whether to join the Communist International. Moscow has set twenty-one conditions: iron discipline, purges, a break with the unions' International, obedience.
+[? if p_line = "party" : Our own <span style="color: #c00000;">**SPD**</span>, with 800,000 members, meets in Halle to decide whether to join the Communist International. ?][? if p_line = "uspd" : Our <span style="color: #a0002a;">**USPD**</span>, with 800,000 members, meets in Halle to decide whether to join the Communist International, and merge with the <span style="color: #700000;">**KPD**</span>. ?][? if p_line = "kpd" or p_line = "council" : The <span style="color: #a0002a;">**USPD**</span>, with 800,000 members, meets in Halle to decide whether to join the Communist International. Whatever it decides will change our own path, too. ?] Moscow has set twenty-one conditions: iron discipline, purges, a break with the unions' International, obedience.
 
 Zinoviev speaks for four hours. Martov answers him, too ill to read his own speech.
 
@@ -72,23 +72,23 @@ Zinoviev speaks for four hours. Martov answers him, too ill to read his own spee
 
 @halle_accept
 title: Accept the twenty-one conditions.
-subtitle: The historical course. Mass support +7, organisation +7, Moscow ties +12, revolutionary democracy -10
-on-arrival: p_pending = ""; p_mass += 7; p_org += 7; p_moscow += 12; p_dem -= 10; p_comintern = 1
+subtitle: **Path: the KPD, on Moscow's lines.** The historical course. Mass support +7, organisation +7, Moscow ties +12, revolutionary democracy -10
+on-arrival: p_pending = ""; p_line = "kpd"; p_mass += 7; p_org += 7; p_moscow += 12; p_dem -= 10; p_comintern = 1
 
 It passes, 236 to 156. Overnight, the <span style="color: #700000;">**KPD**</span> becomes a mass party with 350,000 members and a direct line to the Kremlin.
 
 @halle_own
 title: A mass communist party, but on our own conditions.
-subtitle: Requires revolutionary democracy 55. Mass support +10, organisation +5, Moscow ties -4
+subtitle: **Path: an independent KPD.** Requires revolutionary democracy 55. Mass support +10, organisation +5, Moscow ties -4
 choose-if: p_dem >= 55
 unavailable-subtitle: Our own delegates no longer see what we would object to. (revolutionary democracy 55 needed, [+ p_dem +] now)
-on-arrival: p_pending = ""; p_mass += 10; p_org += 5; p_moscow -= 4; p_dem += 5; p_own_terms = 1
+on-arrival: p_pending = ""; p_line = "kpd"; p_mass += 10; p_org += 5; p_moscow -= 4; p_dem += 5; p_own_terms = 1
 
 [? if p_rosa : "I have been expelled from better parties than this one," Rosa tells Zinoviev from the rostrum. ?][? if not p_rosa : Levi reads out the clause in the Spartacus programme on the will of the majority, and asks Zinoviev which of the twenty-one it falls foul of. ?] The hall roars. The united party joins the International as an ally, with its statutes and press intact. Moscow accepts this for now.
 
 @halle_refuse
 title: Remain independent of any International run by one state.
-subtitle: Revolutionary democracy +7, Moscow ties -12, mass support +2
+subtitle: **Path: unchanged.** Revolutionary democracy +7, Moscow ties -12, mass support +2
 on-arrival: p_pending = ""; p_dem += 7; p_moscow -= 12; p_mass += 2
 
 With the Austrians and the French, we work for a Vienna union of socialist parties. The wits call it the Second-and-a-half International.
@@ -213,9 +213,9 @@ Our strength for a bid for power is **[+ p_power +]**.
 
 @oct23_go
 title: Chemnitz votes yes. The rising begins.
-subtitle: Requires strength 46.
-choose-if: p_power >= 46
-unavailable-subtitle: The hall is silent, and the <span style="color: #c00000;">**SPD**</span> delegates will walk out. (strength 46 needed, [+ p_power +] now)
+subtitle: Requires strength 51.
+choose-if: p_power >= 51
+unavailable-subtitle: The hall is silent, and the <span style="color: #c00000;">**SPD**</span> delegates will walk out. (strength 51 needed, [+ p_power +] now)
 on-arrival: p_pending = ""; p_win = 1; p_arms += 9; p_mass += 5; p_moscow += 5
 
 One hall in Saxony says yes, and by night it is a dozen cities. The state has no money that anyone will accept, and that turns out to include its soldiers. General Müller's column halts outside Zwickau because the railwaymen have taken away the railway.
@@ -255,23 +255,43 @@ Lenin is dead at 53. In Moscow, they embalm him against his widow's wishes. Over
 
 - @len_bolshevise
 - @len_independent
+- @len_home
+- @len_manuscript
 - @len_opposition
 
 @len_bolshevise
 title: Carry out Bolshevisation. Promote Thälmann.
-subtitle: Moscow ties +14, organisation +5, revolutionary democracy -14
+subtitle: **Path: a KPD that Moscow leads.** Moscow ties +14, organisation +5, revolutionary democracy -14
+view-if: p_line = "kpd"
 on-arrival: p_pending = ""; p_moscow += 14; p_org += 5; p_dem -= 14; p_thalmann = 1
 
 Ruth Fischer, before she is removed in her turn, compares "Luxemburgism" to a syphilis bacillus. The party's factions are abolished, along with its arguments.
 
 @len_independent
 title: No. The <span style="color: #700000;">**KPD**</span> elects its own leadership.
-subtitle: Requires revolutionary democracy 50. Revolutionary democracy +8, Moscow ties -14
+subtitle: **Path: an independent KPD.** Requires revolutionary democracy 50. Revolutionary democracy +8, Moscow ties -14
+view-if: p_line = "kpd"
 choose-if: p_dem >= 50
 unavailable-subtitle: The party has forgotten how. (revolutionary democracy 50 needed, [+ p_dem +] now)
 on-arrival: p_pending = ""; p_dem += 8; p_moscow -= 14; p_mass += 5; p_free_kpd = 1
 
 [? if p_rosa : Rosa has known Lenin for twenty-three years and disagreed with him in most of them. Her obituary is the only one in the communist press with a criticism in it, and the only one with any grief. ?] The subsidy stops. The members make most of it up, at ten pfennigs a week.
+
+@len_home
+title: Open our doors to all those who are being expelled there.
+subtitle: Mass support +4, organisation +5, revolutionary democracy +2
+view-if: p_line != "kpd"
+on-arrival: p_pending = ""; p_mass += 4; p_org += 5; p_dem += 2
+
+They arrive with their files, their quarrels and their excellent knowledge of statutes. Within a year, half of our branch secretaries used to be somebody else's.
+
+@len_manuscript
+title: Print what Rosa wrote about the Russian Revolution in 1918.
+subtitle: Revolutionary democracy +7, mass support +2, Moscow ties -8
+view-if: p_line != "kpd"
+on-arrival: p_pending = ""; p_dem += 7; p_mass += 2; p_moscow -= 8
+
+[? if p_rosa : She adds a preface of three lines: she'd have been glad to be wrong. ?][? if not p_rosa : The manuscript had lain in a safe for three years. ?] Both sides quote it against us, each of them leaving out the other half.
 
 @len_opposition
 title: Support Trotsky and the opposition.
@@ -338,50 +358,93 @@ face-image: img/left_wing.jpg
 
 It is January 1928. There are jobs, cinemas and Reichstag elections in the spring. [? if p_rosa : Rosa Luxemburg is 56, her hair quite white. She teaches again, on Tuesdays, and the room is always full. ?][? if not p_rosa : In January the procession to Friedrichsfelde is as long as it was nine years ago. ?]
 
-There are two workers' parties in Germany. The history that you have made will decide how far apart they are.
+[? if p_line = "party" : Our Red <span style="color: #c00000;">**SPD**</span> was reunited with Ebert's people in 1922. We're a minority on the executive, and a majority in half of the districts. ?][? if p_line = "uspd" : The <span style="color: #a0002a;">**USPD**</span> never dissolved. It has fewer members than in 1920, and a clearer conscience than most. ?][? if p_line = "kpd" and p_moscow < 50 : The <span style="color: #700000;">**KPD**</span> is a mass party, and decides for itself. ?][? if p_line = "kpd" and p_moscow >= 50 : The <span style="color: #700000;">**KPD**</span> is a mass party, and its decisions are made in Moscow. ?][? if p_line = "council" : The council movement still has a foothold in many works. But for elections, one needs a party, and there are going to be elections. ?]
 
+Which party do you lead from here on, in the main game?
+
+- @who_red_spd
+- @who_own_kpd
+- @who_own_uspd
+- @who_council_uspd
+- @who_council_kpd
 - @who_spd
 - @who_kpd
 - @who_dead_unity
 - @who_dead_kpd
 
+@who_red_spd
+title: The <span style="color: #c00000;">**SPD**</span>. This is our party.
+subtitle: You lead the <span style="color: #c00000;">**SPD**</span>, with a much stronger left faction[? if p_rosa : , and with Rosa Luxemburg as an advisor ?].
+view-if: p_line = "party"
+on-arrival: p_pending = ""; p_lead = "spd"; p_red_spd = 1; p_rosa_spd = p_rosa; p_rosa_kpd = 0; p_survivors_spd = 1
+go-to: prologue.handoff
+
+@who_own_kpd
+title: The <span style="color: #700000;">**KPD**</span>. We go on.
+subtitle: You lead the <span style="color: #700000;">**KPD**</span>[? if p_moscow < 50 : , which is independent of Moscow ?][? if p_moscow >= 50 : , which answers to Moscow (Moscow ties below 50 would have made it independent) ?].
+view-if: p_line = "kpd"
+on-arrival: p_pending = ""; p_lead = "kpd"; p_rosa_spd = 0; p_free_kpd = 1 if p_moscow < 50; p_free_kpd = 0 if p_moscow >= 50; p_rosa_kpd = p_rosa if p_moscow < 50; p_rosa_kpd = 0 if p_moscow >= 50
+go-to: prologue.handoff
+
+@who_own_uspd
+title: The <span style="color: #a0002a;">**USPD**</span>. We go on.
+subtitle: You lead the <span style="color: #a0002a;">**USPD**</span>, a smaller party that both sides will talk to.
+view-if: p_line = "uspd"
+on-arrival: p_pending = ""; p_lead = "uspd"; p_rosa_spd = p_rosa; p_rosa_kpd = 0
+go-to: prologue.handoff
+
+@who_council_uspd
+title: Join the <span style="color: #a0002a;">**USPD**</span>, and bring the works along.
+subtitle: You lead the <span style="color: #a0002a;">**USPD**</span>, with a stronger organisation in the factories.
+view-if: p_line = "council"
+on-arrival: p_pending = ""; p_lead = "uspd"; p_council_in = 1; p_rosa_spd = p_rosa; p_rosa_kpd = 0
+go-to: prologue.handoff
+
+@who_council_kpd
+title: Join the <span style="color: #700000;">**KPD**</span>, and bring the works along.
+subtitle: You lead the <span style="color: #700000;">**KPD**</span>, with a stronger organisation in the factories.
+view-if: p_line = "council"
+on-arrival: p_pending = ""; p_lead = "kpd"; p_council_in = 1; p_rosa_spd = 0; p_rosa_kpd = 0; p_free_kpd = 0
+go-to: prologue.handoff
+
 @who_spd
-title: Rosa returns to the <span style="color: #c00000;">**SPD**</span>, to win it back from within.
-subtitle: Luxemburg becomes an <span style="color: #c00000;">**SPD**</span> advisor. The left faction is strengthened.
-view-if: p_rosa
-on-arrival: p_pending = ""; p_rosa_spd = 1; p_rosa_kpd = 0
+title: Return to the <span style="color: #c00000;">**SPD**</span> with Rosa, to win it back from within.
+subtitle: You lead the <span style="color: #c00000;">**SPD**</span>. Luxemburg becomes an <span style="color: #c00000;">**SPD**</span> advisor. The left faction is strengthened.
+view-if: p_rosa and p_line != "party"
+on-arrival: p_pending = ""; p_lead = "spd"; p_rosa_spd = 1; p_rosa_kpd = 0
 
 It was her party before it was Ebert's. Some people at the Kiel headquarters resign on the day that she walks into the Lindenstraße, and some others, whom nobody had seen for ten years, turn up to ask if there is anything they can do.
 
-- @prologue.handoff: Begin 1928
+- @prologue.handoff: Continue
 
 @who_kpd
-title: Rosa leads an independent <span style="color: #700000;">**KPD**</span>, and offers a united front.
-subtitle: Requires Moscow ties below 50. The <span style="color: #700000;">**KPD**</span> starts 1928 under its conciliatory wing.
-view-if: p_rosa
+title: Leave the independent <span style="color: #700000;">**KPD**</span> to Rosa, and lead the <span style="color: #c00000;">**SPD**</span> yourself.
+subtitle: You lead the <span style="color: #c00000;">**SPD**</span>, and Rosa offers a united front. Requires Moscow ties below 50. The <span style="color: #700000;">**KPD**</span> starts 1928 under its conciliatory wing.
+view-if: p_rosa and p_line = "kpd"
 choose-if: p_moscow < 50
 unavailable-subtitle: Moscow has already chosen the leadership. (Moscow ties below 50 needed, [+ p_moscow +] now)
-on-arrival: p_pending = ""; p_rosa_kpd = 1; p_rosa_spd = 0
+on-arrival: p_pending = ""; p_lead = "spd"; p_rosa_kpd = 1; p_rosa_spd = 0
 
 "Social fascism" is a phrase that will not appear in this party's press. When a young functionary tries it out in an article, it comes back from the editor with a question mark, and a reading list.
 
-- @prologue.handoff: Begin 1928
+- @prologue.handoff: Continue
 
 @who_dead_unity
-title: The survivors of Spartacus rejoin the <span style="color: #c00000;">**SPD**</span> left.
-subtitle: Paul Levi and his circle strengthen the <span style="color: #c00000;">**SPD**</span> left faction.
-view-if: not p_rosa
-on-arrival: p_pending = ""; p_survivors_spd = 1
+title: Return to the <span style="color: #c00000;">**SPD**</span>, as its left wing.
+subtitle: You lead the <span style="color: #c00000;">**SPD**</span>. Paul Levi and his circle strengthen the <span style="color: #c00000;">**SPD**</span> left faction.
+view-if: not p_rosa and p_line != "party"
+on-arrival: p_pending = ""; p_lead = "spd"; p_survivors_spd = 1
 
 They bring with them her papers, her arguments, and a certain impatience.
 
-- @prologue.handoff: Begin 1928
+- @prologue.handoff: Continue
 
 @who_dead_kpd
-title: The <span style="color: #700000;">**KPD**</span> goes its own way.
-view-if: not p_rosa
-on-arrival: p_pending = ""; p_survivors_spd = 0
+title: Leave the <span style="color: #700000;">**KPD**</span> to itself, and lead the <span style="color: #c00000;">**SPD**</span>.
+subtitle: You lead the <span style="color: #c00000;">**SPD**</span>. The two parties start further apart.
+view-if: not p_rosa and p_line = "kpd"
+on-arrival: p_pending = ""; p_lead = "spd"; p_survivors_spd = 0
 
 Every January it carries her portrait past the <span style="color: #c00000;">**SPD**</span> headquarters. Neither side has found anything else to say.
 
-- @prologue.handoff: Begin 1928
+- @prologue.handoff: Continue

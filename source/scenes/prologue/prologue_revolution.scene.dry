@@ -22,9 +22,9 @@ Our strength for a bid for power is **[+ p_power +]**.
 
 @nov_seize
 title: There will be only one republic. Take the ministries tonight.
-subtitle: Requires strength 48.
-choose-if: p_power >= 48
-unavailable-subtitle: We hold the streets, but not enough of them. (strength 48 needed, [+ p_power +] now)
+subtitle: Requires strength 52.
+choose-if: p_power >= 52
+unavailable-subtitle: We hold the streets, but not enough of them. (strength 52 needed, [+ p_power +] now)
 on-arrival: p_pending = ""; p_win = 1; p_mass += 5; p_arms += 5
 
 The stewards had the plan ready for the eleventh, and it works just as well on the ninth. By dawn, the telephone exchange is ours, and with it a very interesting conversation between the chancellery and the high command at Spa. We print it.
@@ -69,9 +69,9 @@ Rosa Luxemburg and Karl Liebknecht have been refused admission, for want of a ma
 
 @congress_power
 title: Win the congress itself for a council constitution.
-subtitle: Requires mass support and organisation of 115 together.
-choose-if: p_mass + p_org >= 115
-unavailable-subtitle: We do not have the delegates. (mass support 115 with organisation needed)
+subtitle: Requires mass support and organisation of 125 together.
+choose-if: p_mass + p_org >= 125
+unavailable-subtitle: We do not have the delegates. (mass support 125 with organisation needed)
 on-arrival: p_pending = ""; p_win = 1; p_legit = 1; p_dem += 12; p_repress -= 15; p_mass += 6
 
 Ernst Däumig's motion has been drafted for weeks. On the third day it passes by 261 votes to 229, amid complete silence, and then complete uproar. The highest authority of the revolution has just decided that it is one.
@@ -113,34 +113,61 @@ Luxemburg asks them to take part in the National Assembly elections. "Your radic
 - @found_boycott
 - @found_stewards
 - @found_lenin
+- @found_stay_uspd
+- @found_stay_party
+- @found_stay_council
 
 @found_vote
 title: Back Rosa: stand in the elections.
-subtitle: Mass support +8, revolutionary democracy +5, unrest -2
+subtitle: **Path: the KPD.** Mass support +8, revolutionary democracy +5, unrest -2
 on-arrival: p_pending = ""; p_line = "kpd"; p_elections = 1; p_mass += 8; p_dem += 5; p_unrest -= 2; p_repress -= 3
 
 She speaks for an hour, unwell and leaning on the desk. It is close, and people cry. The party that would rather have a barricade goes out to canvass in the snow.
 
 @found_boycott
 title: Boycott. The street is our parliament.
-subtitle: The historical course. Unrest +6, organisation +2, mass support -4
+subtitle: **Path: the KPD.** The historical course. Unrest +6, organisation +2, mass support -4
 on-arrival: p_pending = ""; p_line = "kpd"; p_unrest += 6; p_org += 2; p_mass -= 4
 
 The boycott passes, 62 to 23. Rosa says that one must take the comrades as they are, and that a newborn always squalls first.
 
 @found_stewards
 title: No party without the shop stewards. Accept their terms.
-subtitle: Organisation +9, mass support +3
+subtitle: **Path: the KPD.** Organisation +9, mass support +3
 on-arrival: p_pending = ""; p_line = "kpd"; p_org += 9; p_mass += 3; p_stewards = 1
 
 They want parity on the programme committee, an end to "putschist tactics", and no "Spartacus League" in the name. In the end it costs us a word and some pride. In return, we get Berlin's heavy industry.
 
 @found_lenin
 title: Adopt the Bolshevik model of organisation, as Radek proposes.
-subtitle: Moscow ties +12, organisation +5, revolutionary democracy -10
-on-arrival: p_pending = ""; p_line = "kpd"; p_moscow += 12; p_org += 5; p_dem -= 10
+subtitle: **Path: the KPD, on Moscow's lines.** Moscow ties +12, organisation +5, revolutionary democracy -16
+on-arrival: p_pending = ""; p_line = "kpd"; p_moscow += 12; p_org += 5; p_dem -= 16
 
 Radek's speech in his appalling German is a triumph. Rosa and Jogiches had considered it premature to found the party at all.
+
+@found_stay_uspd
+title: No new party. The masses are in the <span style="color: #a0002a;">**USPD**</span>, and so are we.
+subtitle: **Path: we stay in the USPD.** Mass support +6, organisation +3, unrest -2
+view-if: p_line = "uspd"
+on-arrival: p_pending = ""; p_mass += 6; p_org += 3; p_unrest -= 2
+
+"Better the largest barn than the purest chapel," says Jogiches, who has not changed his mind about this. The communists found their party in the next room. The wall is thin, and there's shouting on both sides of it.
+
+@found_stay_party
+title: No new party. We are the <span style="color: #c00000;">**SPD**</span>.
+subtitle: **Path: we remain the Red SPD.** Mass support +7, organisation +3, revolutionary democracy +2
+view-if: p_line = "party"
+on-arrival: p_pending = ""; p_mass += 7; p_org += 3; p_dem += 2
+
+It was Ebert who left, in August 1914, and took the word "Majority" along with him. We have the banners of 1890, and the people who carried them. The impatient ones found a communist party next door. Some of them come back for their coats, and stay.
+
+@found_stay_council
+title: No party at all. Found the General Workers' Union.
+subtitle: **Path: we remain the council movement.** Organisation +8, unrest +3, mass support -2
+view-if: p_line = "council"
+on-arrival: p_pending = ""; p_org += 8; p_unrest += 3; p_mass -= 2
+
+One big union, by works and not by trade, and no executive that could sign anything. The delegates of the new party call it childish. The miners' delegates from Hamborn ask when they can join.
 
 @january_uprising
 new-page: true
@@ -161,9 +188,9 @@ Our strength for a bid for power is **[+ p_power +]**.
 
 @up_power
 title: Give the order. Take the government quarter now.
-subtitle: Requires strength 50.
-choose-if: p_power >= 50
-unavailable-subtitle: The masses are here, but not the means. (strength 50 needed, [+ p_power +] now)
+subtitle: Requires strength 53.
+choose-if: p_power >= 53
+unavailable-subtitle: The masses are here, but not the means. (strength 53 needed, [+ p_power +] now)
 on-arrival: p_pending = ""; p_win = 1; p_arms += 6; p_unrest += 6
 
 Not two days, but two hours. Columns that know where to go set out from the Siegesallee for the chancellery, the Reichsbank, the railway directorate and, above all, for Dahlem. Noske is arrested in the girls' boarding school that he had made his headquarters.
@@ -257,9 +284,9 @@ Our strength for a bid for power is **[+ p_power +]**.
 
 @mar_power
 title: Join up the strikes in one movement, and take power.
-subtitle: Requires strength 48.
-choose-if: p_power >= 48
-unavailable-subtitle: Each region is striking in its own week. (strength 48 needed, [+ p_power +] now)
+subtitle: Requires strength 52.
+choose-if: p_power >= 52
+unavailable-subtitle: Each region is striking in its own week. (strength 52 needed, [+ p_power +] now)
 on-arrival: p_pending = ""; p_win = 1; p_org += 5; p_mass += 5
 
 In January it was Berlin alone. This time the Ruhr, Halle and Berlin stop on the same morning, because for once someone has seen to it that they would. The assembly in Weimar finds itself without trains, coal or a telephone line. The Freikorps can take any city in Germany, but not all of them.
