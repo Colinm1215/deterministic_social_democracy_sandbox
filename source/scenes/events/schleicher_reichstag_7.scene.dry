@@ -1,6 +1,6 @@
 title: Reichstag Reconvenes
 subtitle: Schleicher faces a vote of no confidence!
-view-if: chancellor = "Schleicher" and schleicher_time and schleicher_post_protests and next_reichstag_time == rubicon_time and next_reichstag_time > 0
+view-if: (chancellor = "Schleicher" and schleicher_time and schleicher_post_protests and next_reichstag_time == rubicon_time and next_reichstag_time > 0) and early != 1
 on-arrival: reichstag_rubicon = 1
 new-page: true
 tags: event

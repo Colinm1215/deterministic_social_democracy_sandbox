@@ -1,6 +1,6 @@
 title: Prussian Police Dissolved
 subtitle: The <i>Staatsschutzamt</i> is formed in its stead.
-view-if: chancellor == "Schleicher" and (dsu_in_gov or dsu_was_gov) and ((reichstag_joever_time >= 6 and not schleicher_post_protests) or (reichstag_joever_time >= 16 and schleicher_post_protests)) and not schleicher_rights and prussia_leader == "Strasser"
+view-if: (chancellor == "Schleicher" and (dsu_in_gov or dsu_was_gov) and ((reichstag_joever_time >= 6 and not schleicher_post_protests) or (reichstag_joever_time >= 16 and schleicher_post_protests)) and not schleicher_rights and prussia_leader == "Strasser") and early != 1
 max-visits: 1
 new-page: true
 priority: -1

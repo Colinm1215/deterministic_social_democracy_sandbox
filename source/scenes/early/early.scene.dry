@@ -1,0 +1,259 @@
+title: November 1918
+new-page: true
+
+# The start in November 1918. It runs on the ordinary engine: root -> early.turn -> post_event -> events or main.
+# early = 1 until December 1927. @turn moves the country from month to month towards the situation of January 1928,
+# keeps whatever the player has changed on top of that, holds the election calendar and swears in cabinets (new_gov).
+
+@choose
+new-page: true
+set-bg: img/map_2.jpg
+
+= November 1918
+
+The Kaiser has fled, the war is lost, and workers' and soldiers' councils have taken over the cities. On 9 November, Prince Max of Baden handed the chancellorship to Friedrich Ebert, the chairman of our party.
+
+You lead the <span style="color: #c00000;">**SPD**</span> from the revolution through the elections of 1919, 1920 and 1924. If the Republic is still standing in January 1928, the game goes on from there.
+
+- @dynamic
+- @easy
+- @normal
+- @hard
+- @root.start: Go back.
+
+@dynamic
+title: Begin (<span style="color: #0077FF;">dynamic</span> mode)
+on-arrival: early = 1
+go-to: root.1928_mod_mode
+
+@easy
+title: Begin (<span style="color: #5B9A8D;">easy</span> difficulty)
+on-arrival: early = 1
+go-to: root.1928_easy
+
+@normal
+title: Begin (<span style="color: #C4B156;">normal</span> difficulty)
+on-arrival: early = 1
+go-to: root.1928_main
+
+@hard
+title: Begin (<span style="color: #A05252;">hard</span> difficulty)
+on-arrival: early = 1
+go-to: root.1928_hard
+
+@begin
+on-arrival: {!
+// the values of January 1928 are where the country is heading
+const fin = {};
+Q.workers_sapd = 0; Q.old_middle_sapd = 0; Q.new_middle_sapd = 0; Q.rural_sapd = 0; Q.unemployed_sapd = 0; Q.catholics_sapd = 0;
+for (const c of Q.classes) for (const p of [...Q.parties, 'sapd']) fin[c + '_' + p] = Q[c + '_' + p] || 0;
+for (const k of ['unemployed', 'inflation', 'economic_growth', 'nationalism', 'socialism', 'pro_republic', 'rb_strength', 'sh_strength', 'sa_strength', 'rfb_strength', 'reichswehr_strength', 'reichswehr_loyalty', 'prussian_police_strength', 'prussian_police_loyalty', 'income']) fin[k] = Q[k];
+Q.early_final = fin;
+Q.early_base = null;
+Q.early_new = 1;
+Q.time = -109; Q.year = 1918; Q.month = 11;
+Q.parties = ['spd', 'kpd', 'sapd', 'z', 'ddp', 'dvp', 'dnvp', 'nsdap', 'other'];
+Q.parties_graph = ['spd', 'kpd', 'sapd', 'z', 'ddp', 'dvp', 'dnvp', 'nsdap', 'other'];
+Q.sapd_formed = 1; Q.sapd_name = 'USPD';
+// the last Reichstag was elected in 1912
+const old = {spd: [34.8, 27.7], kpd: [0, 0], sapd: [0, 0], z: [16.4, 22.9], ddp: [12.3, 10.6], dvp: [13.6, 11.3], dnvp: [12.2, 14.4], nsdap: [0, 0], other: [10.7, 13.1], bvp: [0, 0]};
+for (const p in old) {
+    Q['previous_' + p + '_last_election_votes'] = old[p][0]; Q['previous_' + p + '_last_election_votes_prussia'] = old[p][0];
+    Q[p + '_r'] = old[p][1]; Q['old_' + p + '_r'] = old[p][1]; Q[p + '_r_prussia'] = old[p][1]; Q['old_' + p + '_r_prussia'] = old[p][1];
+}
+Q.reichstag_size = 4.21; Q.landtag_size = 4.01;
+Q.president = ""; Q.president_ideology = "Left";
+Q.dnvp_leader = "Hergt"; Q.ddp_leader = "Naumann"; Q.z_leader = "Erzberger"; Q.kpd_leader = "Luxemburg";
+Q.prussia_leader = "Hirsch"; Q.in_weimar_coalition_prussia = 0; Q.spd_prussia = 1;
+Q.next_election_year = 1919; Q.next_election_month = 1; Q.next_election_time = -107;
+Q.next_election_year_prussia = 1919; Q.next_election_month_prussia = 2; Q.next_election_time_prussia = -106;
+Q.early_elections = 0; Q.early_elections_prussia = 0;
+// the revolution
+Q.councils = 55; Q.workers_militia = 6; Q.freikorps = 0; Q.uspd_relation = 45; Q.kpd_relation = 30;
+Q.z_relation = 45; Q.ddp_relation = 60; Q.dvp_relation = 25; Q.dnvp_relation = 5;
+Q.rev_moment = 0; Q.early_left_t = 0; Q.early_left_time = -200; Q.early_right_t = 0; Q.early_right_time = -200;
+for (const k of ['noske', 'princes', 'won', 'rearm', 'levy', '48', '165', 'munich', 'purge', 'hamburg', 'programme', 'saxony', 'legal', 'grand', 'workers', 'swear']) Q['early_' + k] = 0;
+Q.p_rosa = 1; Q.p_karl = 1; Q.p_leo = 1; Q.uspd_merged = 0; Q.kapp_strike = 0; Q.socialised = 0; Q.versailles = 0;
+Q.left_strength = 18; Q.center_strength = 24; Q.labor_strength = 30; Q.reformist_strength = 28; Q.neorevisionist_strength = 0;
+Q.neorevisionist_dissent = 0; Q.left_dissent += 5;
+Q.campaigning_timer = 0;
+for (const a of Object.keys(Q)) if (a.endsWith('_advisor')) Q[a] = 0;
+Q.wels_advisor = 1; Q.noske_advisor = 1; Q.juchacz_advisor = 1; Q.n_advisors = 3;
+Q.rb_militancy = 0.01; Q.sh_militancy = 0.4;
+Q.next_gov = ""; Q.new_gov = "council"; Q.council_rep = 0;
+Q.election_records = [];
+for (const v of [[1912, 0, 34.8, 0, 0, 16.4, 12.3, 13.6, 12.2, 0, 10.7]]) Q.early_last = v;
+!}
+go-to: turn
+
+@turn
+on-arrival: {!
+const K = {
+  '-109': [[64.8, 1.5, 17.8, 4.9, 7.4, 0.1, 2.7, 0.0, 0.7], [6.5, 0.0, 0.9, 8.2, 51.2, 16.1, 15.2, 0.0, 1.9], [7.8, 0.1, 1.5, 8.1, 69.8, 7.8, 3.7, 0.0, 1.2], [17.5, 0.1, 2.9, 8.1, 24.3, 10.7, 34.5, 0.0, 1.8], [47.4, 6.5, 37.5, 1.9, 2.1, 0.2, 3.5, 0.0, 0.9], [29.7, 0.2, 3.2, 58.1, 2.2, 2.6, 2.7, 0.0, 1.3]],
+  '-107': [[68.9, 1.8, 14.7, 5.7, 6.3, 0.1, 2.1, 0.0, 0.5], [8.0, 0.0, 0.8, 10.8, 49.9, 15.1, 13.6, 0.0, 1.7], [9.3, 0.1, 1.4, 10.6, 67.1, 7.2, 3.3, 0.0, 1.1], [21.1, 0.2, 2.8, 10.6, 23.4, 9.8, 30.5, 0.0, 1.6], [52.1, 7.9, 32.1, 2.2, 1.9, 0.2, 2.8, 0.0, 0.7], [29.2, 0.2, 2.5, 61.6, 1.7, 1.9, 2.0, 0.0, 0.9]],
+  '-90': [[41.9, 4.3, 37.2, 5.5, 3.4, 0.4, 5.5, 0.0, 1.8], [3.3, 0.1, 1.4, 7.1, 18.0, 42.9, 23.5, 0.0, 3.8], [5.8, 0.2, 3.5, 10.5, 36.7, 31.0, 8.7, 0.0, 3.7], [7.6, 0.2, 4.1, 6.2, 7.5, 24.7, 46.6, 0.0, 3.1], [21.7, 13.3, 55.5, 1.5, 0.7, 0.6, 5.0, 0.0, 1.7], [17.4, 0.4, 6.1, 59.1, 0.9, 8.1, 5.0, 0.0, 3.1]],
+  '-63': [[49.6, 12.5, 17.9, 6.4, 3.2, 0.5, 6.0, 0.5, 3.4], [3.4, 0.2, 0.6, 7.1, 15.1, 41.2, 22.1, 4.0, 6.3], [6.3, 0.5, 1.6, 11.1, 32.4, 31.4, 8.6, 1.7, 6.5], [8.1, 0.6, 1.8, 6.4, 6.4, 24.5, 45.4, 1.4, 5.4], [23.1, 34.7, 24.0, 1.6, 0.6, 0.6, 4.8, 7.6, 2.9], [18.0, 1.1, 2.5, 59.6, 0.8, 7.8, 4.7, 0.3, 5.2]],
+  '-50': [[38.4, 24.0, 2.1, 9.0, 4.2, 0.7, 11.6, 2.9, 7.0], [1.5, 0.2, 0.0, 5.9, 11.4, 33.7, 25.3, 14.3, 7.7], [3.3, 0.6, 0.1, 10.6, 28.3, 29.7, 11.4, 6.9, 9.1], [3.7, 0.6, 0.1, 5.4, 5.0, 20.4, 52.9, 5.2, 6.7], [11.7, 43.6, 1.8, 1.4, 0.5, 0.5, 6.2, 30.2, 3.9], [10.4, 1.6, 0.2, 62.7, 0.7, 8.1, 6.9, 1.4, 8.0]],
+  '-43': [[43.6, 24.0, 1.7, 6.6, 3.2, 0.4, 10.6, 2.5, 7.4], [2.2, 0.2, 0.0, 5.4, 10.8, 27.3, 28.7, 15.3, 10.0], [4.7, 0.8, 0.1, 9.9, 27.2, 24.5, 13.1, 7.5, 12.1], [5.0, 0.8, 0.1, 4.6, 4.4, 15.5, 56.2, 5.2, 8.2], [13.9, 45.5, 1.6, 1.1, 0.4, 0.4, 5.9, 27.0, 4.3], [14.5, 1.9, 0.2, 56.7, 0.7, 6.5, 7.7, 1.5, 10.3]],
+  '-36': [[54.1, 16.6, 0.6, 6.9, 3.3, 0.5, 10.6, 1.1, 6.2], [2.9, 0.2, 0.0, 6.1, 12.3, 30.9, 31.3, 7.2, 9.1], [6.0, 0.6, 0.0, 10.6, 29.4, 26.1, 13.6, 3.3, 10.4], [6.3, 0.5, 0.0, 4.9, 4.7, 16.5, 57.7, 2.3, 7.0], [23.7, 43.4, 0.8, 1.6, 0.6, 0.5, 8.1, 16.3, 5.0], [17.5, 1.3, 0.1, 57.4, 0.7, 6.6, 7.5, 0.6, 8.3]],
+  '-18': [[55.3, 13.5, 0.2, 7.6, 3.3, 0.5, 9.6, 0.8, 9.1], [2.9, 0.1, 0.0, 6.7, 12.1, 31.2, 28.2, 5.4, 13.4], [5.9, 0.5, 0.0, 11.2, 28.0, 25.5, 11.8, 2.4, 14.8], [6.5, 0.4, 0.0, 5.5, 4.8, 17.1, 53.4, 1.8, 10.5], [27.1, 39.4, 0.3, 2.0, 0.6, 0.6, 8.2, 13.6, 8.2], [16.4, 1.0, 0.0, 57.8, 0.6, 6.1, 6.2, 0.4, 11.3]],
+};
+const CL = ['workers', 'old_middle', 'new_middle', 'rural', 'unemployed', 'catholics'], PA = ['spd', 'kpd', 'sapd', 'z', 'ddp', 'dvp', 'dnvp', 'nsdap', 'other'];
+const F = Q.early_final;
+// everything else that drifts: [time, value], ending on the value of January 1928
+const SC = {
+    unemployed: [[-109, 3], [-107, 6.5], [-98, 4], [-84, 4.5], [-75, 2.5], [-63, 1.5], [-54, 5], [-50, 19], [-48, 26], [-43, 10], [-36, 8], [-27, 6], [-23, 20], [-18, 18], [-12, 16], [-6, 9]],
+    inflation: [[-109, 5], [-96, 6], [-84, 5], [-63, 6.5], [-49, 6.9], [-47, 1], [-36, 2.5]],
+    economic_growth: [[-109, -4], [-104, -4], [-90, 4], [-75, 5], [-63, 3], [-55, -4], [-49, -9], [-43, 5], [-36, 6], [-22, -1], [-10, 5]],
+    nationalism: [[-109, 42], [-103, 50], [-90, 55], [-60, 62], [-50, 66], [-36, 62]],
+    socialism: [[-109, 54], [-90, 50], [-50, 45], [-36, 41]],
+    pro_republic: [[-109, 64], [-106, 70], [-90, 52], [-63, 50], [-50, 42], [-36, 52]],
+    rb_strength: [[-109, 0], [-48, 0], [-43, F.rb_strength * 0.4], [-36, F.rb_strength * 0.6]],
+    sh_strength: [[-109, 0], [-107, 5], [-90, 60], [-60, 150], [-40, 300]],
+    sa_strength: [[-109, 0], [-78, 0], [-63, 3], [-51, 20], [-48, 1], [-30, 3]],
+    rfb_strength: [[-109, 0], [-60, 0], [-51, 60], [-48, 5], [-42, 20]],
+    reichswehr_strength: [[-109, 250], [-104, 300], [-90, 200], [-82, 100]],
+    reichswehr_loyalty: [[-109, 0.3], [-100, 0.25], [-90, 0.15]],
+    prussian_police_strength: [[-109, 40], [-90, 70], [-60, 85]],
+    prussian_police_loyalty: [[-109, 0.35], [-90, 0.35], [-60, 0.45]],
+    income: [[-109, 1100], [-90, 1200], [-50, 900], [-36, 1300]]
+};
+const mix = (list, t) => { for (let i = 1; i < list.length; i++) if (t <= list[i][0]) { const a = list[i - 1], b = list[i], f = (t - a[0]) / (b[0] - a[0]); return a[1] + (b[1] - a[1]) * Math.max(0, f); } return list[list.length - 1][1]; };
+const base = t => {
+    const o = {}, ts = Object.keys(K).map(Number).sort((a, b) => a - b);
+    CL.forEach((c, i) => PA.forEach((p, j) => { o[c + '_' + p] = mix([...ts.map(x => [x, K[x][i][j]]), [1, F[c + '_' + p]]], t); }));
+    for (const k in SC) o[k] = mix([...SC[k], [1, F[k]]], t);
+    return o;
+};
+const cap = (v, a, b) => Math.max(a, Math.min(b, v));
+const adv = !Q.early_base || Q.month_actions >= 1;
+if (adv) {
+    const t = Q.early_base ? Q.time + 1 : Q.time, b = base(t), old = Q.early_base;
+    for (const k in b) {
+        // what the player has changed fades slowly, by a few per cent a month
+        const keep = CL.some(c => k.startsWith(c + '_')) ? 0.96 : 0.98;
+        const d = old ? ((Q[k] || 0) - old[k]) * keep : 0;
+        Q[k] = Math.max(['inflation', 'economic_growth'].includes(k) ? -20 : 0, b[k] + d);
+        if (k == 'reichswehr_loyalty' || k == 'prussian_police_loyalty') Q[k] = Math.min(1, Q[k]);
+    }
+    Q.early_base = b;
+    if (old) {
+        // councils and Freikorps belong to the revolution, and pass with it
+        Q.rev_moment = Math.max(0, (Q.rev_moment || 0) - 6);
+        const later = t > -94;
+        Q.councils = cap(Q.councils - (Q.assembly_called ? 2.5 : 1) - (later ? 1 : 0), 0, 100);
+        Q.freikorps = cap(Q.freikorps + (t < -98 && Q.freikorps > 0 ? 12 : (t > -90 ? -20 : -6)), 0, 300);
+        Q.workers_militia = cap(Q.workers_militia * 0.97, 0, 200);
+        for (const k of ['councils_card', 'militia_card', 'uspd_card', 'food_card', 'freikorps_card', 'socialisation_card']) if (Q[k + '_t'] > 0) Q[k + '_t'] -= 1;
+    }
+}
+// a dollar in marks
+const at = adv && Q.early_base ? (Q.month_actions >= 1 ? Q.time + 1 : Q.time) : Q.time;
+const usd = [[-109, 7], [-101, 14], [-94, 99], [-90, 39], [-75, 75], [-68, 200], [-63, 1460], [-60, 7590], [-56, 24500], [-53, 353000], [-52, 4.6e6], [-51, 98.9e6], [-50, 25.3e9], [-49, 2.2e12], [-48, 4.2e12]];
+{
+    let v = 4.2, i = 1; for (; i < usd.length; i++) if (at <= usd[i][0]) { const a = usd[i - 1], c = usd[i]; v = Math.exp(mix([[a[0], Math.log(a[1])], [c[0], Math.log(c[1])]], at)); break; }
+    if (at > -48) v = 4.2;
+    Q.dollar = v >= 1e12 ? (v / 1e12).toFixed(1) + ' trillion' : v >= 1e9 ? (v / 1e9).toFixed(1) + ' billion' : v >= 1e6 ? (v / 1e6).toFixed(1) + ' million' : v < 20 ? v.toFixed(1) : Math.round(v).toLocaleString('en-US');
+}
+// an election has been held: set the date of the next one
+if (Q.n_elections > Q.early_elections) {
+    Q.early_elections = Q.n_elections;
+    const n = [[1919, 1, 4.21], [1920, 6, 4.59], [1924, 5, 4.72], [1924, 12, 4.93], [1928, 12, 4.93]][Math.min(4, Q.early_elections)];
+    Q.next_election_year = n[0]; Q.next_election_month = n[1]; Q.reichstag_size = n[2]; Q.next_election_time = (n[0] - 1928) * 12 + n[1];
+    Q.early_reset = 1;
+}
+if (Q.n_elections_prussia > Q.early_elections_prussia) {
+    Q.early_elections_prussia = Q.n_elections_prussia;
+    const n = [[1919, 2], [1921, 2], [1924, 12], [1928, 5]][Math.min(3, Q.early_elections_prussia)];
+    Q.next_election_year_prussia = n[0]; Q.next_election_month_prussia = n[1]; Q.next_election_time_prussia = (n[0] - 1928) * 12 + n[1];
+}
+// cards can come up again after an election
+if (Q.early_reset || at == 1) {
+    Q.early_reset = 0;
+    for (const id in this.state.visits) { const s = this.game.scenes[id.split('.')[0]]; if (s && s.isCard && !/early/.test(id)) this.state.visits[id] = 0; }
+}
+// cabinets: chancellor, his party, ministries (foreign, interior, justice, labour, defence, economy, finance, agriculture)
+const G = {
+    council: ['Ebert', 'SPD', 'SPD', [['Solf', 'I'], ['Preuss', 'DDP'], ['Krause', 'I'], ['Bauer', 'SPD'], ['Scheüch', 'I'], ['Müller', 'SPD'], ['Schiffer', 'DDP'], ['Wurm', 'USPD']], 'council_gov'],
+    council_spd: ['Ebert', 'SPD', 'SPD', [['Brockdorff-Rantzau', 'I'], ['Preuss', 'DDP'], ['Krause', 'I'], ['Bauer', 'SPD'], ['Noske', 'SPD'], ['Wissell', 'SPD'], ['Schiffer', 'DDP'], ['Schmidt', 'SPD']], 'council_gov'],
+    scheidemann: ['Scheidemann', 'SPD', 'SPD', [['Brockdorff-Rantzau', 'I'], ['Preuss', 'DDP'], ['Landsberg', 'SPD'], ['Bauer', 'SPD'], ['Noske', 'SPD'], ['Wissell', 'SPD'], ['Dernburg', 'DDP'], ['Schmidt', 'SPD']], 'in_weimar_coalition'],
+    bauer: ['Bauer', 'SPD', 'SPD', [['Müller', 'SPD'], ['David', 'SPD'], ['Schiffer', 'DDP'], ['Schlicke', 'SPD'], ['Noske', 'SPD'], ['Schmidt', 'SPD'], ['Erzberger', 'Z'], ['Schmidt', 'SPD']], 'in_weimar_coalition'],
+    muller: ['Müller', 'SPD', 'SPD', [['Köster', 'SPD'], ['Koch-Weser', 'DDP'], ['Blunck', 'DDP'], ['Schlicke', 'SPD'], ['Gessler', 'DDP'], ['Schmidt', 'SPD'], ['Wirth', 'Z'], ['Hermes', 'Z']], 'in_weimar_coalition'],
+    fehrenbach: ['Fehrenbach', 'Z', 'Z DDP DVP', [['Simons', 'I'], ['Koch-Weser', 'DDP'], ['Heinze', 'DVP'], ['Brauns', 'Z'], ['Gessler', 'DDP'], ['Scholz', 'DVP'], ['Wirth', 'Z'], ['Hermes', 'Z']], ''],
+    wirth: ['Wirth', 'Z', 'SPD Z DDP', [['Rathenau', 'DDP'], ['Köster', 'SPD'], ['Radbruch', 'SPD'], ['Brauns', 'Z'], ['Gessler', 'DDP'], ['Schmidt', 'SPD'], ['Hermes', 'Z'], ['Fehr', 'I']], 'in_weimar_coalition'],
+    wirth_alone: ['Wirth', 'Z', 'Z DDP', [['Rathenau', 'DDP'], ['Koch-Weser', 'DDP'], ['Schiffer', 'DDP'], ['Brauns', 'Z'], ['Gessler', 'DDP'], ['Scholz', 'I'], ['Hermes', 'Z'], ['Fehr', 'I']], ''],
+    cuno: ['Cuno', 'I', 'Z DDP DVP', [['Rosenberg', 'I'], ['Oeser', 'DDP'], ['Heinze', 'DVP'], ['Brauns', 'Z'], ['Gessler', 'DDP'], ['Becker', 'DVP'], ['Hermes', 'Z'], ['Luther', 'I']], ''],
+    stresemann: ['Stresemann', 'DVP', 'SPD Z DDP DVP', [['Stresemann', 'DVP'], ['Sollmann', 'SPD'], ['Radbruch', 'SPD'], ['Brauns', 'Z'], ['Gessler', 'DDP'], ['Schmidt', 'SPD'], ['Hilferding', 'SPD'], ['Luther', 'I']], 'in_grand_coalition'],
+    stresemann_alone: ['Stresemann', 'DVP', 'Z DDP DVP', [['Stresemann', 'DVP'], ['Jarres', 'DVP'], ['Oeser', 'DDP'], ['Brauns', 'Z'], ['Gessler', 'DDP'], ['Koeth', 'I'], ['Luther', 'I'], ['Kanitz', 'I']], ''],
+    marx: ['Marx', 'Z', 'Z DDP DVP', [['Stresemann', 'DVP'], ['Jarres', 'DVP'], ['Emminger', 'BVP'], ['Brauns', 'Z'], ['Gessler', 'DDP'], ['Hamm', 'DDP'], ['Luther', 'I'], ['Kanitz', 'I']], ''],
+    luther: ['Luther', 'I', 'Z DVP DNVP', [['Stresemann', 'DVP'], ['Schiele', 'DNVP'], ['Frenken', 'Z'], ['Brauns', 'Z'], ['Gessler', 'DDP'], ['Neuhaus', 'DNVP'], ['Schlieben', 'DNVP'], ['Kanitz', 'I']], ''],
+    marx_center: ['Marx', 'Z', 'Z DDP DVP', [['Stresemann', 'DVP'], ['Külz', 'DDP'], ['Bell', 'Z'], ['Brauns', 'Z'], ['Gessler', 'DDP'], ['Curtius', 'DVP'], ['Reinhold', 'DDP'], ['Haslinde', 'Z']], ''],
+    marx_right: ['Marx', 'Z', 'Z DVP DNVP', [['Stresemann', 'DVP'], ['von Keudell', 'DNVP'], ['Hergt', 'DNVP'], ['Brauns', 'Z'], ['Groener', 'I'], ['Curtius', 'DVP'], ['Köhler', 'Z'], ['Schiele', 'DNVP']], '']
+};
+const M = ['foreign', 'interior', 'justice', 'labor', 'reichswehr', 'economic', 'finance', 'agriculture'];
+if (Q.new_gov && G[Q.new_gov]) {
+    const g = G[Q.new_gov];
+    Q.chancellor = g[0]; Q.chancellor_party = g[1];
+    for (const p of ['spd', 'z', 'ddp', 'dvp', 'dnvp', 'kpd']) Q[p + '_in_government'] = g[2].split(' ').includes(p.toUpperCase()) ? 1 : 0;
+    M.forEach((m, i) => { Q[m + '_minister'] = g[3][i][0]; Q[m + '_minister_party'] = g[3][i][1]; });
+    for (const f of ['council_gov', 'workers_gov', 'in_weimar_coalition', 'in_grand_coalition', 'in_left_front', 'in_popular_front', 'in_spd_majority', 'in_right_coalition', 'in_center_right_coalition', 'in_minority_government']) Q[f] = 0;
+    if (g[4]) Q[g[4]] = 1;
+    if (Q.early_grand) { Q.in_weimar_coalition = 0; Q.in_grand_coalition = 1; Q.dvp_in_government = 1; Q.justice_minister = 'Heinze'; Q.justice_minister_party = 'DVP'; Q.economic_minister = 'Scholz'; Q.economic_minister_party = 'DVP'; }
+    if (Q.early_workers) {
+        Q.in_weimar_coalition = 0; Q.workers_gov = 1; Q.z_in_government = 0; Q.ddp_in_government = 0;
+        const u = Q.uspd_merged ? 'SPD' : 'USPD', w = [['Köster', 'SPD'], ['Breitscheid', u], ['Rosenfeld', u], ['Schlicke', 'SPD'], ['Gessler', 'DDP'], ['Schmidt', 'SPD'], ['Hilferding', u], ['Schmidt', 'SPD']];
+        M.forEach((m, i) => { Q[m + '_minister'] = w[i][0]; Q[m + '_minister_party'] = w[i][1]; });
+    }
+    Q.early_grand = 0; Q.early_workers = 0;
+    Q.coalition_dissent = 0; Q.spd_caretaker = 0; Q.spd_toleration = 0; Q.spd_in_government_time = 0;
+    Q.early_gov = Q.new_gov;
+}
+Q.new_gov = "";
+// people and names that change with the years
+if (at >= -106 && Q.president == "") Q.president = "Ebert";
+Q.ddp_leader = at < -100 ? 'Naumann' : at < -47 ? 'Petersen' : 'Koch-Weser';
+Q.z_leader = at < -87 ? 'Erzberger' : at < -76 ? 'Trimborn' : 'Marx';
+Q.dnvp_leader = at < -46 ? 'Hergt' : 'Westarp';
+const ro = Q.p_rosa;
+Q.kpd_leader = ro ? 'Luxemburg' : at < -83 ? 'Levi' : at < -47 ? 'Brandler' : at < -28 ? 'Fischer' : 'Thälmann';
+if (Q.prussia_leader == 'Braun' && at < -93) Q.prussia_leader = 'Hirsch';
+if (Q.prussia_leader == 'Hirsch' && at >= -93) Q.prussia_leader = 'Braun';
+// how strong a rising would be, and what stands against it; shown on the status page and on the cards
+Q.rev_party = Math.round(0.35 * Q.left_strength + (Q.spd_red >= 2 ? 10 : 0));
+Q.rev_councils = Math.round(0.25 * Q.councils + 4 * (Q.spd_red_prep || 0));
+Q.rev_arms = Math.round(Math.min(20, Q.workers_militia * 0.25));
+Q.rev_allies = Math.round((Q.uspd_merged ? 12 : 0.14 * Q.uspd_relation) + 0.08 * Q.kpd_relation);
+Q.rev_hour = Q.rev_moment || 0;
+Q.rev_power = Q.rev_party + Q.rev_councils + Q.rev_arms + Q.rev_allies + Q.rev_hour;
+Q.rev_against_party = Q.spd_red >= 2 ? 0 : 12;
+Q.rev_army = Math.round(18 + Math.min(20, Q.freikorps * 0.12) + (Q.reichswehr_strength / 100) * (4 - 6 * Q.reichswehr_loyalty) + Math.min(8, Q.sh_strength * 0.02));
+Q.rev_state = Math.round(32 + (at > -104 ? 8 : 0) + (at > -46 ? 14 : 0));
+Q.rev_need = Q.rev_against_party + Q.rev_army + Q.rev_state;
+Q.rev_dare = Q.rev_need - 10;
+Q.early_z_disp = Math.round(Q.z_relation);
+for (const k of ['councils', 'workers_militia', 'freikorps', 'uspd_relation', 'kpd_relation', 'left_strength']) Q[k + '_disp'] = Math.round(Q[k]);
+if (Q.uspd_merged && Q.sapd_formed) {
+    for (const c of CL) { Q[c + '_spd'] += Q[c + '_sapd'] * 0.8; Q[c + '_kpd'] += Q[c + '_sapd'] * 0.2; Q[c + '_sapd'] = 0; }
+}
+// January 1928: from here on the ordinary game
+if (at >= 1) {
+    Q.early = 2; Q.p_done = 1;
+    if (Q.uspd_merged || (Q.sapd_votes || 0) < 2) {
+        for (const c of CL) { Q[c + '_spd'] += Q[c + '_sapd'] || 0; delete Q[c + '_sapd']; }
+        Q.parties = Q.parties.filter(p => p != 'sapd'); Q.parties_graph = Q.parties_graph.filter(p => p != 'sapd');
+        Q.sapd_formed = 0; Q.sapd_name = 'SAPD'; Q.sapd_r = 0; Q.sapd_votes = 0;
+    }
+    if (Q.p_rosa && !Q.p_rosa_spd) { Q.p_rosa_kpd = 1; Q.kpd_leader = 'Conciliators'; }
+    Q.n_elections = 0; Q.n_elections_prussia = 0; Q.in_election = 1; Q.in_election_prussia = 1;
+    Q.next_election_year = 1928; Q.next_election_month = 12; Q.next_election_time = 12;
+    Q.next_election_year_prussia = 1928; Q.next_election_month_prussia = 5; Q.next_election_time_prussia = 5;
+    Q.kpd_relation = cap(Q.kpd_relation, 5, 70); Q.coup_progress = 0; Q.capital_strike_progress = 0; Q.coalition_dissent = 0;
+    Q.neorevisionist_strength = Math.max(5, Q.neorevisionist_strength); Q.in_election = 1; Q.noske_advisor = 0;
+    Q.enemies = 0;
+}
+!}
+go-to: early_gov.ministries if early_swear = 1; council.turn if council_rep = 1 and early_swear != 1; post_event if council_rep != 1 and early_swear != 1
+
+@swear
+on-arrival: early_swear = 1
+go-to: turn

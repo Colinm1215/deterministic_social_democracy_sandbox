@@ -2,7 +2,7 @@ title: Hindenburg Referendum campaign
 subtitle: How should we campaign for the referendum?
 new-page: true
 tags: event
-view-if: (impeachment_ref_time - 2) == rubicon_time
+view-if: ((impeachment_ref_time - 2) == rubicon_time) and early != 1
 on-display: {!  
     var cardEl = document.createElement('div');  
     cardEl.className = "face-figure2";  

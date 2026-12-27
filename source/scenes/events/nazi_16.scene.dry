@@ -1,6 +1,6 @@
 title: The Decision 2010
 subtitle: The fate of Germany rests in Hindenburg.
-view-if: chancellor = "Schleicher" and schleicher_time == 7 and schleicher_explode and not schleicher_coup
+view-if: (chancellor = "Schleicher" and schleicher_time == 7 and schleicher_explode and not schleicher_coup) and early != 1
 new-page: true
 tags: event
 priority: -5

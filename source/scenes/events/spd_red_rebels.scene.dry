@@ -1,37 +1,37 @@
 title: The Right of the Party Rebels
 new-page: true
 tags: event
-view-if: spd_red >= 2 and left_split = 0 and not rubicon and not player_left
+view-if: (spd_red >= 2 and left_split = 0 and not rubicon and not player_left) and early != 1
 max-visits: 1
 face-image: img/spd_explode.jpg
 
 = The Right of the Party Rebels
 
-Severing, Hilferding, Leipart of the trade unions, and thirty deputies have written to us. They can't go along with a policy of class struggle that "will drive the middle classes into Hitler's arms". They're asking whether there's still room for them in the <span style="color: #c00000;">**SPD**</span>.
+Carl Severing, Theodor Leipart of the unions, and thirty members of the Reichstag have protested against the new course. They fear that it will drive the middle class to the <span style="color: #7A3C00;">**NSDAP**</span>, and ask whether there is still room for them in the <span style="color: #c00000;">**SPD**</span>.
 
 - @stay
 - @go
 - @unions
 
 @stay
-title: There is. We'll need everyone.
+title: We need everyone.
 subtitle: Reformist dissent falls, left dissent rises.
 on-arrival: reformist_dissent -= 18; left_dissent += 9; left_strength -= 3
 
-They keep their seats, their votes and their long faces. When there's anything to be calculated, one goes to Hilferding still.
+They keep their seats, and continue to oppose the new leadership in private.
 
 @go
-title: Travellers shouldn't be detained.
+title: Let them go.
 subtitle: The reformists lose influence, and we lose middle-class voters. The left is strengthened.
 on-arrival: reformists_resigned = 1; reformist_strength -= 12; reformist_dissent -= 25; labor_dissent += 8; left_strength += 6; left_dissent -= 6; workers_spd -= 3; new_middle_spd -= 5; old_middle_spd -= 2; catholics_spd -= 2; kpd_relation += 5; rb_strength -= 200
 
-They go quietly, one at a time, and turn round once more in the doorway. It's not a triumph. Most of them had been locked up under the Kaiser for the same party.
+Most of them leave the party without a public quarrel.
 
 @unions
 title: Win over the trade unions at least.
-subtitle: Labor dissent falls. -1 resource
+subtitle: Labor dissent falls. -1 resources
 choose-if: resources >= 1
 unavailable-subtitle: Not enough resources.
 on-arrival: resources -= 1; labor_dissent -= 16; reformist_dissent -= 5; workers_spd += 2*(1-dissent)
 
-Leipart wants guarantees, a strike fund, and a seat. He gets the first two, and thinks about it. He's still thinking when the works councils of the Ruhr have already answered for him.
+The unions receive guarantees, and remain neutral for now.

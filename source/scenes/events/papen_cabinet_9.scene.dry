@@ -1,6 +1,6 @@
 title: Papen Drafts Sweeping Amendments to the Constitution!
 subtitle: Despite his extreme unpopularity, the chancellor has ordered his cabinet to begin drafting sweeping constitutional amendments.
-view-if: chancellor = "Papen" and papen_time and papen_post_2
+view-if: (chancellor = "Papen" and papen_time and papen_post_2) and early != 1
 new-page: true
 tags: event
 max-visits: 1

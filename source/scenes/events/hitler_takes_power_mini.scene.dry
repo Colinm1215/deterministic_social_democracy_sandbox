@@ -1,6 +1,6 @@
 title: Hitler takes power.
 subtitle: The beginning of the end?
-view-if: (chancellor == nsdap_chancellor or president == "Hitler" or chancellor_party == "NSDAP") and rubicon_mini
+view-if: ((chancellor == nsdap_chancellor or president == "Hitler" or chancellor_party == "NSDAP") and rubicon_mini) and early != 1
 max-visits: 1
 tags: event
 new-page: true

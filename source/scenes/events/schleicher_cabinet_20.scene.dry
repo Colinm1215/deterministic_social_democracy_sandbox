@@ -1,6 +1,6 @@
 title: Discontent in the <span style="color: #BFC8CC;">**DNEF**</span>
 subtitle: A test for the house of cards.
-view-if: (chancellor == "Bredow" and bredow_time >= 2) or (chancellor == "Goerdeler" and goerdeler_time >= 2) and dnef_formed
+view-if: ((chancellor == "Bredow" and bredow_time >= 2) or (chancellor == "Goerdeler" and goerdeler_time >= 2) and dnef_formed) and early != 1
 on-arrival: {!
 Q.dnef_collapse_points = 0;
 Q.weimar_gang_points = 0;

@@ -1,6 +1,6 @@
 title: The <span style="color: #7A3C00;">**SA**</span> Declares Independence!
 subtitle: Röhm breaks with [+ nsdap_leader +]!
-view-if: chancellor = "Schleicher" and schleicher_time == 9
+view-if: (chancellor = "Schleicher" and schleicher_time == 9) and early != 1
 new-page: true
 tags: event
 priority: 2

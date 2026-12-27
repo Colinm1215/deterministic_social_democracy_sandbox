@@ -1,6 +1,6 @@
 title: <span style="color: #6A1E1E;">**DSU**</span> Policy
 subtitle: The <span style="color: #7A3C00;">Nazi</span> ministers are carrying out their own policies. 
-view-if: chancellor == "Schleicher" and dsu_in_gov and dsu_policy_timer <= 0
+view-if: (chancellor == "Schleicher" and dsu_in_gov and dsu_policy_timer <= 0) and early != 1
 on-arrival: {!
 Q.dsu_policy_timer += 4;
 !}

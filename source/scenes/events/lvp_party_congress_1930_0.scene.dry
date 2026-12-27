@@ -1,6 +1,6 @@
 title: First <span style="color: #FFCC00;">**LVP**</span> Congress
 subtitle: The future of this new party will be decided here.
-view-if: lvp_trigger_2_time == time
+view-if: (lvp_trigger_2_time == time) and early != 1
 on-arrival: lvp_existence_timer = 0
 max-visits: 1
 tags: event

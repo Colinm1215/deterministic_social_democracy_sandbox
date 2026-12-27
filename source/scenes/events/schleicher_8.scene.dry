@@ -1,6 +1,6 @@
 title: Schleicher Founds a New Political Party!
 subtitle: He seeks to capitalize on his newfound popularity.
-view-if: chancellor = "Schleicher" and schleicher_time >= 12
+view-if: (chancellor = "Schleicher" and schleicher_time >= 12) and early != 1
 new-page: true
 priority: 1
 tags: event

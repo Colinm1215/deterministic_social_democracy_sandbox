@@ -1,0 +1,638 @@
+title: Events, 1918-1920
+new-page: true
+
+# Ordinary events (tags: event) of the November 1918 start. The council republic is in early/council.
+
+@deputies
+title: The Council of People's Deputies
+subtitle: Who governs after the revolution?
+tags: event
+view-if: early = 1 and time = -109
+max-visits: 1
+new-page: true
+face-image: img/workers_2.jpg
+
+= The Council of People's Deputies
+
+On 10 November, three thousand delegates of the Berlin councils met in the Circus Busch and confirmed a government of six People's Deputies: Ebert, Scheidemann and Landsberg for the <span style="color: #c00000;">**SPD**</span>, Haase, Dittmann and Barth for the <span style="color: #a0002a;">**USPD**</span>. There is no parliament and no president. The councils and the old ministries exist side by side, and both take their orders from us, or say that they do.
+
+What do we tell the councils?
+
+- @dep_assembly
+- @dep_first
+- @dep_councils
+
+@dep_assembly
+title: Power belongs to an elected National Assembly, as soon as possible.
+subtitle: The middle class and the reformists will be relieved. The left and the USPD will not.
+on-arrival: councils -= 8; assembly_called = 1; new_middle_spd += 3*(1-dissent); z_relation += 5; ddp_relation += 5; uspd_relation -= 5; reformist_dissent -= 5; left_dissent += 5; pro_republic += 2
+
+Elections with equal suffrage, for women as well as men, have been the demand of our party for fifty years. Until they are held, the councils are to keep order and see to the food supply.
+
+@dep_first
+title: An assembly, but only after the first steps towards socialism.
+subtitle: The mines should be in public hands before anybody can vote against it. A middle course.
+on-arrival: councils += 3; uspd_relation += 6; center_dissent -= 5; left_dissent -= 4; reformist_dissent += 4; workers_spd += 2*(1-dissent); ddp_relation -= 4; nationalization_support += 1
+
+This is close to what Haase and Kautsky want.
+
+@dep_councils
+title: The councils made the revolution, and the councils should govern.
+subtitle: The left and the USPD are delighted. The generals, the officials and our own right wing are not.
+on-arrival: councils += 12; uspd_relation += 10; kpd_relation += 8; left_strength += 7; left_dissent -= 10; reformist_dissent += 10; labor_dissent += 4; workers_spd += 2*(1-dissent); new_middle_spd -= 4; z_relation -= 8; ddp_relation -= 10; coup_progress += 1
+
+Our own newspaper prints the statement on page three. In the works it is read out loud.
+
+@groener
+title: A Telephone Call from Spa
+subtitle: General Groener makes an offer.
+tags: event
+view-if: early = 1 and time = -109
+max-visits: 1
+new-page: true
+face-image: img/portraits/groener.jpg
+
+= A Telephone Call from Spa
+
+General Wilhelm Groener, Ludendorff's successor at the Supreme Command, has called Ebert on a secret line. The army will support the new government and bring two million men home from the front. In return, he expects us to keep discipline in the army, to leave the officers in command, and to fight "Bolshevism".
+
+- @gro_accept
+- @gro_limit
+- @gro_refuse
+
+@gro_accept
+title: Accept the offer.
+subtitle: The old army will be on our side for now. The soldiers' councils lose their power.
+on-arrival: freikorps += 20; councils -= 8; reichswehr_loyalty += 0.08; left_dissent += 7; uspd_relation -= 6; kpd_relation -= 6; dvp_relation += 4; early_groener = 1; workers_militia -= 2
+
+The troops come home in good order. The generals now have a government that needs them, and they know it.
+
+@gro_limit
+title: Accept help with bringing the army home, and nothing else.
+subtitle: We remain free to build up forces of our own.
+on-arrival: councils -= 1; reichswehr_loyalty += 0.02; left_dissent += 1; freikorps += 6
+
+The Supreme Command accepts the conditions for now, but begins to recruit volunteers without informing us.
+
+@gro_refuse
+title: Refuse. The soldiers will elect their officers.
+subtitle: The army will be against us. We will have to arm the workers.
+on-arrival: councils += 8; workers_militia += 8; reichswehr_loyalty -= 0.1; coup_progress += 1; left_dissent -= 6; reformist_dissent += 8; uspd_relation += 8; kpd_relation += 6; reichswehr_strength -= 60; early_soldiers = 1
+
+Demobilisation becomes chaotic, and many men simply walk home. The officers do not forgive us. But there is no longer any army in Berlin that would follow them.
+
+@eight_hours
+title: The Eight-Hour Day
+subtitle: The unions and the employers have come to an agreement.
+tags: event
+view-if: early = 1 and time = -108
+max-visits: 1
+new-page: true
+face-image: img/factory.jpg
+
+= The Eight-Hour Day
+
+Carl Legien of the unions and Hugo Stinnes of the coal industry have signed an agreement. The employers recognise the unions, stop paying for "yellow" associations, and accept the eight-hour day at full wages. The unions have in effect promised not to touch private property.
+
+- @eig_support
+- @eig_socialise
+
+@eig_support
+title: Make the agreement law.
+subtitle: Labor will be satisfied.
+on-arrival: labor_dissent -= 10; labor_strength += 5; workers_spd += 4*(1-dissent); dvp_relation += 3; working_hours += 1; left_dissent += 3; councils -= 3
+
+The unions and the employers sign the agreement. The eight-hour day becomes law.
+
+@eig_socialise
+title: Keep the eight-hour day, and appoint a Socialisation Commission.
+subtitle: Kautsky and Hilferding will study which industries are ripe. Industry is alarmed.
+on-arrival: labor_dissent -= 3; center_dissent -= 6; left_dissent -= 5; workers_spd += 3*(1-dissent); working_hours += 1; uspd_relation += 5; dvp_relation -= 4; nationalization_support += 1; early_commission = 1
+
+The commission begins with the coal industry. The ministry offers it little support.
+
+@congress
+title: The Congress of Councils
+subtitle: Five hundred delegates will decide about the future of Germany.
+tags: event
+view-if: early = 1 and time = -108
+max-visits: 1
+new-page: true
+face-image: img/reichstag_1.jpg
+
+= The Congress of Councils
+
+The councils of the whole country have sent delegates to the Prussian parliament building in Berlin. About three hundred of the five hundred are members of the <span style="color: #c00000;">**SPD**</span>. Ernst Däumig of the <span style="color: #a0002a;">**USPD**</span> moves that the council system should be the foundation of the constitution. Max Cohen of our party moves that a National Assembly should be elected on 19 January.
+
+The delegates from Hamburg demand that the councils take command of the army: no badges of rank, elected officers, and a people's militia.
+
+- @con_january
+- @con_hamburg
+- @con_power
+
+@con_january
+title: Elections in January, and the army remains as it is.
+subtitle: The councils give up their power of their own free will.
+on-arrival: assembly_called = 1; councils -= 15; pro_republic += 3; reformist_dissent -= 6; left_dissent += 7; uspd_relation -= 8; new_middle_spd += 2; z_relation += 4; ddp_relation += 4; early_hamburg = 0
+
+The motion is carried by 400 votes to 50. Richard Müller of the shop stewards calls it the congress's suicide. The Hamburg demands are passed as well, and Hindenburg informs us that he does not recognise them. We let the matter rest.
+
+@con_hamburg
+title: Elections in January, and carry out the Hamburg demands.
+subtitle: A republican army under the control of the councils. The Supreme Command threatens to resign.
+on-arrival: assembly_called = 1; councils -= 4; workers_militia += 10; early_hamburg = 1; reichswehr_loyalty += 0.05; reichswehr_strength -= 50; left_dissent -= 6; center_dissent -= 4; reformist_dissent += 6; uspd_relation += 8; freikorps -= 8; coup_progress += 1; dvp_relation -= 5; workers_spd += 2*(1-dissent)
+
+Groener threatens to resign, and does not. The first battalions of the People's Militia are drilled by sergeants who were elected on the same morning.
+
+@con_power
+title: All power to the councils.
+subtitle: Germany becomes a council republic by decision of the congress. Our right wing, the army and the Entente will not accept it.
+choose-if: left_strength >= 28 and councils >= 60
+unavailable-subtitle: Most of our delegates would vote against it. (Needs a left strength of 28, now [+ left_strength_disp +], and authority of the councils of 60, now [+ councils_disp +].)
+on-arrival: early_legal = 1
+go-to: council.found
+
+@christmas
+title: The Sailors in the Palace
+subtitle: The People's Naval Division refuses to leave Berlin.
+tags: event
+view-if: early = 1 and time = -108
+max-visits: 1
+new-page: true
+face-image: img/street.jpg
+
+= The Sailors in the Palace
+
+A thousand revolutionary sailors are living in the Berlin palace. They have not been paid, and on 23 December they arrested the city commandant, our comrade Otto Wels, and occupied the Chancellery. The Supreme Command offers to send the Horse Guards with artillery.
+
+- @chr_shell
+- @chr_pay
+
+@chr_shell
+title: Accept the offer.
+subtitle: The USPD will leave the government.
+on-arrival: new_gov = "council_spd"; uspd_relation -= 15; kpd_relation -= 10; left_dissent += 10; center_dissent += 4; freikorps += 25; councils -= 5; workers_spd -= 3; workers_sapd += 3; reichswehr_loyalty -= 0.03; early_christmas = 1
+
+The palace is shelled on Christmas Eve. Then a crowd of workers, women and children pushes in between, and the guards go home. Sixty-seven people are dead, and nothing has been gained. Haase, Dittmann and Barth resign from the government. Gustav Noske takes over military affairs.
+
+@chr_pay
+title: Pay them, and negotiate the release of Wels.
+subtitle: The government of both parties survives. The generals look for other means.
+on-arrival: uspd_relation += 6; left_dissent -= 3; reformist_dissent += 5; councils += 3; coup_progress += 1; workers_militia += 3; freikorps += 10; resources -= 1
+
+Wels is released, and the sailors keep their pay. The officers no longer trust the conscripts, and are recruiting volunteers.
+
+@january
+title: The January Rising
+subtitle: The dismissal of the Berlin police chief brings hundreds of thousands into the streets.
+tags: event
+view-if: early = 1 and time = -107
+max-visits: 1
+new-page: true
+face-image: img/barricades.jpg
+
+= The January Rising
+
+The police chief of Berlin, Emil Eichhorn of the <span style="color: #a0002a;">**USPD**</span>, was to be dismissed. On 5 January, a hundred thousand workers demonstrated against it, and armed men occupied the newspaper district, including our <em>Vorwärts</em>. A committee led by Karl Liebknecht and Georg Ledebour has declared the government deposed. The newly founded <span style="color: #700000;">**KPD**</span> is divided: Rosa Luxemburg thinks the rising premature, but writes that a revolutionary party cannot stand aside.
+
+The strikers in the streets are not asking for a rising. They want the socialist parties to stop fighting each other.
+
+- @jan_noske
+- @jan_guard
+- @jan_talk
+- @jan_join
+
+@jan_noske
+title: Noske gathers the Freikorps outside Berlin and marches in.
+subtitle: The rising will be crushed, and the officers will settle accounts.
+on-arrival: p_rosa = 0; p_karl = 0; freikorps += 60; councils -= 12; workers_militia *= 0.6; left_dissent += 15; center_dissent += 5; reformist_dissent -= 4; uspd_relation -= 18; kpd_relation -= 22; workers_spd -= 3; workers_sapd += 4; workers_kpd += 1; dvp_relation += 6; z_relation += 4; early_noske = 1; new_gov = "council_spd" if early_gov = "council"
+
+"Somebody has to be the bloodhound," says Noske, "and I will not shirk the responsibility." The <em>Vorwärts</em> building is stormed on 11 January, and seven of its occupants are shot after they had come out to negotiate. On 15 January, officers of the Garde-Kavallerie-Schützen-Division find Karl Liebknecht and Rosa Luxemburg in a flat in Wilmersdorf. Both are murdered on the same night. Her body is thrown into the Landwehr canal.
+
+@jan_guard
+title: Clear the buildings with republican troops only, and keep the Freikorps out.
+subtitle: Harder and slower. Needs a workers' militia of 10 thousand.
+choose-if: workers_militia >= 10
+unavailable-subtitle: We have no reliable troops of our own. (Militia: [+ workers_militia_disp +] thousand, 10 needed.)
+on-arrival: freikorps += 8; workers_militia += 6; councils -= 2; left_dissent -= 2; reformist_dissent += 5; uspd_relation += 2; kpd_relation -= 5; reichswehr_loyalty -= 0.05; coup_progress += 1; prussian_police_loyalty += 0.05
+
+It takes nine days. The Republican Soldiers' Guard and party members from the big works surround the newspaper district and wait. When the bread runs out, most of the occupiers come out with their hands up. Luxemburg and Liebknecht go into hiding, and the <span style="color: #700000;">**KPD**</span> remains legal. The officers outside Berlin have not been needed, and resent it.
+
+@jan_talk
+title: Let the USPD mediate. Eichhorn keeps his office until the election.
+subtitle: Nobody is shot. Our authority suffers.
+choose-if: uspd_relation >= 45
+unavailable-subtitle: The USPD does not trust us enough to mediate. (Relations [+ uspd_relation_disp +], 45 needed.)
+on-arrival: uspd_relation += 10; kpd_relation += 2; councils += 4; left_dissent -= 6; reformist_dissent += 9; new_middle_spd -= 4; ddp_relation -= 5; z_relation -= 4; dvp_relation -= 6; freikorps += 20; coup_progress += 1; pro_republic -= 1
+
+Kautsky and Breitscheid go back and forth for a week between the Chancellery and the police headquarters. In the end, the buildings are cleared without a fight. The bourgeois newspapers write that Germany is governed by the street.
+
+@jan_join
+title: Join them, and proclaim the council republic!
+subtitle: Strength [+ rev_power +] against [+ rev_need +].
+view-if: rev_power >= rev_dare
+go-to: council.bid
+
+@murders
+title: The Murderers
+subtitle: Who killed Luxemburg and Liebknecht?
+tags: event
+view-if: early = 1 and early_noske = 1 and time >= -106 and time <= -104
+max-visits: 1
+new-page: true
+face-image: img/portraits/LuxemburgRosa.jpg
+
+= The Murderers
+
+According to the official report, Liebknecht was "shot while attempting to escape", and Luxemburg was killed by an angry crowd. Leo Jogiches has published the names of the officers in the <em>Rote Fahne</em>. They are to be tried by a court-martial of their own division.
+
+- @mur_civil
+- @mur_leave
+
+@mur_civil
+title: Insist on a civilian court.
+subtitle: The army will see it as an attack. The left will notice.
+on-arrival: left_dissent -= 8; center_dissent -= 3; kpd_relation += 5; uspd_relation += 6; reichswehr_loyalty -= 0.03; coup_progress += 1; judicial_reform += 1; reformist_dissent += 3
+
+Captain Pabst refuses to appear, and flees to the Tyrol. Lieutenant Vogel and the trooper Runge are convicted of murder.
+
+@mur_leave
+title: Military justice will take its course.
+subtitle: We cannot afford a conflict with the troops now.
+on-arrival: left_dissent += 7; kpd_relation -= 6; uspd_relation -= 6; reichswehr_loyalty += 0.02; workers_kpd += 1; dvp_relation += 2
+
+Runge receives two years. The officers are acquitted, or allowed to escape to the Netherlands. Noske personally confirms the verdict.
+
+@march
+title: The March Strikes
+subtitle: The Ruhr, Central Germany and Berlin are on strike for socialisation.
+tags: event
+view-if: early = 1 and time = -105
+max-visits: 1
+new-page: true
+face-image: img/generalstrike.jpg
+on-arrival: rev_moment = 10 if rev_moment < 10
+
+= The March Strikes
+
+Hundreds of thousands of miners, metalworkers and railwaymen have stopped work. They demand that the mines be socialised, and that the councils be given a place in the constitution. Many of the strikers are members of our own party. In Berlin, the general strike was called by an assembly in which we hold a third of the seats.
+
+- @mar_anchor
+- @mar_shoot
+- @mar_socialise
+- @mar_bid
+
+@mar_anchor
+title: Promise works councils, and "socialisation is on its way".
+subtitle: Posters are cheap. Something will have to follow.
+on-arrival: councils -= 4; labor_dissent -= 3; left_dissent += 2; workers_spd += 1; early_promise = 1; ddp_relation -= 2; uspd_relation += 2; freikorps += 10
+
+The strikes end one after another. The councils are to be "anchored" in the constitution.
+
+@mar_shoot
+title: Noske declares a state of siege in Berlin.
+subtitle: Anyone found with a weapon will be shot.
+on-arrival: freikorps += 40; councils -= 15; workers_militia *= 0.5; p_leo = 0; left_dissent += 14; center_dissent += 6; labor_dissent += 4; uspd_relation -= 15; kpd_relation -= 15; workers_spd -= 5; workers_sapd += 5; dvp_relation += 5; reformist_dissent -= 3; reichswehr_loyalty -= 0.02
+
+Twelve hundred people are killed in Berlin within a week, among them thirty sailors who had come to collect their pay. Leo Jogiches is shot in police custody.
+
+@mar_socialise
+title: Put the coal mines under public control now.
+subtitle: The Center and the DDP will be furious. The strikers will go back to work.
+on-arrival: socialised += 1; nationalization_progress += 0; labor_dissent -= 6; left_dissent -= 12; workers_spd += 6*(1-dissent); workers_sapd -= 4; uspd_relation += 10; kpd_relation += 4; z_relation -= 9; ddp_relation -= 11; dvp_relation -= 12; new_middle_spd -= 3; budget -= 1; coalition_dissent += 1; councils += 4; dvp_right += 1
+
+A Coal Council of miners, consumers and officials takes over the syndicate. Stinnes calls it robbery and remains on the board. The <span style="color: #000000;">Center</span> makes its consent conditional on compensation.
+
+@mar_bid
+title: The strike committee shall become the government!
+subtitle: Strength [+ rev_power +] against [+ rev_need +].
+view-if: spd_red >= 1 and rev_power >= rev_dare
+go-to: council.bid
+
+@bavaria
+title: The Council Republic in Munich
+subtitle: Bavaria has two governments.
+tags: event
+view-if: early = 1 and time = -104
+max-visits: 1
+new-page: true
+face-image: img/map_3.jpg
+
+= The Council Republic in Munich
+
+In February, a count shot Kurt Eisner, the <span style="color: #a0002a;">**USPD**</span> Minister-President of Bavaria, on his way to announce his resignation. Since 7 April, Munich has been a council republic, at first under poets and anarchists, and now under the communist Eugen Leviné. The elected Minister-President, our comrade Johannes Hoffmann, has fled to Bamberg and asks for help.
+
+- @bav_troops
+- @bav_blockade
+- @bav_mediate
+
+@bav_troops
+title: Send the Freikorps to Munich.
+subtitle: It will be over quickly.
+on-arrival: freikorps += 40; councils -= 10; left_dissent += 9; uspd_relation -= 10; kpd_relation -= 12; workers_kpd += 1; dvp_relation += 4; z_relation += 4; reichswehr_loyalty -= 0.02; sa_strength += 1; nationalism += 1
+
+Munich is taken on 2 May. More than six hundred people are killed, including twenty-one Catholic journeymen who had been taken for Spartacists. Leviné is executed. Bavaria becomes a stronghold of the extreme right. An army propagandist named Adolf Hitler begins to attend political meetings there.
+
+@bav_blockade
+title: Surround the city, let food through, and wait.
+subtitle: Without a massacre, Bavaria might remain ours.
+on-arrival: councils -= 4; left_dissent += 1; uspd_relation += 3; reformist_dissent += 3; z_relation -= 3; coup_progress += 1; early_munich = 1; workers_militia += 2; pro_republic += 1
+
+After three weeks, the works councils of Munich vote for negotiations and remove Leviné. Hoffmann returns with republican troops from the north.
+
+@bav_mediate
+title: Recognise the works councils in Bavaria if they recognise the parliament.
+subtitle: The left has been demanding this for the whole country.
+view-if: councils >= 40
+on-arrival: councils += 6; left_dissent -= 7; uspd_relation += 9; kpd_relation += 4; reformist_dissent += 6; z_relation -= 7; ddp_relation -= 4; early_munich = 1; coalition_dissent += 1
+
+Hoffmann and the works councils sign an agreement in Augsburg. Church schools and landlords remain. So do the councils. In the Bavarian mountains, home guards are being formed against both.
+
+@versailles
+title: The Peace Treaty
+subtitle: The Entente demands a signature within a week.
+tags: event
+view-if: early = 1 and time = -102
+max-visits: 1
+new-page: true
+face-image: img/weimar_coalition_2.jpg
+
+= The Peace Treaty
+
+Germany is to lose Alsace-Lorraine, Posen and West Prussia, all colonies, its merchant fleet and most of its army. It is to pay reparations of an unknown amount, and to accept sole responsibility for the war. Scheidemann said in May: "What hand would not wither that places such fetters upon itself and upon us?" If we do not sign, the Allied armies will march. Groener says that resistance would be hopeless.
+
+- @ver_sign
+- @ver_truth
+- @ver_refuse
+
+@ver_sign
+title: Sign under protest.
+subtitle: Scheidemann will resign. The right will use it against us for years.
+on-arrival: versailles = 1; new_gov = "bauer" if in_weimar_coalition; nationalism += 5; new_middle_spd -= 4; old_middle_spd -= 2; ddp_relation -= 4; z_relation += 4; dnvp_relation -= 3; west_relation += 1; reichswehr_loyalty -= 0.02; pro_republic -= 2; reichswehr_strength -= 50
+
+The National Assembly votes for signing by 237 to 138. Those who voted no declare on their honour that the others acted from patriotic motives. [? if in_weimar_coalition : Gustav Bauer forms a new cabinet. ?]
+
+@ver_truth
+title: Sign, and publish the documents about July 1914.
+subtitle: Kautsky has collected them. The guilt belongs to the Kaiser and his generals, and not to the people.
+on-arrival: versailles = 1; new_gov = "bauer" if in_weimar_coalition; nationalism -= 1; pacifism += 2; left_dissent -= 9; center_dissent -= 3; reformist_dissent += 6; uspd_relation += 9; kpd_relation += 2; west_relation += 2; dvp_relation -= 7; ddp_relation -= 5; new_middle_spd -= 5; workers_spd += 2*(1-dissent); reichswehr_loyalty -= 0.04; coup_progress += 1; early_documents = 1; reichswehr_strength -= 50
+
+Kautsky's edition shows, telegram by telegram, how Berlin encouraged Vienna to go to war. The right calls it treason. Eduard Bernstein defends it most firmly at the party congress. The Allies are not impressed enough to change the treaty.
+
+@ver_refuse
+title: Refuse to sign.
+subtitle: The Allies will occupy western and southern Germany. This is a reckless choice.
+on-arrival: versailles = 2; early_occupied = 1; nationalism += 8; unemployed += 5; workers_spd -= 6; workers_sapd += 5; new_middle_spd += 2; west_relation -= 4; uspd_relation -= 10; left_dissent += 8; center_dissent += 6; budget -= 2; pro_republic -= 5; new_gov = "bauer" if in_weimar_coalition; reichswehr_strength -= 80
+
+French troops cross the Rhine and take Frankfurt and Kassel. There is no resistance worth mentioning. After nineteen days, the treaty is signed on worse terms, and everyone blames us for both.
+
+@constitution
+title: The Constitution
+subtitle: The National Assembly is about to vote on the final draft.
+tags: event
+view-if: early = 1 and time >= -101 and time <= -100
+max-visits: 1
+new-page: true
+face-image: img/weimar_constitution.jpg
+
+= The Constitution
+
+The draft by Hugo Preuss makes Germany a parliamentary republic with an elected president. All citizens over twenty can vote, women included. Article 48 allows the president to govern by emergency decree and to use the army within the country. Article 165 promises workers' councils and an economic council. Property is guaranteed.
+
+We cannot win on every article. Where do we fight?
+
+- @cst_48
+- @cst_165
+- @cst_schools
+- @cst_accept
+
+@cst_48
+title: Limit Article 48.
+subtitle: Emergency decrees would lapse unless the Reichstag confirms them within two weeks.
+choose-if: ddp_relation >= 50 or workers_gov
+unavailable-subtitle: The DDP will not support us. (Relations of 50 needed.)
+on-arrival: early_48 = 1; pro_republic += 3; democratization += 2; center_dissent -= 4; left_dissent -= 4; dvp_relation -= 3; reichswehr_loyalty -= 0.01
+
+Oskar Cohn of the <span style="color: #a0002a;">**USPD**</span> asked in the debate what would happen if some henchman of the Hohenzollerns became president. The amendment is passed by eleven votes.
+
+@cst_165
+title: Give the works councils real powers.
+subtitle: Access to the books, a say in dismissals, and an economic council with the right to propose laws.
+on-arrival: councils += 6; labor_dissent -= 5; left_dissent -= 7; workers_spd += 3*(1-dissent); uspd_relation += 5; ddp_relation -= 5; z_relation -= 2; dvp_relation -= 5; early_165 = 1
+
+The article is longer than most, and vaguer than we wanted. Everything will depend on the law that has to follow.
+
+@cst_schools
+title: Separate schools from the churches.
+subtitle: The Center will not forget it.
+on-arrival: center_dissent -= 4; left_dissent -= 3; z_relation -= 9; ddp_relation += 5; new_middle_spd += 2; catholics_spd -= 3; education_science += 0.5; coalition_dissent += 1
+
+Bishops order a day of prayer. The compromise, after three weeks, is that a future law shall settle the matter. No such law will be passed.
+
+@cst_accept
+title: Accept the draft as it is.
+subtitle: It is a good constitution, and the country needs one.
+on-arrival: z_relation += 5; ddp_relation += 5; pro_republic += 2; reformist_dissent -= 5; left_dissent += 3
+
+The constitution is signed by Ebert on 11 August in the small town of Schwarzburg,. The colours of the Republic are black, red and gold.
+
+@stab
+title: The Stab in the Back
+subtitle: Hindenburg testifies before a committee of the National Assembly.
+tags: event
+view-if: early = 1 and time = -97
+max-visits: 1
+new-page: true
+face-image: img/portraits/Hindenburg.jpg
+
+= The Stab in the Back
+
+A committee is investigating why the war was lost. Field Marshal von Hindenburg reads a prepared statement and ignores all questions. An English general, he says, was right when he said that the German army had been stabbed in the back. The right-wing press now has a word for what the revolution was.
+
+- @sta_press
+- @sta_drop
+
+@sta_press
+title: Put Ludendorff's own telegrams in every newspaper.
+subtitle: He demanded an armistice "at once" in September 1918. -1 resources
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: resources -= 1; nationalism -= 4; pro_republic += 2; pacifism += 1; dnvp_relation -= 3; dvp_relation -= 3; new_middle_spd += 2*(1-dissent)
+
+The bourgeois newspapers hardly mention the hearings.
+
+@sta_drop
+title: Wind up the inquiry quietly.
+subtitle: The old man is popular.
+on-arrival: nationalism += 3; left_dissent += 4; pro_republic -= 2; dvp_relation += 2
+
+The committee continues its work without attracting attention.
+
+@works_law
+title: The Works Councils Act
+subtitle: A demonstration in front of the Reichstag.
+tags: event
+view-if: early = 1 and time = -95
+max-visits: 1
+new-page: true
+face-image: img/reichstag.jpg
+
+= The Works Councils Act
+
+The bill creates a works council in every company with more than twenty employees. It may be heard on dismissals and look at the balance sheet, and it must "support the employer". The <span style="color: #a0002a;">**USPD**</span> and the <span style="color: #700000;">**KPD**</span> say that this is what remains of the council idea, and call for a demonstration in front of the Reichstag on 13 January. A hundred thousand people will come. The security police have machine guns.
+
+- @wor_police
+- @wor_speak
+- @wor_amend
+
+@wor_police
+title: Protect the Reichstag and pass the bill.
+subtitle: The police will decide what is necessary.
+on-arrival: councils -= 10; labor_dissent -= 3; left_dissent += 9; uspd_relation -= 12; kpd_relation -= 8; workers_spd -= 4; workers_sapd += 4; ddp_relation += 3; prussian_police_loyalty -= 0.02
+
+Some of the demonstrators try to push into the building. The police open fire. Forty-two people are dead, and the bill is passed five days later.
+
+@wor_speak
+title: Pull the police back, and speak to the crowd.
+subtitle: Unpleasant, but nobody will be killed.
+on-arrival: councils -= 4; left_dissent -= 2; uspd_relation += 3; reformist_dissent += 3; labor_dissent -= 2; workers_spd += 1
+
+The demonstration remains peaceful, and the bill is passed in the evening.
+
+@wor_amend
+title: Give the councils a veto over dismissals.
+subtitle: The bourgeois parties will object.
+view-if: early_165 or workers_gov or eg_weimar < 50
+on-arrival: councils += 6; labor_dissent -= 6; left_dissent -= 9; workers_spd += 5*(1-dissent); uspd_relation += 7; ddp_relation -= 9; z_relation -= 5; dvp_relation -= 7; coalition_dissent += 1; early_veto = 1
+
+The employers predict the end of the German economy, as they did over the eight-hour day. The works councils of the big Berlin factories hold their first elections in the spring. Three quarters of the seats go to the unions.
+
+@kapp
+title: The Kapp Putsch
+subtitle: The Ehrhardt Brigade is marching on Berlin.
+tags: event
+view-if: early = 1 and time = -93
+max-visits: 1
+new-page: true
+face-image: img/Reichswehr.jpg
+
+= The Kapp Putsch
+
+Under the peace treaty, the Freikorps have to be disbanded. The Ehrhardt Brigade, with swastikas on its helmets, has refused, and is marching on Berlin under General von Lüttwitz. Wolfgang Kapp, an official from East Prussia, is to be chancellor. The head of the Army Office, General von Seeckt, has told our ministers: "Reichswehr does not fire on Reichswehr."
+
+[? if workers_militia >= 25 : Our workers' militia is waiting for orders. ?]
+
+- @kap_strike
+- @kap_militia
+- @kap_dresden
+
+@kap_strike
+title: Call a general strike!
+subtitle: No hand must move. Every party and union of the working class will join.
+on-arrival: kapp_strike = 1; rev_moment = 22; councils += 18; workers_militia += 15; workers_spd += 3*(1-dissent); left_strength += 6; left_dissent -= 5; labor_dissent -= 5; uspd_relation += 12; kpd_relation += 6; freikorps -= 60; pro_republic += 3; dvp_relation -= 5; reichswehr_loyalty -= 0.03; coup_progress -= 2
+
+Twelve million people stop working. There are no trains, no newspapers, no water and no light. The Reichsbank refuses to give him money without a signature. After four days, he flies to Sweden. The troops march out of Berlin and fire into the jeering crowd as they go.
+
+The strike continues. The unions want to know what will be different now.
+
+@kap_militia
+title: General strike, and the militia defends the government quarter.
+subtitle: We will not leave Berlin.
+view-if: workers_militia >= 25
+on-arrival: kapp_strike = 1; rev_moment = 26; councils += 20; workers_militia += 22; workers_spd += 6*(1-dissent); left_strength += 8; left_dissent -= 10; labor_dissent -= 6; uspd_relation += 15; kpd_relation += 9; freikorps -= 100; pro_republic += 5; dvp_relation -= 7; reichswehr_loyalty += 0.03; prussian_police_loyalty += 0.05; coup_progress -= 4
+
+For the first time, a government of the Republic is defended by armed men who believe in it. The Ehrhardt Brigade gets as far as the Tiergarten. When the electricity is cut off and nobody brings any bread, it turns round.
+
+@kap_dresden
+title: Leave for Dresden, and negotiate.
+subtitle: Avoid a general strike that we could not control.
+on-arrival: kapp_strike = 0; workers_spd -= 8; workers_sapd += 6; workers_kpd += 2; left_dissent += 14; labor_dissent += 12; pro_republic -= 5; freikorps += 10; uspd_relation -= 8; dvp_relation += 5; coup_progress += 3; councils += 6; rev_moment = 8
+
+The unions call the strike without us. Kapp gives up after a week in exchange for an amnesty. Many workers will remember that we did not support them.
+
+@nine_points
+title: The Nine Points
+subtitle: Carl Legien presents the conditions of the unions.
+tags: event
+view-if: early = 1 and time >= -93 and time <= -92 and kapp_strike = 1
+max-visits: 1
+new-page: true
+face-image: img/portraits/LeipartTheodor.jpg
+
+= The Nine Points
+
+The unions will end the strike only under certain conditions: Noske must go, the putschists must be punished, the administration purged, the mines socialised, and the Freikorps replaced by organised workers. Carl Legien, the most cautious man in the labour movement, proposes a government of the workers' parties and the unions.
+
+- @nin_workers
+- @nin_promise
+- @nin_refuse
+- @nin_bid
+
+@nin_workers
+title: Form a workers' government.
+subtitle: SPD, USPD and unions, without the bourgeois parties, until the elections in June.
+choose-if: uspd_relation >= 55
+unavailable-subtitle: The USPD will not sit in a cabinet with us. (Relations [+ uspd_relation_disp +], 55 needed.)
+on-arrival: new_gov = "muller"; early_workers = 1; left_dissent -= 15; left_strength += 6; reformist_dissent += 12; labor_dissent -= 8; workers_spd += 7*(1-dissent); workers_sapd -= 3; uspd_relation += 8; z_relation -= 10; ddp_relation -= 12; new_middle_spd -= 5; n_advisors -= 1 if noske_advisor; noske_advisor = 0; reichswehr_loyalty += 0.03; freikorps -= 40; early_purge = 1; councils += 4
+
+There is no majority for it in the National Assembly. Nobody in the Assembly dares to say so while the power stations are on strike. The new government dismisses three hundred officers and most of the district administrators in the east.
+
+@nin_promise
+title: Accept the nine points, and remain in the old coalition.
+subtitle: Hermann Müller becomes chancellor. Some of the points will be carried out.
+on-arrival: new_gov = "muller" if spd_in_government; labor_dissent -= 3; left_dissent += 3; uspd_relation -= 2; n_advisors -= 1 if noske_advisor; noske_advisor = 0; freikorps -= 20; prussian_police_loyalty += 0.06; prussia_leader = "Braun"
+
+Noske resigns, and Otto Gessler of the <span style="color: #D3C24D;">**DDP**</span> takes over the army for the next eight years. In Prussia, Otto Braun and Carl Severing begin to purge the administration in earnest. Of 705 putschists who are charged, one goes to prison.
+
+@nin_refuse
+title: Unions cannot dictate to a parliament.
+subtitle: The strike will end anyway.
+on-arrival: labor_dissent += 12; left_dissent += 8; workers_spd -= 5; workers_sapd += 5; uspd_relation -= 8; ddp_relation += 5; z_relation += 4; new_gov = "muller" if spd_in_government; prussia_leader = "Braun"
+
+The strike ends after ten days. Many workers feel betrayed.
+
+@nin_bid
+title: The strike has the power. It should take it!
+subtitle: Proclaim the council republic. Strength [+ rev_power +] against [+ rev_need +].
+view-if: spd_red >= 1 and rev_power >= rev_dare
+go-to: council.bid
+
+@ruhr_army
+title: The Red Ruhr Army
+subtitle: Fifty thousand armed workers hold the Ruhr.
+tags: event
+view-if: early = 1 and time = -92
+max-visits: 1
+new-page: true
+face-image: img/workers_3.jpg
+
+= The Red Ruhr Army
+
+During the putsch, workers of all parties drove the Freikorps out of the Ruhr. They still have their weapons. In Bielefeld, Severing has negotiated an agreement: the workers disarm, the nine points are carried out, and no troops march in. Some of the fighters around Duisburg have refused to sign.
+
+- @rur_keep
+- @rur_troops
+- @rur_arm
+
+@rur_keep
+title: Keep to the agreement, and give them time.
+subtitle: The Reichswehr will be angry.
+on-arrival: workers_militia += 5; left_dissent -= 5; labor_dissent -= 4; uspd_relation += 6; kpd_relation += 4; reichswehr_loyalty -= 0.02; workers_spd += 3*(1-dissent); dvp_relation -= 5; ddp_relation -= 3; prussian_police_loyalty += 0.02
+
+Most of the weapons are handed over by the middle of April.
+
+@rur_troops
+title: The deadline has passed. Send in the Reichswehr.
+subtitle: The same units that had just marched for Kapp.
+on-arrival: workers_militia *= 0.4; left_dissent += 14; labor_dissent += 6; uspd_relation -= 15; kpd_relation -= 15; workers_spd -= 7; workers_sapd += 6; workers_kpd += 1; dvp_relation += 5; reformist_dissent -= 2; councils -= 12
+
+More than a thousand workers are killed, most of them after they had surrendered. A student in the Epp Brigade writes home that they even shoot the wounded. The voters in the Ruhr will remember it in June.
+
+@rur_arm
+title: Enlist them as an auxiliary police of the Republic.
+subtitle: The Entente will protest, and so will the army.
+choose-if: early_purge or workers_gov or spd_red >= 1
+unavailable-subtitle: Neither our ministers nor the unions dare to do this.
+on-arrival: workers_militia += 25; left_dissent -= 10; left_strength += 4; uspd_relation += 12; kpd_relation += 8; west_relation -= 2; reichswehr_loyalty -= 0.05; coup_progress += 2; z_relation -= 7; ddp_relation -= 8; dvp_relation -= 10; workers_spd += 4*(1-dissent)
+
+They keep their armbands and are paid from the Prussian budget. The French occupy Frankfurt in protest for six weeks.

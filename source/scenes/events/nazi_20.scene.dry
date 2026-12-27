@@ -1,6 +1,6 @@
 title: Hitler Commits Suicide!
 subtitle: The <span style="color: #7A3C00;">**NSDAP**</span> disintegrates!
-view-if: chancellor = "Schleicher" and schleicher_time == 9 and nsdap_leader == "Hitler"
+view-if: (chancellor = "Schleicher" and schleicher_time == 9 and nsdap_leader == "Hitler") and early != 1
 new-page: true
 tags: event
 max-visits: 1

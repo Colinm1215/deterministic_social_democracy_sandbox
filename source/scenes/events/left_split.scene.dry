@@ -2,7 +2,7 @@ title: Left-wing Split
 new-page: true 
 subtitle: The Left's disagreements with our policies have grown too severe.
 tags: event
-view-if: left_dissent >= 60
+view-if: (left_dissent >= 60) and early != 1
 on-arrival: {!
 Q.left_split = 1; 
 
@@ -86,7 +86,7 @@ Our policy choices have greatly offended the left, and many of their leaders hav
 
 @follow
 view-if: not rubicon and year < 1933
-go-to: prologue_thirties.found
+go-to: left_start.found
 
 @stay
 title: Let them go. We go on leading the <span style="color: #c00000;">**SPD**</span>.

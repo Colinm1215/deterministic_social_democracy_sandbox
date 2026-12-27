@@ -1,6 +1,6 @@
 title: Second <span style="color: #000000;">**[+ z_party_name +]**</span> Congress
 subtitle: [+ cvp_leader +] will be resigning his positions to accept the presidency.
-view-if: cvp_formed and cvp_leader == president
+view-if: (cvp_formed and cvp_leader == president) and early != 1
 on-arrival: {!
 
 if (Q.president == "Adenauer" || Q.president == "Stegerwald") Q.cvp_left += 10;

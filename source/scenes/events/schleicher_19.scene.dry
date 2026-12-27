@@ -1,6 +1,6 @@
 title: German Labor Front Formed
 subtitle: A state-controlled labor organization is established.
-view-if: chancellor = "Schleicher" and dnef_formed and ((workers_schleicher >= 10 and (rb_force < 30 or unions_independent or labor_dissent >= 40)) or schleicher_spd_labor) and schleicher_post_time >= 14 and z_relation < 50 and not schleicher_pause
+view-if: (chancellor = "Schleicher" and dnef_formed and ((workers_schleicher >= 10 and (rb_force < 30 or unions_independent or labor_dissent >= 40)) or schleicher_spd_labor) and schleicher_post_time >= 14 and z_relation < 50 and not schleicher_pause) and early != 1
 on-arrival: {!
 Q.workers_schleicher_bonus += 2;
 

@@ -4,7 +4,7 @@ new-page: true
 # The deck shared by the USPD and the KPD: street, factory, Reichstag, and the way to power.
 
 @ls_strike
-title: A Strike
+title: Strikes
 new-page: true
 is-card: true
 tags: left_struggle
@@ -12,43 +12,42 @@ view-if: l_cd_ls_strike <= 0
 card-image: img/generalstrike.jpg
 frequency: 100
 
-= A Strike
+= Strikes
 
-The employers want eight percent off wages. The arbitrator thinks four would be fair, and calls it a compromise.
+Employers in the region demand a wage cut of eight percent. The state arbitrator has proposed four.
 
 - @ls_strike_lead
 - @ls_strike_joint
 - @ls_strike_fund
 - @root: Not now.
 
-
 @ls_strike_lead
 title: Lead it ourselves.
-subtitle: Support among workers +3, factory organisation +4, unrest +6, repression +4, SPD support among workers -1, relations with the SPD -2, resources -1
+subtitle: Popular with workers. Relations with the SPD worsen. Strengthens our organization in the factories. Unrest among the workers grows. The state will respond with repression. Takes voters from the SPD. -1 resources
 choose-if: resources >= 1 and (l_org >= 35)
-unavailable-subtitle: Nobody would follow us out of the gate. (Factory organisation of 35 is needed; now [+ l_org_disp +].) (Needs 1 resources.)
+unavailable-subtitle: Requires organization in the factories of 35. Now: [+ l_org_disp +]. Costs 1 resources.
 on-arrival: month_actions += 1; l_cd_ls_strike = 5; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; l_org += 4; l_unrest += 6; l_repress += 4; workers_spd -= 1; l_spd -= 2; resources -= 1
 
-Nineteen days. The soup kitchen is run by a former hotel cook, and it's agreed that the food will be missed. The cut is withdrawn.
+After nineteen days, the wage cut is withdrawn.
 
 @ls_strike_joint
-title: A joint strike committee of all unions and parties.
-subtitle: Workers' unity +8, factory organisation +3, support among workers +1, relations with the SPD +3
+title: Form a joint strike committee.
+subtitle: Popular with workers. Relations with the SPD improve. Brings the workers of all parties closer together. Strengthens our organization in the factories.
 on-arrival: month_actions += 1; l_cd_ls_strike = 5; l_front += 8; l_org += 3; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_spd += 3
 
-Three unions, two parties and a Catholic sit at one table. They have no trouble agreeing until somebody proposes a joint leaflet.
+The strike committee consists of members of all unions and parties. The strike ends with a compromise that most workers accept.
 
 @ls_strike_fund
 title: Collect for the strikers.
-subtitle: Workers' unity +3, support among workers +2, support among the unemployed +1, resources -1
+subtitle: Popular with workers and the unemployed. Brings the workers of all parties closer together. -1 resources
 choose-if: resources >= 1
 unavailable-subtitle: Not enough resources.
 on-arrival: month_actions += 1; l_cd_ls_strike = 5; l_front += 3; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; unemployed_kpd += 1*l_eff if player_party = "kpd"; unemployed_sapd += 1*l_eff if player_party = "uspd"; resources -= 1
 
-Bakers in Moabit send bread. A brass band comes, uninvited, and will not leave.
+We collect money and food for the families of the strikers.
 
 @ls_jobless
-title: The Queue
+title: The Unemployed
 new-page: true
 is-card: true
 tags: left_struggle
@@ -56,39 +55,38 @@ view-if: l_cd_ls_jobless <= 0
 card-image: img/unemployed.jpg
 frequency: 100
 
-= The Queue
+= The Unemployed
 
-[? if unemployed < 14 : More than a million are out of work, and this counts as a good year. ?][? if unemployed >= 14 and unemployed < 25 : The queue at the labour exchange goes round the block, and has begun to talk. ?][? if unemployed >= 25 : Every third worker is unemployed. The benefit is enough for potatoes, and for being ashamed. ?]
+[? if unemployed < 14 : More than a million people are without work, although the economy is growing. ?][? if unemployed >= 14 and unemployed < 25 : Millions of people are without work. ?][? if unemployed >= 25 : Every third worker is unemployed. ?] The unions do little for them, and the <span style="color: #7A3C00;">**NSDAP**</span> is recruiting in front of the labour exchanges.
 
 - @ls_jobless_committees
 - @ls_jobless_march
 - @ls_jobless_evict
 - @root: Not now.
 
-
 @ls_jobless_committees
 title: Elect committees of the unemployed.
-subtitle: Support among the unemployed +4, factory organisation +2, unrest +4
+subtitle: Popular with the unemployed. Strengthens our organization in the factories. Unrest among the workers grows.
 on-arrival: month_actions += 1; l_cd_ls_jobless = 4; unemployed_kpd += 4*l_eff if player_party = "kpd"; unemployed_sapd += 4*l_eff if player_party = "uspd"; l_org += 2; l_unrest += 4
 
-They elect an accordionist, a lathe operator and a mother of six, who does most of the work.
+Elected committees represent the unemployed in dealings with the welfare offices.
 
 @ls_jobless_march
-title: A hunger march on the town hall.
-subtitle: Support among the unemployed +3, unrest +8, repression +4
+title: Organize a hunger march.
+subtitle: Popular with the unemployed. Unrest among the workers grows. The state will respond with repression.
 on-arrival: month_actions += 1; l_cd_ls_jobless = 4; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; l_unrest += 8; l_repress += 4
 
-The mayor receives a delegation of five. Eight thousand wait outside, very quietly, which he mentions later in his memoirs.
+Eight thousand people march to the town hall. The city grants an additional winter benefit.
 
 @ls_jobless_evict
 title: Stop the evictions.
-subtitle: Support among the unemployed +3, support among workers +1, workers' unity +4, repression +2
+subtitle: Popular with the unemployed and workers. Brings the workers of all parties closer together. The state will respond with repression.
 on-arrival: month_actions += 1; l_cd_ls_jobless = 4; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_front += 4; l_repress += 2
 
-The bailiffs carry the furniture down. When they've gone, the whole courtyard carries it back up. Somebody has beaten the carpet.
+When the bailiffs have left, the neighbours carry the furniture back into the flat.
 
 @ls_antifa
-title: Brown Shirts on Our Street
+title: Streetfighting
 new-page: true
 is-card: true
 tags: left_struggle
@@ -96,41 +94,40 @@ view-if: l_cd_ls_antifa <= 0 and (nsdap_votes >= 4)
 card-image: img/sa_rally.jpg
 frequency: 110
 
-= Brown Shirts on Our Street
+= Streetfighting
 
-The SA has opened a "storm tavern" two doors from the workers' library. The landlord says that they pay in advance.
+The <span style="color: #7A3C00;">**SA**</span> has begun to open taverns and hold marches in working-class districts.
 
 - @ls_antifa_squads
 - @ls_antifa_together
 - @ls_antifa_argue
 - @root: Not now.
 
-
 @ls_antifa_squads
-title: House guards and street patrols.
-subtitle: Defence squads +7, Nazi support -1.5, repression +3, SA -6 thousand, resources -1
+title: Organize patrols.
+subtitle: Strengthens our squads. Weakens the NSDAP. The state will respond with repression. The SA shrinks. -1 resources
 choose-if: resources >= 1
 unavailable-subtitle: Not enough resources.
 on-arrival: month_actions += 1; l_cd_ls_antifa = 4; l_def += 7; workers_nsdap -= 0.9; unemployed_nsdap -= 1.5; new_middle_nsdap -= 0.9; old_middle_nsdap -= 0.9; rural_nsdap -= 0.9; catholics_nsdap -= 0.3; l_repress += 3; sa_strength -= 6; resources -= 1
 
-Whistles on the balconies, pots of hot water on the third floor. After three weeks, the landlord gives them notice.
+Patrols and house guards protect the district. The <span style="color: #7A3C00;">**SA**</span> gives up one of its taverns.
 
 @ls_antifa_together
-title: Invite <span style="color: #c00000;">**SPD**</span>, Reichsbanner and unions into one antifascist committee.
-subtitle: Workers' unity +8, defence squads +3, Nazi support -1.5, relations with the SPD +3, relations with the [+ l_oth_name +] +2
+title: Form joint committees with the <span style="color: #c00000;">**SPD**</span>, the Reichsbanner and the unions.
+subtitle: Relations with the SPD and the [+ l_oth_name +] improve. Brings the workers of all parties closer together. Strengthens our squads. Weakens the NSDAP.
 on-arrival: month_actions += 1; l_cd_ls_antifa = 4; l_front += 8; l_def += 3; workers_nsdap -= 0.9; unemployed_nsdap -= 1.5; new_middle_nsdap -= 0.9; old_middle_nsdap -= 0.9; rural_nsdap -= 0.9; catholics_nsdap -= 0.3; l_spd += 3; l_oth += 2
 
-They've known each other's faces for years, mainly from the other side of the hall.
+A joint committee coordinates the protection of the district. Its members had mostly known each other as opponents.
 
 @ls_antifa_argue
-title: Go to their meetings, and argue.
-subtitle: Nazi support -3.5, support among the unemployed +1, support among the new middle class +1
+title: Debate at their meetings.
+subtitle: Popular with the unemployed and the new middle class. Weakens the NSDAP.
 on-arrival: month_actions += 1; l_cd_ls_antifa = 4; workers_nsdap -= 2.1; unemployed_nsdap -= 3.5; new_middle_nsdap -= 2.1; old_middle_nsdap -= 2.1; rural_nsdap -= 2.1; catholics_nsdap -= 0.7; unemployed_kpd += 1*l_eff if player_party = "kpd"; unemployed_sapd += 1*l_eff if player_party = "uspd"; new_middle_kpd += 1*l_eff if player_party = "kpd"; new_middle_sapd += 1*l_eff if player_party = "uspd"
 
-Bring figures, bring friends, and sit near the door. Of forty SA men, two come to see us in the following week. One of them is a spy, and stays anyway.
+Our speakers attend their meetings and ask about wages, strikes and the donors of the party. Some <span style="color: #7A3C00;">**SA**</span> men leave.
 
 @ls_tribune
-title: The Tribune of the Reichstag
+title: The Reichstag
 new-page: true
 is-card: true
 tags: left_struggle
@@ -138,9 +135,9 @@ view-if: l_cd_ls_tribune <= 0
 card-image: img/reichstag_2.jpg
 frequency: 85
 
-= The Tribune of the Reichstag
+= The Reichstag
 
-We hold [+ l_r_disp +] percent of the seats. Deputies travel free of charge, and may be arrested only with permission.
+We hold [+ l_r_disp +] percent of the seats. Speeches in the Reichstag are reported even by newspapers that never mention us otherwise.
 
 - @ls_tribune_speak
 - @ls_tribune_bills
@@ -148,40 +145,39 @@ We hold [+ l_r_disp +] percent of the seats. Deputies travel free of charge, and
 - @ls_tribune_litten
 - @root: Not now.
 
-
 @ls_tribune_speak
-title: Speak through the window, to the street.
-subtitle: Support among workers +2, support among the unemployed +2
+title: Use the Reichstag as a platform.
+subtitle: Popular with workers and the unemployed.
 on-arrival: month_actions += 1; l_cd_ls_tribune = 5; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"
 
-The President rings his bell four times. The speech is printed in full, bell included.
+The speech is printed and distributed in the factories.
 
 @ls_tribune_bills
-title: Table bills that the <span style="color: #c00000;">**SPD**</span> can't decently refuse.
-subtitle: Relations with the SPD +2, SPD support among workers -2, support among workers +2, workers' unity +3, support among the new middle class +1
+title: Table bills that the <span style="color: #c00000;">**SPD**</span> cannot decently refuse.
+subtitle: Popular with workers and the new middle class. Relations with the SPD improve. Takes voters from the SPD. Brings the workers of all parties closer together.
 on-arrival: month_actions += 1; l_cd_ls_tribune = 5; l_spd += 2; workers_spd -= 2; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_front += 3; new_middle_kpd += 1*l_eff if player_party = "kpd"; new_middle_sapd += 1*l_eff if player_party = "uspd"
 
-School meals, paid by a tax on champagne. The <span style="color: #c00000;">**SPD**</span> fraction meets for two hours to find out why it is against.
+We propose free school meals, financed by a tax on luxury goods. The <span style="color: #c00000;">**SPD**</span> finds it hard to vote against it.
 
 @ls_tribune_inquiry
-title: Force an inquiry: army budgets, estate subsidies.
-subtitle: Repression -5, danger of a coup +0.5, support among the old middle class +1, support among rural voters +1, Nazi support -1
+title: Demand an inquiry into the army budget and farm subsidies.
+subtitle: Popular with the old middle class and rural voters. State repression declines. The danger of a coup grows. Weakens the NSDAP.
 on-arrival: month_actions += 1; l_cd_ls_tribune = 5; l_repress -= 5; coup_progress += 0.5; old_middle_kpd += 1*l_eff if player_party = "kpd"; old_middle_sapd += 1*l_eff if player_party = "uspd"; rural_kpd += 1*l_eff if player_party = "kpd"; rural_sapd += 1*l_eff if player_party = "uspd"; workers_nsdap -= 0.6; unemployed_nsdap -= 1.0; new_middle_nsdap -= 0.6; old_middle_nsdap -= 0.6; rural_nsdap -= 0.6; catholics_nsdap -= 0.2
 
-Aid for the East turns out to have bought a landowner a second racehorse, and a honeymoon on the Riviera.
+The committee finds that agricultural subsidies were used to pay the private debts of large landowners.
 
 @ls_tribune_litten
-title: Use the courts. Hans Litten will cross-examine Hitler.
-subtitle: Repression -4, Nazi support -3, support among the new middle class +2
+title: Support Hans Litten, who will question Hitler in court.
+subtitle: Popular with the new middle class. State repression declines. Weakens the NSDAP.
 view-if: year >= 1931
 choose-if: (year >= 1931 and nsdap_votes >= 10)
-unavailable-subtitle: There's no such case at present.
+unavailable-subtitle: There is no such case at present.
 on-arrival: month_actions += 1; l_cd_ls_tribune = 5; l_repress -= 4; workers_nsdap -= 1.8; unemployed_nsdap -= 3.0; new_middle_nsdap -= 1.8; old_middle_nsdap -= 1.8; rural_nsdap -= 1.8; catholics_nsdap -= 0.6; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"
 
-For three hours, he asks about the difference between a storm troop and a debating club. Hitler shouts. It's noticed that he can be made to.
+In the Eden Dance Palace trial, Litten questions Hitler for three hours about the violence of the <span style="color: #7A3C00;">**SA**</span>. Hitler loses his temper, and will not forget it.
 
 @ls_rent
-title: First Food, Then Rent
+title: Rent Strikes
 new-page: true
 is-card: true
 tags: left_struggle
@@ -189,33 +185,32 @@ view-if: l_cd_ls_rent <= 0 and (year >= 1930)
 card-image: img/my_house.jpg
 frequency: 70
 
-= First Food, Then Rent
+= Rent Strikes
 
-In the tenements on the Köpenicker Straße, forty households have painted the slogan across the wall and stopped paying.
+In several tenements in Berlin, the tenants have stopped paying their rent.
 
 - @ls_rent_spread
 - @ls_rent_council
 - @root: Not now.
 
-
 @ls_rent_spread
 title: Spread the rent strike to the whole quarter.
-subtitle: Support among the unemployed +3, support among workers +2, unrest +5, workers' unity +3, repression +2, resources -1
+subtitle: Popular with the unemployed and workers. Unrest among the workers grows. Brings the workers of all parties closer together. The state will respond with repression. -1 resources
 choose-if: resources >= 1
 unavailable-subtitle: Not enough resources.
 on-arrival: month_actions += 1; l_cd_ls_rent = 7; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_unrest += 5; l_front += 3; l_repress += 2; resources -= 1
 
-From one house red flags are hanging, from the next one swastikas. Both houses are on strike, and it's an uncomfortable alliance on the stairs.
+The strike spreads to several streets. Tenants of all parties take part, including supporters of the <span style="color: #7A3C00;">**NSDAP**</span>.
 
 @ls_rent_council
 title: Negotiate through elected tenants' councils.
-subtitle: Factory organisation +4, support among workers +2, party democracy +3
+subtitle: Popular with workers. Strengthens our organization in the factories. Members get more say.
 on-arrival: month_actions += 1; l_cd_ls_rent = 7; l_org += 4; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_dem += 3
 
-The landlord isn't used to minutes being taken.
+The elected tenants' councils achieve lower rents and repairs.
 
 @ls_soldiers
-title: Under the Same Helmet
+title: Police and Reichswehr
 new-page: true
 is-card: true
 tags: left_struggle
@@ -223,31 +218,30 @@ view-if: l_cd_ls_soldiers <= 0 and (time >= 10)
 card-image: img/Reichswehr.jpg
 frequency: 60
 
-= Under the Same Helmet
+= Police and Reichswehr
 
-A hundred thousand men with twelve-year contracts, most of them farmers' sons. And the Prussian police: Social Democrats in jackboots.
+The Reichswehr consists of a hundred thousand professional soldiers. In the Prussian police, many constables are Social Democrats and union members.
 
 - @ls_soldiers_police
 - @ls_soldiers_army
 - @root: Not now.
 
-
 @ls_soldiers_police
 title: Work among the police.
-subtitle: Repression -7, relations with the SPD +1
+subtitle: Relations with the SPD improve. State repression declines.
 on-arrival: month_actions += 1; l_cd_ls_soldiers = 7; l_repress -= 7; l_spd += 1; l_loyal += 1
 
-A sergeant in Wedding explains, with some embarrassment, that he's in the union, and that his brother-in-law lives in the house he has just searched.
+Some policemen begin to warn us before raids.
 
 @ls_soldiers_army
 title: Letters to the barracks.
-subtitle: Repression +3, danger of a coup -0.5
+subtitle: The state will respond with repression. The danger of a coup declines.
 on-arrival: month_actions += 1; l_cd_ls_soldiers = 7; l_repress += 3; coup_progress -= 0.5; l_loyal += 1
 
-Printed on cigarette paper and enclosed with real cigarettes. The court calls it high treason, and gives eighteen months per packet.
+Leaflets are smuggled into the barracks. The courts punish this as high treason.
 
 @ls_centre
-title: A Word with the Catholic Workers
+title: The Catholic Workers
 new-page: true
 is-card: true
 tags: left_struggle
@@ -255,41 +249,40 @@ view-if: l_cd_ls_centre <= 0 and (time >= 8)
 card-image: img/zentrum_2.jpg
 frequency: 60
 
-= A Word with the Catholic Workers
+= The Catholic Workers
 
-The Christian unions have three-quarters of a million members, who believe in God, and wages. Relations with the <span style="color: #000000;">**Center**</span>: **[+ l_z_disp +]**.
+The Christian unions have three-quarters of a million members, most of whom vote for the <span style="color: #000000;">**Center**</span>. Relations with the <span style="color: #000000;">**Center**</span>: [+ l_z : relationships +] [+ l_z_disp +]
 
 - @ls_centre_workers
 - @ls_centre_leaders
 - @ls_centre_god
 - @root: Not now.
 
-
 @ls_centre_workers
 title: Joint committees with Christian trade unionists.
-subtitle: Relations with the Center +8, support among Catholics +2, workers' unity +3
+subtitle: Popular with Catholics. Relations with the Center improve. Brings the workers of all parties closer together.
 on-arrival: month_actions += 1; l_cd_ls_centre = 7; l_z += 8; catholics_kpd += 2*l_eff if player_party = "kpd"; catholics_sapd += 2*l_eff if player_party = "uspd"; l_front += 3
 
-We agree to leave out heaven. They agree to leave out Moscow.
+Joint committees fight against wage cuts. Questions of religion are left out.
 
 @ls_centre_leaders
-title: See Joseph Wirth, privately.
-subtitle: Relations with the Center +11[? if player_party = "kpd" : , Moscow's confidence -5 ?], [+ l_f2_name +] +3
+title: Talk to Joseph Wirth.
+subtitle: Relations with the Center improve. Strengthens the [+ l_f2_name +]. [? if player_party = "kpd" : Moscow will disapprove. ?]
 choose-if: (l_line >= 1)
-unavailable-subtitle: He won't see people who want to abolish him. (A line of united front or left government is needed.)
+unavailable-subtitle: Requires support for a united front or a left government.
 on-arrival: month_actions += 1; l_cd_ls_centre = 7; l_z += 11; l_moscow -= 5 if player_party = "kpd"; l_f2 += 3
 
-He was Chancellor when Rathenau was murdered. "The enemy stands on the right," he said at the time. He says that he hasn't changed his mind, only his friends.
+The former chancellor Wirth belongs to the left wing of his party. He is willing to talk about a front against the right.
 
 @ls_centre_god
 title: Campaign against the Church.
-subtitle: Support among workers +1, support among the unemployed +1, relations with the Center -10, support among Catholics -2
+subtitle: Popular with workers and the unemployed. Unpopular with Catholics. Relations with the Center worsen.
 on-arrival: month_actions += 1; l_cd_ls_centre = 7; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; unemployed_kpd += 1*l_eff if player_party = "kpd"; unemployed_sapd += 1*l_eff if player_party = "uspd"; l_z -= 10; catholics_kpd -= 2 if player_party = "kpd"; catholics_sapd -= 2 if player_party = "uspd"
 
-A demonstration for leaving the Church, with forms. It's satisfying, and it is worth four seats to Prelate Kaas.
+Some workers leave the Church. The <span style="color: #000000;">**Center**</span> uses the campaign against us.
 
 @ls_novote
-title: Bring Down the Cabinet
+title: Vote of No Confidence
 new-page: true
 is-card: true
 tags: left_struggle
@@ -297,34 +290,31 @@ view-if: l_cd_ls_novote <= 0 and (time >= 14 and (l_gov = "bruning" or l_gov = "
 card-image: img/reichstag.jpg
 frequency: 80
 
-= Bring Down the Cabinet
+= Vote of No Confidence
 
-A vote of no confidence is easily tabled. The question is, what happens on the day after.
+We can propose a vote of no confidence. The question is which government would come afterwards.
 
 - @ls_novote_replace
 - @ls_novote_show
 - @root: Not now.
 
-
 @ls_novote_replace
 title: Seek a new majority first.
-subtitle: Workers' unity +2
+subtitle: Brings the workers of all parties closer together.
 choose-if: (l_spd >= 40)
-unavailable-subtitle: The <span style="color: #c00000;">**SPD**</span> won't risk it. (Relations of 40 are needed; now [+ l_spd_disp +].)
+unavailable-subtitle: Requires relations of 40. Now: [+ l_spd_disp +].
 on-arrival: month_actions += 1; l_cd_ls_novote = 8; l_front += 2
 go-to: left_government.form_mid
 
-
-
 @ls_novote_show
-title: Table it, and let them vote it down.
-subtitle: Support among workers +2, support among the unemployed +1, relations with the SPD -2, SPD support among workers -1.5
+title: Introduce it, even if it fails.
+subtitle: Popular with workers and the unemployed. Relations with the SPD worsen. Takes voters from the SPD.
 on-arrival: month_actions += 1; l_cd_ls_novote = 8; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; unemployed_kpd += 1*l_eff if player_party = "kpd"; unemployed_sapd += 1*l_eff if player_party = "uspd"; l_spd -= 2; workers_spd -= 1.5
 
-Every deputy has to stand up and be counted. We publish the list, with addresses.
+The motion fails. Every deputy had to vote in public.
 
 @ls_fusion
-title: One Party
+title: A United Workers' Party
 new-page: true
 is-card: true
 tags: left_struggle
@@ -332,43 +322,42 @@ view-if: l_cd_ls_fusion <= 0 and (not l_merged and time >= 12)
 card-image: img/flags.jpg
 frequency: 60
 
-= One Party
+= A United Workers' Party
 
-There's a meeting of the shop stewards of three parties at Borsig. They've sent all three leaderships one question, on a postcard: why?
+Shop stewards from several parties have asked all leaderships why there cannot be a single party of the working class.
 
 - @ls_fusion_small
 - @ls_fusion_great
 - @ls_fusion_wait
 - @root: Not now.
 
-
 @ls_fusion_small
-title: Unite with the small left: [? if player_party = "kpd" : the **[+ l_oth_name +]** and ?] Brandler's opposition.
-subtitle: Factory organisation +8, support among workers +4, support among the new middle class +2, party democracy +4, resources -1, party unity -6[? if player_party = "kpd" : , Moscow's confidence -12 ?]
+title: Unite with [? if player_party = "kpd" : the **[+ l_oth_name +]** and ?] the KPO.
+subtitle: Popular with workers and the new middle class. Strengthens our organization in the factories. Members get more say. Internal dissent rises. -1 resources[? if player_party = "kpd" : Moscow will disapprove. ?]
 choose-if: resources >= 1 and (l_oth >= 45 or l_f3 >= 40 or l_f2 >= 45)
-unavailable-subtitle: Too much has been said by both sides. (Better relations, or a stronger current in favour, are needed.) (Needs 1 resources.)
+unavailable-subtitle: Requires better relations, or a stronger faction that supports it. Costs 1 resources.
 on-arrival: month_actions += 1; l_cd_ls_fusion = 10; l_org += 8; workers_kpd += 4*l_eff if player_party = "kpd"; workers_sapd += 4*l_eff if player_party = "uspd"; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"; l_dem += 4; resources -= 1; l_unity -= 6; l_moscow -= 12 if player_party = "kpd"; l_merged = 1; l_kpo = 1
 
-At the unity congress there are two chairs on the platform for every one that's needed. Everyone stands for the *Internationale*, and no two delegations use the same translation.
+A unity congress of the smaller left-wing parties is held. The new party has more experienced members than its size would suggest.
 
 @ls_fusion_great
-title: A single workers' party, with everyone who'll come.
-subtitle: Resources -2, support among workers +12, support among the unemployed +7, support among the new middle class +4, SPD support among workers -14, factory organisation +12, workers' unity +10, party democracy +6, party unity -10[? if player_party = "kpd" : , Moscow's confidence -30 ?]
+title: Unite all workers' parties.
+subtitle: Popular with workers, the unemployed and the new middle class. Takes voters from the SPD. Strengthens our organization in the factories. Brings the workers of all parties closer together. Members get more say. Internal dissent rises. -2 resources[? if player_party = "kpd" : Moscow will disapprove. ?]
 choose-if: resources >= 2 and (l_front >= 70 and l_spd >= 60 and l_line >= 1)
-unavailable-subtitle: The time hasn't come. (Workers' unity 70 and relations with the <span style="color: #c00000;">**SPD**</span> of 60 are needed.) (Needs 2 resources.)
+unavailable-subtitle: Requires workers' unity 70 and relations with the <span style="color: #c00000;">**SPD**</span> of 60. Costs 2 resources.
 on-arrival: month_actions += 1; l_cd_ls_fusion = 10; resources -= 2; workers_kpd += 12*l_eff if player_party = "kpd"; workers_sapd += 12*l_eff if player_party = "uspd"; unemployed_kpd += 7*l_eff if player_party = "kpd"; unemployed_sapd += 7*l_eff if player_party = "uspd"; new_middle_kpd += 4*l_eff if player_party = "kpd"; new_middle_sapd += 4*l_eff if player_party = "uspd"; workers_spd -= 14; l_org += 12; l_front += 10; l_dem += 6; l_unity -= 10; l_moscow -= 30 if player_party = "kpd"; l_merged = 2; spd_r -= 7; l_split_kpd = 1
 
-Gotha, where it was done once before. Half of the <span style="color: #c00000;">**SPD**</span>'s branches have come, with their banners. On the last evening the delegates sing until they're hoarse, and old people are seen crying, who last sang it together in 1914.
+The unity congress takes place in Gotha, as in 1875. Half of the branches of the <span style="color: #c00000;">**SPD**</span> have sent delegates.
 
 @ls_fusion_wait
-title: Answer the postcard politely.
-subtitle: Workers' unity +2
+title: Decline.
+subtitle: Brings the workers of all parties closer together.
 on-arrival: month_actions += 1; l_cd_ls_fusion = 10; l_front += 2
 
-We are in favour, in principle.
+We declare that we are in favour of unity in principle.
 
 @ls_prep
-title: The Organisation of the Day
+title: Preparing the Uprising
 new-page: true
 is-card: true
 tags: left_struggle
@@ -376,45 +365,46 @@ view-if: l_cd_ls_prep <= 0 and (l_prep < 3 and (year >= 1930 or l_unrest >= 55))
 card-image: img/barricades.jpg
 frequency: 110
 
-= The Organisation of the Day
+= Preparing the Uprising
 
-A revolution, says our military expert, consists of three things: weapons, soldiers who don't shoot, and railwaymen who go home. We've got [+ l_prep +] of the three.
+An uprising needs weapons, support among soldiers and policemen, and control of railways, power stations and telephones. Of these three tasks, we have completed [+ l_prep +].
+
+Strength for a council republic: [+ l_power +]. Needed: [+ l_need +].
 
 - @ls_prep_guns
 - @ls_prep_men
 - @ls_prep_rails
 - @root: Not now.
 
-
 @ls_prep_guns
 title: Weapons.
-subtitle: Defence squads +5, repression +4, resources -2
+subtitle: Strengthens our squads. The state will respond with repression. -2 resources
 choose-if: resources >= 2 and (not l_prep_guns)
-unavailable-subtitle: That's been taken care of. (Needs 2 resources.)
+unavailable-subtitle: Requires 2 resources.
 on-arrival: month_actions += 1; l_cd_ls_prep = 3; l_def += 5; l_repress += 4; resources -= 2; l_prep_guns = 1; l_prep += 1
 
-Belgian pistols come in through Aachen. Machine-gun parts leave Suhl in lunch tins. The store is under an allotment, below the beans.
+Weapons are brought across the Belgian border and from the factories of Suhl.
 
 @ls_prep_men
 title: Soldiers and police.
-subtitle: Repression -4, resources -1
+subtitle: State repression declines. -1 resources
 choose-if: resources >= 1 and (not l_prep_men and l_loyal >= 1)
-unavailable-subtitle: [? if l_prep_men : That's been taken care of. ?][? if not l_prep_men : We know no one in uniform yet. (Work among soldiers and police first.) ?] (Needs 1 resources.)
+unavailable-subtitle: Requires work among soldiers and police. Costs 1 resources.
 on-arrival: month_actions += 1; l_cd_ls_prep = 3; l_repress -= 4; resources -= 1; l_prep_men = 1; l_prep += 1; l_loyal += 1
 
-Eleven barracks, thirty-one police stations. In each there is one person who will mislay a key.
+We have contacts in eleven barracks and thirty-one police stations.
 
 @ls_prep_rails
-title: Railways, power, telephones.
-subtitle: Factory organisation +4, resources -1
+title: Railways, power stations and telephones.
+subtitle: Strengthens our organization in the factories. -1 resources
 choose-if: resources >= 1 and (not l_prep_rails and l_org >= 40)
-unavailable-subtitle: [? if l_prep_rails : That's been taken care of. ?][? if not l_prep_rails : We aren't strong enough in the works. (Factory organisation 40.) ?] (Needs 1 resources.)
+unavailable-subtitle: Requires organization in the factories 40. Costs 1 resources.
 on-arrival: month_actions += 1; l_cd_ls_prep = 3; l_org += 4; resources -= 1; l_prep_rails = 1; l_prep += 1
 
-There's a list of two hundred and six people. If they all go home at the same time, no general in Germany will be able to find his own division.
+Railwaymen, telephone operators and power station workers know what they have to do on the day.
 
 @ls_rise
-title: All Power to the Councils?
+title: The Council Republic
 new-page: true
 is-card: true
 tags: left_struggle
@@ -422,34 +412,35 @@ view-if: l_cd_ls_rise <= 0 and (l_prep >= 3 and l_gov != "hitler")
 card-image: img/spartakus.jpg
 frequency: 120
 
-= All Power to the Councils?
+= The Council Republic
 
-Everything's ready that can be made ready. Our strength for a bid is **[+ l_power +]**. By our military expert's reckoning, **[+ l_need +]** would be enough. He was wrong in 1923.
+The preparations are complete.
+
+Strength for a council republic: [+ l_power +]. Needed: [+ l_need +].
+
+Our strength consists of the organization in the factories, armed squads, the unity and unrest of the workers, our own votes, and the preparations. The army, the police and the <span style="color: #7A3C00;">**NSDAP**</span> count against us.
 
 - @ls_rise_go
 - @ls_rise_drill
 - @root: Not now.
 
-
 @ls_rise_go
-title: Proclaim the council republic!
-subtitle: The Weimar Republic ends today, or we do.
+title: Proclaim a council republic.
+subtitle: There will be no way back.
 choose-if: (l_power >= l_need - 12)
-unavailable-subtitle: It'd be a massacre. (Strength [+ l_power +], and at least [+ l_need_min +] would be needed to dare it.)
+unavailable-subtitle: Requires strength of at least [+ l_need_min +] (now [+ l_power +]).
 on-arrival: month_actions += 1; l_cd_ls_rise = 4
 go-to: left_power.bid
 
-
-
 @ls_rise_drill
-title: A rehearsal: one hour of general strike, across the country.
-subtitle: Factory organisation +4, workers' unity +4, unrest +5, repression +3
+title: Test our strength with a one-hour general strike.
+subtitle: Strengthens our organization in the factories. Brings the workers of all parties closer together. Unrest among the workers grows. The state will respond with repression.
 on-arrival: month_actions += 1; l_cd_ls_rise = 4; l_org += 4; l_front += 4; l_unrest += 5; l_repress += 3
 
-At eleven o'clock, the trams stop. At noon, they start again. In the Bendlerstraße they've also looked at the clock.
+At eleven o'clock, work stops in most large factories for one hour. The government has taken notice as well.
 
 @ls_hq
-title: An Enemy in the House
+title: Police Raids
 new-page: true
 is-card: true
 tags: left_struggle
@@ -457,33 +448,75 @@ view-if: l_cd_ls_hq <= 0 and (l_repress >= 45)
 card-image: img/jail.jpg
 frequency: 70
 
-= An Enemy in the House
+= Police Raids
 
-Three printing shops have been searched in one week. Someone's talking.
+Three of our printing shops have been searched within one week. The police seem to be well informed.
 
 - @ls_hq_under
 - @ls_hq_spy
 - @ls_hq_protest
 - @root: Not now.
 
-
 @ls_hq_under
 title: Prepare for illegality.
-subtitle: Repression -9, factory organisation +2
+subtitle: State repression declines. Strengthens our organization in the factories.
 on-arrival: month_actions += 1; l_cd_ls_hq = 7; l_repress -= 9; l_org += 2; l_illegal += 1
 
-Groups of five, cover names, and a tobacconist's in the Lausitzer Straße with a remarkable number of customers who don't smoke.
+We form groups of five who only know each other, and prepare secret addresses and printing presses.
 
 @ls_hq_spy
 title: Find the informer.
-subtitle: Party unity +4, repression -4, party democracy -3
+subtitle: Internal dissent falls. State repression declines. Members get less say.
 on-arrival: month_actions += 1; l_cd_ls_hq = 7; l_unity += 4; l_repress -= 4; l_dem -= 3
 
-It's the one with the best attendance record.
+A member of the district leadership turns out to be a police informer.
 
 @ls_hq_protest
-title: Make every ban a public scandal.
-subtitle: Support among workers +2, support among the new middle class +2, repression -3
+title: Protest in public.
+subtitle: Popular with workers and the new middle class. State repression declines.
 on-arrival: month_actions += 1; l_cd_ls_hq = 7; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"; l_repress -= 3
 
-Every newspaper that's banned reappears on the next day, under a new name. The seventh one is called *The Seventh*.
+Every banned newspaper is replaced by a new one on the next day. Liberal newspapers criticize the bans as well.
+
+@ls_rally
+title: Political Rally
+new-page: true
+is-card: true
+tags: left_struggle
+view-if: l_cd_ls_rally <= 0
+card-image: img/protest.jpg
+frequency: 130
+
+= Political Rally
+
+Whom should our campaign address?
+
+- @ls_rally_workers
+- @ls_rally_jobless
+- @ls_rally_middle
+- @ls_rally_villages
+- @root: Not now.
+
+@ls_rally_workers
+title: The workers.
+on-arrival: month_actions += 1; l_cd_ls_rally = 3; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; l_front += 1
+
+We speak about wages, working hours and the power of the employers.
+
+@ls_rally_jobless
+title: The unemployed.
+on-arrival: month_actions += 1; l_cd_ls_rally = 3; unemployed_kpd += 4*l_eff if player_party = "kpd"; unemployed_sapd += 4*l_eff if player_party = "uspd"; l_unrest += 1
+
+We demand work, higher benefits and an end to evictions.
+
+@ls_rally_middle
+title: White-collar workers and officials.
+on-arrival: month_actions += 1; l_cd_ls_rally = 3; new_middle_kpd += 3*l_eff if player_party = "kpd"; new_middle_sapd += 3*l_eff if player_party = "uspd"
+
+Many white-collar workers earn no more than a skilled worker, and are beginning to notice it.
+
+@ls_rally_villages
+title: Farm workers and small farmers.
+on-arrival: month_actions += 1; l_cd_ls_rally = 3; rural_kpd += 3*l_eff if player_party = "kpd"; rural_sapd += 3*l_eff if player_party = "uspd"
+
+Few people come, but some of them had never heard a socialist speak before.

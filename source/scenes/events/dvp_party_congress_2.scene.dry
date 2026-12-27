@@ -1,6 +1,6 @@
 title: <span style="color: #C0A054;">**DVP**</span> Party Vote
 subtitle: Julius Curtius has resigned!
-view-if: curtius_explosion_timer == time and dvp_leader == "Curtius" and not lvp_formed
+view-if: (curtius_explosion_timer == time and dvp_leader == "Curtius" and not lvp_formed) and early != 1
 on-arrival: {!
 
 if (Q.dvp_relation < 35) Q.dvp_right += 3;

@@ -1,6 +1,6 @@
 title: The <span style="color: #7A3C00;">Nazis</span> Run Out of Funds!
 subtitle: Dwindling grassroots donations, and yet another election campaign on the horizon, have drained the party dry.
-view-if: chancellor = "Schleicher" and nazi_funds <= 0
+view-if: (chancellor = "Schleicher" and nazi_funds <= 0) and early != 1
 new-page: true
 tags: event
 priority: 2

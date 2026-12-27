@@ -1,6 +1,6 @@
 title: Goerdeler I Collapses
 subtitle: Mission failed.
-view-if: chancellor == "Goerdeler" and goerdeler_pre_time >= 3 and goerdeler_right_coalition < 50
+view-if: (chancellor == "Goerdeler" and goerdeler_pre_time >= 3 and goerdeler_right_coalition < 50) and early != 1
 new-page: true
 tags: event
 max-visits: 1

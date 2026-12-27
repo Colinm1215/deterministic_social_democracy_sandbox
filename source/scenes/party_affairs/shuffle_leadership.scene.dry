@@ -138,6 +138,15 @@ go-to: rm_main_menu
 
 Braun has been removed as an advisor. The Reformist faction disapproves.
 
+@remove_noske
+title: Remove Noske
+view-if: noske_advisor = 1
+tags: remove_advisor
+on-arrival: noske_advisor = 0; reformist_dissent += 10; left_dissent -= 5; uspd_relation += 5; n_advisors -= 1
+go-to: rm_main_menu
+
+Noske has been removed as an advisor. The Reformist faction disapproves. The left does not.
+
 @remove_juchacz
 title: Remove Juchacz
 view-if: juchacz_advisor = 1
@@ -431,7 +440,7 @@ view-if: n_advisors < 6
 - #labor_advisor
 
 @neorev
-view-if: neorevisionism > 0 and n_advisors < 6
+view-if: (neorevisionism > 0 and n_advisors < 6) and (early != 1 or year >= 1925)
 
 - #neorev_advisor
 
@@ -447,7 +456,7 @@ subtitle: Rudolf Hilferding is an economist and one of our chief Marxist theoret
 is-card: true
 card-image: img/portraits/HilferdingRudolf.jpg
 tags: center_advisor
-view-if: hilferding_advisor = 0 and n_advisors < 6 and centrists_resign = 0
+view-if: (hilferding_advisor = 0 and n_advisors < 6 and centrists_resign = 0) and (early != 1 or uspd_merged)
 on-arrival: hilferding_advisor = 1; n_advisors += 1; center_dissent -= 7; center_strength += 5
 go-to: advisor_menu
 
@@ -467,11 +476,11 @@ Otto Wels is now an advisor.
 
 @add_muller
 title: Hermann Müller
-subtitle: Hermann Müller is the last <span style="color: #c00000;">Social Democratic</span> Chancellor. {!<br><br>!}[? if difficulty < 0 : Actions - Negotiating with the Coalition, Defending Toleration ?]
+subtitle: [? if early != 1 : Hermann Müller is the last <span style="color: #c00000;">Social Democratic</span> Chancellor. ?][? if early = 1 : Hermann Müller is a member of the party executive and knows our foreign friends. ?] {!<br><br>!}[? if difficulty < 0 : Actions - Negotiating with the Coalition, Defending Toleration ?]
 is-card: true
 card-image: img/portraits/MüllerHermann.jpg
 tags: center_advisor
-view-if: muller_advisor = 0 and muller_dead = 0 and n_advisors < 6 and centrists_resign = 0
+view-if: (muller_advisor = 0 and muller_dead = 0 and n_advisors < 6 and centrists_resign = 0) and (early != 1 or chancellor != "Müller")
 on-arrival: muller_advisor = 1; n_advisors += 1; center_dissent -= 7; center_strength += 5
 go-to: advisor_menu
 
@@ -482,7 +491,7 @@ title: Rudolf Breitscheid
 subtitle: Rudolf Breitscheid comes from a well-educated background and is one of our foreign policy leaders. {!<br><br>!}[? if difficulty < 0 : Actions - International Relations, Foreign Policy, Party Discipline ?]
 is-card: true
 card-image: img/portraits/BreitscheidRudolf.jpg
-view-if: breitscheid_advisor = 0 and n_advisors < 6
+view-if: (breitscheid_advisor = 0 and n_advisors < 6) and (early != 1 or uspd_merged)
 on-arrival: breitscheid_advisor = 1; n_advisors += 1; center_dissent -= 7; center_strength += 5
 go-to: advisor_menu
 tags: center_advisor
@@ -515,6 +524,18 @@ on-arrival: braun_advisor = 1; n_advisors += 1; reformist_strength += 5; reformi
 go-to: advisor_menu
 
 Otto Braun is now an advisor.
+
+@add_noske
+title: Gustav Noske
+subtitle: Gustav Noske is on good terms with the officers. The left hates him. {!<br><br>!}[? if difficulty < 0 : Actions - Recruit Volunteers, Talk to the Officers ?]
+is-card: true
+card-image: img/Reichswehr.jpg
+tags: reformist_advisor
+view-if: early = 1 and time < -93 and noske_advisor = 0 and n_advisors < 6 and spd_red < 2
+on-arrival: noske_advisor = 1; n_advisors += 1; reformist_dissent -= 7; reformist_strength += 5; left_dissent += 8; uspd_relation -= 5
+go-to: advisor_menu
+
+Gustav Noske is now an advisor.
 
 @add_juchacz
 title: Marie Juchacz
@@ -549,7 +570,7 @@ title: Paul Levi
 subtitle: Paul Levi is a former <span style="color: #700000;">**KPD**</span> leader who was purged for criticizing <span style="color: #700000;">**Communist**</span> policies. {!<br><br>!}[? if difficulty < 0 : Actions - Building the Left, Cooperation with the <span style="color: #700000;">**KPD**</span> ?]
 is-card: true
 card-image: img/portraits/LeviPaul.jpg
-view-if: levi_advisor = 0 and levi_dead = 0 and n_advisors < 6 and left_split = 0
+view-if: (levi_advisor = 0 and levi_dead = 0 and n_advisors < 6 and left_split = 0) and (early != 1 or uspd_merged)
 on-arrival: levi_advisor = 1; n_advisors += 1; left_strength += 5; left_dissent -= 7
 go-to: advisor_menu
 tags: left_advisor
@@ -558,7 +579,7 @@ Paul Levi is now an advisor.
 
 @add_luxemburg
 title: Rosa Luxemburg
-subtitle: Rosa Luxemburg has returned to the party that she fought for thirty years to change. She does not count against the advisor limit. {!<br><br>!}[? if difficulty < 0 : Actions - One Class, One Front, The Lesson of the Mass Strike, Freedom to Think Differently ?]
+subtitle: Rosa Luxemburg has returned to the party that she fought for thirty years to change. She does not count against the advisor limit. {!<br><br>!}[? if difficulty < 0 : Actions - The Workers of the KPD, The Mass Strike, Discussion in the Party Press ?]
 is-card: true
 card-image: img/portraits/LuxemburgRosa.jpg
 view-if: p_rosa_spd and luxemburg_advisor = 0 and n_advisors < 6 and left_split = 0
@@ -570,7 +591,7 @@ Rosa Luxemburg is now an advisor.
 
 @add_liebknecht
 title: Karl Liebknecht
-subtitle: He voted alone against the war in 1914, and has not changed his mind. {!<br><br>!}[? if difficulty < 0 : Actions - Whoever Has the Youth, The Main Enemy Is at Home ?]
+subtitle: Karl Liebknecht voted against the war credits in 1914, and was a leader of the Spartacus League. {!<br><br>!}[? if difficulty < 0 : Actions - Win the Youth, The Main Enemy Is at Home ?]
 is-card: true
 card-image: img/portraits/LiebknechtKarl.jpg
 view-if: p_done and p_rosa_spd and p_karl and liebknecht_advisor = 0 and n_advisors < 6 and left_split = 0
@@ -582,7 +603,7 @@ Karl Liebknecht is now an advisor.
 
 @add_zetkin
 title: Clara Zetkin
-subtitle: Clara Zetkin, founder of the socialist women's movement, has followed Luxemburg back into the party. {!<br><br>!}[? if difficulty < 0 : Actions - Women, Take the Floor, A Front of All Who Labour ?]
+subtitle: Clara Zetkin, founder of the socialist women's movement, has followed Luxemburg back into the party. {!<br><br>!}[? if difficulty < 0 : Actions - Organize Working Women, Appeal for a United Front ?]
 is-card: true
 card-image: img/portraits/ZetkinClara.jpg
 view-if: p_done and p_rosa_spd and zetkin_advisor = 0 and n_advisors < 6 and left_split = 0
@@ -594,7 +615,7 @@ Clara Zetkin is now an advisor.
 
 @add_jogiches
 title: Leo Jogiches
-subtitle: Leo Jogiches ran the illegal organisation of the Spartacus League during the war. {!<br><br>!}[? if difficulty < 0 : Actions - The Quiet Apparatus, Discipline of the Factions ?]
+subtitle: Leo Jogiches ran the illegal organisation of the Spartacus League during the war. {!<br><br>!}[? if difficulty < 0 : Actions - Underground Organization, Party Discipline ?]
 is-card: true
 card-image: img/portraits/JogichesLeo.jpg
 view-if: p_done and p_rosa_spd and p_leo and jogiches_advisor = 0 and n_advisors < 6 and left_split = 0
@@ -606,10 +627,10 @@ Leo Jogiches is now an advisor.
 
 @add_ledebour
 title: Georg Ledebour
-subtitle: Georg Ledebour was a leader of the <span style="color: #a0002a;">**USPD**</span>, and has been in no large party since. He would come back for a left that is worth it (left strength of at least 20). {!<br><br>!}[? if difficulty < 0 : Actions - The Spirit of the <span style="color: #a0002a;">**USPD**</span>, A Speech in the Reichstag ?]
+subtitle: Georg Ledebour was a leader of the <span style="color: #a0002a;">**USPD**</span>, and has been in no large party since. He would come back for a left that is worth it (left strength of at least 20). {!<br><br>!}[? if difficulty < 0 : Actions - The Spirit of the <span style="color: #a0002a;">**USPD**</span>, Speech in the Reichstag ?]
 is-card: true
 card-image: img/reichstag.jpg
-view-if: left_strength >= 20 and ledebour_advisor = 0 and n_advisors < 6 and left_split = 0
+view-if: (left_strength >= 20 and ledebour_advisor = 0 and n_advisors < 6 and left_split = 0) and (early != 1 or uspd_merged)
 on-arrival: ledebour_advisor = 1; n_advisors += 1; left_strength += 5; left_dissent -= 7
 go-to: advisor_menu
 tags: left_advisor
@@ -618,10 +639,10 @@ Georg Ledebour is now an advisor.
 
 @add_thalheimer
 title: August Thalheimer
-subtitle: August Thalheimer and Heinrich Brandler were expelled from the <span style="color: #700000;">**KPD**</span> for opposing its course, and founded the KPO. {!<br><br>!}[? if difficulty < 0 : Actions - What Fascism Is, The KPO in the Factories ?]
+subtitle: August Thalheimer and Heinrich Brandler were expelled from the <span style="color: #700000;">**KPD**</span> for opposing its course, and founded the KPO. {!<br><br>!}[? if difficulty < 0 : Actions - Theory of Fascism, The KPO in the Factories ?]
 is-card: true
 card-image: img/paper.jpg
-view-if: year >= 1929 and kpd_leader != "Conciliators" and thalheimer_advisor = 0 and n_advisors < 6 and left_split = 0
+view-if: (year >= 1929 and kpd_leader != "Conciliators" and thalheimer_advisor = 0 and n_advisors < 6 and left_split = 0) and (early != 1 or year >= 1925)
 on-arrival: thalheimer_advisor = 1; n_advisors += 1; left_strength += 5; left_dissent -= 7
 go-to: advisor_menu
 tags: left_advisor
@@ -633,7 +654,7 @@ title: Toni Sender
 subtitle: Toni Sender is an anti-war and womens' rights advocate, and Reichstag member. {!<br><br>!}[? if difficulty < 0 : Actions - Left-Center Unity, Organizing Women, Against Toleration, Addressing the Economic Crisis ?]
 is-card: true
 card-image: img/portraits/SenderToni.jpg
-view-if: sender_advisor = 0 and n_advisors < 6
+view-if: (sender_advisor = 0 and n_advisors < 6) and (early != 1 or uspd_merged)
 on-arrival: sender_advisor = 1; n_advisors += 1; left_strength += 5; left_dissent -= 4
 go-to: advisor_menu
 tags: left_advisor
@@ -645,7 +666,7 @@ title: Kurt Rosenfeld
 subtitle: Kurt Rosenfeld is a lawyer, anti-militarist activist, and Reichstag member. {!<br><br>!}[? if difficulty < 0 : Actions - Building the Left, Cooperation with the <span style="color: #700000;">**KPD**</span>, Against Toleration ?]
 is-card: true
 card-image: img/portraits/RosenfeldKurt.jpg
-view-if: rosenfeld_advisor = 0 and n_advisors < 6 and left_split = 0
+view-if: (rosenfeld_advisor = 0 and n_advisors < 6 and left_split = 0) and (early != 1 or uspd_merged)
 on-arrival: rosenfeld_advisor = 1; n_advisors += 1; left_strength += 5; left_dissent -= 4
 go-to: advisor_menu
 tags: left_advisor
@@ -657,7 +678,7 @@ title: Max Seydewitz
 subtitle: Max Seydewitz is a former leader of the youth wing, current supporter of the left wing of the <span style="color: #c00000;">**SPD**</span>, and advocates for class struggle. {!<br><br>!}[? if difficulty < 0 : Actions - Rally for Class Struggle, Socialist Youth, Against Toleration ?]
 is-card: true
 card-image: img/portraits/SeydewitzMax.jpg
-view-if: seydewitz_advisor = 0 and n_advisors < 6 and left_split = 0
+view-if: (seydewitz_advisor = 0 and n_advisors < 6 and left_split = 0) and (early != 1 or uspd_merged)
 on-arrival: seydewitz_advisor = 1; n_advisors += 1; left_strength += 5; left_dissent -= 4
 go-to: advisor_menu
 tags: left_advisor
@@ -669,7 +690,7 @@ title: Anna Siemsen
 subtitle: Anna Siemsen is an and educational reform advocate and pacifist, who was one of the few German women to receive a PhD in the pre-war period. {!<br><br>!}[? if difficulty < 0 : Actions - Rally for Pacifism, Educational Curriculum, Educational Structure ?]
 is-card: true
 card-image: img/portraits/SiemsenAnna.jpg
-view-if: siemsen_advisor = 0 and n_advisors < 6 and left_split = 0
+view-if: (siemsen_advisor = 0 and n_advisors < 6 and left_split = 0) and (early != 1 or uspd_merged)
 on-arrival: siemsen_advisor = 1; n_advisors += 1; left_strength += 5; left_dissent -= 8
 go-to: advisor_menu
 tags: left_advisor
@@ -723,7 +744,7 @@ subtitle: Wladimir Woytinsky is a former Russian Menshevik who is now the lead t
 is-card: true
 card-image: img/portraits/WoytinskyWladimir.jpg
 tags: labor_advisor
-view-if: woytinsky_advisor = 0 and n_advisors < 6 and unions_independent = 0
+view-if: (woytinsky_advisor = 0 and n_advisors < 6 and unions_independent = 0) and (early != 1 or year >= 1925)
 on-arrival: woytinsky_advisor = 1; n_advisors += 1; labor_strength += 3; labor_dissent -= 4
 go-to: advisor_menu
 
@@ -737,7 +758,7 @@ title: Carlo Mierendorff
 subtitle: Carlo Mierendorff is one of the youngest members of the Reichstag, and the originator of the "Neo-Revisionist" movement. He is an anti-Nazi strategist. {!<br><br>!}[? if difficulty < 0 : Actions - Build the <span style="color: #c00000;">Iron</span> <span style="color: #1A1A1A;">Front</span>, Warning About the <span style="color: #7A3C00;">Nazis</span> ?]
 is-card: true
 card-image: img/portraits/MierendorffCarlo.jpg
-view-if: mierendorff_advisor = 0 and n_advisors < 6
+view-if: (mierendorff_advisor = 0 and n_advisors < 6) and (early != 1 or year >= 1925)
 on-arrival: mierendorff_advisor = 1; n_advisors += 1; neorevisionist_strength += 5; neorevisionist_dissent -= 8
 go-to: advisor_menu
 tags: neorev_advisor
@@ -750,7 +771,7 @@ subtitle: Kurt Schumacher is a Great War veteran and energetic speaker for the <
 is-card: true
 card-image: img/portraits/SchumacherKurt.jpg
 tags: neorev_advisor
-view-if: schumacher_advisor = 0 and n_advisors < 6
+view-if: (schumacher_advisor = 0 and n_advisors < 6) and (early != 1 or year >= 1925)
 on-arrival: schumacher_advisor = 1; n_advisors += 1; neorevisionist_strength += 5; neorevisionist_dissent -= 8
 go-to: advisor_menu
 
@@ -761,7 +782,7 @@ title: Julius Leber
 subtitle: Julius Leber is a former Reichswehr officer who resigned in opposition to the Kapp coup attempt. {!<br><br>!}[? if difficulty < 0 : Actions - Rally for Democracy, Military Affairs, Building a People's Party ?]
 is-card: true
 card-image: img/portraits/LeberJulius.jpg
-view-if: leber_advisor = 0 and n_advisors < 6
+view-if: (leber_advisor = 0 and n_advisors < 6) and (early != 1 or year >= 1925)
 on-arrival: leber_advisor = 1; n_advisors += 1; neorevisionist_strength += 5; neorevisionist_dissent -= 8
 go-to: advisor_menu
 tags: neorev_advisor
@@ -789,7 +810,7 @@ title: Fritz Baade
 subtitle: Fritz Baade is one of the few agricultural policy experts in the <span style="color: #c00000;">**SPD**</span>. {!<br><br>!}[? if difficulty < 0 : Actions - Agricultural Policy, Rural Campaigning, Addressing the Economic Crisis ?]
 is-card: true
 card-image: img/portraits/BaadeFritz.jpg
-view-if: baade_advisor = 0 and n_advisors < 6
+view-if: (baade_advisor = 0 and n_advisors < 6) and (early != 1 or year >= 1925)
 on-arrival: baade_advisor = 1; n_advisors += 1
 go-to: advisor_menu
 tags: nonfactional_advisor
@@ -802,7 +823,7 @@ title: Magnus Hirschfeld
 subtitle: Magnus Hirschfeld is the founder of the Institut für Sexualwissenschaft and an advocate for the rights of sexual minorities. {!<br><br>!}[? if difficulty < 0 : Actions - Homosexual Rights, Women's Rights, Science Funding ?]
 is-card: true
 card-image: img/portraits/HirschfeldMagnus.jpg
-view-if: hirschfeld_advisor = 0 and n_advisors < 6
+view-if: (hirschfeld_advisor = 0 and n_advisors < 6) and (early != 1 or year >= 1925)
 on-arrival: hirschfeld_advisor = 1; n_advisors += 1
 go-to: advisor_menu
 tags: nonfactional_advisor

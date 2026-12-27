@@ -1,6 +1,6 @@
 title: A Meeting Between the Reichswehr and <span style="color: #7A3C00;">**NSDAP**</span>
 subtitle: <span style="color: #c00000;">**SPD**</span> intelligence has obtained knowledge of a secret meeting...
-view-if: chancellor = "Papen" and papen_time == 8
+view-if: (chancellor = "Papen" and papen_time == 8) and early != 1
 on-arrival: red_general_unlock = 1
 new-page: true
 tags: event

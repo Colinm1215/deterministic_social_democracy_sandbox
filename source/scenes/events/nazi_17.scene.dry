@@ -1,6 +1,6 @@
 title: [+ nsdap_chancellor +] appointed Chancellor!
 subtitle: The beginning of the end...
-view-if: chancellor = "Schleicher" and schleicher_time == 7 and schleicher_explode and schleicher_coup
+view-if: (chancellor = "Schleicher" and schleicher_time == 7 and schleicher_explode and schleicher_coup) and early != 1
 new-page: true
 tags: event
 priority: -6

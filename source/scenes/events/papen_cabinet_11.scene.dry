@@ -1,6 +1,6 @@
 title: Papen Plans to Declare Martial Law!
 subtitle: The chancellor meets with his cabinet...
-view-if: chancellor = "Papen" and papen_post_2 and next_reichstag_time == rubicon_time and next_reichstag_time > 0
+view-if: (chancellor = "Papen" and papen_post_2 and next_reichstag_time == rubicon_time and next_reichstag_time > 0) and early != 1
 new-page: true
 tags: event
 max-visits: 1

@@ -1,6 +1,6 @@
 title: [+ nsdap_leader +] and Papen
 subtitle: The two men meet once more.
-view-if: chancellor = "Schleicher" and hindenburg_hitler_r >= 1 and lippe_good
+view-if: (chancellor = "Schleicher" and hindenburg_hitler_r >= 1 and lippe_good) and early != 1
 new-page: true
 tags: event
 priority: 1

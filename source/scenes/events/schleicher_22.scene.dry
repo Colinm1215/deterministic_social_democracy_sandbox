@@ -1,6 +1,6 @@
 title: The <span style="color: #6A1E1E;">**DSU**</span> Breaks with Schleicher!
 subtitle: Strasser realizes he has fallen into Schleicher’s trap.
-view-if: chancellor = "Schleicher" and dsu_policy >= 4 and dnef_formed and kpd_explode and dnef_total_votes >= 30
+view-if: (chancellor = "Schleicher" and dsu_policy >= 4 and dnef_formed and kpd_explode and dnef_total_votes >= 30) and early != 1
 new-page: true
 priority: 1
 tags: event

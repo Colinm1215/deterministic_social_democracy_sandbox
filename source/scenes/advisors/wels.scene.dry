@@ -78,6 +78,7 @@ if (Q.stimulation) {
 Ok.
 
 @snap_election
+view-if: early != 1
 title: Snap Election
 subtitle: Call a snap election.
 unavailable-subtitle: [? if chancellor != "Wels" and president != "Wels" : Wels must be Chancellor or President. ?][? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]

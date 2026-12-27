@@ -1,0 +1,32 @@
+title: Gustav Noske
+is-pinned-card: true
+tags: advisor, reformist
+card-image: img/Reichswehr.jpg
+view-if: noske_advisor = 1 and early = 1
+new-page: true
+
+= Gustav Noske
+
+Noske was a basket maker and the party's expert on the military. He is on good terms with the officers, and is hated by the left.
+
+- @volunteers
+- @officers
+- @root: Return to main
+
+@volunteers
+title: Recruit Volunteers
+subtitle: More Freikorps against the left. The USPD and our own left will be outraged.
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+choose-if: advisor_action_timer = 0
+on-arrival: advisor_action_timer = 6; freikorps += 30; councils -= 8; left_dissent += 8; uspd_relation -= 6; kpd_relation -= 5; dvp_relation += 4; reformist_dissent -= 4
+
+Noske inspects a camp near Zossen. He is pleased to see real soldiers again.
+
+@officers
+title: Talk to the Officers
+subtitle: Lowers the danger of a coup for now.
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+choose-if: advisor_action_timer = 0
+on-arrival: advisor_action_timer = 6; coup_progress -= 1.5; reichswehr_loyalty += 0.03; left_dissent += 3
+
+They assure him of their loyalty, as long as he is the minister.

@@ -174,8 +174,6 @@ JogichesLeo.jpg: Unknown author. Wikimedia Commons, https://commons.wikimedia.or
 
 ZetkinClara.jpg: Unknown author. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:C_Zetkin_1.jpg. Public Domain
 
-MehringFranz.jpg: Unknown author. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:FranzMehringigen.jpg. Public Domain
-
 MunzenbergWilli.jpg: Unknown author. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:WillyMünzenberg2.jpg. Public Domain
 
 ThalheimerAugust.jpg: Unknown author. Wikimedia Commons, https://commons.wikimedia.org/wiki/File:August_Thalheimer_in_Havanna,_Cuba.png. Public Domain

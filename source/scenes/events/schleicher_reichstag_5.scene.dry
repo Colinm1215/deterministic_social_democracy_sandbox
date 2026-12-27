@@ -1,6 +1,6 @@
 title: The Reichstag Reconvenes
 subtitle: The Reichstag hesitates to confront Schleicher and trigger yet another round of elections.
-view-if: chancellor = "Schleicher" and schleicher_time and schleicher_post and next_reichstag_time == rubicon_time and next_reichstag_time > 0
+view-if: (chancellor = "Schleicher" and schleicher_time and schleicher_post and next_reichstag_time == rubicon_time and next_reichstag_time > 0) and early != 1
 on-arrival: reichstag_rubicon = 1
 new-page: true
 tags: event

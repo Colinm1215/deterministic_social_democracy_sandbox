@@ -1,6 +1,6 @@
 title: Schleicher and the Reichsbanner
 subtitle: It's time to decide our stance on the *Reichskuratorium*.
-view-if: chancellor = "Schleicher" and schleicher_reichsbanner_wait
+view-if: (chancellor = "Schleicher" and schleicher_reichsbanner_wait) and early != 1
 new-page: true
 tags: event
 max-visits: 1

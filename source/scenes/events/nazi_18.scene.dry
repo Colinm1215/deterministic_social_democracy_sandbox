@@ -1,6 +1,6 @@
 title: The <span style="color: #7A3C00;">**SA**</span> Nears Collapse!
 subtitle: Disillusionment has set in.
-view-if: chancellor = "Schleicher" and schleicher_time == 8
+view-if: (chancellor = "Schleicher" and schleicher_time == 8) and early != 1
 new-page: true
 tags: event
 priority: 2

@@ -1,6 +1,6 @@
 title: Coup in Prussia
 subtitle: The Chancellor attempts to overthrow the Prussian government.
-view-if: chancellor == "Papen" and altona_seen and spd_prussia and not presidential_powers and not prussian_reichsexekution
+view-if: (chancellor == "Papen" and altona_seen and spd_prussia and not presidential_powers and not prussian_reichsexekution) and early != 1
 on-arrival: prussian_coup_seen = 1; otl_prussian_coup_seen = 1; strife += 2; schleicher_spd_r -= 1; schleicher_spd_support -= 1
 new-page: true
 tags: event

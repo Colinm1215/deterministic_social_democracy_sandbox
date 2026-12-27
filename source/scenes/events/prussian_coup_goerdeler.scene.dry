@@ -1,6 +1,6 @@
 title: New State Consolidation
 subtitle: Goerdeler resigns the position to Papen.
-view-if: chancellor == "Papen" and papen_time == 7 and prussia_leader == "Goerdeler"
+view-if: (chancellor == "Papen" and papen_time == 7 and prussia_leader == "Goerdeler") and early != 1
 new-page: true
 tags: event
 max-visits: 1

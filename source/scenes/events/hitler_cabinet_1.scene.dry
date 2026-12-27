@@ -1,5 +1,5 @@
 title: The Enabling Act
-view-if: chancellor_party == "NSDAP" and rubicon_mini_time == 2
+view-if: (chancellor_party == "NSDAP" and rubicon_mini_time == 2) and early != 1
 new-page: true
 tags: event
 max-visits: 1

@@ -1,6 +1,6 @@
 title: Braun Meets With Schleicher
 subtitle: An unauthorized meeting, but perhaps a welcome one?
-view-if: chancellor = "Schleicher" and schleicher_time == 4 and prussia_leader == "Schleicher"
+view-if: (chancellor = "Schleicher" and schleicher_time == 4 and prussia_leader == "Schleicher") and early != 1
 new-page: true
 tags: event
 max-visits: 1

@@ -1,6 +1,6 @@
 title: Schleicher and the Industrialists
 subtitle: The most powerful men in Germany are brought into the fold.
-view-if: chancellor = "Schleicher" and dnef_formed and industrialists_schleicher >= 10
+view-if: (chancellor = "Schleicher" and dnef_formed and industrialists_schleicher >= 10) and early != 1
 new-page: true
 priority: 2
 tags: event

@@ -1,6 +1,6 @@
 title: Emergency Ordinance for the Reactivation of Economy
 subtitle: Tax relief for the rich and businesses.
-view-if: chancellor = "Papen" and papen_time == 13
+view-if: (chancellor = "Papen" and papen_time == 13) and early != 1
 new-page: true
 tags: event
 max-visits: 1

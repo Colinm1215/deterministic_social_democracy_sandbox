@@ -1,6 +1,6 @@
 title: Papen Resigns!
 subtitle: The failure of the *Preußenschlag* has compelled him to resign.
-view-if: chancellor = "Papen" and prussia_coup_win
+view-if: (chancellor = "Papen" and prussia_coup_win) and early != 1
 on-arrival: papen_explode = 1
 new-page: true
 tags: event

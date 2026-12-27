@@ -14,6 +14,13 @@
     game = ui.game;
 
     // Add your custom code here.
+    // Saves of the removed 1912-1934 campaign point to scenes that no longer exist: go to the title screen instead.
+    var engine = dendryUI.dendryEngine, setState = engine.setState;
+    engine.setState = function(state) {
+      if (game.scenes[state.sceneId]) return setState.call(this, state);
+      window.alert("This saved game is from the 1912 campaign, which has been replaced by the start in November 1918.");
+      return this.goToScene('root');
+    };
   };
 
   var TITLE = "Social Democracy: An Alternate History" + '_' + "Autumn Chen";
@@ -203,25 +210,14 @@ window.disableGrayMode = function() {
     }
   };
 
-  // The 1912-1934 campaign has a single status page of its own.
-  window.inPrologue = function() {
-      return !!(dendryUI.dendryEngine.state.qualities.p_active && dendryUI.game.scenes['prologue_status']);
-  };
-
   window.updateSidebar = function() {
       $('#qualities').empty();
-      var prologue = window.inPrologue();
-      // two tabs: status and paths
-      $('#stats_sidebar_right').css('visibility', prologue ? 'hidden' : '');
-      $('#paramilitary_tab, #poll_tab').css('display', prologue ? 'none' : '');
-      $('#politics_tab').text(prologue ? 'Paths' : 'Politics');
-      var tab = window.statusTab;
-      if (prologue) $('#stats_sidebar .tab_button').removeClass('active').filter(tab == 'status.politics' ? '#politics_tab' : '#main_tab').addClass('active');
-      // the USPD and the KPD have status pages of their own; polls and paramilitaries are shared
-      var left = !!dendryUI.dendryEngine.state.qualities.player_left && !prologue;
-      if (left && tab == 'status') tab = 'status_left';
-      if (left && tab == 'status.politics') tab = 'status_left.politics';
-      var scene = dendryUI.game.scenes[prologue ? (tab == 'status.politics' ? 'prologue_status.paths' : 'prologue_status') : tab];
+      var q = dendryUI.dendryEngine.state.qualities, tab = window.statusTab;
+      // the KPD, the USPD and the council republic have status pages of their own; polls and paramilitaries are shared
+      if (q.council_rep) tab = 'council.status';
+      else if (q.player_left && tab == 'status') tab = 'status_left';
+      else if (q.player_left && tab == 'status.politics') tab = 'status_left.politics';
+      var scene = dendryUI.game.scenes[tab];
       dendryUI.dendryEngine._runActions(scene.onArrival);
       var displayContent = dendryUI.dendryEngine._makeDisplayContent(scene.content, true);
       $('#qualities').append(dendryUI.contentToHTML.convert(displayContent));

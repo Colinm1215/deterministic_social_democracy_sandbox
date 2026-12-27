@@ -1,6 +1,6 @@
 title: The Reichstag Agenda Committee Discusses a Reconvocation
 subtitle: The chancellor is surprisingly eager to reopen the chamber.
-view-if: chancellor = "Schleicher" and schleicher_time == 4
+view-if: (chancellor = "Schleicher" and schleicher_time == 4) and early != 1
 new-page: true
 tags: event
 max-visits: 1

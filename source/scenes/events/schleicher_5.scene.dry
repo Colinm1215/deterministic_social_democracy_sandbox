@@ -1,6 +1,6 @@
 title: A Political Truce with Schleicher?
 subtitle: We must either confirm or deny a supposed deal between the ADGB and the chancellor.
-view-if: chancellor = "Schleicher" and schleicher_time and schleicher_time < 6 and schleicher_spd_r >= 3 and schleicher_spd_support >= 6 and not schleicher_plan
+view-if: (chancellor = "Schleicher" and schleicher_time and schleicher_time < 6 and schleicher_spd_r >= 3 and schleicher_spd_support >= 6 and not schleicher_plan) and early != 1
 new-page: true
 tags: event
 max-visits: 1

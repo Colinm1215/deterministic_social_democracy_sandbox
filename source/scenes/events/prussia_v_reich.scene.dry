@@ -1,6 +1,6 @@
 title: *Prussia v. Reich*
 subtitle: Oral proceedings begin in the legal challenge against Papen’s <i>Reichsexekution</i>.
-view-if: chancellor = "Papen" and prussia_leader == "Papen" and papen_time == 20 and otl_prussian_coup_seen
+view-if: (chancellor = "Papen" and prussia_leader == "Papen" and papen_time == 20 and otl_prussian_coup_seen) and early != 1
 new-page: true
 tags: event
 max-visits: 1

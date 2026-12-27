@@ -1,6 +1,6 @@
 title: Fiscal Stimulus?
 subtitle: The ADGB suggests changing our economic stance, away from a passive approach.
-view-if: ((black_thursday_seen and wtb_points >= 100) or banking_crisis_seen) and not economic_plan
+view-if: (((black_thursday_seen and wtb_points >= 100) or banking_crisis_seen) and not economic_plan) and early != 1
 max-visits: 1
 tags: event
 new-page: true

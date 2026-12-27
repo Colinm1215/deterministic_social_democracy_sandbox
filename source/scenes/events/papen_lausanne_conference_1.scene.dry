@@ -1,6 +1,6 @@
 title: Lausanne Conference Begins
 subtitle: On the question of reparations...
-view-if: chancellor == "Papen" and papen_time == 3 and not reparations_resolved
+view-if: (chancellor == "Papen" and papen_time == 3 and not reparations_resolved) and early != 1
 new-page: true
 max-visits: 1
 tags: event

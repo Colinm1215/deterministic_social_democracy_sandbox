@@ -1,6 +1,6 @@
 title: First <span style="color: #000000;">**[+ z_party_name +]**</span> Congress
 subtitle: The future of this new party will be decided here.
-view-if: cvp_formed
+view-if: (cvp_formed) and early != 1
 on-arrival: {!
 
 if (Q.in_social_catholic_coalition) Q.cvp_left += 5;

@@ -7,20 +7,20 @@ new-page: true
 
 = August Thalheimer
 
-Expelled from the <span style="color: #700000;">**KPD**</span> for being right too early, he and Heinrich Brandler lead the Communist Party Opposition, the KPO. They have come to the <span style="color: #c00000;">**SPD**</span> left with a pile of pamphlets and no illusions.
+August Thalheimer and Heinrich Brandler were expelled from the <span style="color: #700000;">**KPD**</span>, and founded the Communist Party Opposition (KPO). They support a united front of all workers' parties.
 
 - @tha_theory
 - @tha_works
 - @root: Return to main
 
 @tha_theory
-title: What Fascism Is
-subtitle: Teach the movement what it is up against.
+title: Theory of Fascism
+subtitle: Improves our work against the NSDAP.
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
 choose-if: advisor_action_timer = 0
 on-arrival: advisor_action_timer = 6; nazi_urgency += 2; workers_nsdap -= 1; unemployed_nsdap -= 3; left_strength += 3; left_dissent -= 3
 
-"The open dictatorship of capital, exercised by people whom capital would not have in the house." It takes him two hundred pages. The poster manages with nine words.
+He explains that fascism is a dictatorship in the interest of capital with a mass base of its own, which has to be fought politically and physically.
 
 @tha_works
 title: The KPO in the Factories
@@ -29,4 +29,4 @@ unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +
 choose-if: advisor_action_timer = 0
 on-arrival: advisor_action_timer = 6; workers_spd += 2*(1-dissent); workers_kpd -= 2; labor_dissent -= 4; left_strength += 4; kpd_relation -= 4*(1-dissent)
 
-There are only a few thousand of them, and each seems to be the chairman of something.
+Skilled workers from the KPO support our lists in the works council elections.

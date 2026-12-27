@@ -1,6 +1,6 @@
 title: The <span style="color: #c00000;">**SPD**</span> Slips Away
 subtitle: We handed Schleicher too much influence over us.
-view-if: chancellor = "Schleicher" and dnef_formed and schleicher_spd_influence >= 10
+view-if: (chancellor = "Schleicher" and dnef_formed and schleicher_spd_influence >= 10) and early != 1
 new-page: true
 priority: 2
 tags: event

@@ -1,6 +1,6 @@
 title: Second <span style="color: #FFCC00;">**LVP**</span> Congress
 subtitle: The <span style="color: #FFCC00;">**LVP**</span> decides their fate...
-view-if: lvp_existence_timer == 12 and lvp_formed
+view-if: (lvp_existence_timer == 12 and lvp_formed) and early != 1
 on-arrival: {!
 Q.heuss_points = 0;
 Q.dietrich_points = 0;

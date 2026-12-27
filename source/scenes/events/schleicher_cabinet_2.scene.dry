@@ -1,6 +1,6 @@
 title: Schleicher and the <span style="color: #385A38;">Agrarians</span>
 subtitle: The RLB is disappointed in Schleicher's agricultural policy.
-view-if: chancellor = "Schleicher" and schleicher_time == 5 and eastern_aid and dnvp_ideology == "Radical" and rlb_nazi
+view-if: (chancellor = "Schleicher" and schleicher_time == 5 and eastern_aid and dnvp_ideology == "Radical" and rlb_nazi) and early != 1
 new-page: true
 tags: event
 max-visits: 1

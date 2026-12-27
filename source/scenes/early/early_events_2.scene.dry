@@ -1,0 +1,1180 @@
+title: Events, 1920-1927
+new-page: true
+
+# Ordinary events (tags: event) of the November 1918 start.
+
+@halle
+title: The USPD Splits
+subtitle: Moscow has sent twenty-one conditions.
+tags: event
+view-if: early = 1 and time = -87 and not uspd_merged
+max-visits: 1
+new-page: true
+face-image: img/kpd_march.jpg
+
+= The USPD Splits
+
+At the party congress in Halle, Grigory Zinoviev spoke for four hours. The <span style="color: #a0002a;">**USPD**</span> is to submit to the Twenty-One Conditions of the Communist International: a centralised party, an illegal apparatus, and the expulsion of Kautsky and Hilferding. A majority of the delegates has accepted. The minority is leaving the hall. Three hundred thousand members will join the <span style="color: #700000;">**KPD**</span>, and as many will stay at home.
+
+- @hal_open
+- @hal_wait
+- @hal_attack
+
+@hal_open
+title: Tell the minority that our door is open.
+subtitle: The road to a reunited party becomes shorter.
+on-arrival: uspd_relation += 12; left_dissent -= 3; center_dissent -= 3; workers_spd += 2*(1-dissent); reformist_dissent += 2; kpd_relation -= 2
+
+Many Independents who reject Moscow are willing to talk, but not yet to join.
+
+@hal_wait
+title: Say nothing.
+subtitle: They will come by themselves.
+on-arrival: workers_spd += 1
+
+We expect that they will come to us sooner or later.
+
+@hal_attack
+title: Warn the workers against Moscow.
+subtitle: The bourgeois parties approve. So do our reformists.
+on-arrival: kpd_relation -= 10; reformist_dissent -= 4; workers_kpd -= 2; ddp_relation += 3; z_relation += 3; dvp_relation += 3; left_dissent += 4; soviet_relation -= 1; workers_spd += 2*(1-dissent)
+
+We publish the speech of the Russian socialist Martov against the Bolsheviks.
+
+@kpd_luxemburg
+title: The KPD under Luxemburg
+subtitle: The Communists have a leader who does not take orders.
+tags: event
+view-if: early = 1 and p_rosa and time >= -98 and time <= -96
+max-visits: 1
+new-page: true
+face-image: img/portraits/LuxemburgRosa.jpg
+
+= The KPD under Luxemburg
+
+At its second congress, held in secret near Heidelberg, the <span style="color: #700000;">**KPD**</span> has decided to take part in elections and to work in the unions. Rosa Luxemburg and Paul Levi pushed it through, against almost half of the delegates, who are leaving the party. She has not become any milder towards us. In the <em>Rote Fahne</em>, she writes that the revolution was defeated because the masses still followed our party, and that the task is to win the majority of the workers before the next attempt, so that it is not made in vain.
+
+- @klu_debate
+- @klu_ignore
+
+@klu_debate
+title: Reply to her in our own press.
+subtitle: An open argument about the revolution. The left will enjoy it.
+on-arrival: kpd_relation += 6; left_strength += 4; left_dissent -= 4; reformist_dissent += 3; workers_kpd += 1; uspd_relation += 3
+
+Our leaders and Luxemburg debate the lessons of the revolution in the press.
+
+@klu_ignore
+title: Ignore her.
+subtitle: The fewer people read it, the better.
+on-arrival: left_dissent += 3; workers_kpd += 1
+
+More and more workers read the <em>Rote Fahne</em> nevertheless.
+
+@march_action
+title: The March Action
+subtitle: The KPD calls for an uprising in Central Germany.
+tags: event
+view-if: early = 1 and time = -81
+max-visits: 1
+new-page: true
+face-image: img/redfront.jpg
+
+= The March Action
+
+[? if not p_rosa : The <span style="color: #700000;">**KPD**</span> has been told by envoys of the Comintern that the time has come for an offensive. Levi has resigned in protest. ?][? if p_rosa : Envoys of the Comintern have demanded an offensive, and Luxemburg has refused. Part of the <span style="color: #700000;">**KPD**</span> is acting without her. ?] In the Mansfeld mining district, Max Hoelz and his men are blowing up railway lines and handing out the contents of banks. The workers of the Leuna works are on strike. Carl Severing wants to send the Prussian police.
+
+- @mac_police
+- @mac_limited
+- @mac_let
+
+@mac_police
+title: Send the police, with artillery.
+subtitle: Order is restored within two weeks.
+on-arrival: kpd_relation -= 12; workers_kpd -= 3; workers_spd -= 1; left_dissent += 5; reformist_dissent -= 3; z_relation += 4; ddp_relation += 4; dvp_relation += 5; prussian_police_loyalty += 0.03; workers_militia *= 0.8; councils -= 5; workers_militia -= 2
+
+A hundred and fifty people are killed, and four thousand are sentenced to prison. The <span style="color: #700000;">**KPD**</span> loses half of its members.
+
+@mac_limited
+title: Police only against Hoelz. Leave the strikers alone.
+subtitle: The workers of Leuna will not be shot at.
+on-arrival: kpd_relation -= 3; workers_kpd -= 3; workers_spd += 3*(1-dissent); left_dissent -= 2; dvp_relation -= 2; uspd_relation += 3; prussian_police_loyalty += 0.01
+
+The strike collapses after a week for lack of support. [? if not p_rosa : Levi publishes a pamphlet in which he calls the action the greatest putsch in history, and is expelled. ?][? if p_rosa : Luxemburg calls the action a putsch, and the envoys leave for Moscow to complain about her. ?]
+
+@mac_let
+title: This is a matter for the unions. Mediate.
+subtitle: The bourgeois parties will be outraged.
+on-arrival: kpd_relation += 5; workers_kpd -= 1; left_dissent -= 5; left_strength += 2; reformist_dissent += 6; z_relation -= 5; ddp_relation -= 5; dvp_relation -= 7; workers_militia += 3; uspd_relation += 4; coalition_dissent += 1
+
+A union committee negotiates an end of the strike without dismissals.
+
+@ultimatum
+title: The London Ultimatum
+subtitle: 132 billion gold marks.
+tags: event
+view-if: early = 1 and time = -79
+max-visits: 1
+new-page: true
+face-image: img/france_map.jpg
+
+= The London Ultimatum
+
+The Allies have set the reparations at 132 billion gold marks, and threaten to occupy the Ruhr if Germany does not accept within six days. [? if early_gov = "fehrenbach" : The Fehrenbach cabinet has resigned. Joseph Wirth, from the left wing of the <span style="color: #000000;">Center</span>, would form a government that accepts, if we join it. ?][? if spd_in_government : The decision is ours. ?]
+
+- @ult_join
+- @ult_accept
+- @ult_oppose
+- @ult_levy
+
+@ult_join
+title: Join Wirth's government.
+subtitle: "Policy of fulfilment": pay as much as possible to show that it is impossible.
+view-if: not spd_in_government
+choose-if: z_relation >= 35 and spd_red < 2
+unavailable-subtitle: [? if spd_red >= 2 : The left now leads our party, and will not govern with bourgeois parties. ?][? if spd_red < 2 : The Center does not want us. ?]
+on-arrival: new_gov = "wirth"; z_relation += 6; ddp_relation += 4; west_relation += 2; nationalism += 2; left_dissent += 5; reformist_dissent -= 5; dnvp_relation -= 3; dvp_relation -= 3; budget -= 1
+
+Wirth, a mathematics teacher from Freiburg, gets on well with us. Gustav Bauer becomes vice-chancellor, and Gustav Radbruch will take over the Justice Ministry.
+
+@ult_accept
+title: Accept.
+subtitle: The right will call it treason, whatever we do.
+view-if: spd_in_government
+on-arrival: west_relation += 2; nationalism += 3; budget -= 1; new_middle_spd -= 2; dvp_relation -= 3; dnvp_relation -= 3
+
+The first billion is paid in August, by selling marks for any price. A dollar is becoming more expensive.
+
+@ult_levy
+title: Accept, and make the owners of real assets pay.
+subtitle: A levy on factories, land and houses. Industry will fight it.
+view-if: spd_in_government or z_relation >= 45
+choose-if: spd_red < 2 or spd_in_government
+on-arrival: new_gov = "wirth" if not spd_in_government; west_relation += 2; labor_dissent -= 6; left_dissent -= 7; center_dissent -= 3; workers_spd += 5*(1-dissent); upper_tax_rates += 1; budget += 1; dvp_relation -= 8; ddp_relation -= 4; z_relation -= 3; uspd_relation += 6; early_levy = 1
+
+Industry prevents most of the plan. In the end, the levy is a third of what we had proposed.
+
+@ult_oppose
+title: Stay out of it.
+subtitle: Those who lost the war should pay for it.
+view-if: not spd_in_government
+on-arrival: new_gov = "wirth_alone"; left_dissent -= 5; reformist_dissent += 5; z_relation -= 5; uspd_relation += 4; workers_spd += 2*(1-dissent)
+
+Wirth governs without a majority, and with our occasional votes.
+
+@erzberger
+title: The Murder of Erzberger
+subtitle: The man who signed the armistice has been shot.
+tags: event
+view-if: early = 1 and time = -76
+max-visits: 1
+new-page: true
+face-image: img/center_poster.jpg
+
+= The Murder of Erzberger
+
+Matthias Erzberger of the <span style="color: #000000;">Center</span> signed the armistice in 1918 and taxed the rich in 1920. Two former naval officers have shot him on a walk in the Black Forest. Their organisation, "Consul", is protected by the Bavarian police. In right-wing newspapers, there is hardly any attempt to hide the satisfaction.
+
+- @erz_decree
+- @erz_march
+
+@erz_decree
+title: Demand an emergency decree against the right.
+subtitle: Bavaria will refuse to carry it out.
+on-arrival: pro_republic += 2; z_relation += 5; dnvp_relation -= 3; interior_police_loyalty += 0.03; sh_strength -= 10; reformist_dissent -= 3
+
+Ebert signs it. The government of Bavaria resigns in protest.
+
+@erz_march
+title: Demonstrate together with the <span style="color: #a0002a;">**USPD**</span> and the unions.
+subtitle: Half a million people in the Lustgarten.
+on-arrival: pro_republic += 1; uspd_relation += 8; kpd_relation += 3; left_dissent -= 5; workers_spd += 3*(1-dissent); left_strength += 2; z_relation += 2
+
+Hundreds of thousands take part. For the first time since 1919, all workers' parties demonstrate together.
+
+@gorlitz
+title: The Görlitz Programme
+subtitle: The party congress discusses a new programme.
+tags: event
+view-if: early = 1 and time = -75
+max-visits: 1
+new-page: true
+face-image: img/arbeiterbew.jpg
+
+= The Görlitz Programme
+
+The Erfurt Programme of 1891 spoke of the class struggle and the inevitable collapse of capitalism. A commission around Eduard Bernstein has drafted a new one. It calls the <span style="color: #c00000;">**SPD**</span> "the party of the working people in town and country", and the democratic republic "irrevocable". The congress will also decide whether we may govern together with the <span style="color: #C0A054;">**DVP**</span>.
+
+- @gor_adopt
+- @gor_mixed
+- @gor_erfurt
+
+@gor_adopt
+title: Adopt the programme, and allow a Grand Coalition.
+subtitle: A people's party that wants to govern. The USPD will be appalled.
+on-arrival: reformist_strength += 8; reformist_dissent -= 10; left_dissent += 10; center_dissent += 3; new_middle_spd += 4*(1-dissent); rural_spd += 2*(1-dissent); dvp_relation += 8; ddp_relation += 5; uspd_relation -= 10; workers_spd -= 1; early_programme = 1
+
+The programme is adopted almost unanimously. It describes the <span style="color: #c00000;">**SPD**</span> as a party of all working people.
+
+@gor_mixed
+title: Adopt the programme, but not the coalition with the DVP.
+on-arrival: center_dissent -= 5; reformist_dissent += 2; new_middle_spd += 2*(1-dissent); left_dissent += 2; uspd_relation -= 2; center_strength += 3
+
+The programme satisfies neither side completely, but prevents a conflict.
+
+@gor_erfurt
+title: Keep the Erfurt Programme, and bring it up to date.
+subtitle: The revolution of 1918 must be finished by the working class itself.
+choose-if: left_strength >= 26 or spd_red >= 1
+unavailable-subtitle: The left is too weak at the congress. (Needs a left strength of 26, now [+ left_strength_disp +].)
+on-arrival: left_strength += 8; left_dissent -= 12; reformist_dissent += 11; center_dissent -= 3; uspd_relation += 14; kpd_relation += 4; dvp_relation -= 6; ddp_relation -= 5; new_middle_spd -= 3; workers_spd += 3*(1-dissent); socialism += 2; early_programme = 2
+
+The draft of the commission is rejected. The programme continues to demand the common ownership of the means of production.
+
+@railway
+title: The Railwaymen Strike
+subtitle: Civil servants are on strike against the Republic.
+tags: event
+view-if: early = 1 and time = -70
+max-visits: 1
+new-page: true
+face-image: img/transit_strike.jpg
+
+= The Railwaymen Strike
+
+The wages of the railwaymen buy half as much as they did before the war. Their union has called a strike, although they are civil servants, and the trains are standing still in the middle of winter. President Ebert has signed a decree that takes the right to strike away from civil servants.
+
+- @rai_ban
+- @rai_wages
+
+@rai_ban
+title: Support the decree.
+subtitle: The country needs coal.
+on-arrival: labor_dissent += 6; left_dissent += 6; workers_spd -= 3; workers_kpd += 2; ddp_relation += 3; dvp_relation += 4; reformist_dissent -= 2
+
+The strike is over after a week. Thousands are punished. The <span style="color: #700000;">**KPD**</span> gains its first strongholds in the railway workshops.
+
+@rai_wages
+title: Oppose the decree, and demand higher wages.
+subtitle: The budget will suffer. So will our friendship with the chancellor.
+on-arrival: labor_dissent -= 6; left_dissent -= 5; workers_spd += 4*(1-dissent); budget -= 1; z_relation -= 4; ddp_relation -= 4; dvp_relation -= 4; uspd_relation += 5; coalition_dissent += 1
+
+The railwaymen receive higher wages, and nobody is punished. Inflation soon makes up for the increase.
+
+@rapallo
+title: The Treaty of Rapallo
+subtitle: An agreement with Soviet Russia.
+tags: event
+view-if: early = 1 and time = -68
+max-visits: 1
+new-page: true
+face-image: img/international.jpg
+
+= The Treaty of Rapallo
+
+During the conference in Genoa, Foreign Minister Walther Rathenau has signed a treaty with the Soviet government. Both sides give up all claims from the war and resume trade. The British and the French are furious. General von Seeckt is very satisfied, which is a reason for thinking about it.
+
+- @rap_support
+- @rap_control
+- @rap_reject
+
+@rap_support
+title: Support the treaty.
+subtitle: Peace and trade with Russia.
+on-arrival: soviet_relation += 2; west_relation -= 1; kpd_relation += 4; left_dissent -= 4; workers_spd += 1
+
+Even the <span style="color: #700000;">**KPD**</span> votes for it.
+
+@rap_control
+title: Support it, and ask what the army is doing in Russia.
+subtitle: The Reichswehr will deny everything.
+on-arrival: soviet_relation += 1; reichswehr_loyalty -= 0.01; left_dissent -= 4; pacifism += 1; early_rearm = 1; dvp_relation -= 2
+
+The Reichswehr denies the cooperation. We begin to collect evidence.
+
+@rap_reject
+title: It endangers the understanding with the West.
+on-arrival: west_relation += 2; soviet_relation -= 1; kpd_relation -= 5; left_dissent += 4; reformist_dissent -= 2; ddp_relation -= 2
+
+We abstain in the vote. The treaty is ratified without us.
+
+@rathenau
+title: The Murder of Rathenau
+subtitle: "The enemy stands on the right."
+tags: event
+view-if: early = 1 and time = -66
+max-visits: 1
+new-page: true
+face-image: img/protest.jpg
+
+= The Murder of Rathenau
+
+Foreign Minister Walther Rathenau, a Jew, an industrialist and a member of the <span style="color: #D3C24D;">**DDP**</span>, has been shot in his open car on the way to the ministry. For months, the student fraternities had been singing about it. Chancellor Wirth points to the benches of the <span style="color: #3E88B3;">**DNVP**</span> and says: "There stands the enemy, and there is no doubt about it: this enemy stands on the right!" Millions of workers are in the streets.
+
+- @rat_law
+- @rat_purge
+- @rat_strike
+
+@rat_law
+title: Pass a Law for the Protection of the Republic.
+subtitle: It punishes attacks on the constitution. The judges will remain the same.
+on-arrival: pro_republic += 5; z_relation += 4; ddp_relation += 5; sa_strength *= 0.7; sh_strength *= 0.8; dnvp_relation -= 5; workers_spd += 2*(1-dissent); kpd_relation -= 2; uspd_relation += 5
+
+It is passed with the votes of the <span style="color: #C0A054;">**DVP**</span>. In the following years, it will be used mainly against Communists.
+
+@rat_purge
+title: Pass the law, and dismiss the judges who protect the murderers.
+subtitle: This would be an attack on the independence of the courts, the lawyers say.
+choose-if: justice_minister_party = "SPD" or workers_gov
+unavailable-subtitle: We do not control the Justice Ministry.
+on-arrival: pro_republic += 6; judicial_reform += 1; sa_strength *= 0.5; sh_strength *= 0.7; dnvp_relation -= 8; dvp_relation -= 8; z_relation -= 2; workers_spd += 4*(1-dissent); left_dissent -= 7; uspd_relation += 7; coalition_dissent += 1; prussian_police_loyalty += 0.04
+
+Gustav Radbruch retires two hundred judges and prosecutors.
+
+@rat_strike
+title: A general strike together with the <span style="color: #a0002a;">**USPD**</span> and the <span style="color: #700000;">**KPD**</span>.
+subtitle: The three workers' parties have signed a joint demand.
+on-arrival: rev_moment = 12; pro_republic += 3; kpd_relation += 9; uspd_relation += 10; left_strength += 4; left_dissent -= 8; reformist_dissent += 6; labor_dissent -= 3; workers_spd += 4*(1-dissent); workers_militia += 6; z_relation -= 3; ddp_relation -= 2; dvp_relation -= 7
+
+The agreement between the parties lasts for two weeks, but the local branches stay in contact.
+
+@reunion
+title: The Reunion
+subtitle: Nuremberg, 24 September 1922.
+tags: event
+view-if: early = 1 and time >= -63 and time <= -61 and not uspd_merged
+max-visits: 1
+new-page: true
+face-image: img/portraits/CrispienArthur.jpg
+
+= The Reunion
+
+What remains of the <span style="color: #a0002a;">**USPD**</span> wants to return. Its 180 members of the Reichstag would make us by far the strongest party. Wels and Crispien are to be joint chairmen. Hilferding, Breitscheid, Dittmann, Toni Sender and Kurt Rosenfeld would be with us again. A few, led by Theodor Liebknecht and Georg Ledebour, are staying outside.
+
+- @reu_programme
+- @reu_plain
+- @reu_no
+
+@reu_programme
+title: Reunite, and write a new Marxist programme together.
+subtitle: Kautsky is to draft it. The left becomes much stronger.
+choose-if: uspd_relation >= 40 or left_strength >= 25
+unavailable-subtitle: The USPD does not trust us to mean it.
+on-arrival: uspd_merged = 1; left_strength += 18; center_strength += 8; left_dissent -= 8; center_dissent -= 6; reformist_dissent += 8; workers_spd += 4*(1-dissent); sapd_r = 0; pro_republic += 1; resources += 1; dvp_relation -= 6; kpd_relation += 3; shuffle_leadership_timer = 0
+
+The reunited party adopts a programme of class struggle. Former members of both parties work together again.
+
+@reu_plain
+title: Reunite, on the basis of the Görlitz Programme.
+subtitle: They need us more than we need them.
+on-arrival: uspd_merged = 1; left_strength += 11; center_strength += 5; left_dissent += 8; reformist_dissent -= 2; workers_spd += 1; workers_kpd += 2; sapd_r = 0; resources += 1; shuffle_leadership_timer = 0
+
+Most of them accept, but keep their opinions. In Saxony and Thuringia, the left is now in the majority.
+
+@reu_no
+title: We do not need them.
+subtitle: The USPD will linger on as a rival to our left.
+on-arrival: uspd_relation -= 20; workers_sapd += 9; workers_spd -= 8; unemployed_sapd += 6; left_dissent += 14; center_dissent += 8; reformist_dissent -= 5; dvp_relation += 4
+
+The negotiations are ended.
+
+@wirth_falls
+title: Wirth Resigns
+subtitle: The bourgeois parties want the DVP in the government.
+tags: event
+view-if: early = 1 and time = -61 and (early_gov = "wirth" or early_gov = "wirth_alone")
+max-visits: 1
+new-page: true
+face-image: img/reichstag_2.jpg
+
+= Wirth Resigns
+
+The dollar has risen to seven thousand marks. The <span style="color: #000000;">Center</span> and the <span style="color: #D3C24D;">**DDP**</span> want to widen the coalition to the <span style="color: #C0A054;">**DVP**</span>, the party of Stinnes. Stinnes has just explained that German workers must work for ten hours a day for the next fifteen years.
+
+- @wfa_grand
+- @wfa_no
+
+@wfa_grand
+title: Accept a Grand Coalition.
+subtitle: Hermann Müller would share a table with the friends of Stinnes.
+choose-if: dvp_relation >= 30 and spd_red < 2
+unavailable-subtitle: [? if spd_red < 2 : The DVP does not want us either. ?][? if spd_red >= 2 : The left now leads our party, and will not govern with bourgeois parties. ?]
+on-arrival: new_gov = "stresemann"; dvp_relation += 6; left_dissent += 14; center_dissent += 6; reformist_dissent -= 6; workers_spd -= 3; workers_kpd += 3
+
+Gustav Stresemann forms a grand coalition.
+
+@wfa_no
+title: Not with the party of Stinnes.
+subtitle: Those who used to be in the USPD would leave again at once.
+on-arrival: new_gov = "cuno"; left_dissent -= 7; center_dissent -= 3; reformist_dissent += 5; z_relation -= 4; ddp_relation -= 3; workers_spd += 1
+
+Ebert appoints Wilhelm Cuno, the director of a shipping line, who belongs to no party.
+
+@ruhr_occupation
+title: The Occupation of the Ruhr
+subtitle: Sixty thousand French and Belgian soldiers.
+tags: event
+view-if: early = 1 and time = -59
+max-visits: 1
+new-page: true
+face-image: img/factory.jpg
+
+= The Occupation of the Ruhr
+
+Germany was a hundred thousand telegraph poles behind with its deliveries. French and Belgian troops have occupied the Ruhr. The government calls for passive resistance: no coal, no trains, no orders obeyed. The strikers are to be paid from the printing press. All parties are talking about a new spirit of August 1914, and we remember how that ended.
+
+- @rou_support
+- @rou_both
+- @rou_end
+
+@rou_support
+title: Support the passive resistance.
+on-arrival: nationalism += 3; workers_spd += 1; dvp_relation += 4; z_relation += 4; ddp_relation += 3; budget -= 1; left_dissent += 5; kpd_relation -= 3; west_relation -= 1
+
+Thirteen workers are shot by French soldiers at the Krupp works. The government prints money to pay for the strike, and the mark collapses.
+
+@rou_both
+title: Support it, and demand that the rich pay for it.
+subtitle: "Strike Poincaré on the Ruhr and Cuno on the Spree."
+on-arrival: left_dissent -= 6; labor_dissent -= 4; workers_spd += 4*(1-dissent); dvp_relation -= 6; z_relation -= 2; left_strength += 3; kpd_relation += 4; early_levy = 1; rev_moment = 6
+
+The works councils of the Ruhr publish how much the mine owners earn from the crisis.
+
+@rou_end
+title: Demand negotiations with France at once.
+subtitle: Unpopular, and right.
+on-arrival: nationalism -= 1; pacifism += 2; west_relation += 2; new_middle_spd -= 4; old_middle_spd -= 2; workers_spd -= 1; left_dissent -= 3; dvp_relation -= 6; dnvp_relation -= 5; early_ruhr_right = 1
+
+The other parties accuse us of treason.
+
+@hyperinflation
+title: Hyperinflation
+subtitle: Wages are paid every day, and are worth nothing in the evening.
+tags: event
+view-if: early = 1 and time = -54
+max-visits: 1
+new-page: true
+face-image: img/no_money.jpg
+
+= Hyperinflation
+
+A dollar costs over a hundred thousand marks. Workers run from the factory gate to the baker. Pensioners who saved for forty years can buy a tram ticket for it. The unions' funds have melted away. Whoever owns factories and debts is becoming very rich.
+
+- @hyp_index
+- @hyp_kitchens
+- @hyp_control
+
+@hyp_index
+title: Fight for wages that rise with prices.
+on-arrival: labor_dissent -= 6; workers_spd += 4*(1-dissent); dvp_relation -= 4; labor_strength += 2
+
+The real wages of those who still have work are protected for some weeks.
+
+@hyp_kitchens
+title: Open soup kitchens in all party offices.
+subtitle: -1 resources
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: resources -= 1; workers_spd += 3*(1-dissent); unemployed_spd += 8*(1-dissent); old_middle_spd += 2; labor_dissent -= 2; left_dissent -= 2
+
+Marie Juchacz and Workers' Welfare feed two hundred thousand people every day.
+
+@hyp_control
+title: Control committees of workers and housewives check shops and depots.
+subtitle: Together with the KPD, who already do this. Shopkeepers will hate us.
+on-arrival: councils += 14; workers_militia += 8; left_strength += 4; left_dissent -= 7; kpd_relation += 8; workers_spd += 3*(1-dissent); unemployed_spd += 6*(1-dissent); old_middle_spd -= 3; rural_spd -= 2; reformist_dissent += 6; dvp_relation -= 5; rev_moment = 8
+
+The committees find large amounts of hoarded food, and distribute it.
+
+@cuno_strike
+title: The Strike against Cuno
+subtitle: The printers of banknotes have stopped working.
+tags: event
+view-if: early = 1 and time = -52
+max-visits: 1
+new-page: true
+face-image: img/generalstrike.jpg
+on-arrival: rev_moment = 12 if rev_moment < 12
+
+= The Strike against Cuno
+
+The strike began with the printers of the Reichsbank. By 11 August, three million people had stopped work. Cuno has resigned. [? if chancellor = "Cuno" : Gustav Stresemann of the <span style="color: #C0A054;">**DVP**</span> offers a Grand Coalition: an end to the passive resistance, and a new currency. ?] In Berlin's works councils, the call for a workers' government gets louder.
+
+- @cun_join
+- @cun_out
+- @cun_stay
+- @cun_workers
+- @cun_bid
+
+@cun_join
+title: Join Stresemann's Grand Coalition.
+subtitle: With Hilferding as Finance Minister.
+view-if: not spd_in_government
+choose-if: spd_red < 2
+unavailable-subtitle: The left now leads our party, and will not govern with bourgeois parties.
+on-arrival: new_gov = "stresemann"; dvp_relation += 6; z_relation += 4; ddp_relation += 4; left_dissent += 10; reformist_dissent -= 6; workers_spd -= 3; workers_kpd += 3; councils -= 5; pro_republic += 2
+
+Hilferding becomes Minister of Finance, and prepares a new currency. Forty-three of our deputies stay away from the vote.
+
+@cun_out
+title: Let the bourgeois parties end what they began.
+subtitle: We will not vote against Stresemann, and not for him.
+view-if: not spd_in_government
+on-arrival: new_gov = "stresemann_alone"; left_dissent -= 6; reformist_dissent += 7; workers_spd += 1; z_relation -= 4; ddp_relation -= 4; pro_republic -= 2
+
+Stresemann governs without a majority.
+
+@cun_stay
+title: End the strike, and stop the printing press.
+view-if: spd_in_government
+on-arrival: labor_dissent += 3; left_dissent += 6; pro_republic += 1; budget += 1; workers_kpd += 2
+
+The strike ends within a week, after we have promised to act against the inflation.
+
+@cun_workers
+title: Demand a workers' government.
+subtitle: Not in the Reichstag, but in the works. The left will grow.
+view-if: spd_red >= 1 or left_strength >= 40
+on-arrival: new_gov = "stresemann_alone" if not spd_in_government; councils += 14; left_strength += 6; left_dissent -= 10; kpd_relation += 9; reformist_dissent += 10; workers_spd += 4*(1-dissent); workers_militia += 8; dvp_relation -= 9; z_relation -= 6; ddp_relation -= 7; rev_moment = 16
+
+The police close the congress of the works councils in Berlin, but it continues in secret.
+
+@cun_bid
+title: Now!
+subtitle: Proclaim the council republic. Strength [+ rev_power +] against [+ rev_need +].
+view-if: spd_red >= 1 and rev_power >= rev_dare
+go-to: council.bid
+
+@saxony
+title: Saxony and Thuringia
+subtitle: Social Democrats and Communists govern together.
+tags: event
+view-if: early = 1 and time = -50
+max-visits: 1
+new-page: true
+face-image: img/redthuringia.png
+on-arrival: rev_moment = 20 if rev_moment < 20
+
+= Saxony and Thuringia
+
+In Dresden, our comrade Erich Zeigner has taken two Communists into his government, and another has followed in Weimar. Both governments were elected by their parliaments. They are arming Proletarian Hundreds against the danger from Bavaria, where a dictator named Kahr refuses to obey the Reich. President Ebert and Stresemann want to send the Reichswehr: not to Bavaria, but to Saxony.
+
+The <span style="color: #700000;">**KPD**</span> has secretly set a date for a rising, and is waiting for what the workers of Saxony will do.
+
+- @sax_accept
+- @sax_leave
+- @sax_resist
+- @sax_bid
+
+@sax_accept
+title: Accept the use of the army in Saxony.
+subtitle: The government will hold together a little longer.
+on-arrival: reichswehr_loyalty -= 0.02; left_dissent += 18; center_dissent += 7; workers_spd -= 6; workers_kpd += 6; workers_militia *= 0.4; kpd_relation -= 12; councils -= 10; dvp_relation += 4; reformist_dissent -= 2; early_saxony = 1; rev_moment = 5
+
+General Müller marches in with bands playing. Zeigner is led out of his office by soldiers. In Hamburg, where the <span style="color: #700000;">**KPD**</span> had not been informed that the rising was cancelled, there is fighting for two days.
+
+@sax_leave
+title: Protest, and leave the government.
+subtitle: The same must be done to Bavaria, or we go.
+on-arrival: new_gov = "stresemann_alone" if spd_in_government; left_dissent -= 3; center_dissent -= 4; reformist_dissent += 5; workers_spd += 1; workers_kpd += 3; workers_militia *= 0.6; kpd_relation -= 2; councils -= 8; early_saxony = 1; rev_moment = 8
+
+Nothing is done to Bavaria. "What moved you to bring down the chancellor will be forgotten in six weeks," says Ebert to our deputies, "but you will feel the consequences of your stupidity for ten years."
+
+@sax_resist
+title: Call on the workers to defend the legal government of Saxony.
+subtitle: General strike in Central Germany. Needs a militia of 20 thousand.
+choose-if: workers_militia >= 20
+unavailable-subtitle: The Hundreds have more flags than rifles. (Militia: [+ workers_militia_disp +] thousand, 20 needed.)
+on-arrival: new_gov = "stresemann_alone" if spd_in_government; left_strength += 8; left_dissent -= 14; reformist_dissent += 14; labor_dissent += 3; workers_spd += 7*(1-dissent); workers_kpd -= 2; workers_militia += 14; kpd_relation += 14; councils += 12; coup_progress += 2; z_relation -= 8; ddp_relation -= 9; dvp_relation -= 12; rev_moment = 26; early_saxony = 2
+
+The Hundreds occupy the railway stations of Chemnitz and Leipzig. General Müller waits in Dresden for reinforcements, which are delayed by the railwaymen. After ten days, the Reich agrees that Zeigner may stay until new elections. The <span style="color: #700000;">**KPD**</span> calls off its rising.
+
+@sax_bid
+title: Not only in Saxony!
+subtitle: Proclaim the council republic. Strength [+ rev_power +] against [+ rev_need +].
+view-if: spd_red >= 1 and rev_power >= rev_dare
+go-to: council.bid
+
+@beer_hall
+title: The Beer Hall Putsch
+subtitle: Adolf Hitler has proclaimed a national revolution in Munich.
+tags: event
+view-if: early = 1 and time = -49
+max-visits: 1
+new-page: true
+face-image: img/hitler_og.jpg
+
+= The Beer Hall Putsch
+
+On the evening of 8 November, Hitler fired a pistol at the ceiling of the Bürgerbräukeller and declared the government deposed. On the next day, he and Ludendorff marched to the Feldherrnhalle, where the Bavarian police opened fire. Sixteen of his followers are dead. He himself has been found in a wardrobe at a friend's villa.
+
+- @bee_reich
+- @bee_bavaria
+
+@bee_reich
+title: He must be tried before the Republic's own court in Leipzig.
+subtitle: Bavaria will resist.
+choose-if: spd_in_government or early_munich
+unavailable-subtitle: We are not in the government, and Bavaria does not listen to us.
+on-arrival: sa_strength *= 0.3; rural_nsdap -= 1; old_middle_nsdap -= 3; unemployed_nsdap -= 4; pro_republic += 3; z_relation -= 4; judicial_reform += 0; nsdap_trial = 1; dnvp_relation -= 3
+
+It takes a threat to stop the salaries of Bavarian officials. Hitler is sentenced to eight years for high treason.
+
+@bee_bavaria
+title: Leave it to the Bavarian courts.
+on-arrival: nationalism += 1; old_middle_nsdap += 1; left_dissent += 3
+
+The judge lets him speak for four hours, and gives him five years, with parole after six months. He says that Paragraph 9, on the deportation of foreigners, cannot be applied to a man who feels as German as Hitler.
+
+@rentenmark
+title: The Rentenmark
+subtitle: The inflation is over. Who pays?
+tags: event
+view-if: early = 1 and time = -48
+max-visits: 1
+new-page: true
+face-image: img/bankrun.jpg
+
+= The Rentenmark
+
+A new currency has been introduced at the rate of one to a trillion. Now the budget has to be balanced. The government wants to dismiss a quarter of its employees, cut wages, and let the employers do away with the eight-hour day by decree. [? if chancellor = "Stresemann" and not spd_in_government : Stresemann has lost a vote of confidence, and Wilhelm Marx of the <span style="color: #000000;">Center</span> is to succeed him. ?]
+
+- @ren_accept
+- @ren_eight
+- @ren_rich
+
+@ren_accept
+title: Tolerate the enabling act.
+subtitle: The currency must not fail.
+on-arrival: new_gov = "marx" if not spd_in_government; labor_dissent += 10; left_dissent += 8; working_hours -= 1; workers_spd -= 3; workers_kpd += 3; z_relation += 5; dvp_relation += 4; budget += 2; pro_republic += 1
+
+By the spring, half of all metalworkers are working for more than fifty-one hours a week. The mark is stable.
+
+@ren_eight
+title: Defend the eight-hour day at any cost.
+subtitle: The unions have lost half of their members, and all of their money. -1 resources
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: new_gov = "marx" if not spd_in_government; resources -= 1; labor_dissent -= 7; left_dissent -= 5; workers_spd += 5*(1-dissent); dvp_relation -= 7; z_relation -= 3; ddp_relation -= 2
+
+The eight-hour day is lost in the mines, but remains in many other industries.
+
+@ren_rich
+title: Let those pay who got rich on the inflation.
+subtitle: Needs control of the Finance Ministry or a workers' government.
+view-if: spd_in_government and (finance_minister_party = "SPD" or workers_gov)
+on-arrival: upper_tax_rates += 1; budget += 2; labor_dissent -= 6; left_dissent -= 8; workers_spd += 6*(1-dissent); old_middle_spd += 3; dvp_relation -= 12; ddp_relation -= 6; z_relation -= 4; coalition_dissent += 2; economic_growth -= 0.5
+
+Those who had profited from the inflation have to pay a part of the costs.
+
+@banner
+title: The Reichsbanner Black-Red-Gold
+subtitle: Veterans want to defend the Republic.
+tags: event
+view-if: early = 1 and time = -46
+max-visits: 1
+new-page: true
+face-image: img/reichsbanner.jpg
+
+= The Reichsbanner Black-Red-Gold
+
+Otto Hörsing, the governor of the Prussian province of Saxony, has founded an organisation of republican war veterans in Magdeburg. It is meant for all parties of the Republic. Nine out of ten of its members are ours.
+
+[? if workers_militia >= 10 : The men of our old workers' militia want to know whether there is a place for them. ?]
+
+- @ban_republic
+- @ban_workers
+
+@ban_republic
+title: Support it, together with the <span style="color: #000000;">Center</span> and the <span style="color: #D3C24D;">**DDP**</span>.
+on-arrival: rb_strength += 150; z_relation += 3; ddp_relation += 4; pro_republic += 2; reformist_dissent -= 3; workers_militia *= 0.5
+
+Within a year, the Reichsbanner has a million members.
+
+@ban_workers
+title: Build it around the workers' militia.
+subtitle: Smaller, better trained, and not to the taste of our allies.
+choose-if: workers_militia >= 10
+unavailable-subtitle: There is not much left of the workers' militia. ([+ workers_militia_disp +] thousand, 10 needed.)
+on-arrival: rb_strength += 60; rb_militancy += 0.08; left_strength += 3; left_dissent -= 6; z_relation -= 5; ddp_relation -= 4; kpd_relation += 3; rfb_strength -= 5
+
+The <span style="color: #700000;">**KPD**</span> founds a league of its own, the Red Front Fighters' League.
+
+@dawes
+title: The Dawes Plan
+subtitle: American loans in return for control of the railways.
+tags: event
+view-if: early = 1 and time = -40
+max-visits: 1
+new-page: true
+face-image: img/transit_strike.jpg
+
+= The Dawes Plan
+
+A committee under the American banker Charles Dawes has worked out how Germany can pay: smaller instalments, a loan of 800 million gold marks, foreign control over the Reichsbank and the railways, and the French leave the Ruhr. The law on the railways needs a two-thirds majority, and therefore our votes, and half of the <span style="color: #3E88B3;">**DNVP**</span>.
+
+- @daw_yes
+- @daw_price
+- @daw_no
+
+@daw_yes
+title: Vote for it.
+on-arrival: west_relation += 2; economic_growth += 0.5; z_relation += 4; ddp_relation += 4; dvp_relation += 4; left_dissent += 4; kpd_relation -= 4; pro_republic += 1
+
+Exactly half of the <span style="color: #3E88B3;">**DNVP**</span> votes in favour.
+
+@daw_price
+title: Our votes for the ratification of the eight-hour day.
+on-arrival: west_relation += 1; economic_growth += 0.5; labor_dissent -= 6; workers_spd += 4*(1-dissent); dvp_relation -= 5; z_relation -= 1; working_hours += 1
+
+The government promises to sign the Washington Convention on the eight-hour day, but delays it.
+
+@daw_no
+title: Vote against it.
+subtitle: We will not make the workers pay the interest of Wall Street.
+on-arrival: west_relation -= 2; economic_growth -= 1; left_dissent -= 7; reformist_dissent += 9; labor_dissent += 5; kpd_relation += 6; z_relation -= 6; ddp_relation -= 6; dvp_relation -= 6; new_middle_spd -= 3; unemployed += 2
+
+The plan is passed nevertheless, with votes from the <span style="color: #3E88B3;">**DNVP**</span>.
+
+@ebert_dies
+title: The Death of Friedrich Ebert
+subtitle: The first president of the Republic is dead.
+tags: event
+view-if: early = 1 and time = -34
+max-visits: 1
+new-page: true
+face-image: img/flags.jpg
+
+= The Death of Friedrich Ebert
+
+A court in Magdeburg ruled in December that Ebert had committed treason in the legal sense, since he had joined the strike committee in January 1918 in order to end the strike. He was busy with the appeal, and put off an operation on his appendix. He died on 28 February, at the age of fifty-four. A million people are standing along the streets of Berlin.
+
+On the left, few are mourning him.
+
+- @ebe_mourn
+- @ebe_judges
+
+@ebe_mourn
+title: Honour him as the founder of the Republic.
+on-arrival: pro_republic += 3; reformist_dissent -= 5; ddp_relation += 3; z_relation += 3; left_dissent += 2; workers_spd += 1
+
+Hundreds of thousands line the streets in Berlin.
+
+@ebe_judges
+title: The judges killed him.
+subtitle: Demand a reform of the judiciary.
+on-arrival: judicial_reform += 1; pro_republic += 1; left_dissent -= 3; center_dissent -= 3; workers_spd += 2*(1-dissent); dvp_relation -= 3; dnvp_relation -= 4
+
+The association of judges protests against political interference. Only a few judges are replaced.
+
+@president
+title: The Presidential Election
+subtitle: The right has nominated Field Marshal von Hindenburg.
+tags: event
+view-if: early = 1 and time >= -33 and time <= -32
+max-visits: 1
+new-page: true
+face-image: img/hindenburg_election.jpg
+
+= The Presidential Election
+
+In the first round in March, no candidate had a majority: Jarres, the candidate of the right, received 39 percent, Otto Braun 29, Marx of the <span style="color: #000000;">Center</span> 14, and Ernst Thälmann of the <span style="color: #700000;">**KPD**</span> 7. For the second round, the right has persuaded Paul von Hindenburg to run. He is seventy-seven years old. He asked the Kaiser in his Dutch exile for permission first.
+
+The relative majority is enough.
+
+- @pre_marx
+- @pre_braun
+- @pre_own
+
+@pre_marx
+title: Support Wilhelm Marx.
+subtitle: The candidate of the "People's Bloc". In return, Prussia remains ours.
+on-arrival: z_relation += 8; ddp_relation += 5; reformist_dissent -= 4; left_dissent += 6; workers_spd -= 1; president = "Hindenburg"; president_ideology = "Hindenburg"
+
+Hindenburg wins by 900,000 votes. The <span style="color: #A2D8E0;">**BVP**</span> preferred a Protestant field marshal to a Catholic who was supported by Social Democrats. Thälmann stayed in the race and received 1.9 million votes.
+
+@pre_braun
+title: Keep Otto Braun in the race, as the candidate of all republicans and workers.
+subtitle: Needs relations of 60 with the Center, and of 45 with the KPD, so that they step aside.
+choose-if: z_relation >= 60 and kpd_relation >= 45
+unavailable-subtitle: The others will not step aside for him. (Center [+ early_z_disp +] of 60, KPD [+ kpd_relation_disp +] of 45.)
+on-arrival: president = "Braun"; president_ideology = "Left"; prussia_leader = "Rosenfeld"; pro_republic += 5; reformist_dissent -= 8; left_dissent -= 5; workers_spd += 5*(1-dissent); nationalism -= 2; dnvp_relation -= 6; z_relation -= 3; kpd_relation += 4
+
+Hindenburg receives 14.7 million votes, and Braun 14.9. For the first time, the <span style="color: #700000;">**KPD**</span> and the <span style="color: #000000;">Center</span> have supported the same candidate. Kurt Rosenfeld follows Braun as Minister-President of Prussia.
+
+@pre_own
+title: Every party for itself.
+subtitle: We tell our voters to stay at home in the second round.
+on-arrival: president = "Hindenburg"; president_ideology = "Hindenburg"; left_dissent -= 3; z_relation -= 10; ddp_relation -= 6; reformist_dissent += 7; pro_republic -= 4; nationalism += 2
+
+Hindenburg wins by three million votes. He swears to defend the constitution.
+
+@heidelberg
+title: The Heidelberg Programme
+subtitle: The reunited party needs a programme.
+tags: event
+view-if: early = 1 and time = -27
+max-visits: 1
+new-page: true
+face-image: img/portraits/KautskyKarl.jpg
+
+= The Heidelberg Programme
+
+Hilferding and the old Kautsky have written a draft. In its first part, it says that capitalism concentrates property in ever fewer hands and sharpens the class struggle. In its second part, it demands better housing, a fair tax system and a United States of Europe.
+
+- @hei_draft
+- @hei_councils
+- @hei_reform
+
+@hei_draft
+title: Adopt it.
+subtitle: Something for everybody.
+on-arrival: center_strength += 6; center_dissent -= 8; left_dissent -= 3; reformist_dissent -= 2; workers_spd += 1
+
+It is adopted almost unanimously.
+
+@hei_councils
+title: Add a third part: how the working class will take power.
+subtitle: Paul Levi and the Saxon left have written one.
+choose-if: left_strength >= 32
+unavailable-subtitle: Needs a left strength of 32 (now [+ left_strength_disp +]).
+on-arrival: left_strength += 8; left_dissent -= 14; reformist_dissent += 12; center_dissent += 3; kpd_relation += 5; new_middle_spd -= 2; dvp_relation -= 7; z_relation -= 4; ddp_relation -= 5; workers_spd += 2*(1-dissent); spd_red = 1 if spd_red < 1; socialism += 1
+
+The programme declares that parliament alone is not sufficient, and that the working class has to be prepared for a struggle for power.
+
+@hei_reform
+title: Strike out the first part.
+subtitle: Nobody believes in the great collapse any more.
+on-arrival: reformist_strength += 7; reformist_dissent -= 9; left_dissent += 9; center_dissent += 7; new_middle_spd += 4*(1-dissent); old_middle_spd += 1; rural_spd += 2*(1-dissent); ddp_relation += 4; peoples_party_support += 1
+
+The programme presents the <span style="color: #c00000;">**SPD**</span> as a party of government. Karl Kautsky and the left are disappointed.
+
+@locarno
+title: The Treaties of Locarno
+subtitle: Stresemann recognises the western border.
+tags: event
+view-if: early = 1 and time = -26
+max-visits: 1
+new-page: true
+face-image: img/portraits/StresemannGustav.jpg
+
+= The Treaties of Locarno
+
+Germany, France and Belgium guarantee their common borders. Germany will join the League of Nations. The <span style="color: #3E88B3;">**DNVP**</span> has left the government over it, and Foreign Minister Stresemann needs our votes. About the eastern border, he has expressly promised nothing.
+
+- @loc_yes
+- @loc_east
+- @loc_no
+
+@loc_yes
+title: Vote for the treaties.
+on-arrival: west_relation += 2; new_gov = "marx_center" if early_gov = "luther"; dvp_relation += 6; ddp_relation += 3; nationalism -= 2; pacifism += 1; reformist_dissent -= 3
+
+Our votes save the foreign policy of a chancellor who would never have asked us at home. Without the <span style="color: #3E88B3;">**DNVP**</span>, a cabinet of the center has to be formed.
+
+@loc_east
+title: Vote for them, and demand the same for Poland.
+on-arrival: west_relation += 1; east_relation += 1; new_gov = "marx_center" if early_gov = "luther"; dvp_relation -= 1; pacifism += 1; left_dissent -= 3; nationalism += 1; new_middle_spd -= 1
+
+Our speaker demands the same guarantees for Poland. The other parties remain silent.
+
+@loc_no
+title: Vote against a pact of the Western powers against Russia.
+subtitle: That is how the KPD and some of our left see it.
+view-if: spd_red >= 1 or left_strength >= 35
+on-arrival: west_relation -= 2; soviet_relation += 2; new_gov = "marx_center" if early_gov = "luther"; kpd_relation += 7; left_dissent -= 6; reformist_dissent += 9; center_dissent += 5; dvp_relation -= 7; ddp_relation -= 5; z_relation -= 4
+
+The treaties are passed by a narrow margin. The French socialists are disappointed with us.
+
+@princes
+title: The Property of the Princes
+subtitle: The former ruling houses want their castles back.
+tags: event
+view-if: early = 1 and time = -22
+max-visits: 1
+new-page: true
+face-image: img/poster_2.jpg
+
+= The Property of the Princes
+
+The courts have awarded the former princes one estate after another, together with interest. The <span style="color: #700000;">**KPD**</span> has proposed a referendum to expropriate them without compensation, for the benefit of the unemployed, the war invalids and small farmers. The mood in our local branches is unmistakable.
+
+- @prc_join
+- @prc_wait
+
+@prc_join
+title: Support the referendum together with the <span style="color: #700000;">**KPD**</span>.
+subtitle: The first joint campaign since the split. -1 resources
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: resources -= 1; early_princes = 1; kpd_relation += 10; left_strength += 5; left_dissent -= 8; reformist_dissent += 5; workers_spd += 4*(1-dissent); unemployed_spd += 4*(1-dissent); z_relation -= 6; ddp_relation -= 3; dvp_relation -= 6; communist_coalition += 1
+
+Twelve and a half million people sign the petition. That is two million more than have ever voted for both parties together.
+
+@prc_wait
+title: Propose a law with moderate compensation instead.
+on-arrival: kpd_relation -= 5; left_dissent += 9; workers_spd -= 3; workers_kpd += 3; z_relation += 3; ddp_relation += 3; reformist_dissent -= 2
+
+The bill is not passed. Many of our members sign the petition of the <span style="color: #700000;">**KPD**</span> anyway.
+
+@referendum
+title: The Referendum
+subtitle: Twenty million votes are needed.
+tags: event
+view-if: early = 1 and time = -18 and early_princes
+max-visits: 1
+new-page: true
+face-image: img/poster_3.jpg
+
+= The Referendum
+
+President von Hindenburg has let it be known that he considers the expropriation of the princes a violation of the foundations of the state. East of the Elbe, landowners will note who goes to the polling station at all.
+
+- @ref_all
+- @ref_calm
+
+@ref_all
+title: Put everything we have into the villages.
+subtitle: -2 resources
+choose-if: resources >= 2
+unavailable-subtitle: Not enough resources.
+on-arrival: resources -= 2; rural_spd += 7*(1-dissent); workers_spd += 4*(1-dissent); catholics_spd += 3; left_strength += 3; kpd_relation += 4; socialism += 2; hindenburg_angry += 5; dnvp_relation -= 4; land_reform += 1; early_won = 1 if (z_relation >= 50 and kpd_relation >= 45)
+
+[? if early_won : With twenty million and a few thousand votes, the expropriation is carried. ?][? if not early_won : Fourteen and a half million people vote yes. It is not enough, but it is four million more than the workers' parties have ever had. ?]
+
+@ref_calm
+title: Campaign in the cities.
+on-arrival: workers_spd += 3*(1-dissent); kpd_relation += 2; socialism += 1
+
+Fourteen million people vote yes. The princes keep their castles, and we have learned who might vote for us under other circumstances.
+
+@secret_army
+title: The Secret Rearmament
+subtitle: The <em>Manchester Guardian</em> reports about aircraft made in Russia.
+tags: event
+view-if: early = 1 and time = -12
+max-visits: 1
+new-page: true
+face-image: img/reichswehr_skibidi.jpg
+
+= The Secret Rearmament
+
+The Reichswehr has been building aircraft and testing gas in the Soviet Union, and is training members of right-wing leagues at home. [? if early_rearm : Our deputy has been collecting evidence for four years. ?] Philipp Scheidemann wants to reveal it in the Reichstag. The government asks us to be silent for reasons of state, and hints at a Grand Coalition.
+
+- @sec_speech
+- @sec_silent
+
+@sec_speech
+title: Let Scheidemann speak.
+subtitle: The government will fall.
+on-arrival: rearmament_exposed = 1; pacifism += 2; left_dissent -= 7; center_dissent -= 4; workers_spd += 3*(1-dissent); reichswehr_loyalty += 0.02; military_reform += 1 if early_rearm; dvp_relation -= 8; z_relation -= 5; ddp_relation -= 3; soviet_relation -= 1; kpd_relation -= 4; hindenburg_angry += 5; nationalism += 1; reformist_dissent += 2; new_gov = "marx_right"
+
+The right leaves the chamber, shouting "treason". The <span style="color: #700000;">**KPD**</span> denies that there are any Soviet grenades. On the next day, the cabinet of Marx is overthrown. In January, he forms a new one with the <span style="color: #3E88B3;">**DNVP**</span>.
+
+@sec_silent
+title: Keep silent.
+subtitle: We might be needed in the government.
+on-arrival: left_dissent += 9; center_dissent += 4; pacifism -= 1; dvp_relation += 6; z_relation += 5; hindenburg_angry -= 3; reichswehr_loyalty -= 0.02; new_gov = "marx_right"; reformist_dissent -= 2
+
+The matter is discussed in a committee behind closed doors. The promised coalition does not come about. The <span style="color: #000000;">Center</span> prefers a school law together with the <span style="color: #3E88B3;">**DNVP**</span>.
+
+@kiel
+title: The Kiel Congress
+subtitle: Hilferding speaks about organised capitalism.
+tags: event
+view-if: early = 1 and time = -7
+max-visits: 1
+new-page: true
+face-image: img/portraits/HilferdingRudolf.jpg
+
+= The Kiel Congress
+
+Rudolf Hilferding has told the party congress that free competition is giving way to trusts and planning. The state already sets wages by arbitration: a "political wage". Whoever governs the state can therefore turn organised capitalism into socialism, step by step. Toni Sender and Siegfried Aufhäuser reply that the state belongs to somebody already.
+
+- @kie_hilferding
+- @kie_sender
+
+@kie_hilferding
+title: Follow Hilferding.
+on-arrival: center_strength += 5; center_dissent -= 6; labor_dissent -= 4; labor_strength += 3; reformist_dissent -= 3; left_dissent += 6; z_relation += 3; ddp_relation += 3; economic_democracy_support += 1
+
+His motion receives 255 votes against 83. We want to govern again.
+
+@kie_sender
+title: Follow the opposition.
+subtitle: No coalitions without real power.
+choose-if: left_strength >= 30
+unavailable-subtitle: Needs a left strength of 30 (now [+ left_strength_disp +]).
+on-arrival: left_strength += 7; left_dissent -= 10; reformist_dissent += 9; center_dissent += 4; z_relation -= 4; ddp_relation -= 4; dvp_relation -= 5; kpd_relation += 4; workers_spd += 1
+
+The party will enter a government only if it can carry out a socialist minimum programme.
+
+@insurance
+title: Unemployment Insurance
+subtitle: The law is supported by nearly everybody.
+tags: event
+view-if: early = 1 and time = -5
+max-visits: 1
+new-page: true
+face-image: img/unemployed.jpg
+
+= Unemployment Insurance
+
+After eight years of drafts, there will be an insurance against unemployment, financed in equal parts by workers and employers. It has been calculated for 800,000 unemployed, and in an emergency for 1.4 million. Our experts consider this sufficient.
+
+- @ins_yes
+- @ins_more
+
+@ins_yes
+title: Vote for it.
+on-arrival: labor_dissent -= 8; workers_spd += 3*(1-dissent); unemployed_spd += 3*(1-dissent); z_relation += 3; reformist_dissent -= 4; welfare += 0
+
+It is the greatest success of the unions since the war. Three hundred and fifty-five deputies vote for it, and forty-seven against.
+
+@ins_more
+title: Demand reserves for a real crisis.
+subtitle: Nobody believes that there will be one.
+on-arrival: labor_dissent -= 4; budget -= 1; unemployment_insurance_threshold += 2; dvp_relation -= 4; left_dissent -= 3; unemployed_spd += 3*(1-dissent)
+
+The state is obliged to grant loans if the insurance runs out of money. The <span style="color: #C0A054;">**DVP**</span> calls this a blank cheque.
+
+@old_left
+title: The Left Loses Patience
+subtitle: Whole branches are leaving the party.
+tags: event
+view-if: early = 1 and left_dissent >= 55 and early_left_t < 2 and early_left_time <= time
+new-page: true
+face-image: img/left_wing.jpg
+on-arrival: early_left_t += 1; early_left_time = time + 18
+
+= The Left Loses Patience
+
+For many on the left of the party, the limit has been reached. [? if not uspd_merged : Branches in Berlin, Halle and Leipzig are discussing whether to join the <span style="color: #a0002a;">**USPD**</span>. ?][? if uspd_merged : Branches in Saxony and Thuringia are discussing whether to join the <span style="color: #700000;">**KPD**</span>. ?]
+
+- @old_go
+- @old_talk
+
+@old_go
+title: Whoever wants to leave should leave.
+on-arrival: {!
+const to = Q.uspd_merged ? 'kpd' : 'sapd';
+Q.workers_spd -= 6; Q['workers_' + to] += 6; Q.unemployed_spd -= 6; Q['unemployed_' + to] += 6;
+Q.left_strength *= 0.6; Q.left_dissent -= 30; Q.reformist_dissent -= 5; Q.workers_militia *= 0.8; Q.uspd_relation -= 5;
+!}
+
+Several branches in the industrial districts lose half of their members.
+
+@old_talk
+title: Give them seats on the executive and a newspaper.
+subtitle: The reformists will object.
+on-arrival: left_dissent -= 18; left_strength += 4; reformist_dissent += 10; labor_dissent += 3; center_dissent += 3
+
+They stay in the party, and are allowed to publish their criticism.
+
+@old_right
+title: The Right Loses Patience
+subtitle: Prominent reformists threaten to resign.
+tags: event
+view-if: early = 1 and reformist_dissent >= 55 and early_right_t < 2 and early_right_time <= time
+new-page: true
+face-image: img/SPD_logo.jpg
+on-arrival: early_right_t += 1; early_right_time = time + 18
+
+= The Right Loses Patience
+
+Eduard David, Wolfgang Heine and a number of union leaders have signed a letter. They did not join a party in order to watch it become a second <span style="color: #a0002a;">**USPD**</span>. [? if spd_red >= 2 : They no longer lead it, and see no reason to stay. ?]
+
+- @ori_go
+- @ori_talk
+
+@ori_go
+title: Accept their resignation.
+on-arrival: reformist_dissent -= 30; reformist_strength *= 0.6; left_dissent -= 6; new_middle_spd -= 5; workers_spd -= 3; workers_other += 1; new_middle_ddp += 4; ddp_relation -= 3; left_strength += 3
+
+Most of them join the <span style="color: #D3C24D;">**DDP**</span>, or retire from politics.
+
+@ori_talk
+title: Promise them that nothing will be done in haste.
+on-arrival: reformist_dissent -= 18; reformist_strength += 4; left_dissent += 9; center_dissent += 2
+
+They stay in the party, and continue their opposition.
+
+@coalition_breaks
+title: The Coalition Breaks
+subtitle: Our partners have had enough.
+tags: event
+view-if: early = 1 and spd_in_government and coalition_dissent >= 3 and not council_gov and time > -106 and next_election_time - time > 1
+new-page: true
+face-image: img/reichstag_3.jpg
+
+= The Coalition Breaks
+
+[? if workers_gov : A few of our own deputies, and most of the country's officials, no longer cooperate with the workers' government. ?][? if not workers_gov : The bourgeois ministers have not come to the last two meetings of the cabinet. ?] They want a promise that there will be no more experiments.
+
+- @cbr_give
+- @cbr_go
+
+@cbr_give
+title: Promise it.
+on-arrival: coalition_dissent = 0; left_dissent += 9; labor_dissent += 4; workers_spd -= 3; z_relation += 3; ddp_relation += 3; budget += 1
+
+The coalition continues, and our plans are postponed.
+
+@cbr_go
+title: Then let them govern without us.
+on-arrival: {!
+Q.new_gov = Q.time < -61 ? 'fehrenbach' : (Q.time < -52 ? 'cuno' : (Q.time < -48 ? 'stresemann_alone' : (Q.time < -36 ? 'marx' : (Q.time < -26 ? 'luther' : 'marx_center'))));
+Q.left_dissent -= 7; Q.reformist_dissent += 7; Q.workers_spd += 3 * (1 - Q.dissent);
+!}
+
+A new government is formed without us.
+
+@rosa_returns
+title: Luxemburg and the United Party
+subtitle: The founders of the Spartacus League consider their position.
+tags: event
+view-if: early = 1 and p_rosa and not p_rosa_spd and uspd_merged and spd_red >= 2 and kpd_relation >= 45
+max-visits: 1
+new-page: true
+face-image: img/portraits/LuxemburgRosa.jpg
+
+= Luxemburg and the United Party
+
+The left leads our party, the <span style="color: #a0002a;">**USPD**</span> has come back, and there are strikes in which nobody asks for membership books. Moscow has demanded that the <span style="color: #700000;">**KPD**</span> replace its leadership. Rosa Luxemburg, [? if p_karl : Karl Liebknecht, ?] Clara Zetkin and Paul Levi have put a condition to us: the party must state in its programme that the working class will take power itself, through its councils, and that it will not share it with the generals again.
+
+- @ros_yes
+- @ros_no
+
+@ros_yes
+title: Accept. This is our programme.
+subtitle: They bring a part of the KPD with them, and can be appointed as advisors.
+on-arrival: p_rosa_spd = 1; p_done = 1; workers_spd += 5*(1-dissent); workers_kpd -= 5; unemployed_spd += 5; unemployed_kpd -= 5; left_strength += 12; left_dissent -= 10; reformist_dissent += 12; center_dissent += 4; dvp_relation -= 8; ddp_relation -= 8; z_relation -= 8; kpd_relation -= 6; soviet_relation -= 1; shuffle_leadership_timer = 0; kpd_leader = "Thälmann"
+
+Luxemburg and her supporters join the party. She continues to argue for the mass strike and for the power of the councils.
+
+@ros_no
+title: We cannot promise that.
+on-arrival: left_dissent += 8; kpd_relation -= 5; reformist_dissent -= 3
+
+She and her supporters remain outside of the party.
+
+@last_year
+title: The End of the Coalition
+subtitle: The Center wants church schools. We do not.
+tags: event
+view-if: early = 1 and time >= -1 and spd_in_government
+max-visits: 1
+new-page: true
+face-image: img/reichstag_2.jpg
+
+= The End of the Coalition
+
+The <span style="color: #000000;">Center</span> has presented a school law that would give the churches control over most elementary schools. There is no compromise that both our members and the bishops would accept. The <span style="color: #000000;">Center</span> will form a cabinet with the <span style="color: #C0A054;">**DVP**</span> and the <span style="color: #3E88B3;">**DNVP**</span> until new elections are held next year.
+
+- @las_go
+
+@las_go
+title: We will meet them again at the elections.
+on-arrival: new_gov = "marx_right"; left_dissent -= 4; workers_spd += 1
+
+Wilhelm Marx takes over the chancellery. Everybody expects an early election.

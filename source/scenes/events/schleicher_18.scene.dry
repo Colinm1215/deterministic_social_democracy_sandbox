@@ -1,6 +1,6 @@
 title: Organized Labor Under Threat
 subtitle: Proposal for a united labor front between the <span style="color: #000000;">rep</span><span style="color: #DD0000;">ubl</span><span style="color: #FFCC00;">ican</span> unions.
-view-if: chancellor = "Schleicher" and dnef_formed and schleicher_post_time >= 6
+view-if: (chancellor = "Schleicher" and dnef_formed and schleicher_post_time >= 6) and early != 1
 new-page: true
 priority: 2
 tags: event

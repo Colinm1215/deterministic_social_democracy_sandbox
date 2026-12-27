@@ -1,0 +1,32 @@
+title: Next month
+is-hand: true
+max-cards: 3
+
+{!<div class="scrollable-box">!}
+
+{!<p class="both">!}[? if cr_month < 2 : The council republic is [? if cr_month < 1 : a few days?][? if cr_month >= 1 : a month?] old. In Berlin, the general strike has ended, and armed workers guard the banks and ministries. ?]{!</p>!}
+
+{!<p class="both">!}[+ cr_trend +] The workers' army has [+ cr_army_d +] thousand men, and the generals have [+ cr_white_d +] thousand. [+ cr_land_d +] percent of the country is under the control of the councils.{!</p>!}
+
+{!<p class="other">!}[? if cr_bread < 25 : In the cities, people are going hungry. ?][? if cr_bread >= 25 and cr_bread < 40 : Food is scarce, and there are complaints about the rations. ?][? if cr_bread >= 40 : The food rations are being delivered. ?] [? if cr_dem < 36 : The councils have little influence on the decisions of the government. ?]{!</p>!}
+
+{!<p class="other">!}[? if cr_support < 30 : **In the works, people are openly speaking against us.** ?]{!</p>!}
+
+{!</div>!}
+
+- @party
+- @govt
+
+@party
+title: Party Affairs
+card-image: img/Vorwaerts_nr_1.png
+is-deck: true
+
+- #cr_party
+
+@govt
+title: Government Affairs
+card-image: img/reichstag_2.jpg
+is-deck: true
+
+- #cr_govt

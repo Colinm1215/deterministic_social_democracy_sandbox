@@ -1,6 +1,6 @@
 title: Hugenberg Ousted!
 subtitle: Not even his blindly loyal party stands by him now.
-view-if: chancellor = "Schleicher" and dnef_formed and ((nationalists_schleicher >= 10 and industrialists_schleicher >= 8 and not press_censorship) or (nationalists_schleicher >= 8 and industrialists_schleicher >= 6 and press_censorship))
+view-if: (chancellor = "Schleicher" and dnef_formed and ((nationalists_schleicher >= 10 and industrialists_schleicher >= 8 and not press_censorship) or (nationalists_schleicher >= 8 and industrialists_schleicher >= 6 and press_censorship))) and early != 1
 new-page: true
 priority: 1
 tags: event

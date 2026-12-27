@@ -1,6 +1,6 @@
 title: The Reichstag Reconvenes
 subtitle: Schleicher's first test has come.
-view-if: chancellor = "Schleicher" and next_reichstag_time == rubicon_time and next_reichstag_time > 0
+view-if: (chancellor = "Schleicher" and next_reichstag_time == rubicon_time and next_reichstag_time > 0) and early != 1
 on-arrival: reichstag_rubicon = 1; reichstag_schleicher_seen = 1
 new-page: true
 tags: event

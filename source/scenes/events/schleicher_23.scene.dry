@@ -1,6 +1,6 @@
 title: "Social Patriotism" Emerges
 subtitle: A new faction takes shape within the <span style="color: #c00000;">**SPD**</span>...
-view-if: chancellor = "Schleicher" and dnef_total_votes >= 20 and schleicher_spd_influence >= 6
+view-if: (chancellor = "Schleicher" and dnef_total_votes >= 20 and schleicher_spd_influence >= 6) and early != 1
 new-page: true
 priority: 1
 tags: event

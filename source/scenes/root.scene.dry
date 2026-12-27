@@ -1,6 +1,6 @@
 title: Root Scene
 new-page: true
-go-to: prologue.next if p_active = 1; post_event if started = 1 and p_active = 0; start_menu if started = 0 and p_active = 0
+go-to: council.turn if council_rep = 1 and started = 1; early.turn if started = 1 and early = 1 and council_rep != 1; post_event if started = 1 and early != 1 and council_rep != 1; start_menu if started = 0
 
 @start_menu
 new-page: true
@@ -30,7 +30,10 @@ Read.
 @start
 on-arrival: {!
 Q.started = 1;
-// the 1912-1934 campaign (see prologue.scene.dry)
+// the start in November 1918 (see early/)
+Q.early = 0;
+Q.council_rep = 0;
+// set by the November 1918 start (early/early)
 Q.p_active = 0;
 Q.p_done = 0;
 Q.p_applied = 0;
@@ -1240,7 +1243,7 @@ For more information on the politics and government of the German Republic, see 
 - @1928_main: Begin (<span style="color: #C4B156;">normal</span> difficulty)
 - @1928_hard: Begin (<span style="color: #A05252;">hard</span> difficulty)
 - @1928_historical: Begin (<span style="color: #611813;">historical</span> mode)
-- @prologue: <span style="color: #c00000;">The Long Revolution</span>: start in 1912, 1914 or 1918
+- @early.choose: Begin in November 1918
 - @left_start.choose: Play as the <span style="color: #700000;">**KPD**</span> or the <span style="color: #a0002a;">**USPD**</span>
 - @1928_challenge: Custom Modes
 
@@ -1571,54 +1574,7 @@ go-to: 1928_mod_mode_lite
 @1928_main
 audio: shuffle music/1928_1930/FruhlingsliedMendelssohn.mp3 music/1928_1930/AUF_HOHEN_BERGEN_noise_reduced.mp3 music/1928_1930/MarekWeber.mp3 music/1928_1930/BAUERNKAPELLE.mp3 music/1928_1933/DERLINDENBAUM_normalized.mp3 music/1928_1933/ZurSonne_zurFreiheit.mp3 music/1928_1933/arbeiter_marseille.mp3 music/1928_1933/Wann_wir_schreiten_Seit_an_Seit.mp3 music/1930_1933/Internationale-de_normalized.ogg music/1928_1930/LiedDerPompadour.mp3 music/1928_1933/SozialistenMarsch.mp3
 new-page: true
-on-arrival: {!
-// carry the result of the 1912-1927 campaign into 1928
-if (Q.p_done && !Q.p_applied) {
-    const left = Q.p_mass - 40;
-    Q.workers_kpd = Math.max(8, Q.workers_kpd + left * 0.2);
-    Q.unemployed_kpd = Math.max(20, Q.unemployed_kpd + left * 0.3);
-    Q.socialism += Math.round(left * 0.1);
-    Q.rfb_strength = Math.max(40, Q.rfb_strength + (Q.p_arms - 20) * 2);
-    Q.kpd_relation += Q.p_united * 2;
-    if (Q.p_hind_blame) Q.kpd_relation -= 2;
-    if (Q.p_saxony) Q.kpd_relation += 4;
-    if (Q.p_workers_gov) {
-        Q.kpd_relation += 6;
-        Q.communist_coalition += 1;
-        Q.left_strength += 6;
-        Q.reichswehr_loyalty += 0.1;
-    }
-    if (Q.p_rejected) {
-        Q.nationalism -= 4;
-        Q.pacifism += 1;
-        Q.left_strength += 4;
-    }
-    if (Q.p_rosa_spd) {
-        Q.luxemburg_advisor = 1;
-        Q.left_strength += 14;
-        Q.left_dissent = Math.max(0, Q.left_dissent - 10);
-        Q.reformist_dissent += 8;
-        Q.workers_spd += 5;
-        Q.workers_kpd = Math.max(6, Q.workers_kpd - 5);
-        Q.kpd_relation += 5;
-    } else if (Q.p_rosa_kpd) {
-        // the game's existing content for a co-operative KPD hangs off this name
-        Q.kpd_leader = "Conciliators";
-        Q.kpd_relation += 16;
-        Q.communist_coalition += 2;
-        Q.workers_kpd += 5;
-        Q.soviet_relation -= 1;
-    } else {
-        Q.kpd_relation -= 4;
-        if (Q.p_survivors_spd) Q.left_strength += 8;
-    }
-    // the left never lost its hold on the old party
-    if (Q.p_red_spd) { Q.left_strength += 8; Q.radicalization += 1; }
-    Q.kpd_relation = Math.max(5, Math.min(70, Math.round(Q.kpd_relation)));
-}
-Q.p_applied = Q.p_done;
-!}
-go-to: main if difficulty >= 0; main.main_easy if difficulty < 0
+go-to: early.begin if early = 1; main if difficulty >= 0 and early != 1; main.main_easy if difficulty < 0 and early != 1
 
 
 = 1928

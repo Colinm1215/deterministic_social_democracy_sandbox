@@ -5,11 +5,11 @@ card-image: img/portraits/LuxemburgRosa.jpg
 view-if: luxemburg_advisor = 1
 new-page: true
 
-# Only available after a 1912-1927 campaign in which she survives and rejoins the SPD.
+# Only if she has survived January 1919 and joins the SPD (early/early_events_2).
 
 = Rosa Luxemburg
 
-She was right in 1914 and nearly died of it in 1919. She now teaches on Tuesdays, writes on Wednesdays, and attends meetings of the party executive in order to be outvoted.
+Rosa Luxemburg is the leading Marxist theorist of the German left. She opposed the war, supported the council republic in 1918, and regards parliamentary work only as a means to prepare the working class for the conquest of power.
 
 - @lux_front
 - @lux_mass
@@ -17,28 +17,28 @@ She was right in 1914 and nearly died of it in 1919. She now teaches on Tuesdays
 - @root: Return to main
 
 @lux_front
-title: One Class, One Front
+title: The Workers of the KPD
 subtitle: Appeal to <span style="color: #700000;">**KPD**</span> members over the heads of their leaders.
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
 choose-if: advisor_action_timer = 0
 on-arrival: advisor_action_timer = 6; kpd_relation += 8*(1-dissent); workers_kpd -= 2; workers_spd += 3*(1-dissent); unemployed_spd += 2*(1-dissent); communist_coalition += 1; reformist_dissent += 5; left_dissent -= 4
 
-There is not a branch of the <span style="color: #700000;">**KPD**</span> without somebody who heard her speak in 1918. They come to listen, and some of them stay.
+She speaks at meetings of the <span style="color: #700000;">**KPD**</span>. Many Communist workers know her from the revolution.
 
 @lux_mass
-title: The Lesson of the Mass Strike
-subtitle: Workers defend themselves by practising it. Prepare the unions and the Reichsbanner.
+title: The Mass Strike
+subtitle: Prepare the unions and the Reichsbanner for a general strike.
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
 choose-if: advisor_action_timer = 0
 on-arrival: advisor_action_timer = 6; rb_militancy += 0.05; radicalization += 1; left_strength += 6; left_dissent -= 6; labor_dissent += 3; dvp_relation -= 4; z_relation -= 2
 
-She has made the same speech to the unions for twenty-five years. This is the first time that they have asked her to repeat it.
+She teaches that the political mass strike is the main weapon of the working class. The unions listen with reservations.
 
 @lux_debate
-title: Freedom to Think Differently
+title: Discussion in the Party Press
 subtitle: Open the party press to all factions. Reduces dissent everywhere.
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
 choose-if: advisor_action_timer = 0
 on-arrival: advisor_action_timer = 6; left_dissent -= 7; center_dissent -= 4; labor_dissent -= 4; reformist_dissent -= 4; neorevisionist_dissent -= 4; democratization += 1
 
-Her own article is printed next to a reply by Wels, which she has corrected for grammar at his request.
+The factions discuss their differences openly in the party press. She argues that a party can only lead the masses if its members understand its decisions.

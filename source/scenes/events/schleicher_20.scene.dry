@@ -1,6 +1,6 @@
 title: Schleicher and the <span style="color: #3E88B3;">**Stahlhelm**</span>
 subtitle: The veterans organization is integrated into the state.
-view-if: chancellor = "Schleicher" and dnef_formed and (nationalists_schleicher >= 10 and (dnvp_dnef or dnvp_dnef_alt)) and schleicher_post_time >= 6
+view-if: (chancellor = "Schleicher" and dnef_formed and (nationalists_schleicher >= 10 and (dnvp_dnef or dnvp_dnef_alt)) and schleicher_post_time >= 6) and early != 1
 new-page: true
 priority: 2
 tags: event

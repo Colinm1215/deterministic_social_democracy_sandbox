@@ -1,6 +1,6 @@
 title: Goerdeler I Survives?
 subtitle: Hugenberg saves the cabinet?
-view-if: chancellor = "Goerdeler" and goerdeler_pre_time >= 2 and goerdeler_right_coalition >= 50
+view-if: (chancellor = "Goerdeler" and goerdeler_pre_time >= 2 and goerdeler_right_coalition >= 50) and early != 1
 on-arrival: finance_minister_party = "I"; finance_minister_party = "DNVP"; agriculture_minister_party = "DNVP"
 new-page: true
 tags: event

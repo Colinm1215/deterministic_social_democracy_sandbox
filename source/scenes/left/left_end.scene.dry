@@ -16,13 +16,11 @@ face-image: img/workers_3.jpg
 
 = The Workers' Government
 
-*December 1934.* A German government led by the parties of the workers has lasted for longer than anyone had bet on it. [? if l_reform >= 6 : Coal and steel, forty hours, the estates: a schoolchild could recite what's been done. ?][? if l_reform < 6 : It's done less than it promised, and more than its opponents say. ?]
+It is December 1934. The government of the workers' parties has lasted. [? if l_reform >= 6 : Coal and steel, the large estates and the banks have been taken from their old owners, and a law guarantees the rights of the works councils. ?][? if l_reform < 6 : It has achieved less than its supporters had hoped. ?] The <span style="color: #7A3C00;">**NSDAP**</span> has lost most of its voters.
 
-There was no council republic. There were councils, though, and they kept getting invited to things, and turning up. Hitler is writing a second volume, somewhere in Bavaria, for a smaller publisher.
+There has been no revolution. In the **[+ l_name +]**, there is an argument about whether there still has to be one.
 
-Historians will quarrel over whether this was the revolution. The **[+ l_name +]** has a resolution on the matter. It was passed by eleven votes, after midnight.
-
-[? if l_p_in : In Prussia, too, there are ministers who come by tram. The eagle on the letterhead has been allowed to stay. ?]
+[? if l_p_in or l_saved_prussia : Prussia is still governed by its elected government. ?] [? if l_st_nin >= 3 : We also take part in governing [+ l_st_list +]. ?]
 
 - @again
 
@@ -32,11 +30,11 @@ face-image: img/weimar_coalition_3.jpg
 
 = The People's Front
 
-*December 1934.* The Republic is fifteen years old, and has survived. That it would be saved by an alliance of Catholics, professors, Social Democrats and [? if player_party = "kpd" : communists ?][? if player_party = "uspd" : the **[+ l_name +]** ?] was predicted by nobody, except by Clara Zetkin, who was told that it wasn't the line.
+It is December 1934. The alliance from the **[+ l_name +]** to the <span style="color: #000000;">Center</span> has saved the Republic. Unemployment is falling, and the <span style="color: #7A3C00;">**NSDAP**</span> is no longer a danger. The economy still belongs to those who owned it before.
 
-In Paris and Madrid, they're copying it out. The rich are still rich. The camps that some people had drawn plans for have not been built.
+The socialists of France and Spain are following our example.
 
-[? if l_saved_prussia : On the twentieth of July, wreaths are laid every year at the power station in Klingenberg. ?]
+[? if l_p_in or l_saved_prussia : Prussia is still governed by its elected government. ?] [? if l_st_nin >= 3 : We also take part in governing [+ l_st_list +]. ?]
 
 - @again
 
@@ -44,13 +42,11 @@ In Paris and Madrid, they're copying it out. The rich are still rich. The camps 
 new-page: true
 face-image: img/weimar_flag.png
 
-= The Danger Passed
+= The Republic Survives
 
-*December 1934.* The Republic is still there, tired, grey, and ruled by gentlemen. But the brown wave broke. It broke on courtyards and works canteens, on eighteen-year-olds with whistles, on people who couldn't stand each other and stood in one doorway.
+It is December 1934. The Republic still exists, under a conservative government. The <span style="color: #7A3C00;">**NSDAP**</span> has lost its mass support, not least because of our work in the factories and on the streets. We have not come to power.
 
-We didn't win. Very few people will ever know what didn't happen, and it's our fault that they don't.
-
-[? if l_p_in or l_saved_prussia : And Prussia, of all places, held. Generals have written memoirs in order to explain it. ?][? if l_st_nin >= 3 : In [+ l_st_list +], we're still in the government, and complain about the budget. ?][? if l_p_reform >= 6 : In Britz and Wedding they live in what we built, and argue about whose idea it was. ?]
+[? if l_p_in or l_saved_prussia : Prussia is still governed by its elected government. ?] [? if l_st_nin >= 3 : We also take part in governing [+ l_st_list +]. ?]
 
 - @again
 
@@ -58,13 +54,11 @@ We didn't win. Very few people will ever know what didn't happen, and it's our f
 new-page: true
 face-image: img/Reichswehr.jpg
 
-= A State of Suspension
+= A State of Emergency
 
-*December 1934.* The generals rule with one hand on the Constitution, and with the other in the <span style="color: #7A3C00;">**NSDAP**</span>'s pocket. Every party lives from ban to ban. The **[+ l_name +]** has its press in a cellar, and its people in the works.
+It is December 1934. The generals govern by decree, with the support of the <span style="color: #7A3C00;">**NSDAP**</span>. The **[+ l_name +]** is banned again and again, but it still has its organization in the factories. Nothing has been decided yet.
 
-It could still go either way. That's not nothing. It's what one says when it isn't much.
-
-[? if l_pgov = "papen" : Prussia, once the Republic's fortress, is a department of the Chancellery. ?]
+[? if l_pgov = "papen" : Prussia is ruled by a Reich commissioner. ?]
 
 - @again
 
@@ -74,11 +68,11 @@ face-image: img/reichstag_fire.jpg
 
 = Underground
 
-*Six weeks later.* [? if player_party = "kpd" : The party chair was arrested by eight constables from the local station. Ten thousand others in the same week. ?][? if player_party = "uspd" : The **[+ l_name +]** dissolved itself on paper, so as to be able to exist. Those who could got out by way of the Giant Mountains, on skis, in fishing boats. ?] [? if l_illegal >= 2 : The groups of five hold. The tobacconist's in the Lausitzer Straße stays open until 1936. ?][? if l_illegal < 2 : Too much was written down. They only needed to read the card index. ?]
+[? if player_party = "kpd" : The leader of the party has been arrested, together with ten thousand members. ?][? if player_party = "uspd" : The **[+ l_name +]** has dissolved itself officially, and continues to work in secret. Some of its leaders have escaped across the border. ?]
 
-[? if l_front >= 50 : In the camp at Börgermoor, social democrats and communists sleep in the same bunk, one above the other, and write a song together. It's about peat, and spades, and about how winter can't go on for ever. ?][? if l_front < 50 : In the camp at Börgermoor social democrats and communists aren't on speaking terms, for the first three weeks. Then they are. ?]
+[? if l_illegal >= 2 : The secret groups that we had prepared remain undiscovered for years. ?][? if l_illegal < 2 : We had prepared too little for illegal work, and most of our groups are discovered within a few months. ?] [? if l_front >= 50 : In the camps, Social Democrats and Communists help each other. ?][? if l_front < 50 : Even in the camps, Social Democrats and Communists blame each other. ?]
 
-The Third Reich will last for twelve years.
+The dictatorship will last for twelve years.
 
 - @again
 
@@ -86,27 +80,11 @@ The Third Reich will last for twelve years.
 new-page: true
 face-image: img/jail.jpg
 
-= Too Soon, or Too Late
+= The Uprising Fails
 
-It takes until the evening. The factories that were to come out have waited for the others, and the others for them. In Berlin, two hundred people hold a brewery until noon of the next day.
+Few factories follow our call, and the uprising is defeated on the same day. The party is banned, and its leaders are imprisoned or in exile. Hundreds of people are sentenced by courts-martial.
 
-The courts-martial need eleven days. There's a law afterwards, and then another one, and the government finds that it can rule quite well with laws like that. When Hitler becomes Chancellor, he doesn't have to change much.
-
-On the wall of the brewery someone has written: *We'll be back.* It's been painted over four times.
-
-- @again
-
-@council
-new-page: true
-face-image: img/barricades.jpg
-
-= The Balcony
-
-It's cold on the balcony, and it smells of coffee substitute and wet coats. Below, there's a sea of caps, all the way to the Brandenburg Gate.
-
-In 1918 there'd been two balconies, two proclamations, and two republics within two hours. Tonight there's one.
-
-Nobody knows how it'll end. They're singing all the same, in four keys.
+When Hitler comes to power, there is little resistance left.
 
 - @again
 

@@ -57,6 +57,7 @@ The <span style="color: #750e0e;">Soviet Union</span>, with its centrally planne
 The <span style="color: #940000;">Soviets</span> are pleased by this, and we stand to reap the economic benefits. The only downside is that the right-wing propaganda machine has decried this action, pressuring [? if president == "Hindenburg": President Hindenburg and?] the bourgeois parties to break with us.
 
 @improve_soviet
+view-if: early != 1
 title: Improve our relations with the <span style="color: #750e0e;">**Soviet Union**</span>.
 subtitle: We could also broach the question of the <span style="color: #700000;">**KPD**</span>...
 
@@ -131,7 +132,7 @@ Immediately, <span style="color: #002654;">France</span> and other neighboring c
 @negotiate
 title: Negotiate regarding our remaining obligations from the Treaty of Versailles.
 subtitle: [? if young_plan_seen == 1 and black_thursday_seen : After passing the Young Plan, <span style="color: #002654;">France</span> has committed to withdrawing from the Rhineland. Now, we must see if they can reduce our reparations further, given the economic depression. ?][? if young_plan_seen == 1 and not black_thursday_seen : After passing the Young Plan, <span style="color: #002654;">France</span> has committed to withdrawing from the Rhineland. Now, we must see if they can reduce our reparations further. ?]
-view-if: reparations > -2 and reparations_negotiation < 3
+view-if: (reparations > -2 and reparations_negotiation < 3) and early != 1
 on-arrival: west_relation += 1; reparations_negotiation += 1; reparations_negotiation += 1 if pacifism >= 3; reparations_negotiation += 1 if nationalism <= 50; reparations_negotiation += 1 if west_relation >= 3
 
 Negotiations proceed smoothly for the most part. The Western powers are convinced of Germany's sincerity and goodwill. [? if nationalism <= 50 or pacifism >= 3 : They are pleased to see that we are renouncing militarism. ?]
@@ -179,7 +180,7 @@ General Schleicher has demanded that we raise the issue of rearmament, which rem
 
 @expose
 title: Expose the secret rearmament plans of the previous foreign ministry!
-view-if: rearmament_exposed == 0
+view-if: (rearmament_exposed == 0) and early != 1
 on-arrival: west_relation += 2; east_relation += 1; nationalism -= 5*(1-dissent); pro_republic += 5*(1-dissent); coalition_dissent += 1; reichswehr_loyalty -= 0.05; rearmament_exposed += 1; reparations_negotiation += 3; coup_progress += 2; dvp_right += 2; ddp_left += 1; ddp_cohesion -= 1; lvp_right += 1; hindenburg_angry += 20
 
 The previous foreign ministry, despite its benevolent and peaceful face, was secretly helping the Reichswehr to build up its forces, in contravention of the Treaty of Versailles.

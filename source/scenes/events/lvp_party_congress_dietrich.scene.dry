@@ -1,6 +1,6 @@
 title: <span style="color: #FFCC00;">**LVP**</span> Party Vote
 subtitle: Hermann Dietrich has resigned!
-view-if: time >= dietrich_lvp_explode_time and (lvp_votes_start - lvp_votes > 4 or (change_lvp_votes < -3 and (last_election_time >= dietrich_election_time))) and lvp_leader == "Dietrich" and lvp_formed
+view-if: (time >= dietrich_lvp_explode_time and (lvp_votes_start - lvp_votes > 4 or (change_lvp_votes < -3 and (last_election_time >= dietrich_election_time))) and lvp_leader == "Dietrich" and lvp_formed) and early != 1
 on-arrival: {!
 
 Q.dietrich_resign_lvp = 1;

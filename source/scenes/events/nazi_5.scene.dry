@@ -1,6 +1,6 @@
 title: Strasser and Hindenburg
 subtitle: A rumored meeting between the two men?
-view-if: chancellor = "Schleicher" and schleicher_time == 4
+view-if: (chancellor = "Schleicher" and schleicher_time == 4) and early != 1
 on-arrival: nazi_explode += 1; schleicher_goal = "Pray that Strasser does something";
 new-page: true
 tags: event

@@ -1,6 +1,6 @@
 title: Schleicher Public Works
 subtitle: The plan is working!
-view-if: chancellor = "Schleicher" and schleicher_time == 8 and not schleicher_economy_time
+view-if: (chancellor = "Schleicher" and schleicher_time == 8 and not schleicher_economy_time) and early != 1
 new-page: true
 tags: event
 priority: 2

@@ -1,6 +1,6 @@
 title: [+ nsdap_leader +] and Hugenberg
 subtitle: The Harzburg Front is dead, but perhaps the spirit isn't?
-view-if: chancellor = "Schleicher" and hindenburg_hitler_r >= 1 and (lippe_good or not lippe_election_seen)
+view-if: (chancellor = "Schleicher" and hindenburg_hitler_r >= 1 and (lippe_good or not lippe_election_seen)) and early != 1
 new-page: true
 tags: event
 priority: 1

@@ -762,7 +762,7 @@ if (window && d3) {
     d3.select("#reichstag").datum(data).call(parliament);
 }
 !}
-go-to: left_prussia.form if player_left = 1; coalition_menu if player_left != 1
+go-to: left_prussia.form if player_left = 1; early_gov.prussia if early = 1; coalition_menu if player_left != 1 and early != 1
 
 **Election results:**
 

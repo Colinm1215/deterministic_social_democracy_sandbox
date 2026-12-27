@@ -1,6 +1,6 @@
 title: Schleicher Public Works
 subtitle: The plan is finally completed and ready to be decreed.
-view-if: chancellor = "Schleicher" and (schleicher_time == 7 and not schleicher_explode) or (schleicher_time == 5 and schleicher_public_works_fast)
+view-if: (chancellor = "Schleicher" and (schleicher_time == 7 and not schleicher_explode) or (schleicher_time == 5 and schleicher_public_works_fast)) and early != 1
 new-page: true
 tags: event
 priority: -7

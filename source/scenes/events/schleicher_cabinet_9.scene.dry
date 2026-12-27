@@ -1,6 +1,6 @@
 title: Schleicher Enacts Concessions to Labor!
 subtitle: The <span style="color: #000000;">Christian</span> and <span style="color: #c00000;">Free Unions</span> are ecstatic!
-view-if: chancellor == "Schleicher" and schleicher_post and not schleicher_labor and next_reichstag_time == (rubicon_time + 1) and next_reichstag_time > 0
+view-if: (chancellor == "Schleicher" and schleicher_post and not schleicher_labor and next_reichstag_time == (rubicon_time + 1) and next_reichstag_time > 0) and early != 1
 max-visits: 1
 new-page: true
 priority: 2

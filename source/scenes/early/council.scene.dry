@@ -1,0 +1,886 @@
+title: The Council Republic
+new-page: true
+
+# The council republic: played month by month with the two ordinary decks. Entered from the bid for power (early/early_events,
+# early/early_cards, party_affairs/spd_red_road, left/), or from the Congress of Councils in December 1918.
+# cr_army / cr_white: thousands of armed men on both sides. cr_land: percent of the country held. cr_bread, cr_support, cr_dem: 0-100.
+
+@bid
+new-page: true
+set-bg: img/street.jpg
+face-image: img/barricades.jpg
+on-arrival: {!
+Q.cr_won = Q.rev_power >= Q.rev_need ? 1 : 0;
+!}
+
+= The Bid for Power
+
+The works councils of Berlin have called a general strike and declared the government deposed. Armed workers are to occupy the railway stations, the telephone exchange, the power stations and the ministries during the night. Everything depends on whether the troops will march, and on how many of our own people will come.
+
+Our strength is [+ rev_power +]. [+ rev_need +] would be needed to be sure.
+
+- @bid_won
+- @bid_lost
+- @bid_crushed
+- @bid_back
+
+@bid_back
+title: Call it off, while there is still time.
+subtitle: The left will be bitterly disappointed.
+on-arrival: left_dissent += 15; left_strength -= 5; kpd_relation -= 5; councils -= 8 if early = 1; month_actions += 1; l_unity -= 12 if player_left = 1; l_prep = 1 if player_left = 1; spd_red_timer = 6
+go-to: root
+
+The order arrives in time in most districts.
+
+@bid_won
+title: Give the order.
+view-if: cr_won
+go-to: found
+
+@bid_crushed
+title: Give the order.
+view-if: not cr_won and player_left = 1 and rev_power < rev_need - 7
+go-to: left_end.crushed
+
+@bid_lost
+title: Give the order.
+view-if: not cr_won and not (player_left = 1 and rev_power < rev_need - 7)
+new-page: true
+face-image: img/jail.jpg
+on-arrival: {!
+if (Q.player_left) {
+    const o = Q.player_party == 'kpd' ? 'kpd' : 'sapd';
+    Q.l_prep = 0; Q.l_prep_guns = 0; Q.l_prep_men = 0; Q.l_prep_rails = 0; Q.month_actions += 1;
+    Q.l_def *= 0.35; Q.l_org *= 0.55; Q.l_front *= 0.7; Q.l_repress = 90; Q.l_unity -= 15; Q.l_loyal = 0; Q.l_spd -= 15;
+    Q['workers_' + o] *= 0.75; Q['unemployed_' + o] *= 0.85; Q.rfb_banned = 1;
+    for (const c of ['new_middle', 'old_middle', 'rural']) Q[c + '_nsdap'] += 5;
+    if (Q.l_in_gov) Q.l_newgov = 'papen';
+} else {
+if (Q.early != 1) Q.rb_strength *= 0.4;
+Q.workers_militia = (Q.workers_militia || 0) * 0.15; Q.councils = Math.max(0, (Q.councils || 0) - 35); Q.freikorps = (Q.freikorps || 0) + (Q.time < -84 ? 50 : 0); Q.spd_red_prep = 0; Q.spd_red_timer = 12;
+Q.workers_spd -= 9; Q.new_middle_spd -= 6; Q.workers_kpd += 3; Q.left_strength *= 0.6; Q.left_dissent += 5; Q.reformist_dissent += 18; Q.center_dissent += 10;
+Q.uspd_relation -= 5; Q.reichswehr_loyalty -= 0.05; Q.coup_progress += 2; Q.nationalism += 4; Q.pro_republic -= 4; Q.sh_strength += 30; Q.rev_moment = 0;
+if (Q.early == 1 && Q.spd_in_government) Q.new_gov = Q.time < -106 ? 'council_spd' : Q.time < -61 ? 'fehrenbach' : Q.time < -48 ? 'stresemann_alone' : 'marx';
+Q.spd_red = Math.min(Q.spd_red, 1);
+if (Q.time < -100 && Q.p_karl) { Q.p_karl = 0; if (Q.early_gov != 'council') Q.p_rosa = 0; }
+}
+!}
+
+= Defeat
+
+The railwaymen of the north and the regiments in Potsdam did not come over. We hold the east of Berlin for four days. Then artillery is brought up. More than a thousand people are killed, and several thousand are in prison. [? if not p_karl and time < -100 : Karl Liebknecht is among the dead. ?]
+
+[? if player_left != 1 : The party has not been banned, because its right wing had opposed the rising in public. That wing now leads it again. ?][? if player_left = 1 : The party is banned for several months, and has lost many of its best members. ?]
+
+- @root: Continue...
+
+@found
+on-arrival: {!
+const n = v => (typeof v == 'number' && !isNaN(v)) ? v : 0, c = (v, a, b) => Math.max(a, Math.min(b, Math.round(v)));
+Q.council_rep = 1; Q.cr_month = 0; Q.cr_late = Q.early == 1 ? 0 : 1; Q.council_was_early = Q.early == 1 ? 1 : 0;
+Q.cr_party = Q.player_left ? (Q.player_party == 'kpd' ? 'KPD' : 'USPD') : 'SPD';
+const edge = c(n(Q.rev_power) - n(Q.rev_need), 0, 30), legal = Q.early_legal || 0;
+const mil = Q.player_left ? n(Q.l_def) * 0.9 + n(Q.l_front) * 0.3 : 0;
+Q.cr_army = Math.round((Q.cr_late ? 90 : 60) + mil + n(Q.workers_militia) * 1.2 + (Q.cr_late && !Q.player_left ? Math.min(60, n(Q.rb_strength) * n(Q.rb_militancy) / 5) : 0) + edge * 1.5 + (Q.early_soldiers ? 25 : 0) + (Q.early_hamburg ? 15 : 0));
+Q.cr_white = Math.round(95 + n(Q.freikorps) * 0.5 + (Q.cr_late ? 18 + Math.min(20, n(Q.sa_strength) * 0.04) : 0) + (legal ? 10 : 0) - (Q.early_purge ? 12 : 0));
+Q.cr_land = c(50 + edge * 0.5 + (Q.early_saxony == 2 ? 6 : 0) + (Q.spd_prussia ? 4 : 0), 45, 72);
+Q.cr_bread = Q.cr_late ? 62 : (Q.time < -100 ? 34 : 42);
+Q.cr_support = c(52 + edge * 0.3 + (legal ? 6 : 0) + (Q.uspd_merged || Q.l_merged ? 5 : 0), 40, 75);
+Q.cr_dem = c(60 + n(Q.councils) * 0.12 + (legal ? 6 : 0) - (Q.cr_party == 'KPD' && !n(Q.p_rosa) && !n(Q.l_rosa) ? 12 : 0), 45, 78);
+Q.cr_trend = 'The front is not moving.'; Q.cr_industry = 45; Q.cr_low = 0; Q.cr_russia = 0; Q.cr_peace = 0; Q.cr_banned = 0; Q.cr_commission = 0; Q.cr_villages = 0; Q.cr_party_t = 0;
+for (const k of ['rally', 'vote', 'press', 'unions', 'army', 'bread', 'plan', 'foreign', 'white']) Q['cr_t_' + k] = 0;
+if (legal) { Q.cr_army += 40; Q.cr_bread += 12; Q.cr_land += 6; Q.cr_white -= 10; }
+Q.p_active = 0; Q.player_left = 0; Q.month_actions = 0; Q.l_pending = "";
+Q.chancellor = (Q.cr_party != 'SPD' ? (Q.l_rosa || (Q.early == 1 && Q.p_rosa)) : Q.luxemburg_advisor) ? 'Luxemburg' : Q.cr_party == 'KPD' ? (Q.cr_late && !Q.l_free ? 'Thälmann' : 'Thalheimer') : Q.cr_party == 'USPD' ? 'Däumig' : 'Rosenfeld';
+if (Q.cr_late && Q.cr_party == 'USPD') Q.chancellor = 'Rosenfeld';
+Q.chancellor_party = Q.cr_party;
+!}
+new-page: true
+face-image: img/workers_2.jpg
+set-bg: img/street.jpg
+
+= The Council Republic
+
+By noon, the railwaymen, the power stations and most of the Berlin garrison are on our side. A Central Council has been elected in the works. In the evening it proclaims the German Council Republic. [+ chancellor +] is to chair the Council of People's Commissars.
+
+[? if not cr_late : The Supreme Command has gone to Kolberg and is collecting volunteers. ?][? if cr_late : The leaders of the Reichswehr have left for East Prussia and are collecting volunteers. ?] Bavaria and Pomerania do not recognise us. The Allies are stopping the trade in food until further notice. About [+ cr_land +] percent of the country is under the control of the councils.
+
+The council republic has to win the civil war, feed the cities, and remain a republic of the councils. The next congress of the councils will meet in two years at the latest.
+
+- @found_go
+
+@found_go
+title: Continue...
+go-to: root
+
+@turn
+on-arrival: {!
+const c = (v, a, b) => Math.max(a, Math.min(b, v));
+if (Q.month_actions >= 1) {
+    Q.month_actions = 0; Q.time += 1; Q.month += 1; Q.cr_month += 1;
+    if (Q.month > 12) { Q.month = 1; Q.year += 1; Q.resources += Math.max(2, Q.dues || 2); }
+    for (const k of ['rally', 'vote', 'press', 'unions', 'army', 'bread', 'plan', 'foreign', 'white']) if (Q['cr_t_' + k] > 0) Q['cr_t_' + k] -= 1;
+    // the front moves towards the weaker side; hunger and distrust wear our army down
+    const moral = 0.55 + Q.cr_support / 220 + Q.cr_bread / 400, ours = Q.cr_army * moral;
+    Q.cr_moved = c((ours - Q.cr_white) * 0.06, -5, 4);
+    Q.cr_land = c(Q.cr_land + Q.cr_moved, 0, 100);
+    if (Q.cr_land < 100) {
+        Q.cr_white = Math.max(0, Q.cr_white + (Q.cr_month < 8 ? 9 : (Q.cr_month < 14 ? 5 : -1)) * (Q.cr_late ? 0.5 : 1) - (Q.cr_land - 50) * 0.08);
+        Q.cr_army = Math.max(10, Q.cr_army * 0.965);
+    } else { Q.cr_white = 0; }
+    // bread: harvest in late summer, winter is hard; land and industry count
+    const season = [-3, -4, -4, -3, -2, 0, 2, 6, 6, 3, -1, -2][Q.month - 1];
+    Q.cr_bread = c(Q.cr_bread + season + (Q.cr_land - 55) * 0.05 + (Q.cr_industry - 45) * 0.06 + Q.cr_villages - (Q.cr_army > 220 ? 2 : (Q.cr_army > 150 ? 1 : 0)) - 3.6 - Math.max(0, Q.cr_bread - 55) * 0.12, 0, 100);
+    Q.cr_industry = c(Q.cr_industry + (Q.cr_land - 60) * 0.03 - 0.6, 0, 100);
+    Q.cr_support = c(Q.cr_support + (Q.cr_bread < 25 ? -3 : (Q.cr_bread < 40 ? -1 : (Q.cr_bread > 55 ? 0.6 : 0))) - 0.9 - Math.max(0, Q.cr_support - 60) * 0.06 + (Q.cr_dem > 65 ? 0.5 : (Q.cr_dem < 35 ? -1.2 : 0)) + (Q.cr_moved > 1 && Q.cr_land < 100 ? 0.8 : (Q.cr_moved < -1 ? -1 : 0)), 0, 100);
+    Q.cr_dem = c(Q.cr_dem - (Q.cr_land < 100 ? 1.4 : 0.6) - (Q.cr_commission ? 0.7 : 0) - Math.max(0, Q.cr_dem - 70) * 0.05, 0, 100);
+}
+for (const k of ['army', 'white', 'land', 'bread', 'support', 'dem', 'industry']) Q['cr_' + k + '_d'] = Math.round(Math.max(0, Q['cr_' + k]));
+Q.cr_trend = Q.cr_land >= 100 ? 'The civil war has been won.' : (Q.cr_moved > 0.5 ? 'We are advancing.' : (Q.cr_moved < -0.5 ? 'We are being pushed back.' : 'The front is not moving.'));
+Q.cr_end = Q.cr_land <= 8 ? 'white' : (Q.cr_support <= 12 ? 'fall' : (Q.cr_month >= 24 ? 'congress' : ''));
+Q.cr_has = 0;
+if (!Q.cr_end) { const ch = this._compileChoices(this.game.scenes['council.events']); if (ch && ch.some(x => x.id != 'root')) Q.cr_has = 1; }
+!}
+go-to: end_white if cr_end = "white"; end_fall if cr_end = "fall"; end_congress if cr_end = "congress"; events if cr_has = 1; council_main
+
+@events
+
+= [+ month : month +] [+ year +]
+
+- #cr_event
+
+# ---------------------------------------------------------------- Party Affairs
+
+@rally
+title: Political Rally
+new-page: true
+is-card: true
+tags: cr_party
+view-if: cr_t_rally <= 0
+card-image: img/protest.jpg
+on-arrival: month_actions += 1; cr_t_rally = 4
+
+= Political Rally
+
+What should our speakers talk about?
+
+- @ral_front
+- @ral_bread
+- @ral_socialism
+
+@ral_front
+title: Volunteers for the army.
+subtitle: Volunteers for the workers' army.
+on-arrival: cr_army += 16; cr_support += 1; cr_industry -= 2
+
+In every large factory, workers volunteer for the army. Production falls slightly.
+
+@ral_bread
+title: The food shortage.
+subtitle: People will be more patient.
+on-arrival: cr_support += 6
+
+We explain that the shortage is caused by the blockade and by hoarding.
+
+@ral_socialism
+title: Socialized industry.
+subtitle: Production will rise.
+on-arrival: cr_support += 3; cr_industry += 4
+
+We explain how the factories are now run, and what they have to produce.
+
+@vote
+title: Council Elections
+new-page: true
+is-card: true
+tags: cr_party
+view-if: cr_t_vote <= 0
+card-image: img/workers.jpg
+on-arrival: month_actions += 1; cr_t_vote = 6
+
+= Council Elections
+
+Delegates can be recalled at any time, and in many works, new elections are due. The opposition is standing as well.
+
+- @vot_free
+- @vot_lists
+- @vot_delay
+
+@vot_free
+title: Free elections, all socialist parties may stand.
+subtitle: The councils remain alive. We may lose some seats.
+on-arrival: cr_dem += 10; cr_support += 4; cr_army -= 3
+
+We lose a fifth of our seats, but keep the majority. [? if cr_bread < 35 : Most of the new delegates demand a better food supply. ?]
+
+@vot_lists
+title: Elections with a joint list of the workers' parties.
+on-arrival: cr_dem += 3; cr_support += 3; cr_white -= 2
+
+The joint list wins almost everywhere.
+
+@vot_delay
+title: Postpone the elections.
+subtitle: The government can act faster. The councils become an office.
+on-arrival: cr_dem -= 8; cr_army += 8; cr_industry += 3
+
+The elections are postponed until after the civil war. Several works councils protest.
+
+@press
+title: The Press and the Opposition
+new-page: true
+is-card: true
+tags: cr_party
+view-if: cr_t_press <= 0
+card-image: img/Vorwaerts_nr_1.png
+on-arrival: month_actions += 1; cr_t_press = 6
+
+= The Press and the Opposition
+
+The bourgeois newspapers print the appeals of the generals. Some socialist newspapers print what is wrong with us.
+
+- @pre_white
+- @pre_all
+- @pre_free
+
+@pre_white
+title: Close the newspapers that support the generals, and no others.
+on-arrival: cr_white -= 5; cr_dem -= 1; cr_support += 1
+
+The printing presses of Hugenberg are taken over by the unions.
+
+@pre_all
+title: Only newspapers of the governing party may appear.
+subtitle: Weakens the generals, but also the councils.
+on-arrival: cr_white -= 9; cr_dem -= 14; cr_support -= 3; cr_banned = 1
+
+Criticism disappears from the newspapers, but not from the factories.
+
+@pre_free
+title: Freedom of the press for everybody.
+subtitle: The generals will use it.
+on-arrival: cr_white += 6; cr_dem += 8; cr_support += 3; cr_banned = 0
+
+The generals use the newspapers for their propaganda, but the workers trust that we have nothing to hide.
+
+@unions
+title: Unions and Works Councils
+new-page: true
+is-card: true
+tags: cr_party
+view-if: cr_t_unions <= 0
+card-image: img/union_2.jpg
+on-arrival: month_actions += 1; cr_t_unions = 5
+
+= Unions and Works Councils
+
+In many factories, the works council, the union and the commissar of the ministry each believe that they are in charge.
+
+- @uni_councils
+- @uni_unions
+- @uni_director
+
+@uni_councils
+title: The works councils run the factories.
+on-arrival: cr_dem += 6; cr_support += 4; cr_industry -= 3
+
+Production suffers at first, but the workers regard the factories as their own.
+
+@uni_unions
+title: The unions take over planning for whole industries.
+on-arrival: cr_dem += 1; cr_industry += 5; cr_support += 1
+
+The unions have the experience and the statistics that are needed for planning.
+
+@uni_director
+title: One director for each factory, appointed from above.
+on-arrival: cr_dem -= 8; cr_industry += 9; cr_support -= 2
+
+Production rises. Some of the directors are the same as before the revolution.
+
+# ---------------------------------------------------------------- Government Affairs
+
+@army
+title: The Workers' Army
+new-page: true
+is-card: true
+tags: cr_govt
+view-if: cr_t_army <= 0 and cr_land < 100
+card-image: img/kpd_march.jpg
+frequency: 160
+on-arrival: month_actions += 1; cr_t_army = 3
+
+= The Workers' Army
+
+Workers' army: [+ cr_army_d +] thousand. The generals: [+ cr_white_d +] thousand. [+ cr_trend +]
+
+- @arm_recruit
+- @arm_officers
+- @arm_win
+- @arm_draft
+
+@arm_recruit
+title: Recruit volunteers from the works.
+subtitle: -1 resources
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: resources -= 1; cr_army += 26; cr_industry -= 2
+
+The volunteers elect their own commanders.
+
+@arm_officers
+title: Employ former officers, watched by delegates of the councils.
+on-arrival: cr_army += 18; cr_dem -= 3; cr_white -= 3; cr_support -= 1
+
+Most of them serve correctly. Some go over to the enemy.
+
+@arm_win
+title: Win over the soldiers of the other side.
+subtitle: Leaflets, relatives, and an amnesty for all ranks.
+on-arrival: cr_white -= 14; cr_support += 1
+
+Many conscripted farm workers desert.
+
+@arm_draft
+title: Introduce conscription.
+subtitle: Many soldiers, little enthusiasm.
+on-arrival: cr_army += 45; cr_support -= 8; cr_dem -= 5; cr_industry -= 5; cr_bread -= 3
+
+We had promised to abolish conscription. The decree is limited to the duration of the war.
+
+@bread
+title: Food Supply
+new-page: true
+is-card: true
+tags: cr_govt
+view-if: cr_t_bread <= 0
+card-image: img/poorpeople.jpg
+frequency: 140
+on-arrival: month_actions += 1; cr_t_bread = 3
+
+= Food Supply
+
+Food supply: [+ cr_bread_d +] of 100. Below 40, people lose patience. Below 25, they go hungry.
+
+- @bre_trade
+- @bre_take
+- @bre_land
+- @bre_ration
+
+@bre_trade
+title: Exchange tools, coal and cloth for grain.
+subtitle: Industry must have something to offer.
+choose-if: cr_industry >= 35
+unavailable-subtitle: The factories have nothing to exchange. (Production [+ cr_industry_d +], 35 needed.)
+on-arrival: cr_bread += 13; cr_industry -= 4; cr_support += 1
+
+The villages deliver more grain, but industry has less for its own needs.
+
+@bre_take
+title: Send workers' detachments to take it.
+subtitle: Fast. The villages will remember it.
+on-arrival: cr_bread += 18; cr_villages -= 0.6; cr_white += 9; cr_support -= 2; cr_dem -= 3
+
+The cities have more bread this month. Many farmers hide their harvest, or support the generals.
+
+@bre_land
+title: Give the estates to farm workers' councils and small farmers.
+subtitle: It takes time, and lasts.
+view-if: cr_villages < 1.5
+on-arrival: cr_villages += 0.8; cr_white -= 5; cr_support += 3; cr_bread -= 1
+
+East of the Elbe, the estates are divided. The generals lose their recruits there.
+
+@bre_ration
+title: The same ration for everybody, commissars included.
+on-arrival: cr_bread += 5; cr_support += 5; cr_dem += 1
+
+The members of the government receive the same ration as everybody else, which makes a good impression.
+
+@plan
+title: Industry
+new-page: true
+is-card: true
+tags: cr_govt
+view-if: cr_t_plan <= 0
+card-image: img/factory.jpg
+on-arrival: month_actions += 1; cr_t_plan = 4
+
+= Industry
+
+Production: [+ cr_industry_d +] of 100. Coal, steel, chemicals and the big banks belong to the republic. Engineers and managers do not know yet whether they do as well.
+
+- @pla_engineers
+- @pla_peace
+- @pla_rail
+
+@pla_engineers
+title: Pay the engineers well, and let them work.
+on-arrival: cr_industry += 9; cr_support -= 2
+
+Production rises. Many workers complain about the high salaries.
+
+@pla_peace
+title: Produce what the villages need.
+on-arrival: cr_industry += 4; cr_villages += 0.4; cr_army -= 5
+
+Krupp now produces ploughs instead of guns, and the villages have a reason to deliver food.
+
+@pla_rail
+title: Repair the railways first.
+on-arrival: cr_industry += 6; cr_bread += 4; cr_army += 4
+
+More trains reach the cities and the front.
+
+@foreign
+title: Foreign Policy
+new-page: true
+is-card: true
+tags: cr_govt
+view-if: cr_t_foreign <= 0
+card-image: img/international.jpg
+on-arrival: month_actions += 1; cr_t_foreign = 6
+
+= Foreign Policy
+
+[? if not cr_late : The Entente is maintaining the blockade. ?][? if cr_late : Paris and London have closed the border for trade. ?] The dockers of London and the railwaymen of Paris are holding meetings in our support.
+
+- @for_workers
+- @for_russia
+- @for_trade
+
+@for_workers
+title: Appeal to the workers of the West.
+subtitle: Their governments will find it harder to intervene.
+on-arrival: cr_peace += 1; cr_white -= 6; cr_support += 3
+
+Dockers in Rotterdam and London refuse to load weapons for the generals.
+
+@for_russia
+title: An alliance with Soviet Russia.
+subtitle: Grain and officers, and advice that we have not asked for.
+view-if: cr_russia = 0
+on-arrival: cr_russia = 1; cr_bread += 10; cr_army += 14; cr_dem -= 6; cr_white += 5; cr_peace -= 1
+
+The first grain train arrives, together with forty advisors.
+
+@for_trade
+title: Offer the Allies trade, and payment of the debts to small savers.
+subtitle: The left will disagree.
+on-arrival: cr_bread += 9; cr_industry += 4; cr_support -= 2; cr_peace += 1
+
+Dutch merchants are the first to sign contracts. The blockade becomes less strict.
+
+@behind
+title: Conspiracies
+new-page: true
+is-card: true
+tags: cr_govt
+view-if: cr_t_white <= 0 and cr_land < 100
+card-image: img/jail.jpg
+on-arrival: month_actions += 1; cr_t_white = 5
+
+= Conspiracies
+
+Officers, officials and bankers in our cities are working for the other side. Two People's Commissars have been shot at.
+
+- @beh_courts
+- @beh_terror
+- @beh_amnesty
+
+@beh_courts
+title: Public trials before elected judges.
+on-arrival: cr_white -= 8; cr_dem += 2; cr_army -= 2
+
+A third of the accused is acquitted. The courts are respected.
+
+@beh_terror
+title: Hostages and summary executions.
+on-arrival: cr_white -= 15; cr_dem -= 13; cr_support -= 5; cr_commission = 1
+
+The conspiracies stop for some weeks. More people are executed than the government had approved.
+
+@beh_amnesty
+title: Amnesty for everyone who gives up his weapons.
+on-arrival: cr_white -= 7; cr_support += 2; cr_dem += 3
+
+Some of them keep their word, and others do not.
+
+# ---------------------------------------------------------------- events
+
+@ev_assembly
+title: The Other Socialists
+subtitle: The right wing of the old <span style="color: #c00000;">**SPD**</span> demands a parliament.
+tags: cr_event
+view-if: cr_month = 2
+max-visits: 1
+new-page: true
+face-image: img/SPD_logo.jpg
+
+= The Other Socialists
+
+Otto Wels and Carl Legien have not joined the generals. They demand elections to a National Assembly and have a third of the unions behind them.
+
+- @eva_seats
+- @eva_vote
+- @eva_ban
+
+@eva_seats
+title: They can stand for election to the councils like everybody else.
+on-arrival: cr_dem += 5; cr_support += 4
+
+The unions accept, and Otto Wels follows them.
+
+@eva_vote
+title: Hold a referendum on the constitution after the war.
+on-arrival: cr_dem += 3; cr_support += 6; cr_army -= 4; cr_referendum = 1
+
+They accept the promise, and end their opposition for now.
+
+@eva_ban
+title: Ban them.
+on-arrival: cr_dem -= 10; cr_support -= 7; cr_white += 4; cr_army += 4; cr_banned = 1
+
+Their leaders are arrested. There are protest strikes in some power stations.
+
+@ev_offensive
+title: The Offensive of the Generals
+subtitle: Two army groups are advancing on Berlin.
+tags: cr_event
+view-if: cr_month = 4 and cr_land < 100
+max-visits: 1
+new-page: true
+face-image: img/Reichswehr.jpg
+on-arrival: cr_white += 14
+
+= The Offensive of the Generals
+
+They are coming from Pomerania and from Bavaria. [? if cr_army >= cr_white : Our army is a match for them. ?][? if cr_army < cr_white : There are more of them than of us. ?]
+
+- @evo_defend
+- @evo_strike
+- @evo_all
+
+@evo_defend
+title: Hold the rivers and the railway junctions.
+on-arrival: cr_white -= 10; cr_army -= 8
+
+The offensive is stopped at the Oder and in the Thuringian Forest.
+
+@evo_strike
+title: Railway strike behind their lines.
+subtitle: Needs support of 50.
+choose-if: cr_support >= 50
+unavailable-subtitle: Not enough railwaymen would follow the call. (Support [+ cr_support_d +], 50 needed.)
+on-arrival: cr_white -= 24; cr_support += 1
+
+Four divisions cannot reach the front.
+
+@evo_all
+title: Send every available worker to the front.
+on-arrival: cr_army += 30; cr_industry -= 9; cr_support -= 3; cr_white -= 10; cr_land += 3
+
+The offensive is stopped, but production has fallen sharply.
+
+@ev_hunger
+title: Hunger Strikes
+subtitle: The metalworkers of Berlin have put down their tools, against us.
+tags: cr_event
+view-if: cr_month >= 6 and cr_month <= 18 and cr_bread < 36
+max-visits: 1
+new-page: true
+face-image: img/Kollwitz_Hospital.jpg
+
+= Hunger Strikes
+
+The strikers demand more bread, new council elections and the release of arrested socialists. Many of them had carried rifles for us in the first weeks.
+
+- @evh_talk
+- @evh_bread
+- @evh_force
+
+@evh_talk
+title: Accept the elections and the releases.
+on-arrival: cr_dem += 10; cr_support += 7; cr_banned = 0; cr_industry -= 1
+
+Several unpopular commissars are recalled, and the strike ends.
+
+@evh_bread
+title: Give them the reserves of the army.
+on-arrival: cr_bread += 7; cr_support += 4; cr_army -= 14
+
+The strikers go back to work. The army command protests.
+
+@evh_force
+title: Arrest the leaders.
+on-arrival: cr_dem -= 15; cr_support -= 9; cr_industry += 4; cr_army -= 5
+
+The strike is broken, but many workers no longer regard this government as theirs.
+
+@ev_commission
+title: The Security Commission
+subtitle: Some commissars want a political police.
+tags: cr_event
+view-if: cr_month = 8
+max-visits: 1
+new-page: true
+face-image: img/street.jpg
+
+= The Security Commission
+
+It would be able to arrest and to sentence without the courts. [? if cr_russia : The Russian advisors have experience with it and recommend it warmly. ?]
+
+- @evc_no
+- @evc_control
+- @evc_yes
+
+@evc_no
+title: Reject the proposal.
+on-arrival: cr_dem += 5; cr_white += 5
+
+The proposal is rejected by a small majority.
+
+@evc_control
+title: Create it, answerable to the councils, for one year.
+on-arrival: cr_white -= 8; cr_dem -= 4; cr_commission = 1
+
+The commission has to report to the councils.
+
+@evc_yes
+title: Create it, and give it a free hand.
+on-arrival: cr_white -= 17; cr_dem -= 13; cr_support -= 3; cr_commission = 1
+
+The commission grows quickly, and soon decides for itself whom to arrest.
+
+@ev_villages
+title: The Second Winter
+subtitle: The villages are asked for more.
+tags: cr_event
+view-if: cr_month = 12
+max-visits: 1
+new-page: true
+face-image: img/tractors.jpg
+
+= The Second Winter
+
+[? if cr_villages >= 0.8 : The new settlers and the farm workers' councils have delivered more than in the previous year. ?][? if cr_villages < 0.8 and cr_villages >= 0 : The farmers are waiting for better offers. ?][? if cr_villages < 0 : Many villages have hidden their grain, or sown less. ?] There is a proposal to replace all deliveries by a fixed tax, and to let the farmers sell the rest.
+
+- @evv_tax
+- @evv_coop
+- @evv_keep
+
+@evv_tax
+title: Introduce the tax, and allow the markets.
+on-arrival: cr_villages += 0.8; cr_bread += 8; cr_dem += 1; cr_support -= 1; cr_white -= 5
+
+The villages deliver more. Private trade returns to the cities.
+
+@evv_coop
+title: Buy through cooperatives of workers and farmers.
+subtitle: Needs a production of 45.
+choose-if: cr_industry >= 45
+unavailable-subtitle: There are not enough goods. (Production [+ cr_industry_d +], 45 needed.)
+on-arrival: cr_villages += 1; cr_bread += 4; cr_support += 3; cr_industry -= 3; cr_dem += 3
+
+The consumer cooperatives organize the trade between cities and villages.
+
+@evv_keep
+title: Change nothing until the war is won.
+on-arrival: cr_villages -= 0.4; cr_army += 6; cr_support -= 3
+
+The queues for bread become longer.
+
+@ev_abroad
+title: An Offer of Peace
+subtitle: The Allies want to know with whom they have to deal.
+tags: cr_event
+view-if: cr_month = 16 and cr_land >= 50
+max-visits: 1
+new-page: true
+face-image: img/france_map.jpg
+
+= An Offer of Peace
+
+[? if cr_peace >= 1 : After months of strikes in their ports, London and Paris are offering recognition. ?][? if cr_peace < 1 : London and Paris are offering an armistice. ?] In return, they demand that we recognise the borders, pay a part of the reparations, and withdraw our propaganda.
+
+- @evp_accept
+- @evp_bargain
+- @evp_no
+
+@evp_accept
+title: Accept.
+on-arrival: cr_white -= 22; cr_bread += 14; cr_industry += 6; cr_support += 2; cr_peace += 2
+
+The generals no longer receive supplies. Moscow accuses us of betrayal.
+
+@evp_bargain
+title: Peace and recognition, but no reparations from the workers.
+subtitle: Needs friends abroad.
+choose-if: cr_peace >= 1
+unavailable-subtitle: We have too few friends in the Allied countries.
+on-arrival: cr_white -= 16; cr_bread += 10; cr_support += 7; cr_peace += 2
+
+The unions in Britain and France support our demands, and their governments give in.
+
+@evp_no
+title: Refuse.
+on-arrival: cr_army += 12; cr_white += 10; cr_support -= 2; cr_russia += 1
+
+The war continues, and the blockade remains in force.
+
+@ev_victory
+title: The End of the Civil War
+subtitle: Königsberg has surrendered.
+tags: cr_event
+view-if: cr_land >= 100
+max-visits: 1
+new-page: true
+face-image: img/workers_3.jpg
+
+= The End of the Civil War
+
+The last units of the generals have crossed the border or laid down their weapons. There are [+ cr_army_d +] thousand armed workers who want to go home, and offices that have become used to giving orders.
+
+- @evw_home
+- @evw_keep
+
+@evw_home
+title: Send the army home, and call elections to all councils.
+on-arrival: cr_army *= 0.5; cr_dem += 14; cr_support += 8; cr_industry += 7; cr_banned = 0; cr_commission = 0
+
+All commissars have to stand for election again, and some are not re-elected.
+
+@evw_keep
+title: The army takes over the reconstruction.
+on-arrival: cr_industry += 12; cr_bread += 6; cr_dem -= 10; cr_support -= 2
+
+Bridges and railways are rebuilt quickly, under military discipline.
+
+# ---------------------------------------------------------------- endings
+
+@end_white
+new-page: true
+face-image: img/Reichswehr.jpg
+
+= The Generals Enter Berlin
+
+After [+ cr_month +] months, the front has collapsed. The volunteers of the generals are marching through the Brandenburg Gate. Courts-martial are sitting in every district. Those leaders who were not caught are in Prague, Vienna or Moscow,.
+
+For the time being, nobody mentions elections. The generals are looking for a civilian who could speak to the people for them.
+
+[? if cr_dem >= 55 : In the works, there are people who have seen that workers can run a railway. ?]
+
+- @again
+
+@end_fall
+new-page: true
+face-image: img/Kollwitz_Hospital.jpg
+
+= The Workers Stay at Home
+
+After [+ cr_month +] months, the government of the councils calls for a demonstration, and almost nobody comes. The works councils of Berlin declare that they no longer recognise it. [? if cr_bread < 25 : People are hungry, and do not want to hear anything else. ?][? if cr_dem < 35 : Many say that these are no longer their councils. ?]
+
+A provisional government of the unions negotiates an armistice with the generals. It lasts for three weeks. What comes after it is not a republic.
+
+- @again
+
+@end_congress
+on-arrival: {!
+Q.cr_final = Q.cr_land < 60 ? 'split' : (Q.cr_dem >= 58 && Q.cr_support >= 45 ? 'councils' : (Q.cr_dem < 36 ? 'barracks' : 'mixed'));
+!}
+go-to: end_split if cr_final = "split"; end_councils if cr_final = "councils"; end_barracks if cr_final = "barracks"; end_mixed if cr_final = "mixed"
+
+@end_councils
+achievement: council_republic
+new-page: true
+face-image: img/workers_2.jpg
+
+= The Republic of the Councils
+
+Two years after the rising, the Second Congress of Councils meets in Berlin. The opposition holds a third of the seats and uses them. The Council of People's Commissars gives an account of its work, and three of its members are voted out.
+
+Coal, steel and the big estates are common property. There is still not enough of everything. [? if cr_land >= 100 : The civil war has been won, ?][? if cr_land < 100 : The generals only hold the edges of the country, ?] [? if cr_peace >= 2 : and the Allies have sent ambassadors. ?][? if cr_peace < 2 : and the republic has no allies yet except the workers of other countries. ?] [? if cr_russia : In Moscow, the German example is being discussed with some irritation. ?]
+
+Germany is the first industrial country that is governed by its workers. Nobody knows what the next ten years will bring, but it will not be the history that we know.
+
+- @again
+
+@end_mixed
+new-page: true
+face-image: img/workers.jpg
+
+= A Republic in Need
+
+Two years after the rising, the Second Congress of Councils meets in Berlin. The government has a safe majority, because the opposition was not allowed to stand everywhere. [? if cr_bread < 40 : The delegates ask about bread, and receive evasive answers. ?][? if cr_bread >= 40 : There is enough to eat, and not much more. ?]
+
+The factories belong to the people, and are managed by an office. The councils still exist. They mostly confirm what the government has already decided.
+
+- @again
+
+@end_barracks
+new-page: true
+face-image: img/kpd_march.jpg
+
+= The Party Governs
+
+Two years after the rising, the Second Congress of Councils lasts for one day. All decisions are unanimous. The security commission has a larger staff than the Ministry of Food.
+
+The generals and the landowners have been defeated, and will not return. Nor will the councils that defeated them. Some of the old shop stewards have been arrested, and others have been given offices.
+
+- @again
+
+@end_split
+new-page: true
+face-image: img/map_3.jpg
+
+= Two Germanies
+
+After two years, neither side can win. Under pressure from the Allies, an armistice is signed. The generals keep Bavaria and the east, and call their state the Reich. We keep Berlin, Saxony, the Ruhr and the ports.
+
+On our side, the works belong to the workers, and the ration cards are valid until further notice.
+
+- @again
+
+@again
+title: Return to the title screen.
+on-arrival: started = 0; council_rep = 0; early = 0; player_left = 0; p_active = 0; p_done = 0; l_pending = ""
+go-to: root.start_menu
+
+@status
+on-arrival: {!
+for (const k of ['army', 'white', 'land', 'bread', 'support', 'dem', 'industry']) Q['cr_' + k + '_d'] = Math.round(Math.max(0, Q['cr_' + k] || 0));
+!}
+
+= Status
+
+[+ month : month +] [+ year +]
+
+Resources available: [+ resources +]
+
+Government: Council Republic
+
+Chair of the People's Commissars: [+ chancellor +]
+
+Month [+ cr_month +] of 24
+
+= The Civil War
+
+Territory under control: [+ cr_land_d +]%
+
+Workers' army: [+ cr_army_d +] thousand
+
+The generals: [+ cr_white_d +] thousand
+
+[+ cr_trend +]
+
+= The Country
+
+Food supply: [+ cr_bread_d +] of 100
+
+Production: [+ cr_industry_d +] of 100
+
+Support among the workers: [+ cr_support_d +] of 100
+
+Power of the councils: [+ cr_dem_d +] of 100
+
+<small>Hunger and lack of support weaken the army. If the councils have no power left, the party governs alone. At 8% of the territory or 12 of support, the republic falls.</small>

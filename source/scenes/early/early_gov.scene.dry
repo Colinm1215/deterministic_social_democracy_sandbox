@@ -1,0 +1,232 @@
+title: Forming a Government
+new-page: true
+
+# Coalition talks after the elections of 1919, 1920 and 1924 (from events/election_1928) and in Prussia
+# (from events/prussia_election_1928).
+
+@form
+on-arrival: {!
+const r = v => Math.round((v || 0) * 10) / 10;
+Q.eg_weimar = r(Q.spd_r + Q.z_r + Q.ddp_r); Q.eg_grand = r(Q.eg_weimar + Q.dvp_r);
+Q.eg_left = r(Q.spd_r + (Q.sapd_formed ? Q.sapd_r : 0) + (Q.kpd_relation >= 35 ? Q.kpd_r : 0));
+Q.eg_bourgeois = r(Q.z_r + Q.ddp_r + Q.dvp_r); Q.eg_right = r(Q.eg_bourgeois - Q.ddp_r + Q.dnvp_r);
+Q.eg_left_ok = (Q.uspd_merged || Q.sapd_r < 1 || Q.uspd_relation >= 45) ? 1 : 0;
+Q.eg_first = Q.year == 1919 ? 1 : 0; Q.leverage = 0;
+!}
+
+= Forming a Government
+
+[? if eg_first : The National Assembly meets in Weimar, far away from the unrest in Berlin. It is to elect a president, form a government and give the country a constitution. Friedrich Ebert will be the first president. ?][? if not eg_first : Coalition talks have begun. ?] We have [+ spd_r +]% of the seats.
+
+[? if year = 1920 : The voters have punished the parties that govern the Republic. Many of our workers have gone to the <span style="color: #a0002a;">**USPD**</span>, and much of the middle class to the right. ?][? if year = 1924 and month < 8 : The inflation has destroyed savings and the trust in every party that had anything to do with it. ?][? if year = 1924 and month >= 8 : The new currency is holding, loans are coming in from America, and the extremes have lost votes. ?]
+
+- @weimar
+- @grand
+- @left
+- @opposition
+
+@weimar
+title: Form a Weimar Coalition.
+subtitle: <span style="color: #c00000;">**SPD**</span> + <span style="color: #000000;">Center</span> + <span style="color: #D3C24D;">**DDP**</span> ([+ eg_weimar +]%)
+choose-if: eg_weimar >= 50 and z_relation >= 30 and ddp_relation >= 30 and spd_red < 2
+unavailable-subtitle: SPD + Center + DDP ([+ eg_weimar +]%). [? if eg_weimar < 50 : There is no majority. ?][? if eg_weimar >= 50 and spd_red < 2 : Our relations with them are too poor. ?][? if spd_red >= 2 : The left now leads our party, and will not govern with bourgeois parties. ?]
+on-arrival: new_gov = "scheidemann" if year = 1919; new_gov = "muller" if year > 1919; z_relation += 4; ddp_relation += 4; uspd_relation -= 4; kpd_relation -= 3; left_dissent += 5; reformist_dissent -= 5; leverage = 25; pro_republic += 1
+go-to: ministries_start
+
+Together, the three parties have a majority for the Republic. The <span style="color: #000000;">Center</span> wants to protect church and school, the <span style="color: #D3C24D;">**DDP**</span> wants to protect property. Our own demands will have to fit in between.
+
+@grand
+title: Form a Grand Coalition.
+subtitle: <span style="color: #c00000;">**SPD**</span> + <span style="color: #000000;">Center</span> + <span style="color: #D3C24D;">**DDP**</span> + <span style="color: #C0A054;">**DVP**</span> ([+ eg_grand +]%)
+view-if: year > 1919
+choose-if: eg_grand >= 50 and z_relation >= 30 and dvp_relation >= 28 and spd_red < 2
+unavailable-subtitle: SPD + Center + DDP + DVP ([+ eg_grand +]%). [? if eg_grand < 50 : There is no majority. ?][? if eg_grand >= 50 and spd_red < 2 : The DVP and the Center do not want to work with us. ?][? if spd_red >= 2 : The left now leads our party, and will not govern with bourgeois parties. ?]
+on-arrival: new_gov = "muller"; early_grand = 1; dvp_relation += 5; z_relation += 4; left_dissent += 12; labor_dissent += 5; center_dissent += 3; workers_spd -= 4; workers_kpd += 2; uspd_relation -= 8; kpd_relation -= 5; leverage = 20
+go-to: ministries_start
+
+A coalition with the party of heavy industry is hard to explain in the Ruhr. In return, there is a broad majority, and the right cannot use the <span style="color: #C0A054;">**DVP**</span> against us.
+
+@left
+title: Form a workers' government.
+subtitle: <span style="color: #c00000;">**SPD**</span> + <span style="color: #a0002a;">**USPD**</span> and the <span style="color: #700000;">**KPD**</span>, if they are willing ([+ eg_left +]%)
+view-if: eg_left >= 40
+choose-if: eg_left >= 50 and eg_left_ok
+unavailable-subtitle: A government of the workers' parties ([+ eg_left +]%). [? if eg_left < 50 : There is no majority. ?][? if eg_left >= 50 and not eg_left_ok : The USPD does not trust us. ?]
+on-arrival: new_gov = "muller"; early_workers = 1; left_dissent -= 15; left_strength += 6; reformist_dissent += 12; workers_spd += 5*(1-dissent); unemployed_spd += 4*(1-dissent); uspd_relation += 10; kpd_relation += 8; z_relation -= 10; ddp_relation -= 12; dvp_relation -= 12; new_middle_spd -= 4; coup_progress += 1; leverage = 45
+go-to: ministries_start
+
+For the first time, a majority of the people has voted for socialism. The offices of the ministries are full of civil servants who have not. The unions want coal and steel to be socialised within the year.
+
+@opposition
+title: We will go into opposition.
+subtitle: The bourgeois parties will form a government without us.
+on-arrival: new_gov = "fehrenbach" if year <= 1920; new_gov = "marx" if year = 1924; new_gov = "luther" if year = 1924 and month >= 8; left_dissent -= 8; reformist_dissent += 5; labor_dissent += 2; workers_spd += 3*(1-dissent); uspd_relation += 5; pro_republic -= 2
+go-to: root
+
+[? if year = 1919 : Nobody had expected this. The <span style="color: #000000;">Center</span> and the <span style="color: #D3C24D;">**DDP**</span> are forming a government with the <span style="color: #C0A054;">**DVP**</span>, and President Ebert is alone among them. ?][? if year = 1920 : Konstantin Fehrenbach of the <span style="color: #000000;">Center</span> forms a government with the <span style="color: #D3C24D;">**DDP**</span> and the <span style="color: #C0A054;">**DVP**</span>. We will not vote against it on every occasion, since the alternative would be worse. ?][? if year = 1924 and month < 8 : Wilhelm Marx of the <span style="color: #000000;">Center</span> goes on governing with the <span style="color: #D3C24D;">**DDP**</span> and the <span style="color: #C0A054;">**DVP**</span>. In foreign policy he will need our votes. ?][? if year = 1924 and month >= 8 : Hans Luther, who belongs to no party, forms a cabinet that includes the <span style="color: #3E88B3;">**DNVP**</span>. The enemies of the Republic now have ministers in it. ?]
+
+@ministries_start
+on-arrival: {!
+// the cabinet is sworn in here, so that ministries can be negotiated
+Q.eg_names = {labor: Q.year < 1920 ? 'Bauer' : Q.year < 1924 ? 'Schlicke' : 'Wissell', interior: Q.year < 1921 ? 'David' : 'Sollmann', finance: 'Hilferding', economic: Q.year < 1920 ? 'Wissell' : 'Schmidt',
+    justice: Q.year < 1921 ? 'Landsberg' : 'Radbruch', foreign: 'Müller', agriculture: 'Schmidt', reichswehr: Q.spd_red >= 2 ? 'Rosenfeld' : 'Noske'};
+if (Q.year < 1922 && !Q.uspd_merged) Q.eg_names.finance = 'Cohen-Reuss';
+!}
+go-to: early.swear
+
+@ministries
+on-arrival: {!
+Q.early_swear = 0;
+const N = Q.eg_names || {};
+for (const m in N) if (Q['eg_take'] == m) { Q[m + '_minister'] = N[m]; Q[m + '_minister_party'] = 'SPD'; }
+Q.eg_take = "";
+!}
+
+= The Ministries
+
+Chancellor: [+ chancellor +]. We can pick from any number of ministries. Controlling a ministry allows us to directly affect policy in that area.
+
+Leverage: [+ leverage +]
+
+- @m_labor
+- @m_interior
+- @m_economic
+- @m_finance
+- @m_justice
+- @m_foreign
+- @m_agriculture
+- @m_reichswehr
+- @m_done
+
+@m_labor
+title: Labor Ministry
+subtitle: Our unions expect this of us. -5 leverage
+view-if: labor_minister_party != "SPD"
+choose-if: leverage >= 5
+unavailable-subtitle: We do not have enough leverage.
+on-arrival: leverage -= 5; eg_take = "labor"; labor_dissent -= 3
+go-to: ministries
+
+@m_interior
+title: Interior Ministry
+subtitle: The Interior Ministry controls domestic security. -5 leverage
+view-if: interior_minister_party != "SPD"
+choose-if: leverage >= 5
+unavailable-subtitle: We do not have enough leverage.
+on-arrival: leverage -= 5; eg_take = "interior"
+go-to: ministries
+
+@m_economic
+title: Economic Ministry
+subtitle: The Economic Ministry is responsible for coal, steel and socialisation. -10 leverage
+view-if: economic_minister_party != "SPD"
+choose-if: leverage >= 10
+unavailable-subtitle: We do not have enough leverage.
+on-arrival: leverage -= 10; eg_take = "economic"; left_dissent -= 3
+go-to: ministries
+
+@m_finance
+title: Finance Ministry
+subtitle: The Finance Ministry controls the budget and taxes. -10 leverage
+view-if: finance_minister_party != "SPD"
+choose-if: leverage >= 10
+unavailable-subtitle: We do not have enough leverage.
+on-arrival: leverage -= 10; eg_take = "finance"
+go-to: ministries
+
+@m_justice
+title: Justice Ministry
+subtitle: The Justice Ministry controls the courts. -10 leverage
+view-if: justice_minister_party != "SPD"
+choose-if: leverage >= 10
+unavailable-subtitle: We do not have enough leverage.
+on-arrival: leverage -= 10; eg_take = "justice"
+go-to: ministries
+
+@m_foreign
+title: Foreign Ministry
+subtitle: Whoever takes it will have to deal with the peace treaty. -10 leverage
+view-if: foreign_minister_party != "SPD"
+choose-if: leverage >= 10
+unavailable-subtitle: We do not have enough leverage.
+on-arrival: leverage -= 10; eg_take = "foreign"
+go-to: ministries
+
+@m_agriculture
+title: Agricultural Ministry
+subtitle: The cities are hungry, and the big estates belong to our enemies. -10 leverage
+view-if: agriculture_minister_party != "SPD"
+choose-if: leverage >= 10
+unavailable-subtitle: We do not have enough leverage.
+on-arrival: leverage -= 10; eg_take = "agriculture"
+go-to: ministries
+
+@m_reichswehr
+title: Reichswehr Ministry
+subtitle: The generals will not like it. -15 leverage
+view-if: reichswehr_minister_party != "SPD"
+choose-if: leverage >= 15
+unavailable-subtitle: We do not have enough leverage.
+on-arrival: leverage -= 15; eg_take = "reichswehr"; coup_progress += 0.5 if spd_red >= 2
+go-to: ministries
+
+@m_done
+title: The cabinet is complete.
+go-to: root
+
+The new government has been sworn in.
+
+@prussia
+on-arrival: {!
+const r = v => Math.round((v || 0) * 10) / 10;
+Q.ep_weimar = r(Q.spd_r_prussia + Q.z_r_prussia + Q.ddp_r_prussia); Q.ep_grand = r(Q.ep_weimar + Q.dvp_r_prussia);
+Q.ep_left = r(Q.spd_r_prussia + (Q.sapd_formed ? Q.sapd_r_prussia : 0) + (Q.kpd_relation >= 35 ? Q.kpd_r_prussia : 0));
+!}
+
+= The Government of Prussia
+
+Prussia is by far the largest state. Whoever governs it controls the police of three fifths of Germany.
+
+- @p_weimar
+- @p_grand
+- @p_left
+- @p_none
+
+@p_weimar
+title: Form a Weimar Coalition in Prussia.
+subtitle: <span style="color: #c00000;">**SPD**</span> + <span style="color: #000000;">Center</span> + <span style="color: #D3C24D;">**DDP**</span> ([+ ep_weimar +]%)
+choose-if: ep_weimar >= 50 or (ep_weimar >= 45 and ep_grand >= 50)
+unavailable-subtitle: SPD + Center + DDP ([+ ep_weimar +]%). There is no majority.
+on-arrival: in_weimar_coalition_prussia = 1; in_grand_coalition_prussia = 0; in_left_front_prussia = 0; spd_prussia = 1; prussia_leader = "Braun"; z_relation += 2
+go-to: root
+
+[? if year = 1919 : Paul Hirsch remains Minister-President. Wolfgang Heine takes over the Interior Ministry, and with it the police. ?][? if year > 1919 : Otto Braun is elected Minister-President. He does not say much, and is hard to move. ?]
+
+@p_grand
+title: Form a Grand Coalition in Prussia.
+subtitle: <span style="color: #c00000;">**SPD**</span> + <span style="color: #000000;">Center</span> + <span style="color: #D3C24D;">**DDP**</span> + <span style="color: #C0A054;">**DVP**</span> ([+ ep_grand +]%)
+view-if: year > 1919
+choose-if: ep_grand >= 50 and dvp_relation >= 25
+unavailable-subtitle: SPD + Center + DDP + DVP ([+ ep_grand +]%). [? if ep_grand >= 50 : The DVP does not want to work with us. ?]
+on-arrival: in_grand_coalition_prussia = 1; in_weimar_coalition_prussia = 0; in_left_front_prussia = 0; spd_prussia = 1; prussia_leader = "Braun"; dvp_relation += 4; left_dissent += 4
+go-to: root
+
+Otto Braun is elected Minister-President, with the votes of the <span style="color: #C0A054;">**DVP**</span>. Carl Severing keeps the Interior Ministry and starts rebuilding the police.
+
+@p_left
+title: Form a workers' government in Prussia.
+subtitle: <span style="color: #c00000;">**SPD**</span> + <span style="color: #a0002a;">**USPD**</span> and the <span style="color: #700000;">**KPD**</span>, if they are willing ([+ ep_left +]%)
+view-if: ep_left >= 45
+choose-if: ep_left >= 50 and (uspd_relation >= 45 or uspd_merged)
+unavailable-subtitle: A government of the workers' parties ([+ ep_left +]%). [? if ep_left >= 50 : The USPD does not trust us. ?]
+on-arrival: in_left_front_prussia = 1; in_weimar_coalition_prussia = 0; in_grand_coalition_prussia = 0; spd_prussia = 1; prussia_leader = "Braun"; left_dissent -= 8; reformist_dissent += 6; prussian_police_loyalty += 0.05; z_relation -= 6; ddp_relation -= 6; uspd_relation += 5; kpd_relation += 4
+go-to: root
+
+The district administrators of the old regime are dismissed by the dozen. The big landowners east of the Elbe complain to anybody who will listen.
+
+@p_none
+title: Leave Prussia to the bourgeois parties.
+on-arrival: in_weimar_coalition_prussia = 0; in_grand_coalition_prussia = 0; in_left_front_prussia = 0; spd_prussia = 0; right_prussia = 1; in_center_right_coalition_prussia = 1; prussia_leader = "Stegerwald"; reformist_dissent += 10; prussian_police_loyalty -= 0.08; z_relation += 3
+go-to: root
+
+Adam Stegerwald of the <span style="color: #000000;">Center</span> becomes Minister-President. The police will be somebody else's responsibility.

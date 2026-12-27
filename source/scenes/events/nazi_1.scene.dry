@@ -1,6 +1,6 @@
 title: Gauleiter Conference Leaked
 subtitle: The "alternative" way the <span style="color: #7A3C00;">Nazis</span> plan to take power is revealed...
-view-if: chancellor = "Papen" and papen_time == 9 and prussia_coup_lose
+view-if: (chancellor = "Papen" and papen_time == 9 and prussia_coup_lose) and early != 1
 new-page: true
 tags: event
 max-visits: 1

@@ -1,6 +1,6 @@
 title: Lausanne Conference Concludes
 subtitle: Germany's reparations payments are virtually abolished!
-view-if: chancellor == "Papen" and papen_time == 5 and not reparations_resolved
+view-if: (chancellor == "Papen" and papen_time == 5 and not reparations_resolved) and early != 1
 new-page: true
 max-visits: 1
 tags: event

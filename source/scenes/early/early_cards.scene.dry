@@ -1,0 +1,338 @@
+title: Cards, 1918-1927
+new-page: true
+
+# Ordinary cards for the Party Affairs and Government Affairs decks, for the years before 1928.
+
+@councils
+title: Workers' Councils
+new-page: true
+is-card: true
+tags: party_affairs
+view-if: early = 1 and time < -92 and councils_card_t <= 0
+card-image: img/workers.jpg
+frequency: 130
+on-arrival: month_actions += 1; councils_card_t = 3
+
+= Workers' Councils
+
+Every large factory and every town has a workers' council. In most of them, our party has the majority. Their authority is [+ councils_disp +] of 100, and it is falling as the old offices return to work. What should our delegates do?
+
+- @cou_power
+- @cou_food
+- @cou_elect
+- @easy_discard
+
+@cou_power
+title: Take control of the administration, the mines and the railways.
+subtitle: The councils gain authority. The left will be pleased, the bourgeois parties will not.
+on-arrival: councils += 14*(1-dissent); left_strength += 5; left_dissent -= 6; reformist_dissent += 5; labor_dissent += 2; uspd_relation += 4; kpd_relation += 2; workers_spd += 3*(1-dissent); new_middle_spd -= 2; ddp_relation -= 3; z_relation -= 3; dvp_relation -= 3
+
+The councils supervise the administration in many cities.
+
+@cou_food
+title: Fight the black market, and distribute food and coal.
+subtitle: Popular in the cities.
+on-arrival: councils += 6*(1-dissent); workers_spd += 5*(1-dissent); unemployed_spd += 4*(1-dissent); labor_dissent -= 3; rural_spd -= 2; old_middle_spd -= 1
+
+The rations remain small, but are distributed more fairly.
+
+@cou_elect
+title: Prepare the elections, and hand their powers back.
+subtitle: The middle class will trust us more. The councils lose authority.
+on-arrival: councils -= 12; new_middle_spd += 5*(1-dissent); old_middle_spd += 2*(1-dissent); reformist_strength += 4; reformist_dissent -= 5; left_dissent += 4; ddp_relation += 3; z_relation += 3; pro_republic += 2; uspd_relation -= 3
+
+The councils organize meetings and distribute our posters.
+
+@militia
+title: Workers' Militia
+new-page: true
+is-card: true
+tags: party_affairs
+view-if: early = 1 and time < -46 and militia_card_t <= 0 and (time < -88 or left_strength >= 22 or workers_militia >= 5)
+card-image: img/spartakus.jpg
+frequency: 100
+on-arrival: month_actions += 1; militia_card_t = 4
+
+= Workers' Militia
+
+[? if time < -90 : Republican soldiers' guards and factory guards are under arms in the cities, side by side with the Freikorps. ?][? if time >= -90 : Officially, the workers' guards have been dissolved. In Prussia, our police chiefs do not look very closely, and in Saxony they are called Proletarian Hundreds. ?] About [+ workers_militia_disp +] thousand men would follow us.
+
+- @mil_train
+- @mil_guard
+- @mil_joint
+- @mil_dissolve
+- @easy_discard
+
+@mil_train
+title: Recruit veterans, and train them.
+subtitle: -1 resources
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: resources -= 1; workers_militia += 14; left_dissent -= 4; left_strength += 2; reformist_dissent += 4; coup_progress += 0.5; reichswehr_loyalty -= 0.01
+
+The members of the militia train on Sundays.
+
+@mil_guard
+title: Bring reliable men into the Prussian police.
+subtitle: Slower, and legal.
+choose-if: spd_prussia
+unavailable-subtitle: We do not govern Prussia.
+on-arrival: prussian_police_loyalty += 0.05; workers_militia += 5; reformist_dissent -= 1; left_dissent -= 1; dvp_relation -= 2
+
+Several hundred union members become police constables.
+
+@mil_joint
+title: Build joint guards with the [? if not uspd_merged : USPD?][? if uspd_merged : KPD?].
+subtitle: Costs nothing. The bourgeois parties will protest.
+on-arrival: workers_militia += 8; uspd_relation += 5; kpd_relation += 5; left_strength += 3; left_dissent -= 4; reformist_dissent += 6; z_relation -= 4; ddp_relation -= 4; dvp_relation -= 5; workers_spd += 2*(1-dissent)
+
+Both parties appoint a commander in every district.
+
+@mil_dissolve
+title: Dissolve it. The state alone should bear arms.
+view-if: workers_militia >= 5
+on-arrival: workers_militia *= 0.3; reformist_dissent -= 6; left_dissent += 8; z_relation += 4; ddp_relation += 5; dvp_relation += 3; reichswehr_loyalty += 0.01
+
+Most of the weapons are returned. The Freikorps keep theirs.
+
+@uspd
+title: Relations with the USPD
+new-page: true
+is-card: true
+tags: party_affairs
+view-if: early = 1 and not uspd_merged and time < -46 and uspd_card_t <= 0
+card-image: img/portraits/CrispienArthur.jpg
+frequency: 100
+on-arrival: month_actions += 1; uspd_card_t = 4
+
+= Relations with the <span style="color: #a0002a;">**USPD**</span>
+
+The Independents left our party during the war because they would not vote for war credits any more. Bernstein and Kautsky went with them, and so did the shop stewards who led the January strike. Relations: [+ uspd_relation_disp +] of 100. Many workers do not understand why there are two parties.
+
+- @usp_action
+- @usp_talks
+- @usp_attack
+- @easy_discard
+
+@usp_action
+title: Agree on joint action in the works.
+subtitle: Our left will be pleased.
+on-arrival: uspd_relation += 9*(1-dissent); left_strength += 3; left_dissent -= 5; reformist_dissent += 3; workers_spd += 2*(1-dissent); workers_sapd += 1; labor_dissent -= 1; ddp_relation -= 2
+
+We agree on joint demands for wages, food and the release of prisoners.
+
+@usp_talks
+title: Talk to their leaders about reunification.
+subtitle: The Centrists will be pleased. -1 resources
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: resources -= 1; uspd_relation += 6*(1-dissent); uspd_relation += 5 if noske_advisor = 0; center_strength += 4; center_dissent -= 7; left_dissent -= 2; workers_sapd -= 2; workers_spd += 2
+
+[? if noske_advisor : Hugo Haase refuses to cooperate with a party that is represented by Gustav Noske. ?] The negotiators of both sides discuss the conditions for a reunification.
+
+@usp_attack
+title: Compete with them for every vote.
+subtitle: They split the working class, and have nothing to show for it.
+on-arrival: uspd_relation -= 9; workers_sapd -= 4; unemployed_sapd -= 3; workers_spd += 5*(1-dissent); left_dissent += 5; reformist_dissent -= 3; labor_dissent -= 1
+
+Our speakers accuse the Independents of splitting the working class.
+
+@left
+title: The Left of the Party
+new-page: true
+is-card: true
+tags: party_affairs
+view-if: early = 1 and spd_red_timer <= 0 and time < 0
+card-image: img/arbeiterbew.jpg
+frequency: 110
+
+= The Left of the Party
+
+[? if spd_red = 0 : Not everyone who wanted a socialist republic left with the <span style="color: #a0002a;">**USPD**</span>. The left of our own party thinks that the revolution has been stopped halfway, by us. ?][? if spd_red = 1 : The party has committed itself to a revolutionary programme. The executive still consists of men who voted against it. ?][? if spd_red >= 2 : The left leads the party. The generals, the officials and the employers are preparing for that in their own way. ?]
+
+Strength of the left in the party: [+ left_strength_disp +].
+
+Strength for a council republic: [+ rev_power +] (left of the party [+ rev_party +], councils and preparation [+ rev_councils +], militia [+ rev_arms +], allies [+ rev_allies +], the situation [+ rev_hour +]).
+
+Needed: [+ rev_need +] (army and Freikorps [+ rev_army +], the state [+ rev_state +][? if rev_against_party : , our own right wing [+ rev_against_party +]?]).
+
+A general strike or a crisis of the state makes the situation more favourable for some months.
+
+- @lef_school
+- @lef_programme
+- @lef_lead
+- @lef_prepare
+- @lef_bid
+- @root: Not now.
+- @easy_discard
+
+@lef_school
+title: Win over the branches, the shop stewards and the youth.
+subtitle: The left becomes stronger. -1 resources
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: month_actions += 1; spd_red_timer = 3; resources -= 1; left_strength += 10; left_dissent -= 4; reformist_dissent += 4; center_dissent += 1; uspd_relation += 2; workers_spd += 2*(1-dissent)
+
+Evening courses on Marx, a newspaper for shop stewards, and motions for the next party congress. After some months, the branch meetings elect other delegates.
+
+@lef_programme
+title: Commit the party to socialisation and the councils.
+subtitle: Workers gain confidence in us, the middle class loses it. Reformist dissent rises sharply.
+view-if: spd_red = 0
+choose-if: left_strength >= 30
+unavailable-subtitle: Needs a left strength of 30 (now [+ left_strength_disp +]).
+on-arrival: month_actions += 1; spd_red_timer = 3; spd_red = 1; left_strength += 7; left_dissent -= 14; reformist_dissent += 12; labor_dissent += 4; center_dissent -= 2; workers_spd += 4*(1-dissent); workers_sapd -= 3; unemployed_spd += 4*(1-dissent); new_middle_spd -= 5; councils += 6; uspd_relation += 9; kpd_relation += 5; z_relation -= 6; ddp_relation -= 8; dvp_relation -= 10; socialism += 2
+
+The party congress demands that coal, steel, the big banks and the big estates become common property, and that the councils carry this out. The executive takes note of the resolution.
+
+@lef_lead
+title: Elect a new party executive.
+subtitle: The left leads the party. No more coalitions with bourgeois parties. Part of the right wing may leave.
+view-if: spd_red = 1
+choose-if: left_strength >= 42
+unavailable-subtitle: Needs a left strength of 42 (now [+ left_strength_disp +]).
+on-arrival: month_actions += 1; spd_red_timer = 3; spd_red = 2; left_strength += 9; reformist_strength -= 8; left_dissent -= 18; reformist_dissent += 20; labor_dissent += 8; center_dissent += 5; workers_spd += 5*(1-dissent); workers_sapd -= 4; unemployed_spd += 6*(1-dissent); new_middle_spd -= 5; catholics_spd -= 2; uspd_relation += 14; kpd_relation += 8; z_relation -= 10; ddp_relation -= 12; dvp_relation -= 14; coup_progress += 1; n_advisors -= 1 if noske_advisor; noske_advisor = 0; coalition_dissent += 2 if in_weimar_coalition or in_grand_coalition
+
+The new list is elected by a majority of thirty. [? if president = "Ebert" : President Ebert remains a member of the party, and no longer comes to its meetings. ?] The unions are worried about the new course.
+
+@lef_prepare
+title: Prepare the works, the railways and the power stations.
+subtitle: Preparation [+ spd_red_prep +] of 3. -1 resources
+view-if: spd_red >= 1 and spd_red_prep < 3
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: month_actions += 1; spd_red_timer = 2; resources -= 1; spd_red_prep += 1; workers_militia += 5; councils += 4; left_strength += 2; reformist_dissent += 4; coup_progress += 0.5
+
+Lists are drawn up: who can switch off the current in which district, which regiments have elected spokesmen, and which railway lines the army would need.
+
+@lef_bid
+title: Proclaim the council republic!
+subtitle: Strength [+ rev_power +] against [+ rev_need +]. There will be no way back.
+view-if: spd_red >= 1
+choose-if: rev_power >= rev_dare
+unavailable-subtitle: It would be a massacre. (Strength [+ rev_power +], and at least [+ rev_dare +] would be needed to dare it.)
+on-arrival: month_actions += 1
+go-to: council.bid
+
+@bread
+title: Bread and Demobilisation
+new-page: true
+is-card: true
+tags: govt_affairs
+view-if: early = 1 and spd_in_government and time < -92 and food_card_t <= 0
+card-image: img/poorpeople.jpg
+on-arrival: food_card_t = 4
+
+= Bread and Demobilisation
+
+Six million soldiers are coming home, the blockade continues, and the country is hungry. Women who worked in the factories during the war are being dismissed to make room.
+
+- @bre_jobs
+- @bre_import
+- @bre_women
+- @root: Do not enact any policies for now.
+- @easy_discard
+
+@bre_jobs
+title: Oblige employers to take back their former workers.
+subtitle: Unemployment falls. Industry will complain.
+on-arrival: month_actions += 1; unemployed -= 1.5; workers_spd += 4*(1-dissent); labor_dissent -= 5; dvp_relation -= 3; budget -= 1
+
+Every man who had a job in August 1914 has a right to it. Many women lose their jobs.
+
+@bre_import
+title: Trade the merchant fleet for American grain.
+subtitle: -1 budget
+on-arrival: month_actions += 1; budget -= 1; workers_spd += 4*(1-dissent); unemployed_spd += 4*(1-dissent); west_relation += 1; new_middle_spd += 2*(1-dissent)
+
+The first ships with bacon and flour reach Hamburg in March.
+
+@bre_women
+title: Dismiss nobody without the consent of the works council.
+subtitle: Women's organisations will thank us. Many of the men will not.
+on-arrival: month_actions += 1; womens_rights += 1; councils += 4; left_dissent -= 4; workers_spd += 2*(1-dissent); new_middle_spd += 2*(1-dissent); labor_dissent += 3; unemployed += 0.5; reformist_strength += 1
+
+Marie Juchacz, the first woman ever to speak in a German parliament, says that women owe the government no thanks for what had been wrongly withheld from them.
+
+@freikorps
+title: The Freikorps
+new-page: true
+is-card: true
+tags: govt_affairs
+view-if: early = 1 and spd_in_government and time < -84 and freikorps >= 10 and freikorps_card_t <= 0
+card-image: img/stahlhelm.jpg
+on-arrival: freikorps_card_t = 4
+
+= The Freikorps
+
+About [+ freikorps_disp +] thousand volunteers are under arms, led by officers of the old army and paid by us. They are fighting in the Baltic, in Upper Silesia, and in our own cities.
+
+- @fre_dissolve
+- @fre_pay
+- @fre_use
+- @root: Do not enact any policies for now.
+- @easy_discard
+
+@fre_dissolve
+title: Dissolve the worst units, and stop paying the others.
+subtitle: The officers may turn on us.
+on-arrival: month_actions += 1; freikorps *= 0.6; left_dissent -= 6; uspd_relation += 5; coup_progress += 1; reichswehr_loyalty -= 0.02; dvp_relation -= 4; workers_spd += 2*(1-dissent); budget += 1
+
+Some battalions hide on the estates of East Prussia, together with their weapons.
+
+@fre_pay
+title: Take the reliable men into the regular army.
+subtitle: Needs control of the Reichswehr Ministry. -1 budget
+choose-if: reichswehr_minister_party = "SPD" or council_gov
+unavailable-subtitle: We do not control the Reichswehr Ministry.
+on-arrival: month_actions += 1; freikorps *= 0.8; reichswehr_loyalty += 0.05; budget -= 1; left_dissent += 2; dvp_relation += 1
+
+There are only a few republicans among the officers, but some units become more reliable.
+
+@fre_use
+title: Give them more men. We need them against the left.
+on-arrival: month_actions += 1; freikorps += 35; councils -= 8; left_dissent += 8; uspd_relation -= 8; kpd_relation -= 6; dvp_relation += 5; reformist_dissent -= 3; reichswehr_loyalty -= 0.03; new_middle_spd += 2
+
+The Freikorps recruit openly, with our money.
+
+@socialisation
+title: Socialisation
+new-page: true
+is-card: true
+tags: govt_affairs
+view-if: early = 1 and spd_in_government and time < -46 and (economic_minister_party = "SPD" or council_gov or workers_gov) and socialisation_card_t <= 0
+card-image: img/tractors.jpg
+max-visits: 5
+on-arrival: socialisation_card_t = 6
+
+= Socialisation
+
+"Socialisation is here!" said our posters in March 1919. [? if socialised = 0 : So far, it exists only on them. ?][? if socialised = 1 : A beginning has been made with coal. ?][? if socialised >= 2 : Coal, electricity and part of the steel industry are now under public control. ?]
+
+- @soc_coal
+- @soc_plan
+- @soc_estates
+- @root: Do not enact any policies for now.
+- @easy_discard
+
+@soc_coal
+title: Transfer [? if socialised = 0 : the coal mines?][? if socialised = 1 : the power stations?][? if socialised >= 2 : the steel works?] to public ownership.
+subtitle: Our workers have been waiting for it. The bourgeois parties and the employers will resist. -1 budget
+view-if: socialised < 3
+on-arrival: month_actions += 1; socialised += 1; budget -= 1; workers_spd += 6*(1-dissent); workers_sapd -= 3; labor_dissent -= 5; left_dissent -= 9; left_strength += 3; councils += 4; uspd_relation += 7; kpd_relation += 4; z_relation -= 6; ddp_relation -= 8; dvp_relation -= 10; new_middle_spd -= 2; coalition_dissent += 1 if not workers_gov and not council_gov; economic_growth -= 0.3; nationalization_support += 1
+
+The owners are compensated. The works councils elect half of the new board.
+
+@soc_plan
+title: Rudolf Wissell's planned economy: boards of employers and workers for each industry.
+subtitle: A compromise that is nobody's first choice.
+on-arrival: month_actions += 1; labor_dissent -= 6; labor_strength += 3; center_dissent -= 1; ddp_relation -= 2; left_dissent += 1; workers_spd += 2*(1-dissent); economic_growth += 0.2
+
+The Reich Coal Council has the right to supervise prices, but the owners keep the majority.
+
+@soc_estates
+title: Settle farm workers on the big estates.
+subtitle: The nobility east of the Elbe will hate us even more. -1 budget
+on-arrival: month_actions += 1; budget -= 1; land_reform += 1; rural_spd += 7*(1-dissent); rural_dnvp -= 5; dnvp_relation -= 5; sh_strength += 10; left_dissent -= 3; z_relation -= 1; reichswehr_loyalty -= 0.01
+
+Several hundred families receive land on former estates.

@@ -1,6 +1,6 @@
 title: Gregor Strasser Resigns from the <span style="color: #7A3C00;">**NSDAP**</span>!
 subtitle: A lone resignation or perhaps something larger?
-view-if: chancellor = "Schleicher" and not reichstag_rubicon and reichstag_schleicher_seen
+view-if: (chancellor = "Schleicher" and not reichstag_rubicon and reichstag_schleicher_seen) and early != 1
 new-page: true
 tags: event
 max-visits: 1

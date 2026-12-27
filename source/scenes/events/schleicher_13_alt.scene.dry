@@ -1,6 +1,6 @@
 title: The <span style="color: #FFCC00;">**LVP**</span> joins the <span style="color: #BFC8CC;">**DNEF**</span>
 subtitle: German <span style="color: #FFCC00;">liberalism</span> is dead.
-view-if: chancellor = "Schleicher" and schleicher_post and ((republicans_schleicher >= 10 and lvp_leader != "Dingeldey") or (industrialists_dnef and lvp_leader == "Dingeldey")) and lvp_formed and dnef_formed
+view-if: (chancellor = "Schleicher" and schleicher_post and ((republicans_schleicher >= 10 and lvp_leader != "Dingeldey") or (industrialists_dnef and lvp_leader == "Dingeldey")) and lvp_formed and dnef_formed) and early != 1
 new-page: true
 priority: 1
 tags: event

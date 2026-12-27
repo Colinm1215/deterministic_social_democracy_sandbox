@@ -1,6 +1,6 @@
 title: Streetfighting Comes to an End
 subtitle: Paramilitaries are a thing of the past.
-view-if: chancellor == "Schleicher" and schleicher_post_time >= 10 and state_force >= 70
+view-if: (chancellor == "Schleicher" and schleicher_post_time >= 10 and state_force >= 70) and early != 1
 max-visits: 1
 new-page: true
 tags: event

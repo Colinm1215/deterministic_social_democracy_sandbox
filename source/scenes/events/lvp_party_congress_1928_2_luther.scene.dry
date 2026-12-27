@@ -1,6 +1,6 @@
 title: <span style="color: #FFCC00;">**LVP**</span> Congress
 subtitle: Luther resigns from his party positions to accept the presidency.
-view-if: president == "Luther" and lvp_leader == "Luther" and lvp_formed
+view-if: (president == "Luther" and lvp_leader == "Luther" and lvp_formed) and early != 1
 on-arrival: {!
 Q.heuss_points = 0;
 Q.maier_points = 0;

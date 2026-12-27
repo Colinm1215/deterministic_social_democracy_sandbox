@@ -11,9 +11,9 @@ face-image: img/states.png
 
 = Votes in the States, [+ month : month +] [+ year +]
 
-[+ l_st_where +] [? if l_st_many : are ?][? if not l_st_many : is ?] electing a new parliament. In the Reich, one can be right. In the states one has to do something about the schools, the police, and the tram.
+[+ l_st_where +] [? if l_st_many : are ?][? if not l_st_many : is ?] electing a new parliament. The governments of the states control the schools and the police.
 
-Our best speakers can't be everywhere. Where do they go?
+Where should we focus our campaign?
 
 - @c_saxony
 - @c_thuringia
@@ -28,77 +28,77 @@ Our best speakers can't be everywhere. Where do they go?
 - @c_home
 
 @c_saxony
-title: To Saxony.
-subtitle: Red Saxony: textile workers, toolmakers, and 1923. We do better there.
+title: Saxony.
+subtitle: A stronghold of the workers' movement, with textile and engineering industry. We will do better there.
 view-if: l_st_v_saxony
 on-arrival: l_st_focus = "saxony"
 go-to: count
 
 @c_thuringia
-title: To Thuringia.
-subtitle: Glassblowers, toy makers, and Weimar with its museum. We do better there.
+title: Thuringia.
+subtitle: Small towns with glass and toy industry. The left is strong, but so is the <span style="color: #7A3C00;">**NSDAP**</span>. We will do better there.
 view-if: l_st_v_thuringia
 on-arrival: l_st_focus = "thuringia"
 go-to: count
 
 @c_bavaria
-title: To Bavaria.
-subtitle: Black, and brown at the edges. Munich, Nuremberg, Augsburg. We do better there.
+title: Bavaria.
+subtitle: Catholic and rural, except for the industrial cities. We will do better there.
 view-if: l_st_v_bavaria
 on-arrival: l_st_focus = "bavaria"
 go-to: count
 
 @c_wurttemberg
-title: To Württemberg.
-subtitle: Metalworkers with allotments and savings books. We do better there.
+title: Württemberg.
+subtitle: Many skilled metalworkers. We will do better there.
 view-if: l_st_v_wurttemberg
 on-arrival: l_st_focus = "wurttemberg"
 go-to: count
 
 @c_baden
-title: To Baden.
-subtitle: Mannheim is ours, more or less. The Black Forest belongs to God. We do better there.
+title: Baden.
+subtitle: The workers live in Mannheim, and the <span style="color: #000000;">Center</span> is strong in the countryside. We will do better there.
 view-if: l_st_v_baden
 on-arrival: l_st_focus = "baden"
 go-to: count
 
 @c_hesse
-title: To Hesse.
-subtitle: Leather workers, Opel, and vintners in debt. We do better there.
+title: Hesse.
+subtitle: Leather and car industry, and indebted winegrowers. We will do better there.
 view-if: l_st_v_hesse
 on-arrival: l_st_focus = "hesse"
 go-to: count
 
 @c_hamburg
-title: To Hamburg.
-subtitle: Docks, shipyards, and Thälmann's own streets. We do better there.
+title: Hamburg.
+subtitle: A stronghold of the <span style="color: #700000;">**KPD**</span> at the docks and shipyards. We will do better there.
 view-if: l_st_v_hamburg
 on-arrival: l_st_focus = "hamburg"
 go-to: count
 
 @c_brunswick
-title: To Brunswick.
-subtitle: A small state, in which the <span style="color: #c00000;">**SPD**</span> is large, and the <span style="color: #7A3C00;">**NSDAP**</span> is in a hurry. We do better there.
+title: Brunswick.
+subtitle: A small state in which both the <span style="color: #c00000;">**SPD**</span> and the <span style="color: #7A3C00;">**NSDAP**</span> are strong. We will do better there.
 view-if: l_st_v_brunswick
 on-arrival: l_st_focus = "brunswick"
 go-to: count
 
 @c_lippe
-title: To Lippe.
-subtitle: A hundred thousand voters, and Hitler personally in every inn. We do better there.
+title: Lippe.
+subtitle: A very small state, but Hitler is campaigning there in person. We will do better there.
 view-if: l_st_v_lippe
 on-arrival: l_st_focus = "lippe"
 go-to: count
 
 @c_brown
-title: Wherever the brown shirts are strongest.
-subtitle: The Nazis do worse in all states that are voting.
+title: Wherever the <span style="color: #7A3C00;">**NSDAP**</span> is strongest.
+subtitle: Weakens the <span style="color: #7A3C00;">**NSDAP**</span> in all states that are voting.
 on-arrival: l_st_focus = "brown"
 go-to: count
 
 @c_home
-title: Leave it to the comrades there. Save the fares.
-subtitle: Resources +1, party democracy +2
+title: Leave the campaign to the local branches.
+subtitle: Members get more say. +1 resources
 on-arrival: l_st_focus = "home"; resources += 1; l_dem += 2
 go-to: count
 
@@ -155,7 +155,7 @@ const stOpt = s => {
     const f = v => Math.round(v * 10) / 10;
     Q['l_st_opt_' + s] = o; Q['l_st_ok_' + s] = o ? 1 : 0;
     Q['l_st_txt_' + s] = {left: "a workers' government", pop: "a people's front", tol: 'tolerate an SPD cabinet', '': 'no majority for us'}[o];
-    Q['l_st_sub_' + s] = 'The left has ' + f(lf) + ' percent, with Center and democrats ' + f(lf + r('z') + r('ddp')) + '.' + (o ? '' : ' Relations with the SPD of ' + (32 + d) + ' are needed to tolerate it, of ' + (40 + d) + ' (and ' + (26 + zd) + ' with the Center) for a people\'s front, or of ' + (44 + d) + " and unity plus organisation of 70 for a workers' government.");
+    Q['l_st_sub_' + s] = 'The left has ' + f(lf) + ' percent, with Center and democrats ' + f(lf + r('z') + r('ddp')) + '.' + (o ? '' : ' Relations with the SPD of ' + (32 + d) + ' are needed to tolerate it, of ' + (40 + d) + ' (and ' + (26 + zd) + ' with the Center) for a people\'s front, or of ' + (44 + d) + " and unity plus organization of 70 for a workers' government.");
     return o;
 };
 const stSet = (s, g) => {
@@ -179,7 +179,7 @@ Q.l_st_results = '<table><tr><td></td><td>SPD</td><td>KPD</td>' + (Q.sapd_formed
 Q.l_pending = ""; Q.l_st_msg = "";
 !}
 
-[? if l_st_focus = "saxony" : The mills are still running, on short time. ?][? if l_st_focus = "thuringia" : Glassblowers and small farmers are sitting in one hall, and are startled by one another. ?][? if l_st_focus = "bavaria" : In a beer hall, somebody hums the song of the Red Army of 1919. Somebody else shuts the window. ?][? if l_st_focus = "wurttemberg" : At Bosch, they listen to us standing, and put questions sitting. ?][? if l_st_focus = "baden" : In Mannheim we fill a hall. In Freiburg, we fill a side room, and a priest is there, too. ?][? if l_st_focus = "hesse" : In Offenbach, the leather workers carry our speaker home on their shoulders. The speaker had wanted to go to the station. ?][? if l_st_focus = "hamburg" : Along the quays from the Vulkan yard to the Fischmarkt, there are thirty thousand people. The cranes are standing still, for want of cargo. ?][? if l_st_focus = "brunswick" : In Brunswick, there are street fights every Saturday. We come on a Sunday, with a brass band. ?][? if l_st_focus = "lippe" : Hitler speaks in sixteen villages in ten days. We speak in thirty, in the kitchen. ?][? if l_st_focus = "brown" : A pharmacist in a small town stands up in the middle of an SA meeting, asks what the bread will cost, and doesn't sit down again. We'd brought along the figures for him. ?][? if l_st_focus = "home" : They manage well by themselves, and in one place, better than that. ?]
+[? if l_st_focus = "brown" : We concentrated on places where the <span style="color: #7A3C00;">**NSDAP**</span> is strong. ?][? if l_st_focus = "home" : We did not send additional speakers. ?][? if l_st_focus != "brown" and l_st_focus != "home" : Our best speakers have campaigned there. ?]
 
 = Results in percent
 
@@ -240,7 +240,7 @@ const stOpt = s => {
     const f = v => Math.round(v * 10) / 10;
     Q['l_st_opt_' + s] = o; Q['l_st_ok_' + s] = o ? 1 : 0;
     Q['l_st_txt_' + s] = {left: "a workers' government", pop: "a people's front", tol: 'tolerate an SPD cabinet', '': 'no majority for us'}[o];
-    Q['l_st_sub_' + s] = 'The left has ' + f(lf) + ' percent, with Center and democrats ' + f(lf + r('z') + r('ddp')) + '.' + (o ? '' : ' Relations with the SPD of ' + (32 + d) + ' are needed to tolerate it, of ' + (40 + d) + ' (and ' + (26 + zd) + ' with the Center) for a people\'s front, or of ' + (44 + d) + " and unity plus organisation of 70 for a workers' government.");
+    Q['l_st_sub_' + s] = 'The left has ' + f(lf) + ' percent, with Center and democrats ' + f(lf + r('z') + r('ddp')) + '.' + (o ? '' : ' Relations with the SPD of ' + (32 + d) + ' are needed to tolerate it, of ' + (40 + d) + ' (and ' + (26 + zd) + ' with the Center) for a people\'s front, or of ' + (44 + d) + " and unity plus organization of 70 for a workers' government.");
     return o;
 };
 const stSet = (s, g) => {
@@ -261,7 +261,7 @@ face-image: img/states.png
 
 [? if l_st_msg != "" : [+ l_st_msg +] ?]
 
-[? if l_st_voting : In the state parliaments, no President has to sign, and no general is asked. Everything takes place in a room with a stove. ?][? if l_st_talk : In every state capital, there's a table at which the **[+ l_name +]**, the <span style="color: #c00000;">**SPD**</span>, and perhaps a prelate could sit down. We'll start with one of them. ?]
+[? if l_st_voting : In the state parliaments, no President has to sign, and no general is asked. Everything takes place in a room with a stove. ?][? if l_st_talk : In every state capital, there is a table at which the **[+ l_name +]**, the <span style="color: #c00000;">**SPD**</span>, and perhaps a prelate could sit down. We will start with one of them. ?]
 
 - @p_saxony
 - @p_thuringia
@@ -283,7 +283,7 @@ face-image: img/states.png
 
 @p_saxony
 title: Saxony: [+ l_st_txt_saxony +].
-subtitle: [+ l_st_sub_saxony +][? if player_party = "kpd" and not l_free and l_st_opt_saxony != "tol" : &nbsp;Moscow's confidence -5. ?]
+subtitle: [+ l_st_sub_saxony +]. [? if player_party = "kpd" and not l_free and l_st_opt_saxony != "tol" : Moscow will disapprove. ?]
 view-if: l_st_v_saxony or (l_st_talk and l_st_ok_saxony)
 choose-if: l_st_ok_saxony
 unavailable-subtitle: [+ l_st_sub_saxony +]
@@ -292,7 +292,7 @@ go-to: picked
 
 @p_thuringia
 title: Thuringia: [+ l_st_txt_thuringia +].
-subtitle: [+ l_st_sub_thuringia +][? if player_party = "kpd" and not l_free and l_st_opt_thuringia != "tol" : &nbsp;Moscow's confidence -5. ?]
+subtitle: [+ l_st_sub_thuringia +]. [? if player_party = "kpd" and not l_free and l_st_opt_thuringia != "tol" : Moscow will disapprove. ?]
 view-if: l_st_v_thuringia or (l_st_talk and l_st_ok_thuringia)
 choose-if: l_st_ok_thuringia
 unavailable-subtitle: [+ l_st_sub_thuringia +]
@@ -301,7 +301,7 @@ go-to: picked
 
 @p_bavaria
 title: Bavaria: [+ l_st_txt_bavaria +].
-subtitle: [+ l_st_sub_bavaria +][? if player_party = "kpd" and not l_free and l_st_opt_bavaria != "tol" : &nbsp;Moscow's confidence -5. ?]
+subtitle: [+ l_st_sub_bavaria +]. [? if player_party = "kpd" and not l_free and l_st_opt_bavaria != "tol" : Moscow will disapprove. ?]
 view-if: l_st_v_bavaria or (l_st_talk and l_st_ok_bavaria)
 choose-if: l_st_ok_bavaria
 unavailable-subtitle: [+ l_st_sub_bavaria +]
@@ -310,7 +310,7 @@ go-to: picked
 
 @p_wurttemberg
 title: Württemberg: [+ l_st_txt_wurttemberg +].
-subtitle: [+ l_st_sub_wurttemberg +][? if player_party = "kpd" and not l_free and l_st_opt_wurttemberg != "tol" : &nbsp;Moscow's confidence -5. ?]
+subtitle: [+ l_st_sub_wurttemberg +]. [? if player_party = "kpd" and not l_free and l_st_opt_wurttemberg != "tol" : Moscow will disapprove. ?]
 view-if: l_st_v_wurttemberg or (l_st_talk and l_st_ok_wurttemberg)
 choose-if: l_st_ok_wurttemberg
 unavailable-subtitle: [+ l_st_sub_wurttemberg +]
@@ -319,7 +319,7 @@ go-to: picked
 
 @p_baden
 title: Baden: [+ l_st_txt_baden +].
-subtitle: [+ l_st_sub_baden +][? if player_party = "kpd" and not l_free and l_st_opt_baden != "tol" : &nbsp;Moscow's confidence -5. ?]
+subtitle: [+ l_st_sub_baden +]. [? if player_party = "kpd" and not l_free and l_st_opt_baden != "tol" : Moscow will disapprove. ?]
 view-if: l_st_v_baden or (l_st_talk and l_st_ok_baden)
 choose-if: l_st_ok_baden
 unavailable-subtitle: [+ l_st_sub_baden +]
@@ -328,7 +328,7 @@ go-to: picked
 
 @p_hesse
 title: Hesse: [+ l_st_txt_hesse +].
-subtitle: [+ l_st_sub_hesse +][? if player_party = "kpd" and not l_free and l_st_opt_hesse != "tol" : &nbsp;Moscow's confidence -5. ?]
+subtitle: [+ l_st_sub_hesse +]. [? if player_party = "kpd" and not l_free and l_st_opt_hesse != "tol" : Moscow will disapprove. ?]
 view-if: l_st_v_hesse or (l_st_talk and l_st_ok_hesse)
 choose-if: l_st_ok_hesse
 unavailable-subtitle: [+ l_st_sub_hesse +]
@@ -337,7 +337,7 @@ go-to: picked
 
 @p_hamburg
 title: Hamburg: [+ l_st_txt_hamburg +].
-subtitle: [+ l_st_sub_hamburg +][? if player_party = "kpd" and not l_free and l_st_opt_hamburg != "tol" : &nbsp;Moscow's confidence -5. ?]
+subtitle: [+ l_st_sub_hamburg +]. [? if player_party = "kpd" and not l_free and l_st_opt_hamburg != "tol" : Moscow will disapprove. ?]
 view-if: l_st_v_hamburg or (l_st_talk and l_st_ok_hamburg)
 choose-if: l_st_ok_hamburg
 unavailable-subtitle: [+ l_st_sub_hamburg +]
@@ -346,7 +346,7 @@ go-to: picked
 
 @p_brunswick
 title: Brunswick: [+ l_st_txt_brunswick +].
-subtitle: [+ l_st_sub_brunswick +][? if player_party = "kpd" and not l_free and l_st_opt_brunswick != "tol" : &nbsp;Moscow's confidence -5. ?]
+subtitle: [+ l_st_sub_brunswick +]. [? if player_party = "kpd" and not l_free and l_st_opt_brunswick != "tol" : Moscow will disapprove. ?]
 view-if: l_st_v_brunswick or (l_st_talk and l_st_ok_brunswick)
 choose-if: l_st_ok_brunswick
 unavailable-subtitle: [+ l_st_sub_brunswick +]
@@ -355,7 +355,7 @@ go-to: picked
 
 @p_mecklenburg
 title: Mecklenburg-Schwerin: [+ l_st_txt_mecklenburg +].
-subtitle: [+ l_st_sub_mecklenburg +][? if player_party = "kpd" and not l_free and l_st_opt_mecklenburg != "tol" : &nbsp;Moscow's confidence -5. ?]
+subtitle: [+ l_st_sub_mecklenburg +]. [? if player_party = "kpd" and not l_free and l_st_opt_mecklenburg != "tol" : Moscow will disapprove. ?]
 view-if: l_st_v_mecklenburg or (l_st_talk and l_st_ok_mecklenburg)
 choose-if: l_st_ok_mecklenburg
 unavailable-subtitle: [+ l_st_sub_mecklenburg +]
@@ -364,7 +364,7 @@ go-to: picked
 
 @p_strelitz
 title: Mecklenburg-Strelitz: [+ l_st_txt_strelitz +].
-subtitle: [+ l_st_sub_strelitz +][? if player_party = "kpd" and not l_free and l_st_opt_strelitz != "tol" : &nbsp;Moscow's confidence -5. ?]
+subtitle: [+ l_st_sub_strelitz +]. [? if player_party = "kpd" and not l_free and l_st_opt_strelitz != "tol" : Moscow will disapprove. ?]
 view-if: l_st_v_strelitz or (l_st_talk and l_st_ok_strelitz)
 choose-if: l_st_ok_strelitz
 unavailable-subtitle: [+ l_st_sub_strelitz +]
@@ -373,7 +373,7 @@ go-to: picked
 
 @p_oldenburg
 title: Oldenburg: [+ l_st_txt_oldenburg +].
-subtitle: [+ l_st_sub_oldenburg +][? if player_party = "kpd" and not l_free and l_st_opt_oldenburg != "tol" : &nbsp;Moscow's confidence -5. ?]
+subtitle: [+ l_st_sub_oldenburg +]. [? if player_party = "kpd" and not l_free and l_st_opt_oldenburg != "tol" : Moscow will disapprove. ?]
 view-if: l_st_v_oldenburg or (l_st_talk and l_st_ok_oldenburg)
 choose-if: l_st_ok_oldenburg
 unavailable-subtitle: [+ l_st_sub_oldenburg +]
@@ -382,7 +382,7 @@ go-to: picked
 
 @p_anhalt
 title: Anhalt: [+ l_st_txt_anhalt +].
-subtitle: [+ l_st_sub_anhalt +][? if player_party = "kpd" and not l_free and l_st_opt_anhalt != "tol" : &nbsp;Moscow's confidence -5. ?]
+subtitle: [+ l_st_sub_anhalt +]. [? if player_party = "kpd" and not l_free and l_st_opt_anhalt != "tol" : Moscow will disapprove. ?]
 view-if: l_st_v_anhalt or (l_st_talk and l_st_ok_anhalt)
 choose-if: l_st_ok_anhalt
 unavailable-subtitle: [+ l_st_sub_anhalt +]
@@ -391,7 +391,7 @@ go-to: picked
 
 @p_bremen
 title: Bremen: [+ l_st_txt_bremen +].
-subtitle: [+ l_st_sub_bremen +][? if player_party = "kpd" and not l_free and l_st_opt_bremen != "tol" : &nbsp;Moscow's confidence -5. ?]
+subtitle: [+ l_st_sub_bremen +]. [? if player_party = "kpd" and not l_free and l_st_opt_bremen != "tol" : Moscow will disapprove. ?]
 view-if: l_st_v_bremen or (l_st_talk and l_st_ok_bremen)
 choose-if: l_st_ok_bremen
 unavailable-subtitle: [+ l_st_sub_bremen +]
@@ -400,7 +400,7 @@ go-to: picked
 
 @p_lubeck
 title: Lübeck: [+ l_st_txt_lubeck +].
-subtitle: [+ l_st_sub_lubeck +][? if player_party = "kpd" and not l_free and l_st_opt_lubeck != "tol" : &nbsp;Moscow's confidence -5. ?]
+subtitle: [+ l_st_sub_lubeck +]. [? if player_party = "kpd" and not l_free and l_st_opt_lubeck != "tol" : Moscow will disapprove. ?]
 view-if: l_st_v_lubeck or (l_st_talk and l_st_ok_lubeck)
 choose-if: l_st_ok_lubeck
 unavailable-subtitle: [+ l_st_sub_lubeck +]
@@ -409,7 +409,7 @@ go-to: picked
 
 @p_lippe
 title: Lippe: [+ l_st_txt_lippe +].
-subtitle: [+ l_st_sub_lippe +][? if player_party = "kpd" and not l_free and l_st_opt_lippe != "tol" : &nbsp;Moscow's confidence -5. ?]
+subtitle: [+ l_st_sub_lippe +]. [? if player_party = "kpd" and not l_free and l_st_opt_lippe != "tol" : Moscow will disapprove. ?]
 view-if: l_st_v_lippe or (l_st_talk and l_st_ok_lippe)
 choose-if: l_st_ok_lippe
 unavailable-subtitle: [+ l_st_sub_lippe +]
@@ -418,7 +418,7 @@ go-to: picked
 
 @p_schaumburg
 title: Schaumburg-Lippe: [+ l_st_txt_schaumburg +].
-subtitle: [+ l_st_sub_schaumburg +][? if player_party = "kpd" and not l_free and l_st_opt_schaumburg != "tol" : &nbsp;Moscow's confidence -5. ?]
+subtitle: [+ l_st_sub_schaumburg +]. [? if player_party = "kpd" and not l_free and l_st_opt_schaumburg != "tol" : Moscow will disapprove. ?]
 view-if: l_st_v_schaumburg or (l_st_talk and l_st_ok_schaumburg)
 choose-if: l_st_ok_schaumburg
 unavailable-subtitle: [+ l_st_sub_schaumburg +]
@@ -478,7 +478,7 @@ const stOpt = s => {
     const f = v => Math.round(v * 10) / 10;
     Q['l_st_opt_' + s] = o; Q['l_st_ok_' + s] = o ? 1 : 0;
     Q['l_st_txt_' + s] = {left: "a workers' government", pop: "a people's front", tol: 'tolerate an SPD cabinet', '': 'no majority for us'}[o];
-    Q['l_st_sub_' + s] = 'The left has ' + f(lf) + ' percent, with Center and democrats ' + f(lf + r('z') + r('ddp')) + '.' + (o ? '' : ' Relations with the SPD of ' + (32 + d) + ' are needed to tolerate it, of ' + (40 + d) + ' (and ' + (26 + zd) + ' with the Center) for a people\'s front, or of ' + (44 + d) + " and unity plus organisation of 70 for a workers' government.");
+    Q['l_st_sub_' + s] = 'The left has ' + f(lf) + ' percent, with Center and democrats ' + f(lf + r('z') + r('ddp')) + '.' + (o ? '' : ' Relations with the SPD of ' + (32 + d) + ' are needed to tolerate it, of ' + (40 + d) + ' (and ' + (26 + zd) + ' with the Center) for a people\'s front, or of ' + (44 + d) + " and unity plus organization of 70 for a workers' government.");
     return o;
 };
 const stSet = (s, g) => {
@@ -504,77 +504,76 @@ if (Q.l_st_talk) for (const x in ST) Q['l_st_ok_' + x] = 0;
 go-to: form
 
 @finish
-title: That's all.
+title: That is all.
 on-arrival: {!
 for (const k of Object.keys(Q)) if (k.startsWith('l_st_v_')) Q[k] = 0;
 Q.l_st_voting = 0; Q.l_st_talk = 0;
 !}
 go-to: root
 
-
 @falls
-title: A Government in the States Has Fallen
+title: A State Government Has Fallen
 new-page: true
 face-image: img/reichstag_1.jpg
 
-= A Government in the States Has Fallen
+= A State Government Has Fallen
 
-[+ l_st_fallname +]: the coalition with us is over. It was about the budget. It's always about the budget, because everything else is in it.
+[+ l_st_fallname +]: our coalition with the <span style="color: #c00000;">**SPD**</span> has broken up over the budget.
 
 - @falls_blame
 - @falls_door
 
 @falls_blame
 title: Say whose fault it was.
-subtitle: Support among workers +1, relations with the SPD -4, workers' unity -1
+subtitle: Popular with workers. Relations with the SPD worsen. Divides the workers' movement.
 on-arrival: l_pending = ""; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_spd -= 4; l_front -= 1; l_st_fallname = ""
 
-Our paper says it on page one. The <span style="color: #c00000;">**SPD**</span>'s says it on page one, too, about us.
+We make the <span style="color: #c00000;">**SPD**</span> responsible.
 
 @falls_door
 title: Keep the door open.
-subtitle: Relations with the SPD +2, workers' unity +2
+subtitle: Relations with the SPD improve. Brings the workers of all parties closer together.
 on-arrival: l_pending = ""; l_spd += 2; l_front += 2; l_st_fallname = ""
 
-Two people who've governed together know how the other one takes coffee. That lasts longer than a coalition.
+We part without a quarrel.
 
 @march
-title: 1923, Once Again
+title: Reichsexekution
 new-page: true
 face-image: img/article48.jpg
 
-= 1923, Once Again
+= Reichsexekution
 
-[+ l_st_marchname +] has a government with us in it, and the Chancellor in Berlin can't put up with that any longer. He has a decree under Article 48 ready. The Reichswehr's trains are standing in the sidings under steam. The older ones among us know the picture.
+The Reich government wants to remove the government of [+ l_st_marchname +], as it did in Saxony in 1923. The Reichswehr has been ordered to prepare.
 
-What we could put up against it: **[+ l_st_hold +]**.
+Our strength to resist: [+ l_st_hold +].
 
 - @march_defy
 - @march_court
 - @march_bargain
 
 @march_defy
-title: Not this time! Everybody out, and the rails blocked.
-subtitle: Workers' unity +6, support among workers +3, unrest +6, repression +4, cohesion of our state governments +8
+title: Call a general strike, and block the railways.
+subtitle: Popular with workers. Brings the workers of all parties closer together. Unrest among the workers grows. The state will respond with repression. Coalition dissent in the states falls.
 choose-if: (l_st_hold >= 58)
-unavailable-subtitle: In 1923 people waited for a signal, as well. (Strength 58 needed; now [+ l_st_hold +]. It's made up of workers' unity, organisation, defence squads, and relations with the <span style="color: #c00000;">**SPD**</span>.)
+unavailable-subtitle: Requires strength 58 (now [+ l_st_hold +]). It is made up of workers' unity, organization, defence squads, and relations with the <span style="color: #c00000;">**SPD**</span>.
 on-arrival: l_pending = ""; l_front += 6; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; l_unrest += 6; l_repress += 4; l_st_cabadd += 8; l_loyal += 1
 
-The trains stay in the sidings, since the pointsman has the points in his kitchen. The general commanding reports "technical difficulties". After nine days the decree is withdrawn, having been a misunderstanding.
+Railwaymen refuse to transport the troops. After nine days, the decree is withdrawn.
 
 @march_court
-title: Give way, under protest, and go to court.
-subtitle: Workers' unity -4, party unity -5, support among workers -1
+title: Yield, and go to court.
+subtitle: Unpopular with workers. Divides the workers' movement. Internal dissent rises.
 on-arrival: l_pending = ""; l_front -= 4; l_unity -= 5; workers_kpd -= 1 if player_party = "kpd"; workers_sapd -= 1 if player_party = "uspd"; l_st_drop = 1
 
-A commissioner gets off the train, with a bowler hat, and asks the way.
+A Reich commissioner takes over the government.
 
 @march_bargain
-title: A bargain: we'll disband the squads there.
-subtitle: Defence squads -10, party unity -4, relations with the SPD +3[? if player_party = "kpd" : , Moscow's confidence -4 ?]
+title: A bargain: we will disband the squads there.
+subtitle: Relations with the SPD improve. Weakens our squads. Internal dissent rises. [? if player_party = "kpd" : Moscow will disapprove. ?]
 on-arrival: l_pending = ""; l_def -= 10; l_unity -= 4; l_spd += 3; l_moscow -= 4 if player_party = "kpd"
 
-The squads hand in forty rifles. The Reichswehr counts them, and asks about the others. "What others?" says the minister.
+We disband the armed squads in the state, and the government may stay.
 
 @frick
 title: The First Nazi Minister
@@ -583,41 +582,41 @@ face-image: img/nazi_gov.jpg
 
 = The First Nazi Minister
 
-Wilhelm Frick, who took part in Hitler's putsch, is Minister of the Interior and of Education in Thuringia. He dismisses police officers, prescribes prayers for schoolchildren, has modern paintings taken down from the museum in Weimar, and sets up a chair of racial science in Jena.
+The <span style="color: #7A3C00;">**NSDAP**</span> takes part in a state government for the first time. Wilhelm Frick, a participant in Hitler's putsch, has become Minister of the Interior and of Education in Thuringia. He is dismissing republican police officers and teachers, and has introduced nationalist prayers in the schools.
 
 - @frick_hang
 - @frick_warn
 - @frick_schools
 
 @frick_hang
-title: Hang the paintings in the union halls.
-subtitle: Support among the new middle class +3, party democracy +2, workers' unity +2, Nazi support -1
+title: Exhibit the banned paintings in the union halls.
+subtitle: Popular with the new middle class. Members get more say. Brings the workers of all parties closer together. Weakens the NSDAP.
 on-arrival: l_pending = ""; new_middle_kpd += 3*l_eff if player_party = "kpd"; new_middle_sapd += 3*l_eff if player_party = "uspd"; l_dem += 2; l_front += 2; workers_nsdap -= 0.6; unemployed_nsdap -= 1.0; new_middle_nsdap -= 0.6; old_middle_nsdap -= 0.6; rural_nsdap -= 0.6; catholics_nsdap -= 0.2
 
-Klee and Kandinsky, between the savings club's cupboard and the coat stand. A roofer looks for a long time. "That one there," he says, "knows what falling is like."
+The paintings that he had removed from the museum are shown in union houses. Many workers see modern art for the first time.
 
 @frick_warn
-title: Tell it everywhere: this is how they'll govern.
-subtitle: Support among workers +1, Nazi support -3, relations with the SPD +2
+title: Warn that the <span style="color: #7A3C00;">**NSDAP**</span> would govern the Reich in the same way.
+subtitle: Popular with workers. Relations with the SPD improve. Weakens the NSDAP.
 on-arrival: l_pending = ""; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; workers_nsdap -= 1.8; unemployed_nsdap -= 3.0; new_middle_nsdap -= 1.8; old_middle_nsdap -= 1.8; rural_nsdap -= 1.8; catholics_nsdap -= 0.6; l_spd += 2
 
-A small brown pamphlet with all of Frick's decrees, without any comment. It's gone through seven printings.
+A pamphlet about his decrees is sold in large numbers.
 
 @frick_schools
-title: School strikes against the prayers.
-subtitle: Support among the unemployed +1, support among workers +2, factory organisation +2, unrest +3, repression +3
+title: Organize school strikes.
+subtitle: Popular with the unemployed and workers. Strengthens our organization in the factories. Unrest among the workers grows. The state will respond with repression.
 on-arrival: l_pending = ""; unemployed_kpd += 1*l_eff if player_party = "kpd"; unemployed_sapd += 1*l_eff if player_party = "uspd"; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_org += 2; l_unrest += 3; l_repress += 3
 
-In Gera, two thousand children stay at home, and learn what a picket line is.
+Thousands of children stay away from school in protest.
 
 @boxheim
-title: The Boxheim Papers
+title: The Boxheim Documents
 new-page: true
 face-image: img/boxheim.jpg
 
-= The Boxheim Papers
+= The Boxheim Documents
 
-A Nazi from Hesse has gone over to the police with a file. In it, the lawyer Werner Best has written down what will happen on the day after the takeover: whoever resists will be shot, whoever keeps food back will be shot, whoever doesn't hand in a weapon will be shot. The Reich Prosecutor thinks that this was meant for the case of a communist rising, and isn't treason.
+A former Nazi has given the police plans for the time after a seizure of power in Hesse, written by the lawyer Werner Best. Whoever resists or keeps weapons or food is to be shot. The Reich prosecutor does not consider this treason.
 
 - @boxheim_print
 - @boxheim_arrest
@@ -625,91 +624,91 @@ A Nazi from Hesse has gone over to the police with a file. In it, the lawyer Wer
 
 @boxheim_print
 title: Print it, a million copies.
-subtitle: Nazi support -4, support among the new middle class +3, support among workers +1, resources -1
+subtitle: Popular with the new middle class and workers. Weakens the NSDAP. -1 resources
 choose-if: resources >= 1
 unavailable-subtitle: Not enough resources.
 on-arrival: l_pending = ""; workers_nsdap -= 2.4; unemployed_nsdap -= 4.0; new_middle_nsdap -= 2.4; old_middle_nsdap -= 2.4; rural_nsdap -= 2.4; catholics_nsdap -= 0.8; new_middle_kpd += 3*l_eff if player_party = "kpd"; new_middle_sapd += 3*l_eff if player_party = "uspd"; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; resources -= 1
 
-Shopkeepers read the paragraph about the abolition of private income. They read it twice.
+The documents are read by many people who had believed that Hitler would respect the laws.
 
 @boxheim_arrest
-title: Have them arrested in Hesse, whatever Leipzig says.
-subtitle: Nazi support -6, SA -15 thousand, workers' unity +3
+title: Have the authors arrested in Hesse.
+subtitle: Weakens the NSDAP. The SA shrinks. Brings the workers of all parties closer together.
 choose-if: (l_st_in_hesse or l_st_tol_hesse)
-unavailable-subtitle: We'd have to have a say in Hesse's government.
+unavailable-subtitle: We are not in the government of Hesse.
 on-arrival: l_pending = ""; workers_nsdap -= 3.6; unemployed_nsdap -= 6.0; new_middle_nsdap -= 3.6; old_middle_nsdap -= 3.6; rural_nsdap -= 3.6; catholics_nsdap -= 1.2; sa_strength -= 15; l_front += 3; l_st_cab_hesse -= 5
 
-Dr. Best is fetched from the district court, in the middle of a sentence. The prison in Darmstadt puts down his profession as "legal adviser". Leipzig protests. Darmstadt has mislaid the letter.
+Best and others are arrested by the police of Hesse, although Leipzig protests.
 
 @boxheim_squads
-title: Then we know what to prepare for.
-subtitle: Defence squads +7, repression +2
+title: Prepare our squads.
+subtitle: Strengthens our squads. The state will respond with repression.
 on-arrival: l_pending = ""; l_def += 7; l_repress += 2; l_illegal += 1
 
-Everybody who's on such a list ought to know somebody who isn't, and has a sofa.
+Our squads are prepared for the worst.
 
 @citizenship
-title: The Stateless Man
+title: Hitler's Citizenship
 new-page: true
 face-image: img/hitler_campaign.jpg
 
-= The Stateless Man
+= Hitler's Citizenship
 
-Adolf Hitler wants to be President of the Reich, and isn't a German. [? if l_st_nnazi > 0 : A government with Nazis in it could help him: it'd just have to make him a civil servant. In Brunswick, they're thinking of a job as a surveying officer. ?][? if l_st_nnazi <= 0 : A state could make him a civil servant, and thereby a citizen. But there isn't one with Nazis in its government. He's asked in nine capitals. In Detmold, they told him that the post of gendarme had just been filled. ?]
+Adolf Hitler wants to run for President, but is not a German citizen. [? if l_st_nnazi > 0 : A state government with Nazi participation could appoint him as an official, and thereby make him a citizen. ?][? if l_st_nnazi <= 0 : A state government could make him a citizen by appointing him as an official. But at present, the <span style="color: #7A3C00;">**NSDAP**</span> does not take part in any of them. ?]
 
 - @citizenship_laugh
 - @citizenship_law
 
 @citizenship_laugh
-title: A cartoon a day until the election.
-subtitle: Nazi support -3, support among the new middle class +2
+title: Ridicule him in our newspapers.
+subtitle: Popular with the new middle class. Weakens the NSDAP.
 on-arrival: l_pending = ""; workers_nsdap -= 1.8; unemployed_nsdap -= 3.0; new_middle_nsdap -= 1.8; old_middle_nsdap -= 1.8; rural_nsdap -= 1.8; catholics_nsdap -= 0.6; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"; l_st_nohitler = 1 if l_st_nnazi <= 0
 
-[? if l_st_nnazi > 0 : "Councillor Hitler" inspects a ditch. He gets his papers on the 25th of February, and swears an oath to the Weimar Constitution. ?][? if l_st_nnazi <= 0 : General von Epp has to stand in his place. The posters with the other face have already been printed, and go cheaply as wrapping paper. ?]
+[? if l_st_nnazi > 0 : He is appointed as an official in Brunswick, and becomes a citizen. ?][? if l_st_nnazi <= 0 : No state is willing to appoint him. General von Epp has to run in his place. ?]
 
 @citizenship_law
-title: A motion in every state parliament: no.
-subtitle: Relations with the SPD +4, relations with the Center +3, workers' unity +2, Nazi support -1
+title: Oppose it in every state parliament.
+subtitle: Relations with the SPD and the Center improve. Brings the workers of all parties closer together. Weakens the NSDAP.
 on-arrival: l_pending = ""; l_spd += 4; l_z += 3; l_front += 2; workers_nsdap -= 0.6; unemployed_nsdap -= 1.0; new_middle_nsdap -= 0.6; old_middle_nsdap -= 0.6; rural_nsdap -= 0.6; catholics_nsdap -= 0.2; l_st_nohitler = 1 if l_st_nnazi <= 0
 
-[? if l_st_nnazi > 0 : Fifteen states say no. One's enough. He gets his papers on the 25th of February. ?][? if l_st_nnazi <= 0 : It's the only matter on which Bavaria and we have ever voted alike. General von Epp has to stand in Hitler's place. ?]
+[? if l_st_nnazi > 0 : Most states refuse, but one is enough. He becomes a citizen. ?][? if l_st_nnazi <= 0 : All states refuse, even Bavaria. General von Epp has to run in his place. ?]
 
 @uniforms
-title: The Southern States Won't Have It
+title: The Southern States and the SA
 new-page: true
 face-image: img/bruningetcurtius.jpg
 
-= The Southern States Won't Have It
+= The Southern States and the SA
 
-Papen has allowed the SA back into uniform throughout the Reich. Bavaria, Baden and Württemberg forbid it, in spite of him. The Bavarian Minister-President Held has told Hindenburg that he'll have any commissioner arrested at the border. He is a Catholic, a monarchist, and entirely serious.
+Papen has lifted the ban on <span style="color: #7A3C00;">**SA**</span> uniforms. The governments of Bavaria, Baden and Württemberg want to keep it, and threaten to arrest any Reich commissioner.
 
 - @uniforms_join
 - @uniforms_north
 - @uniforms_clerical
 
 @uniforms_join
-title: Support them, in every state where we've got a say.
-subtitle: Relations with the Center +8, relations with the SPD +3, Nazi support -3, SA -10 thousand[? if player_party = "kpd" : , Moscow's confidence -5 ?]
+title: Support them, in every state where we have got a say.
+subtitle: Relations with the Center and the SPD improve. Weakens the NSDAP. The SA shrinks. [? if player_party = "kpd" : Moscow will disapprove. ?]
 on-arrival: l_pending = ""; l_z += 8; l_spd += 3; workers_nsdap -= 1.8; unemployed_nsdap -= 3.0; new_middle_nsdap -= 1.8; old_middle_nsdap -= 1.8; rural_nsdap -= 1.8; catholics_nsdap -= 0.6; sa_strength -= 10; l_moscow -= 5 if player_party = "kpd"; hindenburg_angry += 1; l_st_cabadd += 4
 
-Somebody finds out that the Bavarian police have been drawing up plans against a march on Munich from the north. They'd thought of us. They're now thinking again.
+The southern states are surprised by our support, and accept it.
 
 @uniforms_north
-title: Do the same in the north, on our own account.
-subtitle: Defence squads +5, support among workers +2, unrest +4, repression +3, Nazi support -1
+title: Ban them in the north as well.
+subtitle: Popular with workers. Strengthens our squads. Unrest among the workers grows. The state will respond with repression. Weakens the NSDAP.
 on-arrival: l_pending = ""; l_def += 5; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_unrest += 4; l_repress += 3; workers_nsdap -= 0.6; unemployed_nsdap -= 1.0; new_middle_nsdap -= 0.6; old_middle_nsdap -= 0.6; rural_nsdap -= 0.6; catholics_nsdap -= 0.2
 
-Anybody who comes to Wedding in a brown shirt goes home in a white one.
+We enforce the ban ourselves in our districts.
 
 @uniforms_clerical
-title: We don't do politics with bishops.
-subtitle: Party unity +3[? if player_party = "kpd" : , Moscow's confidence +4 ?], relations with the Center -6
+title: We do not do politics with bishops.
+subtitle: Relations with the Center worsen. Internal dissent falls. [? if player_party = "kpd" : Moscow will approve. ?]
 on-arrival: l_pending = ""; l_unity += 3; l_moscow += 4 if player_party = "kpd"; l_z -= 6
 
-It's correct. In Munich, they've taken note.
+We do not support clerical governments. They take note of it.
 
 @st_talks
-title: Sixteen Capitals
+title: State Politics
 new-page: true
 is-card: true
 tags: left_struggle
@@ -717,14 +716,13 @@ view-if: l_cd_st_talks <= 0 and (l_st_nok > 0 and time >= 3)
 card-image: img/states.png
 frequency: 90
 
-= Sixteen Capitals
+= State Politics
 
-Dresden, Weimar, Darmstadt, Karlsruhe, Brunswick, and Bückeburg, which has a parliament with fifteen members. In [+ l_st_nok +] of them, something could be done with us at this moment.
+At present, we could take part in the government of [+ l_st_nok +] states, or tolerate it.
 
 - @st_talks_talk
 - @st_talks_councils
 - @root: Not now.
-
 
 @st_talks_talk
 title: Send somebody there to negotiate.
@@ -732,17 +730,15 @@ subtitle: We choose one state. It can become a government with us in it, or one 
 on-arrival: month_actions += 1; l_cd_st_talks = 8; l_st_talk = 1
 go-to: left_states.talks
 
-
-
 @st_talks_councils
-title: Better: work in the town councils.
-subtitle: Support among workers +1, support among the unemployed +1, workers' unity +3, factory organisation +2
+title: Work in the town councils instead.
+subtitle: Popular with workers and the unemployed. Brings the workers of all parties closer together. Strengthens our organization in the factories.
 on-arrival: month_actions += 1; l_cd_st_talks = 8; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; unemployed_kpd += 1*l_eff if player_party = "kpd"; unemployed_sapd += 1*l_eff if player_party = "uspd"; l_front += 3; l_org += 2
 
-There's a red mayor in a village in the Ore Mountains. He's had a bathhouse built, and has the key on him day and night.
+Our members in the town councils build housing and schools where they can.
 
 @sd_partner
-title: On the Train between Capitals
+title: Our State Governments
 new-page: true
 is-card: true
 tags: left_states
@@ -750,41 +746,40 @@ view-if: l_cd_sd_partner <= 0 and (l_st_nin > 0 or l_st_ntol > 0)
 card-image: img/weimar_coalition.jpg
 frequency: 120
 
-= On the Train between Capitals
+= Our State Governments
 
-We have a say in [+ l_st_list +]. Our people there telephone Berlin every evening, and don't always get an answer that they like.
+We take part in governing [+ l_st_list +]. Our ministers there often have to decide between the programme and the budget.
 
 - @sd_partner_give
 - @sd_partner_money
 - @sd_partner_line
 - @root: Not now.
 
-
 @sd_partner_give
 title: Give them a free hand.
-subtitle: Cohesion of our state governments +12, party democracy +3, relations with the SPD +2[? if player_party = "kpd" : , Moscow's confidence -3 ?], party unity -2
+subtitle: Relations with the SPD improve. Coalition dissent in the states falls. Members get more say. Internal dissent rises. [? if player_party = "kpd" : Moscow will disapprove. ?]
 on-arrival: month_actions += 1; l_cd_sd_partner = 4; l_st_cabadd += 12; l_dem += 3; l_spd += 2; l_moscow -= 3 if player_party = "kpd"; l_unity -= 2
 
-"Decide it yourselves" is a sentence nobody at headquarters had ever said before. The line goes quiet for a moment.
+Our members in the states decide for themselves.
 
 @sd_partner_money
-title: Send money and two people who can read a budget.
-subtitle: Cohesion of our state governments +18, resources -1
+title: Support our comrades with money and experts.
+subtitle: Coalition dissent in the states falls. -1 resources
 choose-if: resources >= 1
 unavailable-subtitle: Not enough resources.
 on-arrival: month_actions += 1; l_cd_sd_partner = 4; l_st_cabadd += 18; resources -= 1
 
-They stay for three weeks, and find a road that was paid for twice.
+We send money and experts.
 
 @sd_partner_line
-title: They're to carry out the programme, and nothing else.
-subtitle: Cohesion of our state governments -7, support among workers +2, factory organisation +2, party unity +3[? if player_party = "kpd" : , Moscow's confidence +3 ?]
+title: They are to carry out the programme, and nothing else.
+subtitle: Popular with workers. Coalition dissent in the states rises. Strengthens our organization in the factories. Internal dissent falls. [? if player_party = "kpd" : Moscow will approve. ?]
 on-arrival: month_actions += 1; l_cd_sd_partner = 4; l_st_cabadd -= 7; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_org += 2; l_unity += 3; l_moscow += 3 if player_party = "kpd"; l_st_reform += 1
 
-The programme fills forty pages. The state's budget has room for three. They choose good ones.
+Our ministers carry out as much of the programme as the budget allows.
 
 @sd_police
-title: A Safe State
+title: The State Police
 new-page: true
 is-card: true
 tags: left_states
@@ -792,39 +787,38 @@ view-if: l_cd_sd_police <= 0 and (l_st_nin > 0 or l_st_ntol > 0)
 card-image: img/street.jpg
 frequency: 110
 
-= A Safe State
+= The State Police
 
-The police belong to the states, all of them. So do the prisons, and the assembly permits.
+The police and the prisons are controlled by the states.
 
 - @sd_police_haven
 - @sd_police_ban
 - @sd_police_amnesty
 - @root: Not now.
 
-
 @sd_police_haven
-title: Take in whoever is persecuted elsewhere.
-subtitle: Repression -8, factory organisation +3, cohesion of our state governments -3[? if player_party = "kpd" : , Moscow's confidence +3 ?]
+title: Take in people who are persecuted elsewhere.
+subtitle: State repression declines. Strengthens our organization in the factories. Coalition dissent in the states rises. [? if player_party = "kpd" : Moscow will approve. ?]
 on-arrival: month_actions += 1; l_cd_sd_police = 7; l_repress -= 8; l_org += 3; l_st_cabadd -= 3; l_moscow += 3 if player_party = "kpd"; l_illegal += 1
 
-Three printing works and a newspaper have moved across the state border. It's eleven kilometres away, and runs through a turnip field.
+People who are persecuted elsewhere find refuge, and several newspapers move across the border.
 
 @sd_police_ban
 title: Ban SA uniforms, marches and lorries.
-subtitle: Nazi support -3, SA -12 thousand, cohesion of our state governments -3, repression -2
+subtitle: Weakens the NSDAP. The SA shrinks. Coalition dissent in the states rises. State repression declines.
 on-arrival: month_actions += 1; l_cd_sd_police = 7; workers_nsdap -= 1.8; unemployed_nsdap -= 3.0; new_middle_nsdap -= 1.8; old_middle_nsdap -= 1.8; rural_nsdap -= 1.8; catholics_nsdap -= 0.6; sa_strength -= 12; l_st_cabadd -= 3; l_repress -= 2; l_st_reform += 1
 
-At the border post, they have to change. There are photographs of forty men in their underwear, looking for their trousers.
+The <span style="color: #7A3C00;">**SA**</span> may no longer appear in uniform.
 
 @sd_police_amnesty
 title: An amnesty for political prisoners.
-subtitle: Support among the unemployed +2, support among workers +2, workers' unity +2, cohesion of our state governments -4
+subtitle: Popular with the unemployed and workers. Brings the workers of all parties closer together. Coalition dissent in the states rises.
 on-arrival: month_actions += 1; l_cd_sd_police = 7; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_front += 2; l_st_cabadd -= 4; l_st_reform += 1
 
-Max Hoelz's old prison director writes to say that it's become very quiet, and asks about his pension.
+Political prisoners of the left are released.
 
 @sd_money
-title: The Reich Pays Less
+title: State Budgets
 new-page: true
 is-card: true
 tags: left_states
@@ -832,36 +826,35 @@ view-if: l_cd_sd_money <= 0 and (l_st_nin > 0 and unemployed >= 12)
 card-image: img/no_money.jpg
 frequency: 90
 
-= The Reich Pays Less
+= State Budgets
 
-Berlin has cut the states' share of the taxes again. At the same time, more and more people are living on the welfare office. The ministers of finance of sixteen states have sent each other a telegram with the same joke in it.
+The Reich has reduced the states' share of the taxes, while more and more people depend on welfare.
 
 - @sd_money_refuse
 - @sd_money_tax
 - @sd_money_cut
 - @root: Not now.
 
-
 @sd_money_refuse
-title: We won't cut anything. Let them come and get it.
-subtitle: Support among workers +2, support among the unemployed +4, cohesion of our state governments -7, unrest +3
+title: We will not cut anything. Let them come and get it.
+subtitle: Popular with workers and the unemployed. Coalition dissent in the states rises. Unrest among the workers grows.
 on-arrival: month_actions += 1; l_cd_sd_money = 8; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; unemployed_kpd += 4*l_eff if player_party = "kpd"; unemployed_sapd += 4*l_eff if player_party = "uspd"; l_st_cabadd -= 7; l_unrest += 3; l_st_reform += 1
 
-Teachers and roadmen are paid in the state's own vouchers. The baker takes them. "I've had worse from the Reich," he says.
+We refuse to cut. Some salaries are paid in vouchers of the state.
 
 @sd_money_tax
 title: A tax on department stores, villas and hunting.
-subtitle: Support among workers +1, support among the old middle class +2, resources +1, cohesion of our state governments -3
+subtitle: Popular with workers and the old middle class. Coalition dissent in the states rises. +1 resources
 on-arrival: month_actions += 1; l_cd_sd_money = 8; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; old_middle_kpd += 2*l_eff if player_party = "kpd"; old_middle_sapd += 2*l_eff if player_party = "uspd"; resources += 1; l_st_cabadd -= 3
 
-The hunting leaseholders complain that there's hardly any game left. That's true. People have been hungry.
+The new taxes affect department stores, villas and hunting grounds.
 
 @sd_money_cut
-title: Cut, as fairly as it can be done.
-subtitle: Cohesion of our state governments +7, support among workers -3, support among the unemployed -3, party unity -7
+title: Cut spending.
+subtitle: Unpopular with workers and the unemployed. Coalition dissent in the states falls. Internal dissent rises.
 on-arrival: month_actions += 1; l_cd_sd_money = 8; l_st_cabadd += 7; workers_kpd -= 3 if player_party = "kpd"; workers_sapd -= 3 if player_party = "uspd"; unemployed_kpd -= 3 if player_party = "kpd"; unemployed_sapd -= 3 if player_party = "uspd"; l_unity -= 7
 
-There's a list. Everyone who has worked on it has crossed out one line more than they could bear.
+We cut spending, and lose support.
 
 @sd_saxony
 title: Red Saxony
@@ -874,37 +867,36 @@ frequency: 120
 
 = Red Saxony
 
-Between Leipzig and Chemnitz, the chimneys stand closer together than the church towers. In 1923, there were workers' hundreds here, and three communist ministers, for nineteen days.
+Saxony is the most industrialized state in Germany. In 1923, its workers' government was removed by the Reichswehr.
 
 - @sd_saxony_control
 - @sd_saxony_hundreds
 - @sd_saxony_schools
 - @root: Not now.
 
-
 @sd_saxony_control
-title: Works councils get to see the books.
-subtitle: Factory organisation +7, support among workers +3, workers' unity +3, cohesion of our state governments -4
+title: Give the works councils access to the books.
+subtitle: Popular with workers. Strengthens our organization in the factories. Brings the workers of all parties closer together. Coalition dissent in the states rises.
 on-arrival: month_actions += 1; l_cd_sd_saxony = 8; l_org += 7; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; l_front += 3; l_st_cabadd -= 4; l_st_reform += 1
 
-In Chemnitz a weaver finds an entry in the accounts of her own mill: "gratuity, SA, 5,000". She copies it out neatly.
+Works councils find that some companies have paid money to the <span style="color: #7A3C00;">**SA**</span>.
 
 @sd_saxony_hundreds
 title: A joint workers' guard.
-subtitle: Defence squads +9, workers' unity +4, repression +4, cohesion of our state governments -5
+subtitle: Strengthens our squads. Brings the workers of all parties closer together. The state will respond with repression. Coalition dissent in the states rises.
 on-arrival: month_actions += 1; l_cd_sd_saxony = 8; l_def += 9; l_front += 4; l_repress += 4; l_st_cabadd -= 5; l_loyal += 1
 
-They drill in Plauen, on a football pitch. The Reichswehr's military attaché, so to speak, stands behind the hedge, and takes notes.
+Members of all workers' parties train together.
 
 @sd_saxony_schools
-title: Finish what was started in 1919: the common school.
-subtitle: Support among workers +1, support among the new middle class +3, party democracy +3, relations with the Center -4
+title: Introduce common schools.
+subtitle: Popular with workers and the new middle class. Relations with the Center worsen. Members get more say.
 on-arrival: month_actions += 1; l_cd_sd_saxony = 8; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; new_middle_kpd += 3*l_eff if player_party = "kpd"; new_middle_sapd += 3*l_eff if player_party = "uspd"; l_dem += 3; l_z -= 4; l_st_reform += 1
 
-Leipzig's teachers have been waiting for this for ten years. They had kept the timetable.
+All children attend the same school for eight years.
 
 @sd_thuringia
-title: A Laboratory in the Forest
+title: School Reform in Thuringia
 new-page: true
 is-card: true
 tags: left_states
@@ -912,39 +904,38 @@ view-if: l_cd_sd_thuringia <= 0 and (l_st_in_thuringia or l_st_tol_thuringia)
 card-image: img/redthuringia.png
 frequency: 100
 
-= A Laboratory in the Forest
+= School Reform in Thuringia
 
-In 1921, a schoolmaster called Greil turned Thuringia's schools upside down within two years. The parents' letters of complaint are still there. So are those of thanks.
+In 1921, Education Minister Greil reformed the schools of Thuringia, until the workers' government was removed.
 
 - @sd_thuringia_greil
 - @sd_thuringia_farmers
 - @sd_thuringia_guard
 - @root: Not now.
 
-
 @sd_thuringia_greil
-title: Go on where Greil had to stop.
-subtitle: Support among the new middle class +2, support among workers +2, party democracy +4, cohesion of our state governments -3
+title: Continue the school reform of 1922.
+subtitle: Popular with the new middle class and workers. Members get more say. Coalition dissent in the states rises.
 on-arrival: month_actions += 1; l_cd_sd_thuringia = 9; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_dem += 4; l_st_cabadd -= 3; l_st_reform += 1
 
-In Jena, workers study for two terms, with a grant. One of them corrects the professor on the subject of glass.
+Workers receive grants to study in Jena.
 
 @sd_thuringia_farmers
 title: Cooperatives for the small farmers and toy makers.
-subtitle: Support among rural voters +4, support among the old middle class +2, Nazi support -2, cohesion of our state governments -1
+subtitle: Popular with rural voters and the old middle class. Weakens the NSDAP. Coalition dissent in the states rises.
 on-arrival: month_actions += 1; l_cd_sd_thuringia = 9; rural_kpd += 4*l_eff if player_party = "kpd"; rural_sapd += 4*l_eff if player_party = "uspd"; old_middle_kpd += 2*l_eff if player_party = "kpd"; old_middle_sapd += 2*l_eff if player_party = "uspd"; workers_nsdap -= 1.2; unemployed_nsdap -= 2.0; new_middle_nsdap -= 1.2; old_middle_nsdap -= 1.2; rural_nsdap -= 1.2; catholics_nsdap -= 0.4; l_st_cabadd -= 1; l_st_reform += 1
 
-In Sonneberg, whole families paint dolls' eyes at the kitchen table. For the first time, they themselves decide what an eye costs.
+Cooperatives sell their products without middlemen.
 
 @sd_thuringia_guard
 title: Clean out the police.
-subtitle: Defence squads +4, repression -4, Nazi support -2, cohesion of our state governments -4
+subtitle: Strengthens our squads. State repression declines. Weakens the NSDAP. Coalition dissent in the states rises.
 on-arrival: month_actions += 1; l_cd_sd_thuringia = 9; l_def += 4; l_repress -= 4; workers_nsdap -= 1.2; unemployed_nsdap -= 2.0; new_middle_nsdap -= 1.2; old_middle_nsdap -= 1.2; rural_nsdap -= 1.2; catholics_nsdap -= 0.4; l_st_cabadd -= 4
 
-It was the first state with Nazis in the police. The new instructor has the "racial science" manuals pulped. They make good egg boxes.
+Nazis are dismissed from the police.
 
 @sd_hamburg
-title: The Gate to the World
+title: The Port of Hamburg
 new-page: true
 is-card: true
 tags: left_states
@@ -952,38 +943,37 @@ view-if: l_cd_sd_hamburg <= 0 and (l_st_in_hamburg or l_st_tol_hamburg)
 card-image: img/workers_2.jpg
 frequency: 100
 
-= The Gate to the World
+= The Port of Hamburg
 
-Half of the ships are laid up, two abreast, all the way to Finkenwerder. On the Reeperbahn, there's a stoker selling matches in three languages.
+Half of the ships in the port are laid up, and many dockers and seamen are unemployed.
 
 - @sd_hamburg_docks
 - @sd_hamburg_seamen
 - @sd_hamburg_homes
 - @root: Not now.
 
-
 @sd_hamburg_docks
-title: Hire through the works council, not through the pub.
-subtitle: Support among workers +3, support among the unemployed +2, factory organisation +5, cohesion of our state governments -3
+title: Hire dockers through the works councils.
+subtitle: Popular with workers and the unemployed. Strengthens our organization in the factories. Coalition dissent in the states rises.
 on-arrival: month_actions += 1; l_cd_sd_hamburg = 8; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_org += 5; l_st_cabadd -= 3; l_st_reform += 1
 
-For sixty years, whoever wanted work had to drink at the foreman's brother-in-law's. The brother-in-law files a suit for damages.
+Dockers are no longer hired in pubs, but through an office controlled by the works councils.
 
 @sd_hamburg_seamen
-title: The seamen's club: post, books and leaflets for every port.
-subtitle: Factory organisation +4, relations with the [+ l_oth_name +] +3[? if player_party = "kpd" : , Moscow's confidence +5 ?], repression +2
+title: Support the seamen's club.
+subtitle: Relations with the [+ l_oth_name +] improve. Strengthens our organization in the factories. The state will respond with repression. [? if player_party = "kpd" : Moscow will approve. ?]
 on-arrival: month_actions += 1; l_cd_sd_hamburg = 8; l_org += 4; l_oth += 3; l_moscow += 5 if player_party = "kpd"; l_repress += 2
 
-A parcel for Shanghai, two for Marseille. In exchange, there's a parrot, that can sing the first verse.
+Seamen carry our newspapers and letters to other countries.
 
 @sd_hamburg_homes
-title: Brick housing, from Barmbek to the Veddel.
-subtitle: Support among workers +2, support among the new middle class +2, support among the unemployed +2, unemployment -0.2, cohesion of our state governments -1, resources -1
+title: Build housing.
+subtitle: Popular with workers, the new middle class and the unemployed. Unemployment falls. Coalition dissent in the states rises. -1 resources
 choose-if: resources >= 1
 unavailable-subtitle: Not enough resources.
 on-arrival: month_actions += 1; l_cd_sd_hamburg = 8; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; unemployed -= 0.2; l_st_cabadd -= 1; resources -= 1; l_st_reform += 1
 
-The architect Schumacher is no socialist. He only thinks that a window should have a view.
+Large brick estates are built in Barmbek and on the Veddel.
 
 @sd_south
 title: South of the Main
@@ -996,39 +986,38 @@ frequency: 90
 
 = South of the Main
 
-In the south, politics takes place after Mass, at a table reserved for regulars. To our surprise, we've been offered a chair.
+In the south, our party is weak, and politics is dominated by Catholic parties.
 
 - @sd_south_house
 - @sd_south_winegrowers
 - @sd_south_catholic
 - @root: Not now.
 
-
 @sd_south_house
-title: Close the Brown House in Munich.
-subtitle: Nazi support -7, SA -25 thousand, relations with the Center +3, danger of a coup +1, cohesion of our state governments -6
+title: Close the headquarters of the <span style="color: #7A3C00;">**NSDAP**</span> in Munich.
+subtitle: Relations with the Center improve. Weakens the NSDAP. The SA shrinks. The danger of a coup grows. Coalition dissent in the states rises.
 choose-if: (l_st_in_bavaria or l_st_tol_bavaria)
-unavailable-subtitle: We've no say in Munich.
+unavailable-subtitle: We are not in the government of Bavaria.
 on-arrival: month_actions += 1; l_cd_sd_south = 9; workers_nsdap -= 4.2; unemployed_nsdap -= 7.0; new_middle_nsdap -= 4.2; old_middle_nsdap -= 4.2; rural_nsdap -= 4.2; catholics_nsdap -= 1.4; sa_strength -= 25; l_z += 3; coup_progress += 1; l_st_cabadd -= 6; l_st_reform += 1
 
-Four hundred policemen, at six in the morning. In the cellar, there's a card index of half a million names, and a model of a very large hall. The new tenant is the municipal kindergarten.
+The headquarters of the <span style="color: #7A3C00;">**NSDAP**</span> in Munich are closed by the police.
 
 @sd_south_winegrowers
 title: Relief for farmers and winegrowers.
-subtitle: Support among rural voters +4, support among Catholics +2, Nazi support -2, relations with the Center +3, cohesion of our state governments +1
+subtitle: Popular with rural voters and Catholics. Relations with the Center improve. Weakens the NSDAP. Coalition dissent in the states falls.
 on-arrival: month_actions += 1; l_cd_sd_south = 9; rural_kpd += 4*l_eff if player_party = "kpd"; rural_sapd += 4*l_eff if player_party = "uspd"; catholics_kpd += 2*l_eff if player_party = "kpd"; catholics_sapd += 2*l_eff if player_party = "uspd"; workers_nsdap -= 1.2; unemployed_nsdap -= 2.0; new_middle_nsdap -= 1.2; old_middle_nsdap -= 1.2; rural_nsdap -= 1.2; catholics_nsdap -= 0.4; l_z += 3; l_st_cabadd += 1; l_st_reform += 1
 
-Seizures are suspended until after the harvest. In Rheinhessen, one of the villages names a Riesling after our man. It's quite sour.
+Forced auctions are stopped until after the harvest.
 
 @sd_south_catholic
 title: A joint programme with the Christian unions.
-subtitle: Support among Catholics +3, relations with the Center +7, workers' unity +4, cohesion of our state governments +3[? if player_party = "kpd" : , Moscow's confidence -4 ?], party unity -2
+subtitle: Popular with Catholics. Relations with the Center improve. Brings the workers of all parties closer together. Coalition dissent in the states falls. Internal dissent rises. [? if player_party = "kpd" : Moscow will disapprove. ?]
 on-arrival: month_actions += 1; l_cd_sd_south = 9; catholics_kpd += 3*l_eff if player_party = "kpd"; catholics_sapd += 3*l_eff if player_party = "uspd"; l_z += 7; l_front += 4; l_st_cabadd += 3; l_moscow -= 4 if player_party = "kpd"; l_unity -= 2
 
-A chaplain and a shop steward of ours write it together in Mannheim, in one night. By morning they are quarrelling about Augustine, and on first-name terms.
+We agree with the Christian unions on a joint programme against wage cuts.
 
 @sd_small
-title: The Smallest States in the World
+title: The Small States
 new-page: true
 is-card: true
 tags: left_states
@@ -1036,35 +1025,34 @@ view-if: l_cd_sd_small <= 0 and (l_st_in_brunswick or l_st_tol_brunswick or l_st
 card-image: img/beauty_of_labor.jpg
 frequency: 90
 
-= The Smallest States in the World
+= The Small States
 
-Some German states are so small that a minister can inspect all of the schools in a day, by bicycle. But each of them has a vote in the Reichsrat, and a police force.
+Some states are very small. But each of them has a police force and a vote in the Reichsrat.
 
 - @sd_small_bauhaus
 - @sd_small_estates
 - @sd_small_reichsrat
 - @root: Not now.
 
-
 @sd_small_bauhaus
 title: Dessau keeps its Bauhaus.
-subtitle: Support among the new middle class +4, support among workers +1, party democracy +2, Nazi support -1
+subtitle: Popular with the new middle class and workers. Members get more say. Weakens the NSDAP.
 choose-if: (l_st_in_anhalt or l_st_tol_anhalt)
-unavailable-subtitle: That's a matter for Anhalt, and we've no say there.
+unavailable-subtitle: We are not in the government of Anhalt.
 on-arrival: month_actions += 1; l_cd_sd_small = 9; new_middle_kpd += 4*l_eff if player_party = "kpd"; new_middle_sapd += 4*l_eff if player_party = "uspd"; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_dem += 2; workers_nsdap -= 0.6; unemployed_nsdap -= 1.0; new_middle_nsdap -= 0.6; old_middle_nsdap -= 0.6; rural_nsdap -= 0.6; catholics_nsdap -= 0.2; l_st_reform += 1
 
-The Nazis had wanted to put a pitched roof on it. In the workshop, they're building a chair that can be paid off in four instalments.
+The Bauhaus in Dessau can continue its work.
 
 @sd_small_estates
 title: Break up the ducal estates.
-subtitle: Support among rural voters +4, support among the unemployed +1, Nazi support -3, cohesion of our state governments -3
+subtitle: Popular with rural voters and the unemployed. Weakens the NSDAP. Coalition dissent in the states rises.
 on-arrival: month_actions += 1; l_cd_sd_small = 9; rural_kpd += 4*l_eff if player_party = "kpd"; rural_sapd += 4*l_eff if player_party = "uspd"; unemployed_kpd += 1*l_eff if player_party = "kpd"; unemployed_sapd += 1*l_eff if player_party = "uspd"; workers_nsdap -= 1.8; unemployed_nsdap -= 3.0; new_middle_nsdap -= 1.8; old_middle_nsdap -= 1.8; rural_nsdap -= 1.8; catholics_nsdap -= 0.6; l_st_cabadd -= 3; l_st_reform += 1
 
-The duke's lawyers send eleven letters. The new farmers use the back pages to draw their boundaries.
+The estates of the former dukes are divided among small farmers.
 
 @sd_small_reichsrat
 title: Use our votes in the Reichsrat.
-subtitle: Repression -3, government cohesion +4, relations with the SPD +2, relations with the Center +2
+subtitle: Relations with the SPD and the Center improve. State repression declines. Coalition dissent falls.
 on-arrival: month_actions += 1; l_cd_sd_small = 9; l_repress -= 3; l_cab += 4; l_spd += 2; l_z += 2
 
-The upper chamber of the Reich normally sits for forty minutes, with the windows closed. This time it takes until evening, and an emergency decree gets stuck in it.
+The Reichsrat delays an emergency decree.

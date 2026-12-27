@@ -1,6 +1,6 @@
 title: The <span style="color: #7A3C00;">**NSDAP**</span> Splinters!
 subtitle: Their internal contradictions have finally caught up with them.
-view-if: chancellor = "Schleicher" and schleicher_time == 10 and hitler_dead
+view-if: (chancellor = "Schleicher" and schleicher_time == 10 and hitler_dead) and early != 1
 new-page: true
 tags: event
 max-visits: 1

@@ -7,20 +7,20 @@ new-page: true
 
 = Karl Liebknecht
 
-He voted against the war credits when a hundred and ten of his comrades did not. The caucus has seated him next to the door, for everybody's convenience.
+Karl Liebknecht voted against the war credits in 1914, and was a leader of the Spartacus League. He is popular with the youth.
 
 - @lie_youth
 - @lie_enemy
 - @root: Return to main
 
 @lie_youth
-title: Whoever Has the Youth
+title: Win the Youth
 subtitle: Campaign among young workers. Increases Reichsbanner militancy and left strength.
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
 choose-if: advisor_action_timer = 0
 on-arrival: advisor_action_timer = 6; rb_militancy += 0.05; rb_strength += 60; left_strength += 6; left_dissent -= 5; reformist_dissent += 5; unemployed_spd += 2*(1-dissent)
 
-He wrote the book on militarism before most of them were born. They ask him to sign it, and then to come along on Saturday.
+Several thousand young workers join our youth organizations.
 
 @lie_enemy
 title: The Main Enemy Is at Home
@@ -29,4 +29,4 @@ unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +
 choose-if: advisor_action_timer = 0
 on-arrival: advisor_action_timer = 6; pacifism += 1; nationalism -= 3; workers_kpd -= 1; workers_spd += 2*(1-dissent); kpd_relation += 4*(1-dissent); left_dissent -= 6; reformist_dissent += 4; dvp_relation -= 5; z_relation -= 2
 
-In 1913 it was Krupp's bribes. This time, he has the invoices for the armoured cruiser.
+He publishes documents about the donors of the right and the profits of the arms industry.

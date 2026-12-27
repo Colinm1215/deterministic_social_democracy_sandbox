@@ -1,15 +1,13 @@
-title: A Visitor from the Bülowplatz
+title: Contacts with the Conciliators
 new-page: true
 tags: event
-view-if: spd_red >= 2 and kpd_relation >= 40 and left_split = 0 and not l_merged and not rubicon and not player_left
+view-if: (spd_red >= 2 and kpd_relation >= 40 and left_split = 0 and not l_merged and not rubicon and not player_left) and early != 1
 max-visits: 1
 face-image: img/kpd_poster.jpg
 
-= A Visitor from the Bülowplatz
+= Contacts with the Conciliators
 
-Arthur Ewert comes without having announced himself, and keeps his hat on his knee. The <span style="color: #700000;">**KPD**</span> has been calling the <span style="color: #c00000;">**SPD**</span> "social fascists". Now the social fascists have the more radical programme, and in the <span style="color: #700000;">**KPD**</span>'s own districts the question's being put as to what exactly a <span style="color: #700000;">**KPD**</span> is for.
-
-"I'm not here officially," he says. "Officially, you are a manoeuvre."
+Arthur Ewert, a leader of the conciliators in the <span style="color: #700000;">**KPD**</span>, has asked for a secret meeting. Now that the <span style="color: #c00000;">**SPD**</span> has turned to the left, many Communist workers want to cooperate with us. The leadership of his party still calls us "social fascists".
 
 - @plan
 - @open
@@ -17,21 +15,21 @@ Arthur Ewert comes without having announced himself, and keeps his hat on his kn
 
 @plan
 title: Agree on a joint plan for strikes and defence.
-subtitle: Relations with the KPD +12, Reichsbanner militancy rises. Hindenburg and the liberals take note.
+subtitle: Relations with the KPD improve, Reichsbanner militancy rises. Hindenburg and the liberals take note.
 on-arrival: kpd_relation += 12; kpd_truce = 1; rb_militancy += 0.03; ddp_relation -= 5; z_relation -= 4; hindenburg_angry += 4; communist_coalition += 1
 
-He writes it down on a tram ticket. Thälmann finds the ticket, and is silent for a long time, which is very unlike him.
+Both sides agree to support each other in strikes and against the <span style="color: #7A3C00;">**NSDAP**</span>.
 
 @open
-title: Invite their members over our leaders' heads. And theirs.
-subtitle: Workers and unemployed come over from the KPD. Relations with its leadership -6
+title: Appeal to their members directly.
+subtitle: Workers and unemployed come over from the KPD. Relations with its leadership worsen.
 on-arrival: workers_spd += 4*(1-dissent); unemployed_spd += 6*(1-dissent); workers_kpd -= 4; unemployed_kpd -= 6; kpd_relation -= 6; left_strength += 3
 
-"I'd have done the same," says Ewert, and puts his hat on.
+Several thousand Communist workers join our party.
 
 @no
-title: Not after everything they've said about us.
-subtitle: Labor and reformist dissent fall. Relations with the KPD -5
+title: Decline.
+subtitle: Labor and reformist dissent fall. Relations with the KPD worsen.
 on-arrival: kpd_relation -= 5; labor_dissent -= 5; reformist_dissent -= 5; left_dissent += 4
 
-He nods. At the door, he looks at the portrait of Bebel. "We've got the same one," he says.
+Ewert returns without a result.

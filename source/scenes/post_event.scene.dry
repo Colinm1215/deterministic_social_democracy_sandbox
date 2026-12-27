@@ -12,7 +12,7 @@ const historicalMode = q.historical_mode;
 
 const newlyAddedAchievements = [];
 
-if (Q.year == 1928 && Q.month <= 1) {
+if ((Q.year == 1928 && Q.month <= 1) || (Q.year == 1918 && Q.month == 11)) {
     Q.initialAchievements = Object.keys(q).filter(
         key => key.startsWith("game_achievement") || key.startsWith("achievement")
     );

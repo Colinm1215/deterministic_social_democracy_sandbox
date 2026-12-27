@@ -11,9 +11,9 @@ face-image: img/prussia.png
 
 = Prussia Votes, [+ month : month +] [+ year +]
 
-Three Germans in five live in Prussia. Whoever governs it has ninety thousand policemen, the schools, the state mines, and the keys to Berlin.
+Three out of five Germans live in Prussia, and its government controls the largest police force in the country. [? if l_pgov = "weimar" or l_pgov = "grand" : Otto Braun governs it with the <span style="color: #000000;">Center</span>. ?][? if l_pgov = "caretaker" : Otto Braun's cabinet remains in office without a majority. ?][? if l_pgov = "tol" : Otto Braun governs it with our toleration. ?][? if l_p_in : We have been part of its government. ?]
 
-[? if l_pgov = "weimar" or l_pgov = "grand" : Otto Braun has governed it for the <span style="color: #c00000;">**SPD**</span> for most of ten years, with the <span style="color: #000000;">**Center**</span> at his side. ?][? if l_pgov = "caretaker" : Otto Braun's cabinet carries on without a majority, because nobody else has one. ?][? if l_pgov = "tol" : Otto Braun governs it, as long as we let him. ?][? if l_p_in : This time we're asked about what we've done ourselves. ?] What do we go to the voters with?
+What should our campaign focus on?
 
 - @el_red
 - @el_land
@@ -22,26 +22,26 @@ Three Germans in five live in Prussia. Whoever governs it has ninety thousand po
 
 @el_red
 title: A red Prussia.
-subtitle: Support among workers rises. Workers' unity +4
+subtitle: Support among workers rises. Brings the workers of all parties closer together.
 on-arrival: l_front += 4; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"
 go-to: vote
 
 @el_land
-title: The Junkers' land to those who work it.
+title: Divide the estates of the Junkers.
 subtitle: Support among rural voters and the unemployed rises.
 on-arrival: rural_kpd += 4*l_eff if player_party = "kpd"; rural_sapd += 4*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"
 go-to: vote
 
 @el_police
-title: The truncheons are Prussian, comrades.
-subtitle: Support among the unemployed rises, SPD support among workers falls. Relations with the SPD -6
+title: Put the police under democratic control.
+subtitle: Support among the unemployed rises, SPD support among workers falls. Relations with the SPD worsen.
 view-if: not l_p_in
 on-arrival: l_spd -= 6; workers_spd -= 3; unemployed_kpd += 4*l_eff if player_party = "kpd"; unemployed_sapd += 4*l_eff if player_party = "uspd"; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"
 go-to: vote
 
 @el_brown
-title: No brown shirt in the Landtag.
-subtitle: Nazi support falls. Relations with the SPD +4
+title: Fight the <span style="color: #7A3C00;">**NSDAP**</span>.
+subtitle: Nazi support falls. Relations with the SPD improve.
 on-arrival: l_spd += 4; workers_nsdap -= 2; unemployed_nsdap -= 4; new_middle_nsdap -= 2; old_middle_nsdap -= 1; rural_nsdap -= 3
 go-to: vote
 
@@ -70,11 +70,11 @@ Q.l_p_street = Math.round(Q.l_front + Q.l_org);
 
 = Who Will Govern Prussia?
 
-[? if l_p_mid : The Landtag has the same seats as before. What's new is that people are talking to each other. ?][? if not l_p_mid : In the Landtag on the Prinz-Albrecht-Straße, the **[+ l_name +]** has [+ l_p_own +] percent of the seats. ?]
+[? if l_p_mid : The seats in the Landtag have not changed, but the parties are negotiating again. ?][? if not l_p_mid : In the Prussian Landtag, the **[+ l_name +]** has [+ l_p_own +] percent of the seats. ?]
 
 <span style="color: #c00000;">**SPD**</span>, <span style="color: #700000;">**KPD**</span>[? if sapd_formed : and <span style="color: #9B0000;">**[+ sapd_name +]**</span> ?] together have **[+ l_p_lf +]** percent. <span style="color: #c00000;">**SPD**</span>, <span style="color: #000000;">**Center**</span> and democrats, the old coalition, have **[+ l_p_wei +]**. <span style="color: #7A3C00;">**NSDAP**</span> and German Nationals have **[+ l_p_far +]**.
 
-Here no President has to sign. A majority in the Landtag is enough.
+The Minister-President is elected by the Landtag, and does not need the approval of the President.
 
 - @take_left
 - @take_pop
@@ -84,39 +84,33 @@ Here no President has to sign. A majority in the Landtag is enough.
 
 @take_left
 title: A workers' government for Prussia: <span style="color: #c00000;">**SPD**</span>, <span style="color: #700000;">**KPD**</span> and all of the left.
-subtitle: [? if player_party = "kpd" and not l_free : Moscow's confidence -12. ?] We get ministries. The government in Berlin will be watching for a pretext.
+subtitle: We get ministries. The government in Berlin will be watching for a pretext. [? if player_party = "kpd" and not l_free : Moscow will disapprove. ?]
 view-if: not l_p_mid or l_pgov != "left"
 choose-if: l_p_lf >= 50 and l_spd >= 46 and l_line >= 1 and l_p_street >= 75
-unavailable-subtitle: Needed: 50 percent of the seats (now [+ l_p_lf +]), relations with the SPD 46 (now [+ l_spd_disp +]), a line of united front, and workers' unity plus factory organisation of 75 (now [+ l_p_street +]).
+unavailable-subtitle: Needed: 50 percent of the seats (now [+ l_p_lf +]), relations with the SPD 46 (now [+ l_spd_disp +]), a position of united front, and workers' unity plus organization in the factories of 75 (now [+ l_p_street +]).
 on-arrival: l_newpgov = "left"; l_moscow -= 12 if player_party = "kpd"; coup_progress += 1; l_front += 4
 
-The old gentlemen in the Prussian ministries have served the King, Ebert and Braun, and regard this too as weather. Their new ministers arrive by tram, and ask where the canteen is.
-
-[? if player_party = "kpd" : A communist signs a decree under the Prussian eagle. He's said to have looked at the pen for a while. ?][? if player_party = "uspd" : In November 1918, there were Independents in this building for seven weeks. One of the porters recognises somebody, and says that the coat stand is still in the same place. ?]
+Unlike in the Reich, no President has to approve the government. For the first time, Prussia is governed by the workers' parties alone.
 
 @take_pop
 title: A people's front for Prussia, as far as the <span style="color: #000000;">**Center**</span>.
-subtitle: [? if player_party = "kpd" and not l_free : Moscow's confidence -10. ?] Party unity -4. We get ministries, and a good many commas.
+subtitle: We get ministries, and a good many commas. Internal dissent rises. [? if player_party = "kpd" and not l_free : Moscow will disapprove. ?]
 view-if: not l_p_mid or l_pgov != "pop"
 choose-if: l_p_pf >= 50 and l_spd >= 40 and l_z >= 28 and l_line >= 1
 unavailable-subtitle: Needed: 50 percent of the seats (now [+ l_p_pf +]), relations with the SPD 40 (now [+ l_spd_disp +]) and with the Center 28 (now [+ l_z_disp +]), and a line of united front or left government.
 on-arrival: l_newpgov = "pop"; l_moscow -= 10 if player_party = "kpd"; l_unity -= 4
 
-Braun has run Prussia with the <span style="color: #000000;">**Center**</span> since 1920, and it has worked, because neither has ever told the other what it really thought. Now there's a third party at the table that does.
-
-The first sitting lasts for nine hours. At the end of it, there's a government, and a prelate and a lathe operator are sharing a taxi.
+After long negotiations, we join a government with the <span style="color: #c00000;">**SPD**</span> and the <span style="color: #000000;">**Center**</span>.
 
 @take_tol
 title: Let Otto Braun govern, at a price.
-subtitle: No ministers. We can make demands, and pull the rug away. Support among workers +1, relations with the SPD +4[? if player_party = "kpd" and not l_free : , Moscow's confidence -5 ?]
+subtitle: No ministers. We can make demands, and pull the rug away. Popular with workers. Relations with the SPD improve. [? if player_party = "kpd" and not l_free : Moscow will disapprove. ?]
 view-if: l_p_wei < 50 and (not l_p_mid or l_pgov != "tol")
 choose-if: l_p_tolsum >= 50 and l_spd >= 32
 unavailable-subtitle: Needed: 50 percent of the seats together with the old coalition (now [+ l_p_tolsum +]), and relations with the SPD of 32 (now [+ l_spd_disp +]).
 on-arrival: l_newpgov = "tol"; l_spd += 4; l_moscow -= 5 if player_party = "kpd"; workers_kpd += 1 if player_party = "kpd"; workers_sapd += 1 if player_party = "uspd"
 
-Braun reads our list, and puts it under his inkwell. He's an enormous, silent East Prussian, who goes hunting when people annoy him. This year, the deer are in for it.
-
-"Well then," he says.
+Otto Braun accepts some of our demands in return for our votes.
 
 @take_new
 title: Let the Landtag dissolve itself. New elections!
@@ -128,11 +122,11 @@ const t = Q.year * 12 + Q.month - 1 + 3;
 Q.next_election_year_prussia = Math.floor(t / 12); Q.next_election_month_prussia = t % 12 + 1; Q.next_election_time_prussia = Q.time + 3;
 !}
 
-It's the only motion that has passed with a majority all year. The posters from the last time are still up. We only have to change the date.
+A majority of the Landtag votes for new elections.
 
 @take_opp
-title: [? if l_p_mid : Leave things as they are. ?][? if not l_p_mid : Into opposition. ?]
-subtitle: [? if l_p_mid : Nothing changes. ?][? if not l_p_mid : Party unity +3, factory organisation +2 ?]
+title: [? if l_p_mid : Leave things as they are. ?][? if not l_p_mid : Remain in opposition. ?]
+subtitle: [? if l_p_mid : Nothing changes. ?][? if not l_p_mid : Internal dissent falls. Strengthens our organization in the factories. ?]
 on-arrival: {!
 Q.l_p_keep = Q.l_p_mid && !Q.l_p_due ? 1 : 0;
 if (!Q.l_p_keep) {
@@ -146,10 +140,7 @@ if (!Q.l_p_keep) {
 Q.l_p_due = 0;
 !}
 
-[? if l_p_keep : It's been a useful conversation, says one of the <span style="color: #c00000;">**SPD**</span>'s people. That's what they always say. ?][? if not l_p_keep and l_newpgov = "weimar" : Otto Braun forms his government with the <span style="color: #000000;">**Center**</span> and the democrats, as he does every time. [? if l_p_wei < 50 : It's a majority by a hair, with a few votes from the splinter parties. ?] One could set the clock by him. ?][? if not l_p_keep and l_newpgov = "grand" : Braun takes in the party of Rhenish industry as well. The arithmetic requires it. ?][? if not l_p_keep and l_newpgov = "caretaker" : Nobody has a majority, neither for something nor for somebody. Braun's cabinet has resigned, and stays in office, since the constitution has not thought of anything better. He himself has gone on sick leave. ?][? if not l_p_keep and l_newpgov = "nazi" : Hermann Göring becomes Minister-President of Prussia. He's designed his own uniform for it. That same night fifty thousand SA men are given white armbands, and are now the police. ?]
-
-[? if not l_p_keep : We sit on the left, under the big clock, and ask questions, with names and addresses. ?]
-
+[? if l_p_keep : The negotiations end without a result, and the government remains in office. ?][? if not l_p_keep and l_newpgov = "weimar" : Otto Braun forms a government with the <span style="color: #000000;">Center</span> and the democrats. ?][? if not l_p_keep and l_newpgov = "grand" : Otto Braun forms a grand coalition that includes the <span style="color: #C0A054;">**DVP**</span>. ?][? if not l_p_keep and l_newpgov = "caretaker" : There is no majority for any government. Otto Braun's cabinet has resigned, but remains in office as a caretaker government. ?][? if not l_p_keep and l_newpgov = "nazi" : Hermann Göring becomes Minister-President of Prussia, and takes control of the police. ?] We remain in opposition.
 
 @falls
 title: The Prussian Cabinet Breaks Up
@@ -158,24 +149,24 @@ face-image: img/braun.jpg
 
 = The Prussian Cabinet Breaks Up
 
-[? if l_pgov = "left" : The <span style="color: #c00000;">**SPD**</span>'s ministers in Prussia hand in their resignations, in alphabetical order. ?][? if l_pgov = "pop" : The <span style="color: #000000;">**Center**</span> leaves the Prussian government over a school in Paderborn. It could have been any school. ?][? if l_pgov = "tol" : Otto Braun tells the Landtag that he'd sooner govern without a majority than with ours. ?] [? if l_p_reform >= 4 : The laws we've made stay on the books, and some of the people we appointed stay in their chairs. ?]
+[? if l_pgov = "left" : The ministers of the <span style="color: #c00000;">**SPD**</span> have resigned from the Prussian government. ?][? if l_pgov = "pop" : The <span style="color: #000000;">Center</span> has left the Prussian government after a conflict over the schools. ?][? if l_pgov = "tol" : Otto Braun has declared that he will no longer govern with our votes. ?] [? if l_p_reform >= 4 : Most of our reforms remain in force. ?]
 
 - @falls_blame
 - @falls_door
 
 @falls_blame
-title: Tell everyone whose fault it was.
-subtitle: Support among workers +2, relations with the SPD -7, workers' unity -3
+title: Blame our partners.
+subtitle: Popular with workers. Relations with the SPD worsen. Divides the workers' movement.
 on-arrival: l_pending = ""; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_spd -= 7; l_front -= 3; l_newpgov = "caretaker"
 
-It takes four columns. The <span style="color: #c00000;">**SPD**</span>'s paper needs five.
+We make the <span style="color: #c00000;">**SPD**</span> responsible. They do the same.
 
 @falls_door
 title: Part as colleagues.
-subtitle: Relations with the SPD +3, workers' unity +3, support among workers -1
+subtitle: Unpopular with workers. Relations with the SPD improve. Brings the workers of all parties closer together.
 on-arrival: l_pending = ""; l_spd += 3; l_front += 3; workers_kpd -= 1 if player_party = "kpd"; workers_sapd -= 1 if player_party = "uspd"; l_newpgov = "caretaker"
 
-"Until the next time," says the head of the chancellery, and gives us back our umbrella.
+We part without a quarrel.
 
 @restored
 title: Braun Comes Back
@@ -184,145 +175,143 @@ face-image: img/braun.jpg
 
 = Braun Comes Back
 
-Papen's commissioner for Prussia has cleared his desk, on instructions from the new government of the Reich. He was in office with a lieutenant's authority, and leaves with his own briefcase. The elected ministers walk back in through the front door. The Landtag has to say who's to govern now.
+The Reich commissioner for Prussia has been withdrawn, and the elected ministers return. The Landtag has to decide who will govern Prussia.
 
 - @restored_talk
 
 @restored_talk
 title: To the Landtag!
-subtitle: Workers' unity +3
+subtitle: Brings the workers of all parties closer together.
 on-arrival: l_pending = ""; l_front += 3; l_newpgov = "caretaker"; l_p_due = 1; l_pgov = "caretaker"; l_p_in = 0
 go-to: left_prussia.form_mid
 
-
-
 @mayday
-title: May Day, and We're the Police
+title: May Day in Berlin
 new-page: true
 face-image: img/blutmai_2.jpg
 
-= May Day, and We're the Police
+= May Day in Berlin
 
-All demonstrations in Berlin have been banned since December. Police President Zörgiebel means to enforce the ban on the First of May as well. This year, he has to ask a government in which we have a seat.
+Demonstrations have been banned in Berlin since December. Police President Zörgiebel wants to enforce the ban on the First of May as well. As members of the Prussian government, we have a say in it.
 
 - @mayday_lift
 - @mayday_square
 - @mayday_yield
 
 @mayday_lift
-title: Lift the ban. The street belongs to us, too.
-subtitle: Support among workers +4, support among the unemployed +2, workers' unity +8, relations with the SPD +3, cohesion of the Prussian government -5[? if player_party = "kpd" : , Moscow's confidence +3 ?]
+title: Lift the ban.
+subtitle: Popular with workers and the unemployed. Relations with the SPD improve. Brings the workers of all parties closer together. Coalition dissent in Prussia rises. [? if player_party = "kpd" : Moscow will approve. ?]
 on-arrival: l_pending = ""; workers_kpd += 4*l_eff if player_party = "kpd"; workers_sapd += 4*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_front += 8; l_spd += 3; l_p_cab -= 5; l_moscow += 3 if player_party = "kpd"
 
-Two hundred thousand march. In the Kösliner Straße, a policeman holds a child so that it can see. Thirty-three people who don't know it are alive in the evening.
+Two hundred thousand people demonstrate in Berlin. There are no serious incidents.
 
 @mayday_square
-title: One march, one square, two platforms.
-subtitle: Workers' unity +5, cohesion of the Prussian government +3, support among workers +1[? if player_party = "kpd" : , Moscow's confidence -3 ?]
+title: Organize a joint march of both parties.
+subtitle: Popular with workers. Brings the workers of all parties closer together. Coalition dissent in Prussia falls. [? if player_party = "kpd" : Moscow will disapprove. ?]
 on-arrival: l_pending = ""; l_front += 5; l_p_cab += 3; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_moscow -= 3 if player_party = "kpd"
 
-The orchestras play against each other for an hour. After that, they come to an arrangement over the *Internationale*.
+Social Democrats and Communists hold a joint rally for the first time in years.
 
 @mayday_yield
-title: Leave it to him. He knows his Berliners.
-subtitle: Support among workers -5, support among the unemployed -4, party unity -14, workers' unity -8, cohesion of the Prussian government +6, relations with the SPD +4
+title: Leave the decision to the police president.
+subtitle: Unpopular with workers and the unemployed. Relations with the SPD improve. Internal dissent rises. Divides the workers' movement. Coalition dissent in Prussia falls.
 on-arrival: l_pending = ""; workers_kpd -= 5 if player_party = "kpd"; workers_sapd -= 5 if player_party = "uspd"; unemployed_kpd -= 4 if player_party = "kpd"; unemployed_sapd -= 4 if player_party = "uspd"; l_unity -= 14; l_front -= 8; l_p_cab += 6; l_spd += 4; blutmai = 1; rfb_banned = 1
 
-The police fire for three days. More than thirty people are dead. We sit in the government that did it, and there are a lot of people who'll never hear another sentence of ours to the end.
+The police fire on demonstrators for three days. More than thirty people are killed. Many of our members do not forgive us for staying in the government.
 
 @concordat
-title: A Treaty with the Pope
+title: The Prussian Concordat
 new-page: true
 face-image: img/zentrum_3.jpg
 
-= A Treaty with the Pope
+= The Prussian Concordat
 
-Prussia is to sign a concordat with the Holy See: money for bishops, a new diocese in Berlin, nothing in it about schools. The Nuncio, Eugenio Pacelli, has negotiated for years. The <span style="color: #000000;">**Center**</span> has set its heart on it.
+The Prussian government has negotiated a concordat with the Vatican. It provides money for the bishops and a new diocese in Berlin. The <span style="color: #000000;">Center</span> considers it very important.
 
 - @concordat_yes
 - @concordat_abstain
 - @concordat_no
 
 @concordat_yes
-title: Vote for it. Why should we do the <span style="color: #c00000;">**SPD**</span> less of a favour than the Pope?
-subtitle: Relations with the Center +12, support among Catholics +2[? if player_party = "kpd" : , Moscow's confidence -5 ?], party unity -5, party democracy -1
+title: Vote for it.
+subtitle: Popular with Catholics. Relations with the Center improve. Internal dissent rises. Members get less say. [? if player_party = "kpd" : Moscow will disapprove. ?]
 on-arrival: l_pending = ""; l_z += 12; catholics_kpd += 2*l_eff if player_party = "kpd"; catholics_sapd += 2*l_eff if player_party = "uspd"; l_moscow -= 5 if player_party = "kpd"; l_unity -= 5; l_dem -= 1
 
-The bishop of Berlin sends a handwritten card. It's pinned up in our office, next to the calendar of the freethinkers.
+The <span style="color: #000000;">**Center**</span> is grateful. Freethinkers in our party are not.
 
 @concordat_abstain
 title: Abstain.
-subtitle: Relations with the Center +4, party unity -1
+subtitle: Relations with the Center improve. Internal dissent rises.
 on-arrival: l_pending = ""; l_z += 4; l_unity -= 1
 
-One has nothing against bishops, as long as they pay their own rent.
+The concordat is passed without our votes.
 
 @concordat_no
-title: Not one pfennig for the altar!
-subtitle: Support among workers +1, support among the unemployed +1, party unity +4, relations with the Center -9, support among Catholics -1
+title: Vote against it.
+subtitle: Popular with workers and the unemployed. Unpopular with Catholics. Relations with the Center worsen. Internal dissent falls.
 on-arrival: l_pending = ""; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; unemployed_kpd += 1*l_eff if player_party = "kpd"; unemployed_sapd += 1*l_eff if player_party = "uspd"; l_unity += 4; l_z -= 9; catholics_kpd -= 1 if player_party = "kpd"; catholics_sapd -= 1 if player_party = "uspd"
 
-The motion is carried without us. The freethinkers' choir sings on the stairs.
+The concordat is passed against our votes.
 
 @referendum_us
-title: A Referendum against Us
+title: A Referendum Against the Prussian Government
 new-page: true
 face-image: img/stahlhelm_poster.jpg
 
-= A Referendum against Us
+= A Referendum Against the Prussian Government
 
-Stahlhelm, Hugenberg and Hitler have forced a referendum to dissolve the Prussian Landtag, and with it a government that we belong to. [? if player_party = "kpd" and not l_free : And there's a telegram from Moscow: vote for it. We're to help the Nazis to overthrow our own ministers. ?][? if player_party = "uspd" or l_free : The <span style="color: #700000;">**KPD**</span> loyal to Moscow has been ordered to join in. ?]
+The Stahlhelm, Hugenberg and Hitler have forced a referendum for the dissolution of the Prussian Landtag, in order to bring down the government that we belong to. [? if player_party = "kpd" and not l_free : The Comintern has instructed us to vote for it, against our own ministers. ?][? if player_party = "uspd" or l_free : The supporters of Moscow have been instructed to take part in it. ?]
 
 - @referendum_us_fight
 - @referendum_us_stay
 - @referendum_us_obey
 
 @referendum_us_fight
-title: A campaign for Prussia, from house to house.
-subtitle: Support among workers +2, support among the new middle class +2, workers' unity +6, relations with the SPD +8, cohesion of the Prussian government +10, Nazi support -2[? if player_party = "kpd" : , Moscow's confidence -14 ?]
+title: Campaign against the referendum.
+subtitle: Popular with workers and the new middle class. Relations with the SPD improve. Brings the workers of all parties closer together. Coalition dissent in Prussia falls. Weakens the NSDAP. [? if player_party = "kpd" : Moscow will disapprove. ?]
 on-arrival: l_pending = ""; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"; l_front += 6; l_spd += 8; l_p_cab += 10; workers_nsdap -= 1.2; unemployed_nsdap -= 2.0; new_middle_nsdap -= 1.2; old_middle_nsdap -= 1.2; rural_nsdap -= 1.2; catholics_nsdap -= 0.4; l_moscow -= 14 if player_party = "kpd"
 
-It fails with 34 percent. In Wedding, the caretaker had put up both our posters and theirs, with the comment: "Please read both."
+The referendum fails with 34 percent.
 
 @referendum_us_stay
 title: Ask people to stay at home.
-subtitle: Cohesion of the Prussian government +5, workers' unity +2[? if player_party = "kpd" : , Moscow's confidence -6 ?]
+subtitle: Coalition dissent in Prussia falls. Brings the workers of all parties closer together. [? if player_party = "kpd" : Moscow will disapprove. ?]
 on-arrival: l_pending = ""; l_p_cab += 5; l_front += 2; l_moscow -= 6 if player_party = "kpd"
 
-That's how you win a referendum in this republic: with slippers.
+The turnout remains low, and the referendum fails.
 
 @referendum_us_obey
 title: Take part, on paper.
-subtitle: [? if player_party = "kpd" : Moscow's confidence +8 ?], party unity -9, relations with the SPD -14, cohesion of the Prussian government -22, workers' unity -7
+subtitle: Relations with the SPD worsen. Internal dissent rises. Coalition dissent in Prussia rises. Divides the workers' movement. [? if player_party = "kpd" : Moscow will approve. ?]
 on-arrival: l_pending = ""; l_moscow += 8 if player_party = "kpd"; l_unity -= 9; l_spd -= 14; l_p_cab -= 22; l_front -= 7
 
-A minister votes for his own dismissal, and is photographed doing it.
+The referendum fails. Few people understand our position.
 
 @rules
-title: A Small Change to the Rules
+title: Change of the Rules
 new-page: true
 face-image: img/reichstag_1.jpg
 
-= A Small Change to the Rules
+= Change of the Rules
 
-Twelve days before the election, the old coalition wants to change the Landtag's rules of procedure. So far, the largest party can put its man through in a run-off. From now on, a Minister-President is to need more than half of all votes. Everyone knows who's going to be the largest party.
+The <span style="color: #7A3C00;">**NSDAP**</span> could become the largest party in the Landtag. So far, the candidate of the largest party can become Minister-President in the second round without a majority. Shortly before the election, the government parties want to change the rules, so that a majority is always required.
 
 - @rules_help
 - @rules_against
 
 @rules_help
 title: Vote for it.
-subtitle: Relations with the SPD +7, workers' unity +3, relations with the Center +4[? if player_party = "kpd" : , Moscow's confidence -6 ?]
+subtitle: Relations with the SPD and the Center improve. Brings the workers of all parties closer together. [? if player_party = "kpd" : Moscow will disapprove. ?]
 on-arrival: l_pending = ""; l_spd += 7; l_front += 3; l_z += 4; l_moscow -= 6 if player_party = "kpd"; l_p_rules = 1
 
-[? if player_party = "kpd" : The <span style="color: #c00000;">**SPD**</span>'s chief whip counts our hands twice. ?][? if player_party = "uspd" : It's a dodge, says an old Independent, and puts up a hand. One can go to heaven by way of a dodge. ?]
+The change is passed. The <span style="color: #7A3C00;">**NSDAP**</span> will not be able to elect a Minister-President without a majority.
 
 @rules_against
-title: Vote against. A republic of tricks deserves no help.
-subtitle: [? if player_party = "kpd" : Moscow's confidence +6 ?], relations with the SPD -5, party unity +2
+title: Vote against the change.
+subtitle: Relations with the SPD worsen. Internal dissent falls. [? if player_party = "kpd" : Moscow will approve. ?]
 on-arrival: l_pending = ""; l_moscow += 6 if player_party = "kpd"; l_spd -= 5; l_unity += 2; l_p_rules = 1 if l_p_wei0 >= 46
 
-[? if l_p_wei0 >= 46 : It's passed anyway, with a small majority. ?][? if l_p_wei0 < 46 : It fails by a handful of votes, ours. The <span style="color: #7A3C00;">**NSDAP**</span>'s group applauds. That's the worst part. ?]
+[? if l_p_wei0 >= 46 : The change is passed with a small majority. ?][? if l_p_wei0 < 46 : The change is rejected with our votes and those of the <span style="color: #7A3C00;">**NSDAP**</span>. ?]
 
 @brawl
 title: The Battle of the Landtag
@@ -331,7 +320,7 @@ face-image: img/red-brown.jpg
 
 = The Battle of the Landtag
 
-Hanns Kerrl of the <span style="color: #7A3C00;">**NSDAP**</span> is the new president of the Landtag. On the second day, Wilhelm Pieck says from the rostrum that the <span style="color: #7A3C00;">**NSDAP**</span> has murderers in its ranks. A hundred and sixty-two brown shirts get up from their seats. They're throwing inkwells, drawers, and chairs. It lasts for a few minutes. Then the left's benches are empty, and the <span style="color: #7A3C00;">**NSDAP**</span>'s group sings the *Horst Wessel Song*.
+On the second day of the new Landtag, Wilhelm Pieck said that there were murderers in the ranks of the <span style="color: #7A3C00;">**NSDAP**</span>. Its deputies attacked the left with chairs and inkwells. Several of our deputies have been injured.
 
 - @brawl_photo
 - @brawl_back
@@ -339,141 +328,139 @@ Hanns Kerrl of the <span style="color: #7A3C00;">**NSDAP**</span> is the new pre
 
 @brawl_photo
 title: Photograph the inkwells.
-subtitle: Nazi support -4, support among the new middle class +2, support among workers +1, workers' unity +3
+subtitle: Popular with the new middle class and workers. Weakens the NSDAP. Brings the workers of all parties closer together.
 on-arrival: l_pending = ""; workers_nsdap -= 2.4; unemployed_nsdap -= 4.0; new_middle_nsdap -= 2.4; old_middle_nsdap -= 2.4; rural_nsdap -= 2.4; catholics_nsdap -= 0.8; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_front += 3
 
-The picture of the wrecked chamber goes round the world. "The New Order", says the caption.
+Pictures of the wrecked chamber are printed all over the world.
 
 @brawl_back
-title: Go back in the next morning, bandages and all.
-subtitle: Support among workers +3, support among the unemployed +2, party unity +5, defence squads +2, workers' unity +4
+title: Return to the chamber the next morning.
+subtitle: Popular with workers and the unemployed. Internal dissent falls. Strengthens our squads. Brings the workers of all parties closer together.
 on-arrival: l_pending = ""; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_unity += 5; l_def += 2; l_front += 4
 
-The <span style="color: #c00000;">**SPD**</span>'s deputies have come in early. They're standing at the door, and they go in with us.
+The deputies of the <span style="color: #c00000;">**SPD**</span> enter the chamber together with ours.
 
 @brawl_guards
-title: Our own stewards, in the gallery and at the doors.
-subtitle: Defence squads +6, repression +3, Nazi support -1
+title: Organize guards of our own.
+subtitle: Strengthens our squads. The state will respond with repression. Weakens the NSDAP.
 on-arrival: l_pending = ""; l_def += 6; l_repress += 3; workers_nsdap -= 0.6; unemployed_nsdap -= 1.0; new_middle_nsdap -= 0.6; old_middle_nsdap -= 0.6; rural_nsdap -= 0.6; catholics_nsdap -= 0.2
 
-From now on, there are a striking number of visitors from the transport workers' boxing club.
+Our own stewards now protect our deputies.
 
 @presidium
-title: An Offer Nobody Expected
+title: The Presidium of the Landtag
 new-page: true
 face-image: img/portraits/SeveringCarl.jpg
 
-= An Offer Nobody Expected
+= The Presidium of the Landtag
 
-The Landtag has to elect its presidium again. If we vote for a candidate of the <span style="color: #c00000;">**SPD**</span> and one of the <span style="color: #000000;">**Center**</span>, not one Nazi will be in the chair of the largest state in Germany. [? if player_party = "kpd" : It'd be the first time in thirteen years that we have voted for a Social Democrat. ?] The <span style="color: #000000;">**Center**</span> is negotiating with the other side, too.
+The Landtag has to elect its presidium again. If we vote for a candidate of the <span style="color: #c00000;">**SPD**</span> and one of the <span style="color: #000000;">**Center**</span>, not one Nazi will be in the chair of the largest state in Germany. [? if player_party = "kpd" : It would be the first time in thirteen years that we have voted for a Social Democrat. ?] The <span style="color: #000000;">**Center**</span> is negotiating with the other side, too.
 
 - @presidium_offer
 - @presidium_talks
 - @presidium_none
 
 @presidium_offer
-title: Make the offer, without conditions, and in public.
-subtitle: Relations with the SPD +10, workers' unity +8, relations with the Center +7, support among workers +2, Nazi support -2[? if player_party = "kpd" : , Moscow's confidence -12 ?]
+title: Make the offer without conditions.
+subtitle: Popular with workers. Relations with the SPD and the Center improve. Brings the workers of all parties closer together. Weakens the NSDAP. [? if player_party = "kpd" : Moscow will disapprove. ?]
 on-arrival: l_pending = ""; l_spd += 10; l_front += 8; l_z += 7; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; workers_nsdap -= 1.2; unemployed_nsdap -= 2.0; new_middle_nsdap -= 1.2; old_middle_nsdap -= 1.2; rural_nsdap -= 1.2; catholics_nsdap -= 0.4; l_moscow -= 12 if player_party = "kpd"
 
-Nobody has a statement ready. For a full minute, there's quiet in the Prussian Landtag.
+The offer surprises the <span style="color: #c00000;">**SPD**</span> and the <span style="color: #000000;">**Center**</span>. It is discussed in the whole country.
 
 @presidium_talks
-title: Make it, and ask for a government in return.
-subtitle: Relations with the SPD +5, workers' unity +4, relations with the Center +3[? if player_party = "kpd" : , Moscow's confidence -7 ?]
+title: Demand talks about a government in return.
+subtitle: Relations with the SPD and the Center improve. Brings the workers of all parties closer together. [? if player_party = "kpd" : Moscow will disapprove. ?]
 on-arrival: l_pending = ""; l_spd += 5; l_front += 4; l_z += 3; l_moscow -= 7 if player_party = "kpd"
 go-to: left_prussia.form_mid
 
-We've brought the sums with us. It's odd what happens to faces, once the figure 50 has been mentioned.
+We begin to negotiate about a new government for Prussia.
 
 @presidium_none
 title: Vote for our own candidate.
-subtitle: Party unity +3[? if player_party = "kpd" : , Moscow's confidence +5 ?], relations with the SPD -6, workers' unity -5, relations with the Center -4
+subtitle: Relations with the SPD and the Center worsen. Internal dissent falls. Divides the workers' movement. [? if player_party = "kpd" : Moscow will approve. ?]
 on-arrival: l_pending = ""; l_unity += 3; l_moscow += 5 if player_party = "kpd"; l_spd -= 6; l_front -= 5; l_z -= 4
 
-He gets precisely our votes. Kerrl remains in the chair, and smiles.
+Our candidate receives only our own votes. The <span style="color: #7A3C00;">**NSDAP**</span> keeps the chair.
 
 @execution
-title: Remember Saxony
+title: The Threat of Reichsexekution
 new-page: true
 face-image: img/article48.jpg
 
-= Remember Saxony
+= The Threat of Reichsexekution
 
-In October 1923, the Reichswehr marched into Saxony, and carried the workers' government there down the steps of its own ministry. Now the Chancellor writes to Prussia. He sees "public order no longer guaranteed", and wants our people out of the Ministry of the Interior. General Schleicher has had the file with the marching orders brought up.
+In October 1923, the Reichswehr removed the workers' governments of Saxony and Thuringia. Now the chancellor accuses Prussia of neglecting public order, and demands that we give up the Interior Ministry.
 
-Our strength to hold Prussia: **[+ l_p_hold +]**.
+Our strength to hold Prussia: [+ l_p_hold +].
 
 - @execution_defy
 - @execution_trade
 - @execution_leave
 
 @execution_defy
-title: Let them come. This isn't Saxony.
-subtitle: Workers' unity +6, defence squads +3, cohesion of the Prussian government +8, unrest +5, danger of a coup +1, support among workers +2
+title: Let them come. This is not Saxony.
+subtitle: Popular with workers. Brings the workers of all parties closer together. Strengthens our squads. Coalition dissent in Prussia falls. Unrest among the workers grows. The danger of a coup grows.
 choose-if: (l_p_hold >= 66)
-unavailable-subtitle: Ninety thousand policemen, and we don't know whom they'd shoot at. (Strength to hold Prussia 66; now [+ l_p_hold +].)
+unavailable-subtitle: Requires strength to hold Prussia 66. Now: [+ l_p_hold +].
 on-arrival: l_pending = ""; l_front += 6; l_def += 3; l_p_cab += 8; l_unrest += 5; coup_progress += 1; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_p_reform += 1
 
-The railwaymen inform the War Ministry, in all politeness, that there won't be any trains for that. The Chancellor didn't mean it that way.
+The railwaymen declare that they will not transport troops. The chancellor gives way.
 
 @execution_trade
-title: Give up the Interior, and keep the rest.
-subtitle: Cohesion of the Prussian government +5, party unity -6, our hold on the Prussian police -2, support among workers -2[? if player_party = "kpd" : , Moscow's confidence -4 ?]
+title: Give up the Ministry of the Interior.
+subtitle: Unpopular with workers. Coalition dissent in Prussia falls. Internal dissent rises. The Prussian police become less reliable. [? if player_party = "kpd" : Moscow will disapprove. ?]
 on-arrival: l_pending = ""; l_p_cab += 5; l_unity -= 6; l_p_police -= 2; workers_kpd -= 2 if player_party = "kpd"; workers_sapd -= 2 if player_party = "uspd"; l_moscow -= 4 if player_party = "kpd"
 
-A Social Democrat of the old school moves in. The first thing he orders is new blotting paper.
+The Interior Ministry goes to the right wing of the <span style="color: #c00000;">**SPD**</span>. We keep our other offices.
 
 @execution_leave
 title: Leave the government.
-subtitle: Party unity +3, relations with the SPD -6, workers' unity -5
+subtitle: Relations with the SPD worsen. Internal dissent falls. Divides the workers' movement.
 on-arrival: l_pending = ""; l_unity += 3; l_spd -= 6; l_front -= 5; l_newpgov = "caretaker"
 
-Better to go than to be carried, says somebody. The person next to him was in Dresden in 1923, and says nothing.
+We leave the government before we are forced to.
 
 @coup
-title: The Twentieth of July
+title: The Coup in Prussia
 new-page: true
 face-image: img/prussia_v_reich.jpg
 
-= The Twentieth of July
+= The Coup in Prussia
 
-Papen has summoned the Prussian ministers to the Chancellery for ten o'clock. He reads out a letter. The Reich is taking over Prussia, because the state government isn't keeping its communists in order, two of whom it says are sitting in front of him. Outside, a lieutenant and ten men are waiting.
+Chancellor von Papen has declared the Prussian government deposed, because Communists and socialists take part in it. Troops have been placed around the ministries.
 
-This time it's our ministry, and our telephone. Our strength to hold Prussia: **[+ l_p_hold +]**.
+Our strength to hold Prussia: [+ l_p_hold +].
 
 - @coup_hold
 - @coup_court
 - @coup_strike
 
 @coup_hold
-title: Occupy the ministries. Call out the police, the squads and the factories!
-subtitle: Workers' unity +7, support among workers +4, Nazi support -5, unrest +8
+title: Occupy the ministries, and call out the police, our squads and the factories.
+subtitle: Popular with workers. Brings the workers of all parties closer together. Weakens the NSDAP. Unrest among the workers grows.
 choose-if: (l_p_hold >= 72)
-unavailable-subtitle: They'd get as far as the pavement. (Strength to hold Prussia 72; now [+ l_p_hold +]. It's made up of workers' unity, organisation, defence squads, relations with the <span style="color: #c00000;">**SPD**</span>, and our hold on the police.)
+unavailable-subtitle: Requires strength to hold Prussia 72 (now [+ l_p_hold +]). It is made up of workers' unity, organization, defence squads, relations with the <span style="color: #c00000;">**SPD**</span>, and our hold on the police.
 on-arrival: l_pending = ""; l_front += 7; workers_kpd += 4*l_eff if player_party = "kpd"; workers_sapd += 4*l_eff if player_party = "uspd"; workers_nsdap -= 3.0; unemployed_nsdap -= 5.0; new_middle_nsdap -= 3.0; old_middle_nsdap -= 3.0; rural_nsdap -= 3.0; catholics_nsdap -= 1.0; l_unrest += 8; l_saved_prussia = 1; l_loyal += 2; l_p_cab += 20; coup_progress = 1
 go-to: left_government.form_mid
 
-The lieutenant finds two companies of police in the courtyard with their rifles stacked, making coffee. They offer him some. At four the trams stop, at five the power stations. The commander of Military District III reports to Papen that he can take Berlin, but not run it.
-
-On Friday, Papen offers his resignation.
+The police follow their ministers, and a general strike begins on the same day. The Reichswehr does not want to risk a civil war. After three days, Papen has to give way.
 
 @coup_court
-title: We yield to force, and go to court.
-subtitle: Support among workers -3, support among the unemployed -3, party unity -9, workers' unity -5, support among the new middle class +1
+title: Go to court.
+subtitle: Popular with the new middle class. Unpopular with workers and the unemployed. Internal dissent rises. Divides the workers' movement.
 on-arrival: l_pending = ""; workers_kpd -= 3 if player_party = "kpd"; workers_sapd -= 3 if player_party = "uspd"; unemployed_kpd -= 3 if player_party = "kpd"; unemployed_sapd -= 3 if player_party = "uspd"; l_unity -= 9; l_front -= 5; new_middle_kpd += 1*l_eff if player_party = "kpd"; new_middle_sapd += 1*l_eff if player_party = "uspd"; l_newpgov = "papen"
 
-In October, the court in Leipzig will rule that everybody was a little bit in the right. By then, the policemen we'd promoted have been directing traffic in East Prussia for three months.
+The court will decide in October that both sides were partly right. By then, our officials have been dismissed.
 
 @coup_strike
-title: Out of the ministry, and into the factories. Strike!
-subtitle: Unrest +9, repression +8, factory organisation -4, support among the unemployed +3, support among workers +1, party unity +3
+title: Call a general strike.
+subtitle: Popular with the unemployed and workers. Unrest among the workers grows. The state will respond with repression. Weakens our organization in the factories. Internal dissent falls.
 on-arrival: l_pending = ""; l_unrest += 9; l_repress += 8; l_org -= 4; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_unity += 3; l_newpgov = "papen"
 
-Some come out. Not enough. But there's a photograph of a minister on a kerb in Moabit, talking to a stoker, and it gets hung up in kitchens.
+Some factories go on strike, but not enough.
 
 @lp_talks
-title: A Word in the Landtag
+title: The Prussian Landtag
 new-page: true
 is-card: true
 tags: left_struggle
@@ -481,42 +468,39 @@ view-if: l_cd_lp_talks <= 0 and (not l_p_in and (l_pgov = "weimar" or l_pgov = "
 card-image: img/prussia.png
 frequency: 80
 
-= A Word in the Landtag
+= The Prussian Landtag
 
-Prussia is governed by [? if l_pgov = "tol" : Otto Braun, by our leave. ?][? if l_pgov = "weimar" or l_pgov = "grand" : Otto Braun and his coalition. ?][? if l_pgov = "caretaker" : a cabinet without a majority, that mustn't resign because it already has. ?][? if l_pgov = "right" : the <span style="color: #000000;">**Center**</span> and the right. ?] In the corridors of the Landtag, one can speak with people whom one would have to insult in the Reichstag.
+[? if l_pgov = "tol" : Otto Braun governs with our toleration. ?][? if l_pgov = "weimar" or l_pgov = "grand" : Prussia is governed by Otto Braun and his coalition. ?][? if l_pgov = "caretaker" : Braun's cabinet remains in office without a majority. ?][? if l_pgov = "right" : Prussia is governed by the <span style="color: #000000;">**Center**</span> and the right. ?] Relations between the parties are less hostile here than in the Reichstag.
 
 - @lp_talks_majority
 - @lp_talks_question
 - @lp_talks_school
 - @root: Not now.
 
-
 @lp_talks_majority
 title: Sound out a new majority.
-subtitle: Relations with the SPD +2
+subtitle: Relations with the SPD improve.
 choose-if: (l_spd >= 30)
-unavailable-subtitle: The <span style="color: #c00000;">**SPD**</span> would leave the canteen. (Relations of 30 are needed; now [+ l_spd_disp +].)
+unavailable-subtitle: Requires relations of 30. Now: [+ l_spd_disp +].
 on-arrival: month_actions += 1; l_cd_lp_talks = 8; l_spd += 2; l_p_due = 0
 go-to: left_prussia.form_mid
 
-
-
 @lp_talks_question
-title: Four hundred small questions, with names and addresses.
-subtitle: Support among workers +2, support among the unemployed +1, relations with the SPD -4, repression -2
+title: Question the government.
+subtitle: Popular with workers and the unemployed. Relations with the SPD worsen. State repression declines.
 on-arrival: month_actions += 1; l_cd_lp_talks = 8; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; unemployed_kpd += 1*l_eff if player_party = "kpd"; unemployed_sapd += 1*l_eff if player_party = "uspd"; l_spd -= 4; l_repress -= 2
 
-Who evicted the widow Kunert? How many truncheons were bought in 1929, from whom, and at what price? Civil servants begin to look things up before they do them.
+We ask hundreds of questions about evictions, police violence and corruption. Officials become more careful.
 
 @lp_talks_school
-title: A motion everyone would have to be ashamed to reject.
-subtitle: Workers' unity +3, support among the new middle class +1, relations with the SPD +1, party unity +2
+title: Propose a popular reform.
+subtitle: Popular with the new middle class. Relations with the SPD improve. Brings the workers of all parties closer together. Internal dissent falls.
 on-arrival: month_actions += 1; l_cd_lp_talks = 8; l_front += 3; new_middle_kpd += 1*l_eff if player_party = "kpd"; new_middle_sapd += 1*l_eff if player_party = "uspd"; l_spd += 1; l_unity += 2
 
-Free school milk. The <span style="color: #c00000;">**SPD**</span> votes for it, the <span style="color: #000000;">**Center**</span> votes for it, and the Finance Minister is ill.
+Our motion for free school milk is accepted by a large majority.
 
 @lp_police
-title: Ninety Thousand Policemen
+title: The Prussian Police
 new-page: true
 is-card: true
 tags: left_prussia
@@ -524,43 +508,42 @@ view-if: l_cd_lp_police <= 0 and (l_p_in or l_pgov = "tol")
 card-image: img/street.jpg
 frequency: 130
 
-= Ninety Thousand Policemen
+= The Prussian Police
 
-Half of them have been trade unionists for years. The other half served in the Kaiser's army, and most of the officers are among them.
+Prussia has ninety thousand policemen. Many constables are union members, and most of the officers served in the army of the Kaiser.
 
 - @lp_police_officers
 - @lp_police_recruit
 - @lp_police_ban
 - @root: Not now.
 
-
 @lp_police_officers
-title: Pension off the officers, promote the sergeants.
-subtitle: Our hold on the Prussian police +1, repression -6, cohesion of the Prussian government -6, danger of a coup +0.5
+title: Replace the officers.
+subtitle: The Prussian police become more reliable. State repression declines. Coalition dissent in Prussia rises. The danger of a coup grows.
 choose-if: (l_p_in and l_p_police < 3)
-unavailable-subtitle: [? if not l_p_in : This isn't our ministry. ?][? if l_p_in : There's hardly anyone left to replace. ?]
+unavailable-subtitle: [? if not l_p_in : This is not our ministry. ?][? if l_p_in : There is hardly anyone left to replace. ?]
 on-arrival: month_actions += 1; l_cd_lp_police = 7; l_p_police += 1; l_repress -= 6; l_p_cab -= 6; coup_progress += 0.5; prussian_police_loyalty += 0.15; l_p_reform += 1
 
-There are two hundred farewell dinners. At the Berlin-Brandenburg police school, a lecturer has been taken on for the subject "Who is the state?".
+Two hundred officers are retired. Reliable sergeants take their place.
 
 @lp_police_recruit
-title: Take on five thousand of the unemployed.
-subtitle: Support among the unemployed +3, our hold on the Prussian police +1, cohesion of the Prussian government -4, unemployment -0.2, resources -1
+title: Recruit unemployed workers.
+subtitle: Popular with the unemployed. The Prussian police become more reliable. Coalition dissent in Prussia rises. Unemployment falls. -1 resources
 choose-if: resources >= 1 and (l_p_in and l_p_police < 3)
-unavailable-subtitle: [? if not l_p_in : This isn't our ministry. ?][? if l_p_in : The barracks are full. ?] (Needs 1 resources.)
+unavailable-subtitle: Requires 1 resources.
 on-arrival: month_actions += 1; l_cd_lp_police = 7; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; l_p_police += 1; l_p_cab -= 4; unemployed -= 0.2; resources -= 1; prussian_police_strength += 5; prussian_police_loyalty += 0.05; l_p_reform += 1
 
-A man who was beaten by the police in Neukölln in 1929 gets a uniform, size 52. He asks for the truncheon to be left out.
+Five thousand unemployed workers are trained as policemen.
 
 @lp_police_ban
-title: [? if rfb_banned : Lift the ban on the Red Front. ?][? if not rfb_banned : No more truncheons at demonstrations. ?]
-subtitle: Defence squads +6, support among workers +2, repression -7, cohesion of the Prussian government -5[? if player_party = "kpd" : , Moscow's confidence +4 ?]
+title: [? if rfb_banned : Lift the ban on the RFB. ?][? if not rfb_banned : Restrict the use of force at demonstrations. ?]
+subtitle: Popular with workers. Strengthens our squads. State repression declines. Coalition dissent in Prussia rises. [? if player_party = "kpd" : Moscow will approve. ?]
 on-arrival: month_actions += 1; l_cd_lp_police = 7; l_def += 6; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_repress -= 7; l_p_cab -= 5; l_moscow += 4 if player_party = "kpd"; rfb_strength += 25 if rfb_banned; rfb_banned = 0; l_p_reform += 1
 
-[? if l_pgov = "tol" : Severing had said that it was out of the question. He then asked how many votes we had again. ?][? if l_p_in : The files on us are sent to us for comment. There are eleven metres of them. The handwriting is excellent. ?]
+[? if l_pgov = "tol" : The Interior Minister agrees, because he needs our votes. ?][? if l_p_in : The restrictions on our organizations are lifted. ?]
 
 @lp_brown
-title: The Brown Houses of Prussia
+title: The SA in Prussia
 new-page: true
 is-card: true
 tags: left_prussia
@@ -568,41 +551,40 @@ view-if: l_cd_lp_brown <= 0 and ((l_p_in or l_pgov = "tol") and nsdap_votes >= 5
 card-image: img/sa_rally.jpg
 frequency: 120
 
-= The Brown Houses of Prussia
+= The SA in Prussia
 
-There are SA barracks in every district, and in a filing cabinet at the Interior Ministry lies a memorandum, 97 pages long, on why the <span style="color: #7A3C00;">**NSDAP**</span> is guilty of high treason. No Reich government has ever answered it.
+There are <span style="color: #7A3C00;">**SA**</span> barracks in every district. A memorandum of the Interior Ministry shows that the <span style="color: #7A3C00;">**NSDAP**</span> is planning high treason. The Reich government has not reacted to it.
 
 - @lp_brown_raid
 - @lp_brown_officials
 - @lp_brown_publish
 - @root: Not now.
 
-
 @lp_brown_raid
-title: Raid them all, on one night.
-subtitle: Nazi support -4, SA -25 thousand, cohesion of the Prussian government -3, danger of a coup +1, workers' unity +3
+title: Search all their offices in one night.
+subtitle: Weakens the NSDAP. The SA shrinks. Coalition dissent in Prussia rises. The danger of a coup grows. Brings the workers of all parties closer together.
 on-arrival: month_actions += 1; l_cd_lp_brown = 8; workers_nsdap -= 2.4; unemployed_nsdap -= 4.0; new_middle_nsdap -= 2.4; old_middle_nsdap -= 2.4; rural_nsdap -= 2.4; catholics_nsdap -= 0.8; sa_strength -= 25; l_p_cab -= 3; coup_progress += 1; l_front += 3; sa_banned_prussia = 1; l_p_reform += 1
 
-Machine guns, a list of people to be shot, the takings of the winter relief fund, and four hundred pairs of brass knuckles, brand new, with an invoice.
+The police find weapons and lists of people who are to be arrested or shot.
 
 @lp_brown_officials
-title: No Nazi in the civil service.
-subtitle: Nazi support -2, support among the new middle class -1, our hold on the Prussian police +1, cohesion of the Prussian government +1
+title: Dismiss Nazis from the civil service.
+subtitle: Unpopular with the new middle class. Weakens the NSDAP. The Prussian police become more reliable. Coalition dissent in Prussia falls.
 choose-if: (l_p_police < 3)
-unavailable-subtitle: There's hardly anyone left to find.
+unavailable-subtitle: There is hardly anyone left to find.
 on-arrival: month_actions += 1; l_cd_lp_brown = 8; workers_nsdap -= 1.2; unemployed_nsdap -= 2.0; new_middle_nsdap -= 1.2; old_middle_nsdap -= 1.2; rural_nsdap -= 1.2; catholics_nsdap -= 0.4; new_middle_kpd -= 1 if player_party = "kpd"; new_middle_sapd -= 1 if player_party = "uspd"; l_p_police += 1; l_p_cab += 1
 
-Eleven hundred officials discover that they'd only ever been to a meeting out of curiosity.
+Eleven hundred officials have to leave the <span style="color: #7A3C00;">**NSDAP**</span> or the civil service.
 
 @lp_brown_publish
 title: Publish the memorandum.
-subtitle: Nazi support -3, support among the new middle class +2, party democracy +2
+subtitle: Popular with the new middle class. Weakens the NSDAP. Members get more say.
 on-arrival: month_actions += 1; l_cd_lp_brown = 8; workers_nsdap -= 1.8; unemployed_nsdap -= 3.0; new_middle_nsdap -= 1.8; old_middle_nsdap -= 1.8; rural_nsdap -= 1.8; catholics_nsdap -= 0.6; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"; l_dem += 2
 
-It sells better than the novel of the year. In Leipzig, the Reich Prosecutor lets it be known that he hasn't been sent a copy. We send him one every day.
+The memorandum is widely read. The Reich prosecutor still does nothing.
 
 @lp_houses
-title: A Roof, a Bath, a Tram
+title: Housing and Transport
 new-page: true
 is-card: true
 tags: left_prussia
@@ -610,41 +592,40 @@ view-if: l_cd_lp_houses <= 0 and (l_p_in or l_pgov = "tol")
 card-image: img/public_works.jpg
 frequency: 110
 
-= A Roof, a Bath, a Tram
+= Housing and Transport
 
-In the tenements of Meyers Hof, there's one toilet for forty people. In the state's housing fund there's money which has been meant for something for two years.
+Many working-class families live in one or two rooms, without a bathroom.
 
 - @lp_houses_build
 - @lp_houses_evict
 - @lp_houses_fares
 - @root: Not now.
 
-
 @lp_houses_build
-title: Build, with flat roofs, and balconies for everyone.
-subtitle: Support among workers +3, support among the unemployed +2, unemployment -1, cohesion of the Prussian government -2, Nazi support -2
+title: Build new housing estates.
+subtitle: Popular with workers and the unemployed. Unemployment falls. Coalition dissent in Prussia rises. Weakens the NSDAP.
 on-arrival: month_actions += 1; l_cd_lp_houses = 6; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; unemployed -= 1; l_p_cab -= 2; workers_nsdap -= 1.2; unemployed_nsdap -= 2.0; new_middle_nsdap -= 1.2; old_middle_nsdap -= 1.2; rural_nsdap -= 1.2; catholics_nsdap -= 0.4; l_p_reform += 1
 
-Bruno Taut has the doors painted red, blue and yellow. An old woman in Britz rides the lift up and down until noon.
+Bruno Taut and other architects build modern estates with gardens and balconies.
 
 @lp_houses_evict
-title: A stop to evictions in the winter.
-subtitle: Support among the unemployed +4, support among workers +1, workers' unity +3, cohesion of the Prussian government -2, Nazi support -1
+title: Ban evictions in winter.
+subtitle: Popular with the unemployed and workers. Brings the workers of all parties closer together. Coalition dissent in Prussia rises. Weakens the NSDAP.
 on-arrival: month_actions += 1; l_cd_lp_houses = 6; unemployed_kpd += 4*l_eff if player_party = "kpd"; unemployed_sapd += 4*l_eff if player_party = "uspd"; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_front += 3; l_p_cab -= 2; workers_nsdap -= 0.6; unemployed_nsdap -= 1.0; new_middle_nsdap -= 0.6; old_middle_nsdap -= 0.6; rural_nsdap -= 0.6; catholics_nsdap -= 0.2; l_p_reform += 1
 
-Bailiffs are given paid leave. Several of them write to thank us.
+There are no evictions during the winter.
 
 @lp_houses_fares
 title: The twenty-pfennig fare.
-subtitle: Support among workers +2, support among the new middle class +2, support among the unemployed +1, cohesion of the Prussian government -1, resources -1
+subtitle: Popular with workers, the new middle class and the unemployed. Coalition dissent in Prussia rises. -1 resources
 choose-if: resources >= 1
 unavailable-subtitle: Not enough resources.
 on-arrival: month_actions += 1; l_cd_lp_houses = 6; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"; unemployed_kpd += 1*l_eff if player_party = "kpd"; unemployed_sapd += 1*l_eff if player_party = "uspd"; l_p_cab -= 1; resources -= 1
 
-You can go from Wedding to the Wannsee on one ticket. On Sunday, everybody does.
+Fares in Berlin are reduced to twenty pfennigs.
 
 @lp_schools
-title: Whose Children Are They?
+title: Education Policy
 new-page: true
 is-card: true
 tags: left_prussia
@@ -652,41 +633,40 @@ view-if: l_cd_lp_schools <= 0 and (l_p_in)
 card-image: img/beauty_of_labor.jpg
 frequency: 80
 
-= Whose Children Are They?
+= Education Policy
 
-There are eight thousand village schools in Prussia with one teacher, one stove and a picture of the Kaiser "that can't be taken down because of the wallpaper".
+Most elementary schools in Prussia are still denominational, and corporal punishment is allowed.
 
 - @lp_schools_secular
 - @lp_schools_meals
 - @lp_schools_bishops
 - @root: Not now.
 
-
 @lp_schools_secular
-title: Secular schools, and the rod is abolished.
-subtitle: Support among workers +2, support among the new middle class +3, party democracy +3, relations with the Center -10, support among Catholics -2, cohesion of the Prussian government -4. Together with the <span style="color: #000000;">**Center**</span>, this costs another 6 cohesion.
+title: Introduce secular schools.
+subtitle: Together with the <span style="color: #000000;">**Center**</span>, and costs another 6 cohesion. Popular with workers and the new middle class. Unpopular with Catholics. Relations with the Center worsen. Members get more say. Coalition dissent in Prussia rises.
 on-arrival: month_actions += 1; l_cd_lp_schools = 9; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; new_middle_kpd += 3*l_eff if player_party = "kpd"; new_middle_sapd += 3*l_eff if player_party = "uspd"; l_dem += 3; l_z -= 10; catholics_kpd -= 2 if player_party = "kpd"; catholics_sapd -= 2 if player_party = "uspd"; l_p_cab -= 4; l_p_reform += 1; l_p_cab -= 6 if l_pgov = "pop"
 
-In Neukölln, Fritz Karsen's school opens evening classes, in which workers take their school-leaving exams. Some of them sit next to their own children.
+More secular schools are opened, and corporal punishment is abolished.
 
 @lp_schools_meals
-title: School meals and a doctor in every school.
-subtitle: Support among workers +2, support among the unemployed +3, support among Catholics +1, Nazi support -1, cohesion of the Prussian government +1, resources -1
+title: Provide school meals and school doctors.
+subtitle: Popular with workers, the unemployed and Catholics. Weakens the NSDAP. Coalition dissent in Prussia falls. -1 resources
 choose-if: resources >= 1
 unavailable-subtitle: Not enough resources.
 on-arrival: month_actions += 1; l_cd_lp_schools = 9; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; catholics_kpd += 1*l_eff if player_party = "kpd"; catholics_sapd += 1*l_eff if player_party = "uspd"; workers_nsdap -= 0.6; unemployed_nsdap -= 1.0; new_middle_nsdap -= 0.6; old_middle_nsdap -= 0.6; rural_nsdap -= 0.6; catholics_nsdap -= 0.2; l_p_cab += 1; resources -= 1; l_p_reform += 1
 
-The school doctor in Oberschöneweide weighs all of the children in May, and then again in October. She writes the sum on the blackboard. It's four hundred and twelve kilos.
+All pupils receive a warm meal and a medical examination.
 
 @lp_schools_bishops
-title: Leave the churches their schools.
-subtitle: Relations with the Center +8, support among Catholics +2, cohesion of the Prussian government +6, party unity -5
+title: Leave the church schools as they are.
+subtitle: Popular with Catholics. Relations with the Center improve. Coalition dissent in Prussia falls. Internal dissent rises.
 on-arrival: month_actions += 1; l_cd_lp_schools = 9; l_z += 8; catholics_kpd += 2*l_eff if player_party = "kpd"; catholics_sapd += 2*l_eff if player_party = "uspd"; l_p_cab += 6; l_unity -= 5
 
-A cardinal says something friendly. It's in Latin.
+The <span style="color: #000000;">**Center**</span> is satisfied, and our teachers are not.
 
 @lp_estates
-title: East of the Elbe
+title: The State Domains
 new-page: true
 is-card: true
 tags: left_prussia
@@ -694,41 +674,40 @@ view-if: l_cd_lp_estates <= 0 and (l_p_in)
 card-image: img/tractors.jpg
 frequency: 90
 
-= East of the Elbe
+= The State Domains
 
-The state is the largest landowner in Prussia. It's leased its domains to the same families for a hundred years. They're all in arrears, and all are neighbours of the President.
+The state is the largest landowner in Prussia. Its domains have been leased to the same families for generations, many of whom do not pay.
 
 - @lp_estates_settle
 - @lp_estates_union
 - @lp_estates_arrears
 - @root: Not now.
 
-
 @lp_estates_settle
-title: Settle farm labourers on the state domains.
-subtitle: Support among rural voters +5, Nazi support -3, cohesion of the Prussian government -3, danger of a coup +1
+title: Settle farm workers on the state domains.
+subtitle: Popular with rural voters. Weakens the NSDAP. Coalition dissent in Prussia rises. The danger of a coup grows.
 on-arrival: month_actions += 1; l_cd_lp_estates = 10; rural_kpd += 5*l_eff if player_party = "kpd"; rural_sapd += 5*l_eff if player_party = "uspd"; workers_nsdap -= 1.8; unemployed_nsdap -= 3.0; new_middle_nsdap -= 1.8; old_middle_nsdap -= 1.8; rural_nsdap -= 1.8; catholics_nsdap -= 0.6; l_p_cab -= 3; coup_progress += 1; l_p_reform += 1; rural_dnvp -= 4
 
-There's a village near Stolp where they've divided up the manor's land with a washing line. Above the manor, there's a sign now: *Kindergarten*.
+Several domains are divided among farm workers.
 
 @lp_estates_union
-title: Send the farm workers' union, with a policeman, into every manor.
-subtitle: Support among rural voters +3, support among workers +1, factory organisation +4, our hold on the Prussian police +1, cohesion of the Prussian government -3
+title: Protect the farm workers' union.
+subtitle: Popular with rural voters and workers. Strengthens our organization in the factories. The Prussian police become more reliable. Coalition dissent in Prussia rises.
 choose-if: (l_p_police < 3)
-unavailable-subtitle: They've already been to every manor.
+unavailable-subtitle: They have already been to every manor.
 on-arrival: month_actions += 1; l_cd_lp_estates = 10; rural_kpd += 3*l_eff if player_party = "kpd"; rural_sapd += 3*l_eff if player_party = "uspd"; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_org += 4; l_p_police += 1; l_p_cab -= 3
 
-For the first time, someone reads the wage agreement aloud on an estate in East Prussia. The labourers have it read twice.
+Officials check whether wage agreements are observed on the large estates.
 
 @lp_estates_arrears
 title: Collect the arrears.
-subtitle: Resources +2, support among rural voters +1, danger of a coup +1, cohesion of the Prussian government +1, relations with the SPD +1
+subtitle: Popular with rural voters. Relations with the SPD improve. The danger of a coup grows. Coalition dissent in Prussia falls. +2 resources
 on-arrival: month_actions += 1; l_cd_lp_estates = 10; resources += 2; rural_kpd += 1*l_eff if player_party = "kpd"; rural_sapd += 1*l_eff if player_party = "uspd"; coup_progress += 1; l_p_cab += 1; l_spd += 1
 
-In Neudeck, the President reads a letter from the Prussian tax office, and asks who these people are.
+Landowners who owe rent are taken to court. Some of them are friends of President Hindenburg.
 
 @lp_mines
-title: The State's Own Coal
+title: The State Mines
 new-page: true
 is-card: true
 tags: left_prussia
@@ -736,41 +715,40 @@ view-if: l_cd_lp_mines <= 0 and (l_p_in)
 card-image: img/factory.jpg
 frequency: 90
 
-= The State's Own Coal
+= The State Mines
 
-Prussia owns mines, power stations and potash works, and runs them just as Krupp would, only with more forms.
+Prussia owns mines, power stations and potash works, which are run like private companies.
 
 - @lp_mines_councils
 - @lp_mines_hours
 - @lp_mines_cheap
 - @root: Not now.
 
-
 @lp_mines_councils
-title: Hand their management to the works councils.
-subtitle: Factory organisation +9, support among workers +3, party democracy +3, cohesion of the Prussian government -6, capital flight +0.5
+title: Give control to the works councils.
+subtitle: Popular with workers. Strengthens our organization in the factories. Members get more say. Coalition dissent in Prussia rises. Capital flight increases.
 on-arrival: month_actions += 1; l_cd_lp_mines = 10; l_org += 9; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; l_dem += 3; l_p_cab -= 6; capital_strike_progress += 0.5; l_p_reform += 1
 
-At the Hibernia mine, the council's first decision concerns the washrooms. The second concerns the managing director's car. Output rises.
+Works councils take part in the management of the state mines.
 
 @lp_mines_hours
-title: The seven-hour shift, on full pay.
-subtitle: Support among workers +4, unemployment -0.4, cohesion of the Prussian government -4, capital flight +0.5
+title: Introduce a seven-hour shift.
+subtitle: Popular with workers. Unemployment falls. Coalition dissent in Prussia rises. Capital flight increases.
 on-arrival: month_actions += 1; l_cd_lp_mines = 10; workers_kpd += 4*l_eff if player_party = "kpd"; workers_sapd += 4*l_eff if player_party = "uspd"; unemployed -= 0.4; l_p_cab -= 4; capital_strike_progress += 0.5; l_p_reform += 1
 
-The private owners say it can't be done. The miners from next door come and look at how it can't be done.
+The miners of private companies demand the same.
 
 @lp_mines_cheap
-title: Cheap coal for the unemployed.
-subtitle: Support among the unemployed +4, Nazi support -2, cohesion of the Prussian government -1, resources -1
+title: Sell cheap coal to the unemployed.
+subtitle: Popular with the unemployed. Weakens the NSDAP. Coalition dissent in Prussia rises. -1 resources
 choose-if: resources >= 1
 unavailable-subtitle: Not enough resources.
 on-arrival: month_actions += 1; l_cd_lp_mines = 10; unemployed_kpd += 4*l_eff if player_party = "kpd"; unemployed_sapd += 4*l_eff if player_party = "uspd"; workers_nsdap -= 1.2; unemployed_nsdap -= 2.0; new_middle_nsdap -= 1.2; old_middle_nsdap -= 1.2; rural_nsdap -= 1.2; catholics_nsdap -= 0.4; l_p_cab -= 1; resources -= 1
 
-A hundredweight on each welfare card. In January, it's worth more than a programme.
+Welfare recipients receive cheap coal for the winter.
 
 @lp_partner
-title: Coalition Breakfast with Otto Braun
+title: Coalition Affairs
 new-page: true
 is-card: true
 tags: left_prussia
@@ -778,35 +756,34 @@ view-if: l_cd_lp_partner <= 0 and (l_p_in or l_pgov = "tol")
 card-image: img/braun.jpg
 frequency: 110
 
-= Coalition Breakfast with Otto Braun
+= Coalition Affairs
 
-Cohesion of the Prussian government: **[+ l_p_cab_disp +]**. Braun peels an egg. When he's silent like that, his people say, he's either about to agree or to resign.
+Dissent in the Prussian coalition: [+ l_p_cabdis : coalition_dissent +]. Minister-President Braun wants to talk to us.
 
 - @lp_partner_give
 - @lp_partner_hunt
 - @lp_partner_press
 - @root: Not now.
 
-
 @lp_partner_give
 title: Give way.
-subtitle: Cohesion of the Prussian government +12, relations with the SPD +3, support among workers -1, party unity -3[? if player_party = "kpd" : , Moscow's confidence -2 ?]
+subtitle: Unpopular with workers. Relations with the SPD improve. Coalition dissent in Prussia falls. Internal dissent rises. [? if player_party = "kpd" : Moscow will disapprove. ?]
 on-arrival: month_actions += 1; l_cd_lp_partner = 4; l_p_cab += 12; l_spd += 3; workers_kpd -= 1 if player_party = "kpd"; workers_sapd -= 1 if player_party = "uspd"; l_unity -= 3; l_moscow -= 2 if player_party = "kpd"
 
-He nods, and passes the salt. In Prussia, that's an embrace.
+Braun appreciates it.
 
 @lp_partner_hunt
-title: Go hunting with him.
-subtitle: Cohesion of the Prussian government +7, relations with the SPD +5, resources -1, party democracy -2
+title: Talk to him in private.
+subtitle: Relations with the SPD improve. Coalition dissent in Prussia falls. Members get less say. -1 resources
 choose-if: resources >= 1
 unavailable-subtitle: Not enough resources.
 on-arrival: month_actions += 1; l_cd_lp_partner = 4; l_p_cab += 7; l_spd += 5; resources -= 1; l_dem -= 2
 
-In four hours, he says eleven words. Nine of them concern a stag. The other two are "Hilferding" and "ass".
+Braun prefers a conversation during a walk to a meeting of the cabinet.
 
 @lp_partner_press
-title: Insist, and let the people in the square insist too.
-subtitle: Cohesion of the Prussian government -6, support among workers +2, workers' unity +3, factory organisation +2
+title: Insist on our programme.
+subtitle: Popular with workers. Coalition dissent in Prussia rises. Brings the workers of all parties closer together. Strengthens our organization in the factories.
 on-arrival: month_actions += 1; l_cd_lp_partner = 4; l_p_cab -= 6; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_front += 3; l_org += 2; l_p_reform += 1
 
-From the window, you can see all the way to the Leipziger Platz. There's a lot of insisting going on.
+Our supporters demonstrate in front of the ministry for our demands.

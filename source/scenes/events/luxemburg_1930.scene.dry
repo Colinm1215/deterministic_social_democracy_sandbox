@@ -1,18 +1,18 @@
-title: "Socialism or Barbarism"
-subtitle: Rosa Luxemburg proposes a united front against fascism.
+title: Luxemburg Proposes a United Front
+subtitle: Joint defence against the NSDAP.
 new-page: true
 view-if: p_done and p_rosa and year >= 1930 and nsdap_votes >= 12 and not rubicon and not kpd_in_government
 max-visits: 1
 tags: event
 face-image: img/redfront.jpg
 
-# Carry-over from the 1912-1927 campaign.
+# Only if she has survived January 1919 in the November 1918 start.
 
-= "Socialism or Barbarism"
+= Luxemburg Proposes a United Front
 
-"I wrote it as a figure of speech," says Rosa Luxemburg. "Now it has a party, with a membership of several hundred thousand."
+Rosa Luxemburg has written an open letter to the workers' parties and the unions. Fascism, she writes, is the answer of capital to a crisis that it cannot solve, and only the working class can defeat it, not the police or the courts. She proposes joint defence of meetings and working-class districts, and a joint preparation of the mass strike.
 
-Her open letter, addressed to both parties and to the unions, proposes joint defence of meetings, workers' districts and union halls against the SA. There are to be no conditions and no programme, only a telephone number. [? if p_rosa_kpd : She can speak for the <span style="color: #700000;">**KPD**</span>. Moscow has called her a traitor for it, in four languages. ?][? if p_rosa_spd : She can no longer speak for the <span style="color: #700000;">**KPD**</span>, but there are plenty of people in it who will listen to her. ?]
+[? if p_rosa_kpd : The <span style="color: #700000;">**KPD**</span> supports the letter, against the will of Moscow. ?][? if p_rosa_spd : The leadership of the <span style="color: #700000;">**KPD**</span> has rejected the letter, but many of its members support it. ?]
 
 - @front_accept
 - @front_local
@@ -25,17 +25,17 @@ choose-if: p_rosa_kpd or kpd_relation >= 35
 unavailable-subtitle: The <span style="color: #700000;">**KPD**</span> leadership will not hear of it.
 on-arrival: kpd_relation += 12*(1-dissent); communist_coalition += 2; rb_militancy += 0.06; nazi_urgency += 2; left_dissent -= 6; reformist_dissent += 8; workers_nsdap -= 2; unemployed_nsdap -= 4; z_relation -= 5; ddp_relation -= 3; dvp_relation -= 6; coup_progress += 1
 
-In Wedding, a hundred and fifty SA men march to break up a union meeting, as they do most Fridays. This time, they find Reichsbanner on the left pavement and red armbands on the right. They march back again.
+The Reichsbanner and the <span style="color: #700000;">**KPD**</span> protect each other's meetings. The <span style="color: #7A3C00;">**SA**</span> is driven out of several districts.
 
 @front_local
 title: Leave it to the local branches.
 subtitle: A smaller step.
 on-arrival: kpd_relation += 5*(1-dissent); rb_militancy += 0.03; nazi_urgency += 1; left_dissent -= 2; reformist_dissent += 2; unemployed_nsdap -= 2
 
-In some towns, there have been joint patrols for months, and nobody had thought to tell Berlin.
+In some towns, there are joint patrols.
 
 @front_decline
 title: Decline. We defend the Republic with the Republic's police.
 on-arrival: kpd_relation -= 6; left_dissent += 9; reformist_dissent -= 3; z_relation += 3; ddp_relation += 2
 
-"The Republic's police," she writes back, "were most efficient in January 1919."
+She replies that the police of the Republic had been used against the workers in 1919, and will not protect them now.

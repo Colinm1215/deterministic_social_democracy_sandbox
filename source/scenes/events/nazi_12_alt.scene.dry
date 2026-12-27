@@ -1,6 +1,6 @@
 title: Papen's Scheme Reaches a Dead End
 subtitle: Perhaps Schleicher is secure?
-view-if: chancellor = "Schleicher" and schleicher_time == 7 and not schleicher_explode
+view-if: (chancellor = "Schleicher" and schleicher_time == 7 and not schleicher_explode) and early != 1
 new-page: true
 tags: event
 priority: 4
