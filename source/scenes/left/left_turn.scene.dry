@@ -290,7 +290,7 @@ Q.l_pw_off = Q.l_power - Object.keys(pw).reduce((s, k) => s + Q['l_pw_' + k], 0)
 for (const i of [1, 2, 3]) { const f = String(Q['l_f' + i + '_name'] || ''); Q['l_f' + i + '_cap'] = f.charAt(0).toUpperCase() + f.slice(1); }
 [Q.l_f1_tip, Q.l_f2_tip, Q.l_f3_tip] = kpd ? ['They support the line of the Comintern.', 'They want to work with the SPD.', 'They want to fight the SPD and the state at once.']
     : ['They trust only the factories and the councils.', 'They want to unite the workers\' parties.', 'They want a revolutionary party with trained members.'];
-Q.l_need = Math.round((kpd ? 62 : 61) + 0.35 * Q.nsdap_votes + (Q.sa_banned ? -3 : 0) + (Q.l_pgov == 'nazi' ? 4 : 0));
+Q.l_need = Math.round((kpd ? 62 : 61) + 3 * (Q.dynamic_mode ? 0 : Q.difficulty || 0) + 0.35 * Q.nsdap_votes + (Q.sa_banned ? -3 : 0) + (Q.l_pgov == 'nazi' ? 4 : 0));
 Q.l_need_min = Q.l_need - 12;
 
 // ---------------------------------------------------------------- the calendar

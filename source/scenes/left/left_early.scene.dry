@@ -1,0 +1,839 @@
+title: The left before 1928
+new-page: true
+
+# The USPD and the KPD from February 1919 to December 1927. Runs in place of left/left_turn while early = 1.
+# early/early moves the country, this scene moves the party and hands out the events in l_pending.
+
+@turn
+go-to-ref: l_next
+on-arrival: {!
+const own = Q.player_party == 'kpd' ? 'kpd' : 'sapd', kpd = own == 'kpd', t = Q.time;
+const hard = Q.dynamic_mode ? 0 : Q.difficulty;
+for (const s of ['org', 'def', 'front', 'unrest', 'unity', 'dem', 'spd', 'oth', 'z', 'moscow']) {
+    const k = 'l_' + s, was = Q['l_was_' + s];
+    if (typeof was == 'number' && Q[k] > was && Q[k] > 50) { const b = Math.max(50, was); Q[k] = b + (Q[k] - b) * (100 - b) / 60; }
+}
+// the governments of these years are formed without us
+const CAB = [[-106, 'scheidemann'], [-102, 'bauer'], [-93, 'muller'], [-90, 'fehrenbach'], [-79, 'wirth'], [-61, 'cuno'], [-52, 'stresemann'], [-49, 'stresemann_alone'], [-48, 'marx'], [-35, 'luther'], [-19, 'marx_center'], [-11, 'marx_right']];
+const want = CAB.filter(x => t >= x[0]).pop();
+if (want && Q.early_gov != want[1]) { Q.new_gov = want[1]; Q.early_gov = want[1]; }
+Q.early_grand = 0; Q.early_workers = 0; Q.next_gov = "";
+if (Q.president == "" ) Q.president = "Ebert";
+if (t >= -32 && Q.president == "Ebert") { Q.president = "Hindenburg"; Q.president_ideology = "Hindenburg"; }
+Q.spd_prussia = 1; Q.in_weimar_coalition_prussia = 1;
+Q.l_gov = "early"; Q.l_pgov = "weimar"; Q.l_in_gov = 0; Q.l_p_in = 0; Q.l_newgov = ""; Q.l_newpgov = ""; Q.l_st_news = "";
+
+if (t != Q.l_last_time) {
+    Q.l_last_time = t;
+    for (const k of Object.keys(Q)) if (k.startsWith('l_cd_') && Q[k] > 0) Q[k] -= 1;
+    if (Q.l_shuffle > 0) Q.l_shuffle -= 1;
+    const to = (k, target, rate) => { Q['l_' + k] += (target - Q['l_' + k]) * rate; };
+    to('unrest', Math.min(80, 8 + Q.unemployed * 1.3 + (t < -90 ? 34 : t < -78 ? 20 : t < -58 ? 12 : t < -47 ? 36 : 0)), 0.15);
+    to('org', kpd ? 26 : (t < -86 ? 36 : 24), 0.03); to('def', kpd ? 22 : 14, 0.03);
+    to('front', 16 + Q.l_line * 9 + Q.l_spd * 0.12, 0.06);
+    to('repress', (t < -100 ? 48 : t < -48 ? 34 : t < -45 ? 55 : 30) + (kpd ? 6 : 0) - (Q.l_loyal || 0) * 2, 0.09);
+    to('unity', kpd ? 54 : 50, 0.03); to('spd', (kpd ? 14 : 28) + Q.l_line * 9, 0.05); to('oth', 26 + Q.l_line * 5, 0.02); to('z', 12, 0.02);
+    if (kpd && !Q.l_free && t >= -88) Q.l_moscow += [0.5, -0.1, -1][Q.l_line] - (Q.l_rosa ? 0.3 : 0);
+    // a party that is well organised keeps more than history left it
+    const hold = (c, v) => { const k = c + '_' + own, x = v * (0.6 + Q.l_unity / 125); if (Q[k] < x) Q[k] += (x - Q[k]) * 0.07; };
+    hold('workers', (kpd ? 5 : 3) + Q.l_org * 0.2 + Q.l_front * 0.08); hold('unemployed', (kpd ? 12 : 4) + Q.l_unrest * 0.2);
+    hold('new_middle', 1 + Q.l_dem * 0.03); hold('rural', 1);
+    if (Q.l_unity < 25) Q['workers_' + own] -= 0.4;
+}
+// people who are not available yet, or no longer
+const gone = {thalmann: !kpd || t < -86, ulbricht: t < -48, neumann: t < -30, munzenberg: t < -100, ewert: t < -60, thalheimer: !kpd || t >= -46, levi: kpd ? t >= -83 : t < -83 || Q.uspd_merged, zetkin: false,
+    rosenfeld: Q.uspd_merged || t > -61, sender: Q.uspd_merged || t > -61, siemsen: Q.uspd_merged || t > -61, seydewitz: true, walcher: !kpd, rosa: !Q.l_rosa || !kpd, karl: !Q.l_karl || !kpd, jogiches: !Q.l_leo || !kpd};
+for (const n in gone) { Q['l_ok_' + n] = gone[n] ? 0 : 1; if (gone[n] && Q['l_adv_' + n]) { Q['l_adv_' + n] = 0; Q.l_shuffle = 0; } }
+Q.l_n_adv = Object.keys(Q).filter(k => k.startsWith('l_adv_') && Q[k]).length;
+
+Q.l_eff = 0.5 + Q.l_unity / 200;
+Q.l_votes = Q[own + '_votes']; Q.l_r_disp = Math.round((Q[own + '_r'] || 0) * 10) / 10;
+Q.rfb_disp = Math.round(Q.rfb_strength); Q.sa_disp = Math.round(Q.sa_strength);
+const pw = {org: 0.22 * Q.l_org, def: 0.22 * Q.l_def, front: 0.2 * Q.l_front, unrest: 0.13 * Q.l_unrest, votes: 0.45 * Math.min(30, Q.l_votes), prep: 3 * Q.l_prep, rep: -0.06 * Q.l_repress};
+for (const k in pw) Q['l_pw_' + k] = Math.round(pw[k]);
+Q.l_pw_off = Math.round(0.2 * Q.councils + Math.min(12, 0.2 * Q.workers_militia) + (Q.rev_moment || 0) + 2 * Math.min(4, Q.l_loyal || 0));
+Q.l_power = Object.keys(pw).reduce((s, k) => s + Q['l_pw_' + k], 0) + Q.l_pw_off;
+Q.l_need = Math.round(Q.rev_army + Q.rev_state); Q.l_need_min = Q.l_need - 10;
+for (const i of [1, 2, 3]) { const f = String(Q['l_f' + i + '_name'] || ''); Q['l_f' + i + '_cap'] = f.charAt(0).toUpperCase() + f.slice(1); }
+[Q.l_f1_tip, Q.l_f2_tip, Q.l_f3_tip] = kpd ? ['They support the decisions of Moscow.', 'They want to win over the workers of the SPD first.', 'They want an uprising as soon as possible.']
+    : ['They trust only the factories and the councils.', 'They want to use parliament and unite the workers\' parties.', 'They want to join the Communist International.'];
+for (const s of meters()) { Q['l_' + s] = Math.max(0, Math.min(100, Q['l_' + s])); Q['l_' + s + '_disp'] = Math.round(Q['l_' + s]); Q['l_was_' + s] = Q['l_' + s]; }
+function meters() { return ['org', 'def', 'front', 'unrest', 'repress', 'unity', 'moscow', 'dem', 'spd', 'oth', 'z', 'f1', 'f2', 'f3']; }
+Q.shuffle_leadership_timer = Q.l_shuffle; Q.l_street = Math.round(Q.l_front + Q.l_org);
+Q.l_dissent = Math.max(0, Math.min(100, (70 - Q.l_unity) * 1.1)); Q.l_dissent_disp = Math.round(Q.l_dissent);
+Q.unemployed_2 = Q.unemployed.toFixed(1);
+
+// ---------------------------------------------------------------- the calendar
+const X = 'left_early.';
+const list = [
+    ['founding', -109, 0, true], ['march', -105, -105, true], ['munich', -104, -104, true], ['works_law', -95, -95, true], ['kapp', -93, -93, true], ['ruhr_army', -92, -91, true],
+    ['halle', -87, -87, true], ['march_action', -81, -81, true], ['rathenau', -66, -66, true], ['reunion', -63, -63, true], ['ruhr', -59, -59, true], ['cuno', -52, -52, true],
+    ['october', -50, -50, true], ['ban', -48, -48, kpd], ['leadership', -45, -44, true], ['president', -33, -33, true], ['princes', -22, -22, true], ['vienna', -5, -5, true],
+];
+if (!Q.l_pending && t >= Q.next_election_time) Q.l_pending = 'left_government.election';
+if (!Q.l_pending && t >= Q.next_election_time_prussia) Q.l_pending = 'left_prussia.election';
+if (!Q.l_pending) for (const [id, a, b, ok] of list) if (ok && t >= a && t <= b && !Q['l_seen_e_' + id]) { Q['l_seen_e_' + id] = 1; Q.l_pending = X + id; break; }
+Q.l_next = Q.l_pending || (Q.difficulty < 0 ? 'main.main_easy' : 'main');
+!}
+
+# ---------------------------------------------------------------- after elections
+
+@after_reich
+on-arrival: {! const r = v => Math.round((v || 0) * 10) / 10; Q.l_own_r = r(Q[(Q.player_party == 'kpd' ? 'kpd' : 'sapd') + '_r']); !}
+
+The **[+ l_name +]** has [+ l_own_r +] percent of the seats. The other parties begin talks about a new government. We remain in opposition.
+
+- @root: Continue...
+
+@after_prussia
+
+Otto Braun and the <span style="color: #c00000;">**SPD**</span> continue to govern Prussia together with the <span style="color: #000000;">Center</span> and the democrats. We remain in opposition.
+
+- @root: Continue...
+
+# ---------------------------------------------------------------- events
+
+@founding
+title: Outside the SPD
+new-page: true
+face-image: img/arbeiterbew.jpg
+
+= Outside the SPD
+
+[? if player_party = "uspd" and not uspd_merged and time < -86 : The <span style="color: #a0002a;">**USPD**</span> was founded in 1917 by opponents of the war. Hundreds of thousands of workers have joined it since the revolution. There are three factions: the council socialists trust only the factories, the left parliamentarians want to use the new parliament as well, and the supporters of Moscow want to join the Communist International. ?][? if player_party = "uspd" and (uspd_merged or time >= -86) : Little is left of the <span style="color: #a0002a;">**USPD**</span> that once had almost a million members. Georg Ledebour and Theodor Liebknecht have kept it alive. ?][? if player_party = "kpd" and time < -86 : The <span style="color: #700000;">**KPD**</span> was founded only at the turn of the year, by the Spartacus League and other groups. It is small, and has been driven underground. [? if l_rosa : Rosa Luxemburg leads it. ?][? if not l_rosa : Its leaders Rosa Luxemburg and Karl Liebknecht have been murdered. ?] ?][? if player_party = "kpd" and time >= -86 : The <span style="color: #700000;">**KPD**</span> is a mass party. [? if l_rosa : Rosa Luxemburg leads it, and is often in conflict with Moscow. ?][? if not l_rosa : Its leadership is divided over the question of when to begin an uprising. ?] ?]
+
+What is our first task?
+
+- @fou_works
+- @fou_together
+- @fou_guard
+
+@fou_works
+title: Strengthen our position in the factories.
+subtitle: Popular with workers. Strengthens our organization in the factories.
+on-arrival: l_pending = ""; l_org += 8; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"
+
+We concentrate on the large factories.
+
+@fou_together
+title: Offer cooperation to the other workers' parties.
+subtitle: Relations with the other workers' parties improve.
+on-arrival: l_pending = ""; l_spd += 6; l_oth += 6; l_front += 6
+
+Some local branches of the other parties respond.
+
+@fou_guard
+title: Organize armed workers.
+subtitle: Strengthens our squads. The state will respond with repression.
+on-arrival: l_pending = ""; l_def += 9; workers_militia += 5; l_repress += 3
+
+Many of our members have kept their rifles from the war.
+
+@march
+title: The March Strikes
+new-page: true
+face-image: img/generalstrike.jpg
+on-arrival: rev_moment += 12
+
+= The March Strikes
+
+Workers in Berlin, the Ruhr and Central Germany are on strike for the socialization of industry and the recognition of the councils. The government has declared a state of siege in Berlin, and the Freikorps are marching in.
+
+- @mar_lead
+- @mar_councils
+- @mar_end
+- @mar_bid
+
+@mar_lead
+title: Extend the strike to the whole country.
+subtitle: Popular with workers. Strengthens the councils. The state will respond with repression.
+on-arrival: l_pending = ""; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; councils += 8; l_org += 5; l_repress += 8; l_unrest += 6; freikorps += 10
+
+The strikes do not begin everywhere at the same time, and are defeated one after another. More than a thousand people are killed in Berlin.
+
+@mar_councils
+title: Demand that the councils be written into the constitution.
+subtitle: Strengthens the councils. Relations with the SPD improve.
+on-arrival: l_pending = ""; councils += 6; l_spd += 5; l_front += 5; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"
+
+The government promises works councils, but without political power.
+
+@mar_end
+title: End the strike before the Freikorps can attack.
+subtitle: State repression declines. Internal dissent rises.
+on-arrival: l_pending = ""; l_repress -= 6; l_unity -= 6; l_def += 3; councils -= 4
+
+Most of our members and weapons are saved. Many of them call it a retreat without a fight.
+
+@mar_bid
+title: Proclaim a council republic!
+subtitle: Strength: [+ l_power +]. Needed: [+ l_need +]. There will be no way back.
+view-if: l_power >= l_need_min
+on-arrival: l_pending = ""
+go-to: left_power.bid
+
+@munich
+title: The Council Republic in Munich
+new-page: true
+face-image: img/spartakus.jpg
+
+= The Council Republic in Munich
+
+After the murder of Kurt Eisner, a council republic has been proclaimed in Bavaria. The government of the Reich is sending troops against it.
+
+- @mun_help
+- @mun_strike
+- @mun_talk
+
+@mun_help
+title: Send armed volunteers.
+subtitle: Strengthens the revolution in Bavaria. We will lose many experienced members. -1 resources
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: l_pending = ""; resources -= 1; l_def -= 5; l_unity += 5; councils += 5; rev_moment += 6; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"
+
+Few of the volunteers reach Munich. The city is taken at the beginning of May, and hundreds of people are killed.
+
+@mun_strike
+title: Stop the troop trains.
+subtitle: Needs an organization in the factories of 38. Weakens the Freikorps.
+choose-if: l_org >= 38
+unavailable-subtitle: Requires organization in the factories of 38. Now: [+ l_org_disp +].
+on-arrival: l_pending = ""; freikorps -= 25; l_front += 6; rev_moment += 8; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_repress += 4
+
+Railwaymen in Saxony and Thuringia delay the transports for weeks. The council republic can negotiate its surrender, and most of its leaders escape.
+
+@mun_talk
+title: Call for negotiations.
+subtitle: Relations with the SPD improve.
+on-arrival: l_pending = ""; l_spd += 5; l_unity -= 3
+
+Neither side listens to us.
+
+@works_law
+title: The Works Councils Bill
+new-page: true
+face-image: img/reichstag.jpg
+
+= The Works Councils Bill
+
+The government wants to turn the councils into committees that advise the employers. We have called for a demonstration in front of the Reichstag on 13 January. More than a hundred thousand workers are expected.
+
+- @wol_order
+- @wol_storm
+- @wol_strike
+
+@wol_order
+title: Demonstrate with stewards of our own.
+subtitle: Popular with workers.
+on-arrival: l_pending = ""; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_def += 3; l_front += 3
+
+Our stewards keep the crowd away from the entrances. The police do not fire, and the bill is passed.
+
+@wol_storm
+title: Prevent the vote.
+subtitle: Popular with the unemployed. The state will respond with repression.
+on-arrival: l_pending = ""; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_repress += 10; l_unrest += 5; l_spd -= 6
+
+The police fire into the crowd. Forty-two people are killed, and our newspapers are banned.
+
+@wol_strike
+title: Strike in the factories instead.
+subtitle: Strengthens our organization in the factories.
+on-arrival: l_pending = ""; l_org += 6; councils += 4; l_repress += 2
+
+The bill is passed. In many large factories, our candidates win the elections to the works councils.
+
+@kapp
+title: The Kapp Putsch
+new-page: true
+face-image: img/Reichswehr.jpg
+on-arrival: kapp_strike = 1; rev_moment += 20; l_unrest += 10
+
+= The Kapp Putsch
+
+Troops under General von Lüttwitz have occupied Berlin and made Wolfgang Kapp chancellor. The government has fled to Stuttgart. The unions and the <span style="color: #c00000;">**SPD**</span> call for a general strike.
+
+- @kap_strike
+- @kap_arms
+- @kap_wait
+- @kap_bid
+
+@kap_strike
+title: Join the general strike.
+subtitle: Brings the workers of all parties closer together. Popular with workers.
+on-arrival: l_pending = ""; l_front += 12; l_spd += 8; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; l_org += 4; coup_progress -= 2
+
+Twelve million people are on strike. Kapp gives up after four days.
+
+@kap_arms
+title: Join the strike, and arm the workers.
+subtitle: Strengthens our squads and the workers' militia. The SPD will be alarmed.
+on-arrival: l_pending = ""; l_front += 7; l_def += 10; workers_militia += 20; councils += 8; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_repress += 5; l_spd -= 3
+
+Kapp gives up after four days. In the Ruhr and in Central Germany, armed workers control whole cities.
+
+@kap_wait
+title: Do nothing to help the government that shot at us.
+subtitle: The other workers' parties will not forgive us.
+on-arrival: l_pending = ""; l_front -= 10; l_spd -= 10; workers_kpd -= 3*l_eff if player_party = "kpd"; workers_sapd -= 3*l_eff if player_party = "uspd"; l_unity -= 8
+
+The workers strike without us. After two days, we have to change our position.
+
+@kap_bid
+title: Proclaim a council republic!
+subtitle: Strength: [+ l_power +]. Needed: [+ l_need +]. There will be no way back.
+view-if: l_power >= l_need_min
+on-arrival: l_pending = ""
+go-to: left_power.bid
+
+@ruhr_army
+title: The Red Ruhr Army
+new-page: true
+face-image: img/workers_3.jpg
+
+= The Red Ruhr Army
+
+About fifty thousand armed workers control the Ruhr. The government offers an amnesty in Bielefeld if they hand over their weapons. Otherwise, the Reichswehr will march in.
+
+- @rua_accept
+- @rua_fight
+- @rua_hide
+- @rua_bid
+
+@rua_accept
+title: Accept the agreement.
+subtitle: Relations with the SPD improve. Internal dissent rises.
+on-arrival: l_pending = ""; l_spd += 6; l_unity -= 5; workers_militia -= 10; l_repress -= 4
+
+Most of the workers hand over their weapons. The Reichswehr marches in nevertheless.
+
+@rua_fight
+title: Hold the Ruhr.
+subtitle: Popular with workers in the Ruhr. We will lose many of our squads.
+on-arrival: l_pending = ""; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; l_def -= 10; workers_militia -= 14; l_repress += 8; l_unrest += 6; l_spd -= 6
+
+The front holds for two weeks. More than a thousand workers are killed, most of them after they had surrendered.
+
+@rua_hide
+title: Withdraw, and hide the weapons.
+subtitle: Strengthens our squads.
+on-arrival: l_pending = ""; l_def += 6; l_repress += 3; workers_militia -= 6
+
+Rifles and machine guns disappear into disused mines.
+
+@rua_bid
+title: Proclaim a council republic!
+subtitle: Strength: [+ l_power +]. Needed: [+ l_need +]. There will be no way back.
+view-if: l_power >= l_need_min
+on-arrival: l_pending = ""
+go-to: left_power.bid
+
+@halle
+title: The Congress in Halle
+new-page: true
+face-image: img/Rothe_Wahlen_1903.jpg
+
+= The Congress in Halle
+
+[? if player_party = "uspd" : The Communist International is willing to accept us, on twenty-one conditions: we have to adopt its programme, submit to its decisions and expel our right wing. Grigory Zinoviev has come to Halle and speaks for four hours. Whatever we decide, the party will split. ?][? if player_party = "kpd" : The <span style="color: #a0002a;">**USPD**</span> is splitting over the question of joining the Communist International. Several hundred thousand of its members could come to us. ?]
+
+- @hal_join
+- @hal_stay
+- @hal_all
+- @hal_welcome
+- @hal_open
+- @hal_select
+
+@hal_join
+title: Accept the conditions, and unite with the <span style="color: #700000;">**KPD**</span>.
+subtitle: You will lead the KPD from now on. A mass party, but Moscow has a say in it.
+view-if: player_party = "uspd"
+on-arrival: l_pending = ""; p_party = "kpd"; p_party_name = "KPD"; l_from_halle = 1
+go-to: left_start.from_halle
+
+@hal_stay
+title: Reject the conditions.
+subtitle: The supporters of Moscow leave. Internal dissent falls.
+view-if: player_party = "uspd"
+on-arrival: l_pending = ""; l_f3 = 6; l_unity += 12; workers_sapd -= 5; workers_kpd += 5; l_org -= 6; l_oth -= 6; l_dem += 6
+
+About half of our members join the <span style="color: #700000;">**KPD**</span>. Most of our deputies and newspapers remain with us.
+
+@hal_all
+title: Propose an International that belongs to all revolutionary parties.
+subtitle: Requires low internal dissent (at most 20). Fewer members leave.
+view-if: player_party = "uspd"
+choose-if: l_dissent <= 20
+unavailable-subtitle: Requires internal dissent of at most 20. Now: [+ l_dissent_disp +].
+on-arrival: l_pending = ""; l_f3 -= 10; l_unity += 4; workers_sapd += 3; l_front += 5; l_dem += 4
+
+A third of the delegates leaves. The Austrian and French socialists take up our proposal.
+
+@hal_welcome
+title: Welcome them as they are.
+subtitle: Popular with workers. Strengthens our organization in the factories.
+view-if: player_party = "kpd"
+on-arrival: l_pending = ""; workers_kpd += 6; workers_sapd -= 6; unemployed_kpd += 4; l_org += 12; l_unity -= 6; l_dem += 6
+
+The <span style="color: #700000;">**KPD**</span> now has more than three hundred thousand members.
+
+@hal_open
+title: Tell Moscow that the conditions are too strict.
+subtitle: Even more of them will join. Moscow will disapprove.
+view-if: player_party = "kpd"
+on-arrival: l_pending = ""; workers_kpd += 8; workers_sapd -= 8; unemployed_kpd += 4; l_org += 13; l_moscow -= 16; l_dem += 10; l_f2 += 8; l_unity -= 4
+
+Zinoviev is furious, but the unification takes place.
+
+@hal_select
+title: Accept only those who agree with every condition.
+subtitle: Internal dissent falls. Moscow will approve.
+view-if: player_party = "kpd"
+on-arrival: l_pending = ""; workers_kpd += 3; workers_sapd -= 3; l_org += 5; l_unity += 6; l_moscow += 8; l_f1 += 6
+
+The party remains small, but united.
+
+@march_action
+title: The March Action
+new-page: true
+face-image: img/barricades.jpg
+
+= The March Action
+
+Prussian police have occupied the mining district around Halle and Mansfeld. [? if player_party = "kpd" : The envoys of the Comintern demand that we answer with an uprising in the whole Reich. [? if l_rosa : Luxemburg calls this a putsch, because the majority of the workers will not follow. ?] ?][? if player_party = "uspd" : The <span style="color: #700000;">**KPD**</span> has called for an uprising. ?]
+
+- @maa_rise
+- @maa_defend
+- @maa_refuse
+- @maa_mediate
+
+@maa_rise
+title: Call for an uprising.
+subtitle: Moscow will approve. The state will respond with repression, and we will lose members.
+view-if: player_party = "kpd"
+on-arrival: l_pending = ""; l_moscow += 12; l_repress += 18; l_def -= 10; l_org -= 10; l_front -= 12; l_unity -= 8; workers_kpd -= 4*l_eff if player_party = "kpd"; workers_sapd -= 4*l_eff if player_party = "uspd"; l_spd -= 8
+
+The uprising remains limited to a few districts, and is defeated after ten days. We lose half of our members.
+
+@maa_defend
+title: Support the miners, but nothing more.
+subtitle: Popular with workers.
+on-arrival: l_pending = ""; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_repress += 5; l_org += 3; l_moscow -= 4 if player_party = "kpd"
+
+The strike ends after a week.
+
+@maa_refuse
+title: Refuse, and criticize the plan in public.
+subtitle: Moscow will disapprove. Brings the workers of all parties closer together.
+view-if: player_party = "kpd"
+on-arrival: l_pending = ""; l_moscow -= 18; l_front += 7; l_spd += 5; l_f2 += 8; l_dem += 6; l_unity -= 3
+
+Lenin admits later in the same year that the critics had been right.
+
+@maa_mediate
+title: Condemn both the police and the uprising.
+subtitle: Relations with the SPD improve, relations with the KPD worsen.
+view-if: player_party = "uspd"
+on-arrival: l_pending = ""; l_spd += 6; l_oth -= 8; workers_sapd += 1
+
+Many workers agree with us, but take no part in either.
+
+@rathenau
+title: The Murder of Rathenau
+new-page: true
+face-image: img/protest.jpg
+
+= The Murder of Rathenau
+
+Right-wing officers have murdered the foreign minister, Walther Rathenau. Millions of people are demonstrating, and the workers' parties and unions are negotiating about joint demands.
+
+- @rth_front
+- @rth_law
+- @rth_arms
+
+@rth_front
+title: Agree on joint demands and demonstrations.
+subtitle: Brings the workers of all parties closer together. Relations with the SPD improve.
+on-arrival: l_pending = ""; l_front += 11; l_spd += 8; l_oth += 5; l_moscow -= 3 if player_party = "kpd"
+
+The Berlin Agreement is the first between all workers' parties since the revolution.
+
+@rth_law
+title: Demand the dismissal of monarchist judges and officers.
+subtitle: Popular with workers and the new middle class.
+on-arrival: l_pending = ""; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"; l_front += 4; nationalism -= 1
+
+A law for the protection of the Republic is passed. The judges who are to apply it remain in office.
+
+@rth_arms
+title: Form joint defence units in the factories.
+subtitle: Strengthens our squads. The state will respond with repression.
+on-arrival: l_pending = ""; l_def += 9; workers_militia += 6; l_repress += 5; l_front += 3
+
+In Saxony and Thuringia, they are called the Proletarian Hundreds.
+
+@reunion
+title: The Reunion of SPD and USPD
+new-page: true
+face-image: img/portraits/CrispienArthur.jpg
+on-arrival: uspd_merged = 1 if player_party = "kpd"
+
+= The Reunion of SPD and USPD
+
+[? if player_party = "uspd" : Many of our members no longer see a future for a party between the <span style="color: #c00000;">**SPD**</span> and the <span style="color: #700000;">**KPD**</span>. Arthur Crispien and Rudolf Hilferding have negotiated a reunion with the <span style="color: #c00000;">**SPD**</span>. Georg Ledebour and Theodor Liebknecht reject it. ?][? if player_party = "kpd" : What remains of the <span style="color: #a0002a;">**USPD**</span> is returning to the <span style="color: #c00000;">**SPD**</span>. Some of its members would rather come to us. ?]
+
+- @ren_back
+- @ren_alone
+- @ren_take
+- @ren_offer
+
+@ren_back
+title: Return to the <span style="color: #c00000;">**SPD**</span>, and strengthen its left wing.
+subtitle: You will lead the SPD from now on, with a strong left.
+view-if: player_party = "uspd"
+go-to: rejoin
+
+@ren_alone
+title: Remain independent.
+subtitle: Many members and most deputies will leave. Internal dissent falls.
+view-if: player_party = "uspd"
+on-arrival: l_pending = ""; l_unity += 10; l_org -= 5; workers_sapd -= 3; workers_spd += 3; sapd_r = 3; l_f1 += 8; l_f2 -= 10
+
+The reunion takes place without us. We have few deputies, but many experienced shop stewards.
+
+@ren_take
+title: Appeal to the workers of the <span style="color: #a0002a;">**USPD**</span>.
+subtitle: Popular with workers. Relations with the SPD worsen.
+view-if: player_party = "kpd"
+on-arrival: l_pending = ""; workers_kpd += 3; l_org += 5; l_spd -= 4
+
+Several branches join us.
+
+@ren_offer
+title: Offer the reunited party a united front.
+subtitle: Relations with the SPD improve. Brings the workers of all parties closer together.
+view-if: player_party = "kpd"
+on-arrival: l_pending = ""; l_spd += 7; l_front += 6
+
+The former Independents support the proposal. The executive of the <span style="color: #c00000;">**SPD**</span> rejects it.
+
+@rejoin
+on-arrival: {!
+Q.l_pending = ""; Q.player_left = 0; Q.player_party = 'spd'; Q.uspd_merged = 1; Q.left_split = 0; Q.sapd_r = 0;
+for (const k of Object.keys(Q)) if (/_advisor$/.test(k)) Q[k] = 0;
+Q.wels_advisor = 1; Q.juchacz_advisor = 1; Q.rosenfeld_advisor = 1; Q.n_advisors = 3; Q.shuffle_leadership_timer = 0;
+Q.left_strength = Math.max(30, Q.left_strength + 18); Q.center_strength += 6; Q.left_dissent = 15; Q.reformist_dissent += 8;
+Q.workers_spd += 4; Q.dvp_relation -= 4; Q.kpd_relation += 3; Q.resources += 1; Q.early_gov = 'wirth';
+Q.spd_in_government = 1;
+!}
+new-page: true
+face-image: img/portraits/CrispienArthur.jpg
+
+= The Reunion
+
+The parties reunite in Nuremberg. We take over the leadership of the <span style="color: #c00000;">**SPD**</span>, with a left wing that is stronger than ever since the war.
+
+- @root: Continue...
+
+@ruhr
+title: The Occupation of the Ruhr
+new-page: true
+face-image: img/france_map.jpg
+
+= The Occupation of the Ruhr
+
+French and Belgian troops have occupied the Ruhr because of late reparations. Chancellor Cuno calls for passive resistance, and all bourgeois parties demand national unity.
+
+- @ruh_both
+- @ruh_resist
+- @ruh_france
+
+@ruh_both
+title: Fight both Poincaré and Cuno.
+subtitle: Popular with workers. Nationalists will attack us.
+on-arrival: l_pending = ""; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; l_org += 3; nationalism += 1; l_repress += 3
+
+The miners strike against the occupation, and against their own employers.
+
+@ruh_resist
+title: Support the passive resistance.
+subtitle: Popular with the middle classes. Internal dissent rises.
+on-arrival: l_pending = ""; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"; old_middle_kpd += 1*l_eff if player_party = "kpd"; old_middle_sapd += 1*l_eff if player_party = "uspd"; l_unity -= 6; l_spd += 3; l_repress -= 3
+
+For some months, we are no longer regarded as enemies of the nation.
+
+@ruh_france
+title: Organize joint action with French workers.
+subtitle: Brings the workers closer together. -1 resources
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: l_pending = ""; resources -= 1; l_front += 7; l_dem += 3; nationalism -= 1; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"
+
+French Communists and socialists distribute leaflets among the soldiers. Many of them are arrested.
+
+@cuno
+title: The Strike against Cuno
+new-page: true
+face-image: img/no_money.jpg
+on-arrival: rev_moment += 18; l_unrest += 14
+
+= The Strike against Cuno
+
+The mark has lost all its value, and wages are worthless on the day after they have been paid. A strike that began in the printing works of the Reichsbank has spread to the whole country. The government resigns.
+
+- @cun_lead
+- @cun_control
+- @cun_gov
+- @cuo_bid
+
+@cun_lead
+title: Continue the strike.
+subtitle: Popular with workers and the unemployed. The state will respond with repression.
+on-arrival: l_pending = ""; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; unemployed_kpd += 4*l_eff if player_party = "kpd"; unemployed_sapd += 4*l_eff if player_party = "uspd"; l_unrest += 6; l_repress += 6; l_org += 3
+
+The unions end the strike after three days. Hundreds of thousands have taken part in it under our leadership.
+
+@cun_control
+title: Form control committees against hoarding.
+subtitle: Strengthens the councils and our organization in the factories.
+on-arrival: l_pending = ""; councils += 14; l_org += 8; l_front += 4; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"
+
+The committees search warehouses, and control prices on the markets.
+
+@cun_gov
+title: Demand a workers' government.
+subtitle: Brings the workers of all parties closer together. Relations with the SPD improve.
+on-arrival: l_pending = ""; l_front += 9; l_spd += 5; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"
+
+The <span style="color: #c00000;">**SPD**</span> enters the government of Gustav Stresemann instead. Many of its members would have preferred our proposal.
+
+@cuo_bid
+title: Proclaim a council republic!
+subtitle: Strength: [+ l_power +]. Needed: [+ l_need +]. There will be no way back.
+view-if: l_power >= l_need_min
+on-arrival: l_pending = ""
+go-to: left_power.bid
+
+@october
+title: The German October
+new-page: true
+face-image: img/redthuringia.png
+on-arrival: rev_moment += 10
+
+= The German October
+
+In Saxony and Thuringia, left Social Democrats want to form governments with the Communists. [? if player_party = "kpd" : Moscow expects us to enter them, to arm the workers, and to begin the uprising from there. ?] The Reichswehr is preparing to march in.
+
+- @oct_enter
+- @oct_call_off
+- @oct_strike
+- @oct_bid
+
+@oct_enter
+title: Enter the state governments.
+subtitle: Relations with the SPD improve. Strengthens our squads.
+on-arrival: l_pending = ""; l_spd += 8; l_front += 8; l_def += 6; workers_militia += 8; l_repress += 6; l_moscow += 4 if player_party = "kpd"
+
+After three weeks, the Reichswehr deposes the government of Saxony. The government of Thuringia resigns.
+
+@oct_call_off
+title: Withdraw. We are not strong enough.
+subtitle: State repression declines. Internal dissent rises.
+on-arrival: l_pending = ""; l_repress -= 5; l_unity -= 9; l_def += 3; l_moscow -= 8 if player_party = "kpd"; l_f3 += 5
+
+The delegates of the works councils in Chemnitz do not want a general strike either. Many members feel that a unique chance has been lost.
+
+@oct_strike
+title: Call a general strike against the Reichswehr.
+subtitle: Requires unity of the workers and organization in the factories of 85 together.
+choose-if: l_street >= 85
+unavailable-subtitle: Requires unity of the workers and organization in the factories of 85 together. Now: [+ l_street +].
+on-arrival: l_pending = ""; l_front += 10; l_spd += 6; workers_kpd += 5*l_eff if player_party = "kpd"; workers_sapd += 5*l_eff if player_party = "uspd"; reichswehr_loyalty -= 0.03; l_repress += 3
+
+The railways in Saxony stand still. The Reichswehr withdraws after a week, and the government of Erich Zeigner remains in office.
+
+@oct_bid
+title: Proclaim a council republic!
+subtitle: Strength: [+ l_power +]. Needed: [+ l_need +]. There will be no way back.
+view-if: l_power >= l_need_min
+on-arrival: l_pending = ""
+go-to: left_power.bid
+
+@ban
+title: The Ban
+new-page: true
+face-image: img/jail.jpg
+on-arrival: l_repress += 14
+
+= The Ban
+
+General von Seeckt, who has been given executive power, has banned the <span style="color: #700000;">**KPD**</span>. Our offices are occupied by the police, and our newspapers are not allowed to appear.
+
+- @ban_under
+- @ban_unions
+- @ban_protest
+
+@ban_under
+title: Build an underground organization.
+subtitle: Strengthens our squads. -1 resources
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: l_pending = ""; resources -= 1; l_def += 7; l_repress -= 8; l_unity += 3
+
+When the ban is lifted in March, most of our branches are intact.
+
+@ban_unions
+title: Continue our work in the unions and works councils.
+subtitle: Strengthens our organization in the factories.
+on-arrival: l_pending = ""; l_org += 7; l_front += 3
+
+It is difficult to ban works councils that have been elected.
+
+@ban_protest
+title: Demonstrate in spite of the ban.
+subtitle: Popular with the unemployed. We will lose members.
+on-arrival: l_pending = ""; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; l_repress += 8; l_org -= 4
+
+Several thousand members are arrested.
+
+@leadership
+title: The Lessons of 1923
+new-page: true
+face-image: img/arbeiterbew.jpg
+
+= The Lessons of 1923
+
+There has been no revolution in 1923, and the mark is stable. The party argues about who is responsible. [? if player_party = "kpd" : The ultra-left around Ruth Fischer and Arkadi Maslow wants to take over the leadership. Heinrich Brandler is blamed for the defeat. ?][? if player_party = "uspd" : Some want to join one of the two large parties, and others want to wait for the next crisis. ?]
+
+- @les_left
+- @les_united
+- @les_debate
+
+@les_left
+title: Never again an alliance with the <span style="color: #c00000;">**SPD**</span>.
+subtitle: Popular with the unemployed. Relations with the SPD worsen.
+on-arrival: l_pending = ""; l_line = 0; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; l_spd -= 10; l_front -= 7; l_f3 += 10; l_moscow += 6 if player_party = "kpd"; l_unity += 4
+
+The party isolates itself, but is united again.
+
+@les_united
+title: Win the majority of the workers first.
+subtitle: Brings the workers of all parties closer together. Internal dissent rises.
+on-arrival: l_pending = ""; l_line = 1 if l_line = 0; l_front += 8; l_spd += 5; l_org += 5; l_f2 += 8; l_unity -= 5; l_moscow -= 6 if player_party = "kpd"
+
+We concentrate on wages, working hours and the unions.
+
+@les_debate
+title: Let the members decide after an open debate.
+subtitle: Members get more say. Internal dissent falls slowly.
+on-arrival: l_pending = ""; l_dem += 12; l_unity += 5; l_org += 2; l_moscow -= 4 if player_party = "kpd"
+
+The debate lasts for months. Most delegates finally support a compromise.
+
+@president
+title: The Presidential Election
+new-page: true
+face-image: img/hindenburg_election.jpg
+
+= The Presidential Election
+
+Friedrich Ebert has died. In the first round of the election, no candidate has received a majority. For the second round, the right has nominated Field Marshal Paul von Hindenburg. The <span style="color: #c00000;">**SPD**</span> and the <span style="color: #000000;">Center</span> support Wilhelm Marx.
+
+- @prs_own
+- @prs_marx
+- @prs_braun
+
+@prs_own
+title: [? if player_party = "kpd" : Nominate a candidate of our own again. ?][? if player_party = "uspd" : Support neither of them. ?]
+subtitle: Internal dissent falls. Relations with the SPD worsen.
+on-arrival: l_pending = ""; l_unity += 5; l_spd -= 9; l_front -= 5; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; president = "Hindenburg"; president_ideology = "Hindenburg"
+
+Hindenburg wins with a majority of 900,000 votes. We are blamed for it.
+
+@prs_marx
+title: Support Marx against Hindenburg.
+subtitle: Relations with the SPD and the Center improve. Internal dissent rises.
+on-arrival: l_pending = ""; l_spd += 9; l_z += 8; l_unity -= 9; workers_kpd -= 1*l_eff if player_party = "kpd"; workers_sapd -= 1*l_eff if player_party = "uspd"; l_moscow -= 5 if player_party = "kpd"; president = "Hindenburg"; president_ideology = "Hindenburg"
+
+Many of our voters stay at home, and Hindenburg wins narrowly.
+
+@prs_braun
+title: Propose Otto Braun as the joint candidate of the workers.
+subtitle: Requires relations with the SPD of 42. Brings the workers of all parties closer together.
+choose-if: l_spd >= 42
+unavailable-subtitle: Requires relations with the SPD of 42. Now: [+ l_spd_disp +].
+on-arrival: l_pending = ""; l_spd += 8; l_front += 10; l_unity -= 3; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; president = "Hindenburg"; president_ideology = "Hindenburg"
+
+The <span style="color: #c00000;">**SPD**</span> does not want to risk its alliance with the <span style="color: #000000;">Center</span>, but many of its members ask why. Hindenburg wins the election.
+
+@princes
+title: The Property of the Princes
+new-page: true
+face-image: img/poster_3.jpg
+
+= The Property of the Princes
+
+The former princes demand billions from the states as compensation. A petition for their expropriation without compensation would need the signatures of four million voters.
+
+- @pri_joint
+- @pri_alone
+- @pri_wait
+
+@pri_joint
+title: Start the petition together with the <span style="color: #c00000;">**SPD**</span>.
+subtitle: Brings the workers of all parties closer together. Popular with workers and Catholics. -1 resources
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: l_pending = ""; resources -= 1; l_front += 12; l_spd += 8; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; catholics_kpd += 2*l_eff if player_party = "kpd"; catholics_sapd += 2*l_eff if player_party = "uspd"; socialism += 1
+
+Under pressure from its members, the <span style="color: #c00000;">**SPD**</span> agrees. More than fourteen million people vote for the expropriation in June. This is not enough, but far more than the workers' parties have ever received.
+
+@pri_alone
+title: Organize it on our own.
+subtitle: Popular with the unemployed and workers. -1 resources
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: l_pending = ""; resources -= 1; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; l_front += 3; l_spd -= 3
+
+The petition succeeds, but the referendum fails clearly.
+
+@pri_wait
+title: Leave it to the parliament.
+on-arrival: l_pending = ""; l_unity -= 4; l_spd += 2
+
+The princes receive most of what they have demanded.
+
+@vienna
+title: The Fire in Vienna
+new-page: true
+face-image: img/protest.jpg
+
+= The July Revolt in Vienna
+
+After right-wing murderers have been acquitted, workers in Vienna have set fire to the Palace of Justice. The police have killed 89 people. The Social Democratic leaders of Austria had tried to calm the crowd.
+
+- @vin_rally
+- @vin_guard
+- @vin_learn
+
+@vin_rally
+title: Organize solidarity rallies.
+subtitle: Popular with workers.
+on-arrival: l_pending = ""; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_front += 3
+
+Tens of thousands take part in Berlin.
+
+@vin_guard
+title: Prepare our squads for a similar situation.
+subtitle: Strengthens our squads. The state will respond with repression.
+on-arrival: l_pending = ""; l_def += 7; l_repress += 3
+
+We study how the police operated.
+
+@vin_learn
+title: Discuss with left Social Democrats what went wrong.
+subtitle: Relations with the SPD improve. Members get more say.
+on-arrival: l_pending = ""; l_spd += 5; l_dem += 4; l_front += 4
+
+Many of them agree that the Republic can only be defended by the workers themselves.

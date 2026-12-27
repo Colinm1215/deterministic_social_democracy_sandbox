@@ -5,42 +5,6 @@ new-page: true
 # early = 1 until December 1927. @turn moves the country from month to month towards the situation of January 1928,
 # keeps whatever the player has changed on top of that, holds the election calendar and swears in cabinets (new_gov).
 
-@choose
-new-page: true
-set-bg: img/map_2.jpg
-
-= November 1918
-
-The Kaiser has fled, the war is lost, and workers' and soldiers' councils have taken over the cities. On 9 November, Prince Max of Baden handed the chancellorship to Friedrich Ebert, the chairman of our party.
-
-You lead the <span style="color: #c00000;">**SPD**</span> from the revolution through the elections of 1919, 1920 and 1924. If the Republic is still standing in January 1928, the game goes on from there.
-
-- @dynamic
-- @easy
-- @normal
-- @hard
-- @root.start: Go back.
-
-@dynamic
-title: Begin (<span style="color: #0077FF;">dynamic</span> mode)
-on-arrival: early = 1
-go-to: root.1928_mod_mode
-
-@easy
-title: Begin (<span style="color: #5B9A8D;">easy</span> difficulty)
-on-arrival: early = 1
-go-to: root.1928_easy
-
-@normal
-title: Begin (<span style="color: #C4B156;">normal</span> difficulty)
-on-arrival: early = 1
-go-to: root.1928_main
-
-@hard
-title: Begin (<span style="color: #A05252;">hard</span> difficulty)
-on-arrival: early = 1
-go-to: root.1928_hard
-
 @begin
 on-arrival: {!
 // the values of January 1928 are where the country is heading
@@ -71,6 +35,9 @@ Q.early_elections = 0; Q.early_elections_prussia = 0;
 // the revolution
 Q.councils = 55; Q.workers_militia = 6; Q.freikorps = 0; Q.uspd_relation = 45; Q.kpd_relation = 30;
 Q.z_relation = 45; Q.ddp_relation = 60; Q.dvp_relation = 25; Q.dnvp_relation = 5;
+// the chosen difficulty: relations, and what a council republic is up against
+Q.early_hard = Q.dynamic_mode ? 0 : Q.difficulty;
+for (const k of ['uspd', 'kpd', 'z', 'ddp', 'dvp']) Q[k + '_relation'] -= 6 * Q.early_hard;
 Q.rev_moment = 0; Q.early_left_t = 0; Q.early_left_time = -200; Q.early_right_t = 0; Q.early_right_time = -200;
 for (const k of ['noske', 'princes', 'won', 'rearm', 'levy', '48', '165', 'munich', 'purge', 'hamburg', 'programme', 'saxony', 'legal', 'grand', 'workers', 'swear']) Q['early_' + k] = 0;
 Q.p_rosa = 1; Q.p_karl = 1; Q.p_leo = 1; Q.uspd_merged = 0; Q.kapp_strike = 0; Q.socialised = 0; Q.versailles = 0;
@@ -131,7 +98,7 @@ if (adv) {
     const t = Q.early_base ? Q.time + 1 : Q.time, b = base(t), old = Q.early_base;
     for (const k in b) {
         // what the player has changed fades slowly, by a few per cent a month
-        const keep = CL.some(c => k.startsWith(c + '_')) ? 0.96 : 0.98;
+        const keep = Q.player_left && k.endsWith(Q.player_party == 'kpd' ? '_kpd' : '_sapd') ? 0.975 : CL.some(c => k.startsWith(c + '_')) ? 0.96 : 0.98;
         const d = old ? ((Q[k] || 0) - old[k]) * keep : 0;
         Q[k] = Math.max(['inflation', 'economic_growth'].includes(k) ? -20 : 0, b[k] + d);
         if (k == 'reichswehr_loyalty' || k == 'prussian_police_loyalty') Q[k] = Math.min(1, Q[k]);
@@ -227,18 +194,18 @@ Q.rev_hour = Q.rev_moment || 0;
 Q.rev_power = Q.rev_party + Q.rev_councils + Q.rev_arms + Q.rev_allies + Q.rev_hour;
 Q.rev_against_party = Q.spd_red >= 2 ? 0 : 12;
 Q.rev_army = Math.round(18 + Math.min(20, Q.freikorps * 0.12) + (Q.reichswehr_strength / 100) * (4 - 6 * Q.reichswehr_loyalty) + Math.min(8, Q.sh_strength * 0.02));
-Q.rev_state = Math.round(32 + (at > -104 ? 8 : 0) + (at > -46 ? 14 : 0));
+Q.rev_state = Math.round(32 + 4 * (Q.early_hard || 0) + (at > -104 ? 8 : 0) + (at > -46 ? 14 : 0));
 Q.rev_need = Q.rev_against_party + Q.rev_army + Q.rev_state;
 Q.rev_dare = Q.rev_need - 10;
 Q.early_z_disp = Math.round(Q.z_relation);
 for (const k of ['councils', 'workers_militia', 'freikorps', 'uspd_relation', 'kpd_relation', 'left_strength']) Q[k + '_disp'] = Math.round(Q[k]);
-if (Q.uspd_merged && Q.sapd_formed) {
+if (Q.uspd_merged && Q.sapd_formed && !(Q.player_left && Q.player_party == 'uspd')) {
     for (const c of CL) { Q[c + '_spd'] += Q[c + '_sapd'] * 0.8; Q[c + '_kpd'] += Q[c + '_sapd'] * 0.2; Q[c + '_sapd'] = 0; }
 }
 // January 1928: from here on the ordinary game
 if (at >= 1) {
     Q.early = 2; Q.p_done = 1;
-    if (Q.uspd_merged || (Q.sapd_votes || 0) < 2) {
+    if (!(Q.player_left && Q.player_party == 'uspd') && (Q.uspd_merged || (Q.sapd_votes || 0) < 2)) {
         for (const c of CL) { Q[c + '_spd'] += Q[c + '_sapd'] || 0; delete Q[c + '_sapd']; }
         Q.parties = Q.parties.filter(p => p != 'sapd'); Q.parties_graph = Q.parties_graph.filter(p => p != 'sapd');
         Q.sapd_formed = 0; Q.sapd_name = 'SAPD'; Q.sapd_r = 0; Q.sapd_votes = 0;
@@ -250,6 +217,13 @@ if (at >= 1) {
     Q.kpd_relation = cap(Q.kpd_relation, 5, 70); Q.coup_progress = 0; Q.capital_strike_progress = 0; Q.coalition_dissent = 0;
     Q.neorevisionist_strength = Math.max(5, Q.neorevisionist_strength); Q.in_election = 1; Q.noske_advisor = 0;
     Q.enemies = 0;
+    if (Q.player_left) {
+        // the party of 1927 goes on in left/left_turn
+        Q.l_pending = ""; Q.l_newgov = 'marx'; Q.l_newpgov = 'weimar'; Q.l_seen_programme = 1; Q.l_last_time = 1; Q.rfb_strength = Math.max(100, Q.rfb_strength);
+        if (Q.player_party == 'kpd') { Q.l_f1_name = "Thälmann's followers"; Q.l_f2_name = 'conciliators'; } else Q.l_f3_name = 'opposition communists';
+        Q.l_def = Math.max(Q.l_def, Q.player_party == 'kpd' ? 30 : 12); Q.l_prep = Math.min(1, Q.l_prep); Q.l_prep_guns = 0; Q.l_prep_men = 0; Q.l_prep_rails = 0;
+        Q.sapd_name = Q.player_party == 'kpd' ? 'SAPD' : Q.l_name;
+    }
 }
 !}
 go-to: early_gov.ministries if early_swear = 1; council.turn if council_rep = 1 and early_swear != 1; post_event if council_rep != 1 and early_swear != 1

@@ -77,7 +77,15 @@ Inflation: [+ inflation_2 +]%
 
 Economic growth: [+ economic_growth_2 +]%
 
+[? if early = 1 : One dollar costs [+ dollar +] marks. ?]
+
 = The Movement
+
+[? if early = 1 and time < -46 : Authority of the councils: [+ councils_disp +] of 100 ?]
+
+[? if early = 1 and time < -46 : Workers' militia: [+ workers_militia_disp +] thousand ?]
+
+[? if early = 1 and time < -80 : Freikorps: [+ freikorps_disp +] thousand ?]
 
 <span class="tooltip-text" title="Grows with work in the factories and the unions.">Organization in the factories</span>: [+ l_org_disp : strength +] [+ l_org_disp +]
 
@@ -89,7 +97,7 @@ Economic growth: [+ economic_growth_2 +]%
 
 <span class="tooltip-text" title="Bans, arrests and trials.">State repression</span>: [+ l_repress_disp : strength +] [+ l_repress_disp +]
 
-<span class="tooltip-text" title="Organization [+ l_pw_org +], squads [+ l_pw_def +], unity [+ l_pw_front +], unrest [+ l_pw_unrest +], voters [+ l_pw_votes +], preparations [+ l_pw_prep +], offices and soldiers [+ l_pw_off +], repression [+ l_pw_rep +].">Strength for a council republic</span>: [+ l_power +], needed: [+ l_need +]
+<span class="tooltip-text" title="Organization [+ l_pw_org +], squads [+ l_pw_def +], unity [+ l_pw_front +], unrest [+ l_pw_unrest +], voters [+ l_pw_votes +], preparations [+ l_pw_prep +], [? if early = 1 : councils, militia and the situation ?][? if early != 1 : offices and soldiers ?] [+ l_pw_off +], repression [+ l_pw_rep +].">Strength for a council republic</span>: [+ l_power +], needed: [+ l_need +]
 
 @politics
 
@@ -129,8 +137,8 @@ DNVP: [+ dnvp_r_prussia +]%
 
 Others: [+ other_r_prussia +]%
 
-= The States
+[? if early != 1 : <h1>The States</h1> ?]
 
 [? if l_st_nin > 0 or l_st_ntol > 0 : We take part in governing, or tolerate the government of: [+ l_st_list +]. ?]
 
-[+ l_st_table +]
+[? if early != 1 : [+ l_st_table +] ?]

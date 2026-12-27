@@ -14,7 +14,7 @@ frequency: 100
 
 = Strikes
 
-Employers in the region demand a wage cut of eight percent. The state arbitrator has proposed four.
+[? if early = 1 : Prices are rising faster than wages. In several large factories, the workers demand a strike. ?][? if early != 1 : Employers in the region demand a wage cut of eight percent. The state arbitrator has proposed four. ?]
 
 - @ls_strike_lead
 - @ls_strike_joint
@@ -57,7 +57,7 @@ frequency: 100
 
 = The Unemployed
 
-[? if unemployed < 14 : More than a million people are without work, although the economy is growing. ?][? if unemployed >= 14 and unemployed < 25 : Millions of people are without work. ?][? if unemployed >= 25 : Every third worker is unemployed. ?] The unions do little for them, and the <span style="color: #7A3C00;">**NSDAP**</span> is recruiting in front of the labour exchanges.
+[? if early = 1 : The unions do little for the unemployed, and the benefits are not enough to live on. ?][? if early != 1 : [? if unemployed < 14 : More than a million people are without work, although the economy is growing. ?][? if unemployed >= 14 and unemployed < 25 : Millions of people are without work. ?][? if unemployed >= 25 : Every third worker is unemployed. ?] The unions do little for them, and the <span style="color: #7A3C00;">**NSDAP**</span> is recruiting in front of the labour exchanges. ?]
 
 - @ls_jobless_committees
 - @ls_jobless_march
@@ -90,7 +90,7 @@ title: Streetfighting
 new-page: true
 is-card: true
 tags: left_struggle
-view-if: l_cd_ls_antifa <= 0 and (nsdap_votes >= 4)
+view-if: (l_cd_ls_antifa <= 0 and (nsdap_votes >= 4)) and (early != 1 or year >= 1923)
 card-image: img/sa_rally.jpg
 frequency: 110
 
@@ -105,7 +105,7 @@ The <span style="color: #7A3C00;">**SA**</span> has begun to open taverns and ho
 
 @ls_antifa_squads
 title: Organize patrols.
-subtitle: Strengthens our squads. Weakens the NSDAP. The state will respond with repression. The SA shrinks. -1 resources
+subtitle: Strengthens our squads. [? if early != 1 or year >= 1923 : Weakens the NSDAP. ?] The state will respond with repression. The SA shrinks. -1 resources
 choose-if: resources >= 1
 unavailable-subtitle: Not enough resources.
 on-arrival: month_actions += 1; l_cd_ls_antifa = 4; l_def += 7; workers_nsdap -= 0.9; unemployed_nsdap -= 1.5; new_middle_nsdap -= 0.9; old_middle_nsdap -= 0.9; rural_nsdap -= 0.9; catholics_nsdap -= 0.3; l_repress += 3; sa_strength -= 6; resources -= 1
@@ -114,14 +114,14 @@ Patrols and house guards protect the district. The <span style="color: #7A3C00;"
 
 @ls_antifa_together
 title: Form joint committees with the <span style="color: #c00000;">**SPD**</span>, the Reichsbanner and the unions.
-subtitle: Relations with the SPD and the [+ l_oth_name +] improve. Brings the workers of all parties closer together. Strengthens our squads. Weakens the NSDAP.
+subtitle: Relations with the SPD and the [+ l_oth_name +] improve. Brings the workers of all parties closer together. Strengthens our squads. [? if early != 1 or year >= 1923 : Weakens the NSDAP. ?]
 on-arrival: month_actions += 1; l_cd_ls_antifa = 4; l_front += 8; l_def += 3; workers_nsdap -= 0.9; unemployed_nsdap -= 1.5; new_middle_nsdap -= 0.9; old_middle_nsdap -= 0.9; rural_nsdap -= 0.9; catholics_nsdap -= 0.3; l_spd += 3; l_oth += 2
 
 A joint committee coordinates the protection of the district. Its members had mostly known each other as opponents.
 
 @ls_antifa_argue
 title: Debate at their meetings.
-subtitle: Popular with the unemployed and the new middle class. Weakens the NSDAP.
+subtitle: Popular with the unemployed and the new middle class. [? if early != 1 or year >= 1923 : Weakens the NSDAP. ?]
 on-arrival: month_actions += 1; l_cd_ls_antifa = 4; workers_nsdap -= 2.1; unemployed_nsdap -= 3.5; new_middle_nsdap -= 2.1; old_middle_nsdap -= 2.1; rural_nsdap -= 2.1; catholics_nsdap -= 0.7; unemployed_kpd += 1*l_eff if player_party = "kpd"; unemployed_sapd += 1*l_eff if player_party = "uspd"; new_middle_kpd += 1*l_eff if player_party = "kpd"; new_middle_sapd += 1*l_eff if player_party = "uspd"
 
 Our speakers attend their meetings and ask about wages, strikes and the donors of the party. Some <span style="color: #7A3C00;">**SA**</span> men leave.
@@ -131,7 +131,7 @@ title: The Reichstag
 new-page: true
 is-card: true
 tags: left_struggle
-view-if: l_cd_ls_tribune <= 0
+view-if: (l_cd_ls_tribune <= 0) and (early != 1 or l_r_disp >= 1)
 card-image: img/reichstag_2.jpg
 frequency: 85
 
@@ -161,15 +161,16 @@ We propose free school meals, financed by a tax on luxury goods. The <span style
 
 @ls_tribune_inquiry
 title: Demand an inquiry into the army budget and farm subsidies.
-subtitle: Popular with the old middle class and rural voters. State repression declines. The danger of a coup grows. Weakens the NSDAP.
+subtitle: Popular with the old middle class and rural voters. State repression declines. The danger of a coup grows. [? if early != 1 or year >= 1923 : Weakens the NSDAP. ?]
+view-if: early != 1
 on-arrival: month_actions += 1; l_cd_ls_tribune = 5; l_repress -= 5; coup_progress += 0.5; old_middle_kpd += 1*l_eff if player_party = "kpd"; old_middle_sapd += 1*l_eff if player_party = "uspd"; rural_kpd += 1*l_eff if player_party = "kpd"; rural_sapd += 1*l_eff if player_party = "uspd"; workers_nsdap -= 0.6; unemployed_nsdap -= 1.0; new_middle_nsdap -= 0.6; old_middle_nsdap -= 0.6; rural_nsdap -= 0.6; catholics_nsdap -= 0.2
 
 The committee finds that agricultural subsidies were used to pay the private debts of large landowners.
 
 @ls_tribune_litten
 title: Support Hans Litten, who will question Hitler in court.
-subtitle: Popular with the new middle class. State repression declines. Weakens the NSDAP.
-view-if: year >= 1931
+subtitle: Popular with the new middle class. State repression declines. [? if early != 1 or year >= 1923 : Weakens the NSDAP. ?]
+view-if: (year >= 1931) and early != 1
 choose-if: (year >= 1931 and nsdap_votes >= 10)
 unavailable-subtitle: There is no such case at present.
 on-arrival: month_actions += 1; l_cd_ls_tribune = 5; l_repress -= 4; workers_nsdap -= 1.8; unemployed_nsdap -= 3.0; new_middle_nsdap -= 1.8; old_middle_nsdap -= 1.8; rural_nsdap -= 1.8; catholics_nsdap -= 0.6; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"
@@ -214,7 +215,7 @@ title: Police and Reichswehr
 new-page: true
 is-card: true
 tags: left_struggle
-view-if: l_cd_ls_soldiers <= 0 and (time >= 10)
+view-if: l_cd_ls_soldiers <= 0 and (time >= 10 or early = 1)
 card-image: img/Reichswehr.jpg
 frequency: 60
 
@@ -245,7 +246,7 @@ title: The Catholic Workers
 new-page: true
 is-card: true
 tags: left_struggle
-view-if: l_cd_ls_centre <= 0 and (time >= 8)
+view-if: l_cd_ls_centre <= 0 and (time >= 8 or early = 1)
 card-image: img/zentrum_2.jpg
 frequency: 60
 
@@ -286,7 +287,7 @@ title: Vote of No Confidence
 new-page: true
 is-card: true
 tags: left_struggle
-view-if: l_cd_ls_novote <= 0 and (time >= 14 and (l_gov = "bruning" or l_gov = "papen" or l_gov = "schleicher" or l_gov = "muller"))
+view-if: (l_cd_ls_novote <= 0 and (time >= 14 and (l_gov = "bruning" or l_gov = "papen" or l_gov = "schleicher" or l_gov = "muller"))) and early != 1
 card-image: img/reichstag.jpg
 frequency: 80
 
@@ -318,7 +319,7 @@ title: A United Workers' Party
 new-page: true
 is-card: true
 tags: left_struggle
-view-if: l_cd_ls_fusion <= 0 and (not l_merged and time >= 12)
+view-if: (l_cd_ls_fusion <= 0 and (not l_merged and time >= 12)) and early != 1
 card-image: img/flags.jpg
 frequency: 60
 
@@ -361,7 +362,7 @@ title: Preparing the Uprising
 new-page: true
 is-card: true
 tags: left_struggle
-view-if: l_cd_ls_prep <= 0 and (l_prep < 3 and (year >= 1930 or l_unrest >= 55))
+view-if: l_cd_ls_prep <= 0 and (l_prep < 3 and (year >= 1930 or l_unrest >= 55 or early = 1))
 card-image: img/barricades.jpg
 frequency: 110
 

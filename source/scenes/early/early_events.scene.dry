@@ -233,6 +233,45 @@ subtitle: Strength [+ rev_power +] against [+ rev_need +].
 view-if: rev_power >= rev_dare
 go-to: council.bid
 
+@parting
+title: Where Does the Left Belong?
+subtitle: Part of the left wants to leave the party.
+tags: event
+view-if: early = 1 and time >= -106 and time <= -104 and council_rep = 0 and spd_red = 0
+frequency: 5000
+max-visits: 1
+new-page: true
+face-image: img/left_wing.jpg
+
+= Where Does the Left Belong?
+
+[? if early_gov = "scheidemann" : The <span style="color: #c00000;">**SPD**</span> governs together with the <span style="color: #000000;">Center</span> and the <span style="color: #D3C24D;">**DDP**</span>. ?][? if early_noske : The Freikorps have fired on workers with the approval of our own ministers. ?][? if not early_noske : Most of the old officials and officers are still in office. ?] Many members on the left of the party no longer want to take part in this. Some of them are joining the <span style="color: #a0002a;">**USPD**</span>, which was founded by opponents of the war in 1917. Others are joining the <span style="color: #700000;">**KPD**</span>, which was founded a few weeks ago.
+
+They ask us to go with them. The party would split, but we would no longer have to compromise.
+
+- @par_stay
+- @par_change
+- @par_go
+
+@par_stay
+title: Stay, and defend the policy of the party.
+subtitle: Reformist dissent falls, left dissent rises. The left may ask again later.
+on-arrival: reformist_dissent -= 4; left_dissent += 4
+
+Some branches in Berlin and Saxony leave the party without us.
+
+@par_change
+title: Stay, but strengthen the left within the party.
+subtitle: The left becomes stronger. Reformist dissent rises.
+on-arrival: left_strength += 5; left_dissent -= 5; reformist_dissent += 5; uspd_relation += 2
+
+We ask the left to fight for the majority at the next party congress.
+
+@par_go
+title: Go with them.
+subtitle: We would lead the USPD or the KPD instead of the SPD.
+go-to: left_start.found
+
 @murders
 title: The Murderers
 subtitle: Who killed Luxemburg and Liebknecht?

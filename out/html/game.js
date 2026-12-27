@@ -213,6 +213,10 @@ window.disableGrayMode = function() {
   window.updateSidebar = function() {
       $('#qualities').empty();
       var q = dendryUI.dendryEngine.state.qualities, tab = window.statusTab;
+      if (/^root/.test(dendryUI.dendryEngine.state.sceneId || 'root') && !q.early && !q.player_left && !q.month_actions) {
+          $('#qualities').append('<h1>Status</h1><p>November 1918</p><p>The game has not begun yet.</p>');
+          return;
+      }
       // the KPD, the USPD and the council republic have status pages of their own; polls and paramilitaries are shared
       if (q.council_rep) tab = 'council.status';
       else if (q.player_left && tab == 'status') tab = 'status_left';

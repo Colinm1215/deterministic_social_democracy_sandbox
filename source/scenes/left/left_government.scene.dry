@@ -10,7 +10,7 @@ face-image: img/Rothe_Wahlen_1903.jpg
 
 = Elections, [+ month : month +] [+ year +]
 
-A new Reichstag will be elected. In the polls, we have [+ l_votes +] percent. The <span style="color: #c00000;">**SPD**</span> has [+ spd_votes +], the <span style="color: #7A3C00;">**NSDAP**</span> [+ nsdap_votes +].
+A new Reichstag will be elected. In the polls, we have [+ l_votes +] percent. The <span style="color: #c00000;">**SPD**</span> has [+ spd_votes +] percent.[? if early != 1 : The <span style="color: #7A3C00;">**NSDAP**</span> has [+ nsdap_votes +] percent. ?]
 
 What should our campaign focus on?
 
@@ -34,6 +34,7 @@ go-to: vote
 @el_nazi
 title: The fight against the <span style="color: #7A3C00;">**NSDAP**</span>.
 subtitle: Weakens the NSDAP. Popular with the new middle class.
+view-if: year >= 1924
 on-arrival: workers_nsdap -= 2; unemployed_nsdap -= 4; new_middle_nsdap -= 3; old_middle_nsdap -= 1; rural_nsdap -= 1; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 3*l_eff if player_party = "uspd"
 go-to: vote
 

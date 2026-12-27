@@ -1051,8 +1051,14 @@ on-arrival: early_left_t += 1; early_left_time = time + 18
 
 For many on the left of the party, the limit has been reached. [? if not uspd_merged : Branches in Berlin, Halle and Leipzig are discussing whether to join the <span style="color: #a0002a;">**USPD**</span>. ?][? if uspd_merged : Branches in Saxony and Thuringia are discussing whether to join the <span style="color: #700000;">**KPD**</span>. ?]
 
+- @old_follow
 - @old_go
 - @old_talk
+
+@old_follow
+title: Go with them.
+subtitle: We would lead the USPD or the KPD instead of the SPD.
+go-to: left_start.found
 
 @old_go
 title: Whoever wants to leave should leave.

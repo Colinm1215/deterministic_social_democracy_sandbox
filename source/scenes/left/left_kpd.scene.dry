@@ -14,7 +14,7 @@ frequency: 100
 
 = Media
 
-Our newspaper, the <em>Rote Fahne</em>, is banned for several weeks every year. Willi Münzenberg's publishing house, with two daily newspapers, a film company and an illustrated weekly, is harder to ban and reaches many more people.
+[? if early = 1 : Our newspaper, the <em>Rote Fahne</em>, is banned again and again. We need more readers outside of the party. ?][? if early != 1 : Our newspaper, the <em>Rote Fahne</em>, is banned for several weeks every year. Willi Münzenberg's publishing house, with two daily newspapers, a film company and an illustrated weekly, is harder to ban and reaches many more people. ?]
 
 - @kc_press_aiz
 - @kc_press_fahne
@@ -90,7 +90,7 @@ title: Trade Unions
 new-page: true
 is-card: true
 tags: kpd_party
-view-if: l_cd_kc_unions <= 0 and (player_party = "kpd")
+view-if: (l_cd_kc_unions <= 0 and (player_party = "kpd")) and early != 1
 card-image: img/union_2.jpg
 frequency: 90
 
@@ -129,7 +129,7 @@ title: Questions of Ideology
 new-page: true
 is-card: true
 tags: kpd_party
-view-if: l_cd_kc_line <= 0 and (player_party = "kpd" and (time >= 3))
+view-if: (l_cd_kc_line <= 0 and (player_party = "kpd" and (time >= 3))) and year >= 1921
 card-image: img/international.jpg
 frequency: 100
 
@@ -184,7 +184,7 @@ title: The Communist International
 new-page: true
 is-card: true
 tags: kpd_party
-view-if: l_cd_kc_moscow <= 0 and (player_party = "kpd" and (l_free = 0))
+view-if: (l_cd_kc_moscow <= 0 and (player_party = "kpd" and (l_free = 0))) and year >= 1920
 card-image: img/spartakus.jpg
 frequency: 80
 
@@ -234,7 +234,7 @@ title: Red Front Fighters
 new-page: true
 is-card: true
 tags: kpd_party
-view-if: l_cd_kc_rfb <= 0 and (player_party = "kpd")
+view-if: (l_cd_kc_rfb <= 0 and (player_party = "kpd")) and (early != 1 or year >= 1925)
 card-image: img/redfront.jpg
 frequency: 90
 
@@ -389,7 +389,7 @@ title: Open the clubs to all workers.
 subtitle: Popular with workers. Relations with the SPD improve. Brings the workers of all parties closer together. Members get more say.
 on-arrival: month_actions += 1; l_cd_kc_culture = 6; l_front += 5; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_spd += 3; l_dem += 2
 
-Social Democratic workers take part in our sports festival. The clubs had last competed with each other in 1928.
+Social Democratic workers take part in our sports festival. [? if early != 1 : The clubs had last competed with each other in 1928. ?]
 
 @kc_women
 title: Women's Rights
@@ -443,14 +443,14 @@ The <span style="color: #7A3C00;">**NSDAP**</span> gains many votes with its agi
 
 @kc_nation_adopt
 title: Outbid them.
-subtitle: Popular with the unemployed, the old middle class and rural voters. Relations with the SPD worsen. Weakens the NSDAP. Divides the workers' movement. Moscow will approve. Members get less say. Strengthens the [+ l_f3_name +].
+subtitle: Popular with the unemployed, the old middle class and rural voters. Relations with the SPD worsen. [? if early != 1 or year >= 1923 : Weakens the NSDAP. ?] Divides the workers' movement. Moscow will approve. Members get less say. Strengthens the [+ l_f3_name +].
 on-arrival: month_actions += 1; l_cd_kc_nation = 10; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; old_middle_kpd += 1*l_eff if player_party = "kpd"; old_middle_sapd += 1*l_eff if player_party = "uspd"; rural_kpd += 1*l_eff if player_party = "kpd"; rural_sapd += 1*l_eff if player_party = "uspd"; workers_nsdap -= 1.2; unemployed_nsdap -= 2.0; new_middle_nsdap -= 1.2; old_middle_nsdap -= 1.2; rural_nsdap -= 1.2; catholics_nsdap -= 0.4; l_front -= 4; l_spd -= 4; l_f3 += 6; l_moscow += 5; l_dem -= 2
 
 Some nationalists join us, such as the Reichswehr lieutenant Scheringer. Many Social Democratic workers are repelled.
 
 @kc_nation_refuse
 title: Reject nationalism.
-subtitle: Popular with workers. Brings the workers of all parties closer together. Members get more say. Moscow will disapprove. Weakens the NSDAP. Strengthens the [+ l_f2_name +].
+subtitle: Popular with workers. Brings the workers of all parties closer together. Members get more say. Moscow will disapprove. [? if early != 1 or year >= 1923 : Weakens the NSDAP. ?] Strengthens the [+ l_f2_name +].
 on-arrival: month_actions += 1; l_cd_kc_nation = 10; l_front += 4; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_dem += 4; l_f2 += 5; l_moscow -= 4; workers_nsdap -= 0.6; unemployed_nsdap -= 1.0; new_middle_nsdap -= 0.6; old_middle_nsdap -= 0.6; rural_nsdap -= 0.6; catholics_nsdap -= 0.2
 
 We repeat Karl Liebknecht's sentence that the main enemy is at home.
@@ -466,7 +466,7 @@ frequency: 60
 
 = Rural Outreach
 
-Many farmers are deeply in debt, and their farms are being auctioned. The <span style="color: #7A3C00;">**NSDAP**</span> is recruiting among them with success.
+[? if early = 1 : Most farm workers of the great estates have joined a union for the first time. The small farmers sell their food for prices that the cities can hardly pay. ?][? if early != 1 : Many farmers are deeply in debt, and their farms are being auctioned. The <span style="color: #7A3C00;">**NSDAP**</span> is recruiting among them with success. ?]
 
 - @kc_villages_aid
 - @kc_villages_labour
@@ -474,7 +474,7 @@ Many farmers are deeply in debt, and their farms are being auctioned. The <span 
 
 @kc_villages_aid
 title: Demand the cancellation of the farmers' debts.
-subtitle: Popular with rural voters and the old middle class. Weakens the NSDAP.
+subtitle: Popular with rural voters and the old middle class. [? if early != 1 or year >= 1923 : Weakens the NSDAP. ?]
 on-arrival: month_actions += 1; l_cd_kc_villages = 7; rural_kpd += 3*l_eff if player_party = "kpd"; rural_sapd += 3*l_eff if player_party = "uspd"; old_middle_kpd += 1*l_eff if player_party = "kpd"; old_middle_sapd += 1*l_eff if player_party = "uspd"; workers_nsdap -= 1.2; unemployed_nsdap -= 2.0; new_middle_nsdap -= 1.2; old_middle_nsdap -= 1.2; rural_nsdap -= 1.2; catholics_nsdap -= 0.4
 
 Our programme demands the cancellation of debts and an end to forced auctions. It is read with interest in some villages.
@@ -505,7 +505,7 @@ Millions of workers follow the <span style="color: #c00000;">**SPD**</span>. Wit
 - @root: Not now.
 
 @kc_spd_local
-title: Conclude local agreements against evictions, wage cuts and the SA.
+title: Conclude local agreements against evictions and wage cuts[? if early != 1 : , and against the SA ?].
 subtitle: Popular with workers. Relations with the SPD improve. Brings the workers of all parties closer together. -1 resources[? if player_party = "kpd" : Moscow will disapprove. ?]
 choose-if: resources >= 1
 unavailable-subtitle: Not enough resources.

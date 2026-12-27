@@ -14,7 +14,7 @@ frequency: 100
 
 = Media
 
-The newspaper of the **[+ l_name +]** has a small circulation, and is read mostly by people who are already convinced.
+[? if early = 1 : Our newspaper, the <em>Freiheit</em>, is read by many workers in Berlin, but the party has little influence on the press elsewhere. ?][? if early != 1 : The newspaper of the **[+ l_name +]** has a small circulation, and is read mostly by people who are already convinced. ?]
 
 - @uc_press_appeal
 - @uc_press_weekly
@@ -55,7 +55,7 @@ frequency: 110
 
 = Shop Stewards
 
-In Leipzig, Zwickau and the large works of Berlin, some of our members have been respected shop stewards since the strikes of January 1918.
+[? if early = 1 : The revolutionary shop stewards organized the strikes of January 1918 and prepared the revolution in Berlin. They still have great influence in the large factories. ?][? if early != 1 : In Leipzig, Zwickau and the large works of Berlin, some of our members have been respected shop stewards since the strikes of January 1918. ?]
 
 - @uc_shop_stewards
 - @uc_shop_councils
@@ -90,7 +90,7 @@ title: Questions of Ideology
 new-page: true
 is-card: true
 tags: uspd_party
-view-if: l_cd_uc_line <= 0 and (player_party = "uspd" and (time >= 3))
+view-if: (l_cd_uc_line <= 0 and (player_party = "uspd" and (time >= 3))) and (early != 1 or year >= 1919)
 card-image: img/arbeiterbew.jpg
 frequency: 100
 
@@ -192,7 +192,7 @@ frequency: 85
 
 = Protection League
 
-We have no paramilitary organization of our own. Our meetings are increasingly attacked by the <span style="color: #7A3C00;">**SA**</span>.
+[? if early = 1 : Our stewards protect strikes and meetings. The Freikorps and the nationalist leagues are much better armed. ?][? if early != 1 : We have no paramilitary organization of our own. Our meetings are increasingly attacked by the <span style="color: #7A3C00;">**SA**</span>. ?]
 
 - @uc_guard_build
 - @uc_guard_joint
@@ -211,6 +211,7 @@ Members of the workers' sports clubs volunteer to protect our meetings.
 @uc_guard_joint
 title: Cooperate with the Reichsbanner and the RFB.
 subtitle: Relations with the SPD and the [+ l_oth_name +] improve. Strengthens our squads. Brings the workers of all parties closer together.
+view-if: (early != 1 or year >= 1925)
 on-arrival: month_actions += 1; l_cd_uc_guard = 5; l_def += 4; l_front += 7; l_spd += 2; l_oth += 2
 
 In Leipzig, all three organizations agree on a common plan for the protection of the union house.
@@ -336,7 +337,8 @@ Several hundred young people attend courses on economics and history, and sports
 
 @uc_youth_street
 title: Confront the Hitler Youth.
-subtitle: Strengthens our squads. Weakens the NSDAP. The state will respond with repression.
+subtitle: Strengthens our squads. [? if early != 1 or year >= 1923 : Weakens the NSDAP. ?] The state will respond with repression.
+view-if: (early != 1 or year >= 1927)
 on-arrival: month_actions += 1; l_cd_uc_youth = 6; l_def += 4; workers_nsdap -= 1.2; unemployed_nsdap -= 2.0; new_middle_nsdap -= 1.2; old_middle_nsdap -= 1.2; rural_nsdap -= 1.2; catholics_nsdap -= 0.4; l_repress += 2
 
 They talk to members of the Hitler Youth in schools and working-class districts, and win over some of them.
@@ -440,7 +442,7 @@ We gain experienced union members, and a well-organized faction.
 
 @uc_dissidents_trotsky
 title: Publish Trotsky on Germany.
-subtitle: Popular with workers and the new middle class. Relations with the [+ l_oth_name +] worsen. Weakens the NSDAP. Brings the workers of all parties closer together. Strengthens the [+ l_f3_name +].
+subtitle: Popular with workers and the new middle class. Relations with the [+ l_oth_name +] worsen. [? if early != 1 or year >= 1923 : Weakens the NSDAP. ?] Brings the workers of all parties closer together. Strengthens the [+ l_f3_name +].
 on-arrival: month_actions += 1; l_cd_uc_dissidents = 8; l_f3 += 4; l_oth -= 5; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; new_middle_kpd += 1*l_eff if player_party = "kpd"; new_middle_sapd += 1*l_eff if player_party = "uspd"; workers_nsdap -= 1.2; unemployed_nsdap -= 2.0; new_middle_nsdap -= 1.2; old_middle_nsdap -= 1.2; rural_nsdap -= 1.2; catholics_nsdap -= 0.4; l_front += 3
 
 Trotsky's pamphlets on the danger of fascism in Germany are read by many Communists in secret.

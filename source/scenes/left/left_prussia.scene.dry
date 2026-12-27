@@ -42,6 +42,7 @@ go-to: vote
 @el_brown
 title: Fight the <span style="color: #7A3C00;">**NSDAP**</span>.
 subtitle: Nazi support falls. Relations with the SPD improve.
+view-if: year >= 1924
 on-arrival: l_spd += 4; workers_nsdap -= 2; unemployed_nsdap -= 4; new_middle_nsdap -= 2; old_middle_nsdap -= 1; rural_nsdap -= 3
 go-to: vote
 

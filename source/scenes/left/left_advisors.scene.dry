@@ -27,11 +27,11 @@ go-to: root
 
 @add_thalmann
 title: Ernst Thälmann
-subtitle: Ernst Thälmann, a former dock worker, is the leader of the <span style="color: #700000;">**KPD**</span> and loyal to Moscow.
+subtitle: Ernst Thälmann, a former dock worker, [? if early = 1 and year < 1925 : is a rising leader of the ?][? if early != 1 or year >= 1925 : is the leader of the ?] <span style="color: #700000;">**KPD**</span> and loyal to Moscow.
 is-card: true
 card-image: img/portraits/ThälmannErnst.jpg
 tags: left_add
-view-if: l_adv_thalmann != 1 and l_n_adv < 3 and (l_wittorf != "removed" and not l_free and player_party = "kpd")
+view-if: l_adv_thalmann != 1 and l_n_adv < 3 and (l_wittorf != "removed" and not l_free and player_party = "kpd") and (early != 1 or l_ok_thalmann = 1)
 on-arrival: l_adv_thalmann = 1; l_n_adv += 1; l_changed = 1
 go-to: committee
 
@@ -48,7 +48,7 @@ subtitle: Clara Zetkin has led the socialist women's movement for decades, and s
 is-card: true
 card-image: img/workers.jpg
 tags: left_add
-view-if: l_adv_zetkin != 1 and l_n_adv < 3 and (year < 1933 or (year = 1933 and month < 7))
+view-if: l_adv_zetkin != 1 and l_n_adv < 3 and (year < 1933 or (year = 1933 and month < 7)) and (early != 1 or l_ok_zetkin = 1)
 on-arrival: l_adv_zetkin = 1; l_n_adv += 1; l_changed = 1
 go-to: committee
 
@@ -65,7 +65,7 @@ subtitle: Willi Münzenberg runs the party's publishing houses, films and campai
 is-card: true
 card-image: img/paper.jpg
 tags: left_add
-view-if: l_adv_munzenberg != 1 and l_n_adv < 3 and (player_party = "kpd")
+view-if: l_adv_munzenberg != 1 and l_n_adv < 3 and (player_party = "kpd") and (early != 1 or l_ok_munzenberg = 1)
 on-arrival: l_adv_munzenberg = 1; l_n_adv += 1; l_changed = 1
 go-to: committee
 
@@ -82,7 +82,7 @@ subtitle: Heinz Neumann is a leader of the ultra-left.
 is-card: true
 card-image: img/redfront.jpg
 tags: left_add
-view-if: l_adv_neumann != 1 and l_n_adv < 3 and (player_party = "kpd" and l_neumann_out != 1)
+view-if: l_adv_neumann != 1 and l_n_adv < 3 and (player_party = "kpd" and l_neumann_out != 1) and (early != 1 or l_ok_neumann = 1)
 on-arrival: l_adv_neumann = 1; l_n_adv += 1; l_changed = 1
 go-to: committee
 
@@ -99,7 +99,7 @@ subtitle: Walter Ulbricht leads the party in Berlin.
 is-card: true
 card-image: img/kpd_poster.jpg
 tags: left_add
-view-if: l_adv_ulbricht != 1 and l_n_adv < 3 and (player_party = "kpd" and not l_free)
+view-if: l_adv_ulbricht != 1 and l_n_adv < 3 and (player_party = "kpd" and not l_free) and (early != 1 or l_ok_ulbricht = 1)
 on-arrival: l_adv_ulbricht = 1; l_n_adv += 1; l_changed = 1
 go-to: committee
 
@@ -116,7 +116,7 @@ subtitle: Arthur Ewert is the leader of the conciliators.
 is-card: true
 card-image: img/workers_3.jpg
 tags: left_add
-view-if: l_adv_ewert != 1 and l_n_adv < 3 and (player_party = "kpd" and (l_free = 1 or l_f2 >= 12))
+view-if: l_adv_ewert != 1 and l_n_adv < 3 and (player_party = "kpd" and (l_free = 1 or l_f2 >= 12)) and (early != 1 or l_ok_ewert = 1)
 on-arrival: l_adv_ewert = 1; l_n_adv += 1; l_changed = 1
 go-to: committee
 
@@ -150,7 +150,7 @@ subtitle: August Thalheimer is a Marxist theorist who was expelled from the <spa
 is-card: true
 card-image: img/arbeiterbew.jpg
 tags: left_add
-view-if: l_adv_thalheimer != 1 and l_n_adv < 3 and (l_free = 1 or l_kpo = 1 or player_party = "uspd" and year >= 1929)
+view-if: l_adv_thalheimer != 1 and l_n_adv < 3 and ((early != 1 and (l_free = 1 or l_kpo = 1 or player_party = "uspd" and year >= 1929)) or (early = 1 and l_ok_thalheimer = 1))
 on-arrival: l_adv_thalheimer = 1; l_n_adv += 1; l_changed = 1
 go-to: committee
 
@@ -201,7 +201,7 @@ subtitle: Kurt Rosenfeld is a lawyer and member of the Reichstag.
 is-card: true
 card-image: img/portraits/RosenfeldKurt.jpg
 tags: left_add
-view-if: l_adv_rosenfeld != 1 and l_n_adv < 3 and (player_party = "uspd")
+view-if: l_adv_rosenfeld != 1 and l_n_adv < 3 and (player_party = "uspd") and (early != 1 or l_ok_rosenfeld = 1)
 on-arrival: l_adv_rosenfeld = 1; l_n_adv += 1; l_changed = 1
 go-to: committee
 
@@ -218,7 +218,7 @@ subtitle: Max Seydewitz is a leader of the left in Saxony.
 is-card: true
 card-image: img/portraits/SeydewitzMax.jpg
 tags: left_add
-view-if: l_adv_seydewitz != 1 and l_n_adv < 3 and (player_party = "uspd")
+view-if: l_adv_seydewitz != 1 and l_n_adv < 3 and (player_party = "uspd") and (early != 1 or l_ok_seydewitz = 1)
 on-arrival: l_adv_seydewitz = 1; l_n_adv += 1; l_changed = 1
 go-to: committee
 
@@ -235,7 +235,7 @@ subtitle: Toni Sender is a union member, editor and member of the Reichstag.
 is-card: true
 card-image: img/portraits/SenderToni.jpg
 tags: left_add
-view-if: l_adv_sender != 1 and l_n_adv < 3 and (player_party = "uspd")
+view-if: l_adv_sender != 1 and l_n_adv < 3 and (player_party = "uspd") and (early != 1 or l_ok_sender = 1)
 on-arrival: l_adv_sender = 1; l_n_adv += 1; l_changed = 1
 go-to: committee
 
@@ -252,7 +252,7 @@ subtitle: Anna Siemsen is an educator and pacifist.
 is-card: true
 card-image: img/portraits/SiemsenAnna.jpg
 tags: left_add
-view-if: l_adv_siemsen != 1 and l_n_adv < 3 and (player_party = "uspd")
+view-if: l_adv_siemsen != 1 and l_n_adv < 3 and (player_party = "uspd") and (early != 1 or l_ok_siemsen = 1)
 on-arrival: l_adv_siemsen = 1; l_n_adv += 1; l_changed = 1
 go-to: committee
 
@@ -269,7 +269,7 @@ subtitle: Paul Levi is a lawyer and former leader of the <span style="color: #70
 is-card: true
 card-image: img/portraits/LeviPaul.jpg
 tags: left_add
-view-if: l_adv_levi != 1 and l_n_adv < 3 and (player_party = "uspd" and (year < 1930 or (year = 1930 and month < 2)))
+view-if: l_adv_levi != 1 and l_n_adv < 3 and ((early != 1 and (player_party = "uspd" and (year < 1930 or (year = 1930 and month < 2)))) or (early = 1 and l_ok_levi = 1))
 on-arrival: l_adv_levi = 1; l_n_adv += 1; l_changed = 1
 go-to: committee
 
@@ -286,7 +286,7 @@ subtitle: Jacob Walcher is a metalworker and an expert on the unions.
 is-card: true
 card-image: img/union_2.jpg
 tags: left_add
-view-if: l_adv_walcher != 1 and l_n_adv < 3 and (player_party = "uspd" and (year >= 1932 or l_kpo))
+view-if: l_adv_walcher != 1 and l_n_adv < 3 and ((early != 1 and (player_party = "uspd" and (year >= 1932 or l_kpo))) or (early = 1 and l_ok_walcher = 1))
 on-arrival: l_adv_walcher = 1; l_n_adv += 1; l_changed = 1
 go-to: committee
 
@@ -303,7 +303,7 @@ subtitle: Rosa Luxemburg is the leading Marxist theorist of the German left.
 is-card: true
 card-image: img/spartakus.jpg
 tags: left_add
-view-if: l_adv_rosa != 1 and l_n_adv < 3 and (l_rosa = 1)
+view-if: l_adv_rosa != 1 and l_n_adv < 3 and (l_rosa = 1) and (early != 1 or l_ok_rosa = 1)
 on-arrival: l_adv_rosa = 1; l_n_adv += 1; l_changed = 1
 go-to: committee
 
@@ -320,7 +320,7 @@ subtitle: Karl Liebknecht is the most popular speaker of the revolutionary left.
 is-card: true
 card-image: img/barricades.jpg
 tags: left_add
-view-if: l_adv_karl != 1 and l_n_adv < 3 and (l_karl = 1)
+view-if: l_adv_karl != 1 and l_n_adv < 3 and (l_karl = 1) and (early != 1 or l_ok_karl = 1)
 on-arrival: l_adv_karl = 1; l_n_adv += 1; l_changed = 1
 go-to: committee
 
@@ -337,7 +337,7 @@ subtitle: Leo Jogiches built the underground organization of the Spartacus Leagu
 is-card: true
 card-image: img/jail.jpg
 tags: left_add
-view-if: l_adv_jogiches != 1 and l_n_adv < 3 and (l_leo = 1)
+view-if: l_adv_jogiches != 1 and l_n_adv < 3 and (l_leo = 1) and (early != 1 or l_ok_jogiches = 1)
 on-arrival: l_adv_jogiches = 1; l_n_adv += 1; l_changed = 1
 go-to: committee
 
@@ -358,7 +358,7 @@ view-if: l_adv_thalmann = 1 and (l_wittorf != "removed" and not l_free and playe
 
 = Ernst Thälmann
 
-Ernst Thälmann, a former dock worker from Hamburg, is the leader of the <span style="color: #700000;">**KPD**</span>. He is popular among the members, and loyal to Moscow.
+Ernst Thälmann, a former dock worker from Hamburg, [? if early = 1 and year < 1925 : is a rising leader of the ?][? if early != 1 or year >= 1925 : is the leader of the ?] <span style="color: #700000;">**KPD**</span>. He is popular among the members, and loyal to Moscow.
 
 - @thalmann_hall
 - @thalmann_party
@@ -468,7 +468,7 @@ Heinz Neumann belongs to the ultra-left, and wants to fight the <span style="col
 
 @neumann_beat
 title: Fight the <span style="color: #7A3C00;">**NSDAP**</span> on the streets.
-subtitle: Strengthens our squads. Weakens the NSDAP. The SA shrinks. The state will respond with repression. Strengthens the [+ l_f3_name +].
+subtitle: Strengthens our squads. [? if early != 1 or year >= 1923 : Weakens the NSDAP. ?] The SA shrinks. The state will respond with repression. Strengthens the [+ l_f3_name +].
 choose-if: advisor_action_timer <= 0
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
 on-arrival: advisor_action_timer = 6; l_def += 8; workers_nsdap -= 1.2; unemployed_nsdap -= 2.0; new_middle_nsdap -= 1.2; old_middle_nsdap -= 1.2; rural_nsdap -= 1.2; catholics_nsdap -= 0.4; sa_strength -= 10; l_repress += 6; l_f3 += 5
@@ -551,6 +551,7 @@ Some Social Democrats agree to cooperate in their districts.
 @ewert_count
 title: Argue for the united front in the central committee.
 subtitle: Members get more say. Moscow will disapprove. Strengthens the [+ l_f2_name +].
+view-if: (early != 1 or year >= 1923)
 choose-if: advisor_action_timer <= 0
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
 on-arrival: advisor_action_timer = 6; l_f2 += 8; l_dem += 4; l_moscow -= 5
@@ -612,7 +613,8 @@ August Thalheimer is one of the leading Marxist theorists in Germany, and was am
 
 @thalheimer_theory
 title: Explain the nature of fascism.
-subtitle: Weakens the NSDAP. Brings the workers of all parties closer together. Members get more say. Strengthens the [+ l_f3_name +].
+subtitle: [? if early != 1 or year >= 1923 : Weakens the NSDAP. ?] Brings the workers of all parties closer together. Members get more say. Strengthens the [+ l_f3_name +].
+view-if: (early != 1 or year >= 1923)
 choose-if: advisor_action_timer <= 0
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
 on-arrival: advisor_action_timer = 6; workers_nsdap -= 1.8; unemployed_nsdap -= 3.0; new_middle_nsdap -= 1.8; old_middle_nsdap -= 1.8; rural_nsdap -= 1.8; catholics_nsdap -= 0.6; l_front += 4; l_dem += 3; l_f3 += 2
@@ -792,13 +794,13 @@ Toni Sender is a union member, editor and member of the Reichstag.
 
 @sender_dresden
 title: Campaign in Saxony.
-subtitle: Popular with workers and Catholics. Weakens the NSDAP.
+subtitle: Popular with workers and Catholics. [? if early != 1 or year >= 1923 : Weakens the NSDAP. ?]
 choose-if: advisor_action_timer <= 0
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
 on-arrival: advisor_action_timer = 6; workers_nsdap -= 1.8; unemployed_nsdap -= 3.0; new_middle_nsdap -= 1.8; old_middle_nsdap -= 1.8; rural_nsdap -= 1.8; catholics_nsdap -= 0.6; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; catholics_kpd += 1*l_eff if player_party = "kpd"; catholics_sapd += 1*l_eff if player_party = "uspd"
 go-to: root
 
-The hall is full, although the <span style="color: #7A3C00;">**SA**</span> tried to prevent the meeting.
+The hall is full[? if early != 1 : , although the <span style="color: #7A3C00;">**SA**</span> tried to prevent the meeting ?].
 
 @sender_metal
 title: Speak to the metalworkers.
