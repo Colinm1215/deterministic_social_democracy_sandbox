@@ -16,6 +16,8 @@ max-cards: 3
 
 - @party
 - @govt
+- @decisions
+- @gov_decisions
 
 @party
 title: Party Affairs
@@ -30,3 +32,31 @@ card-image: img/reichstag_2.jpg
 is-deck: true
 
 - #cr_govt
+
+@decisions
+title: Party Decisions
+is-pinned-card: true
+card-image: img/Reichstagsfraktion_der_SPD.jpg
+view-if: council_rep = 1
+new-page: true
+
+= Party Decisions
+
+Rather than relying on random cards, we can instead choose directly which actions we want to take.
+
+- #cr_party
+- @root: Return to main
+
+@gov_decisions
+title: Government Decisions
+is-pinned-card: true
+card-image: img/muller_cabinet.jpg
+view-if: council_rep = 1
+new-page: true
+
+= Government Decisions
+
+We can direct the affairs of the government without waiting for the right card.
+
+- #cr_govt
+- @root: Return to main

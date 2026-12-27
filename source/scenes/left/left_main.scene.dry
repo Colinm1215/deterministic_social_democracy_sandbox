@@ -24,3 +24,37 @@ view-if: player_left = 1 and (l_in_gov or l_gov = "tol" or l_p_in or l_pgov = "t
 - #left_govt
 - #left_prussia
 - #left_states
+
+@decisions
+title: Party Decisions
+is-pinned-card: true
+tags: lp_advisor
+card-image: img/Reichstagsfraktion_der_SPD.jpg
+view-if: player_left = 1 and council_rep != 1
+new-page: true
+
+= Party Decisions
+
+Rather than relying on random cards, we can instead choose directly which actions we want to take.
+
+- #kpd_party
+- #uspd_party
+- #left_struggle
+- @root: Return to main
+
+@gov_decisions
+title: Government Decisions
+is-pinned-card: true
+tags: lp_advisor
+card-image: img/muller_cabinet.jpg
+view-if: (player_left = 1 and (l_in_gov or l_gov = "tol" or l_p_in or l_pgov = "tol" or l_st_nin > 0 or l_st_ntol > 0)) and council_rep != 1
+new-page: true
+
+= Government Decisions
+
+We can direct the affairs of the government without waiting for the right card.
+
+- #left_govt
+- #left_prussia
+- #left_states
+- @root: Return to main

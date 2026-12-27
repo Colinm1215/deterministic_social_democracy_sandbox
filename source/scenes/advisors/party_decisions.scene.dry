@@ -1,6 +1,7 @@
 title: Party Decisions
 is-pinned-card: true
 tags: advisor
+view-if: player_left != 1 and council_rep != 1
 card-image: img/Reichstagsfraktion_der_SPD.jpg
 on-arrival: last_party_action = 1
 new-page: true 

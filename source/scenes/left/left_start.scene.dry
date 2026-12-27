@@ -11,6 +11,14 @@ go-to: begin
 on-arrival: {! Q.l_start = "halle"; Q.player_party = "kpd"; Q.l_name = "KPD"; !}
 go-to: begin
 
+@call
+title: Break with the party
+subtitle: Leave the <span style="color: #c00000;">**SPD**</span> with the left wing, and lead the USPD, the SAPD or the KPD. The stronger the left, the more workers follow.
+view-if: left_split = 0 and spd_red < 2 and player_left != 1 and council_rep != 1 and not rubicon and time >= -105 and year < 1933
+choose-if: advisor_action_timer = 0 and (left_strength >= 25 or left_dissent >= 30)
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?][? if advisor_action_timer <= 0 : Requires a strength of the left of 25, or left dissent of 30. ?]
+go-to: found
+
 @found
 new-page: true
 face-image: img/left_wing.jpg

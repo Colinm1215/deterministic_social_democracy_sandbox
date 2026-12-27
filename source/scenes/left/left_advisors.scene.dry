@@ -8,7 +8,7 @@ title: Shuffle Leadership
 new-page: true
 is-pinned-card: true
 card-image: img/vorwarts_2.jpg
-view-if: l_shuffle <= 0
+view-if: player_left = 1 and l_shuffle <= 0
 
 = Shuffle Leadership
 

@@ -36,6 +36,7 @@ go-to: sandbox_menu
 - @editironfront: Edit Iron Front
 - @editparamilitary: Edit Paramilitary Groups
 - @editreichswehr: Edit Reichswehr and Police
+- @splits: Splits and the Council Republic
 - @root: Return to main
 
 @disable_end
@@ -3145,3 +3146,116 @@ Q.catholics_other -= 20;
 !}
 
 Lowered Catholics support for Other.
+
+@splits
+
+= Splits and the Council Republic
+
+[? if council_rep = 1 : Workers' army: [+ cr_army_d +] thousand. Bread: [+ cr_bread +]. Support: [+ cr_support +]. ?]
+[? if player_left = 1 : Strength for a council republic: [+ l_power +]. Needed: [+ l_need +]. ?]
+[? if early = 1 and council_rep != 1 : Councils: [+ councils +]. Militia: [+ workers_militia +] thousand. Freikorps: [+ freikorps +] thousand. ?]
+
+- @sp_split
+- @sp_council
+- @sp_councils_up
+- @sp_militia_up
+- @sp_freikorps_down
+- @sp_org
+- @sp_def
+- @sp_unity
+- @sp_repress
+- @sp_army
+- @sp_bread
+- @sp_support
+- @sandbox_menu: Return to Sandbox
+
+@sp_split
+title: Split the party now, and lead the USPD, the SAPD or the KPD
+view-if: player_left != 1 and council_rep != 1
+go-to: left_start.found
+
+@sp_council
+title: Proclaim the council republic now
+subtitle: No strength needed. The civil war begins at once.
+view-if: council_rep != 1
+go-to: council.found
+
+@sp_councils_up
+title: Councils +20
+view-if: early = 1 and council_rep != 1
+go-to: splits
+on-arrival: councils += 20; councils = 100 if councils > 100
+
+The councils gain authority.
+
+@sp_militia_up
+title: Workers' militia +15 thousand
+view-if: early = 1 and council_rep != 1
+go-to: splits
+on-arrival: workers_militia += 15
+
+More workers are armed.
+
+@sp_freikorps_down
+title: Freikorps -30 thousand
+view-if: early = 1 and council_rep != 1
+go-to: splits
+on-arrival: freikorps -= 30; freikorps = 0 if freikorps < 0
+
+Some Freikorps are dissolved.
+
+@sp_org
+title: Our organization in the factories and the unity of the workers +15
+view-if: player_left = 1
+go-to: splits
+on-arrival: l_org += 15; l_front += 15
+
+Our organization grows.
+
+@sp_def
+title: Our squads +15
+view-if: player_left = 1
+go-to: splits
+on-arrival: l_def += 15
+
+Our squads grow.
+
+@sp_unity
+title: Internal dissent falls
+view-if: player_left = 1
+go-to: splits
+on-arrival: l_unity += 15
+
+The factions agree.
+
+@sp_repress
+title: State repression -15
+view-if: player_left = 1
+go-to: splits
+on-arrival: l_repress -= 15
+
+The police leave us alone.
+
+@sp_army
+title: Workers' army +40 thousand
+view-if: council_rep = 1
+go-to: splits
+on-arrival: cr_army += 40; cr_army_d += 40
+
+Volunteers arrive.
+
+@sp_bread
+title: Bread +15
+view-if: council_rep = 1
+go-to: splits
+on-arrival: cr_bread += 15
+
+A train with grain arrives.
+
+@sp_support
+title: Support +15
+view-if: council_rep = 1
+go-to: splits
+on-arrival: cr_support += 15
+
+The factories support us.
