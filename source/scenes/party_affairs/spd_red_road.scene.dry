@@ -10,7 +10,7 @@ on-arrival: {!
 const n = v => (typeof v == 'number' && !isNaN(v)) ? v : 0;
 Q.l_name = "SPD";
 Q.l_power = Math.round(0.25 * n(Q.left_strength) + 0.5 * Math.min(45, n(Q.spd_votes)) + Math.min(18, n(Q.rb_strength) * n(Q.rb_militancy) / 13)
-    + 0.14 * n(Q.kpd_relation) + (Q.l_merged ? 8 : 0) + 4 * n(Q.spd_red_prep) + 0.25 * n(Q.unemployed) + (Q.spd_in_government ? 4 : 0) + (Q.spd_prussia ? 3 : 0));
+    + 0.14 * n(Q.kpd_relation) + (Q.l_merged ? 8 : 0) + 4 * n(Q.spd_red_prep) + (Q.g_on ? Math.min(12, n(Q.workers_militia) * (0.1 + n(Q.g_train) / 350)) : 0) + 0.25 * n(Q.unemployed) + (Q.spd_in_government ? 4 : 0) + (Q.spd_prussia ? 3 : 0));
 Q.l_need = Math.round(66 + Math.max(0, 15 - n(Q.unemployed)) + 0.35 * n(Q.nsdap_votes) + (Q.reformists_resigned ? 0 : 5));
 Q.l_need_min = Q.l_need - 12;
 Q.left_strength_disp = Math.round(Q.left_strength); Q.kpd_relation_disp = Math.round(Q.kpd_relation);
@@ -27,13 +27,13 @@ Strength of the left in the party: [+ left_strength_disp +].
 
 Relations with the <span style="color: #700000;">**KPD**</span>: [+ kpd_relation : relationships +] [+ kpd_relation_disp +]
 
-[? if spd_red >= 2 : Strength for a council republic: [+ l_power +] (our voters, the left of the party, the Reichsbanner and its militancy, relations with the KPD, unemployment, offices in the Reich and Prussia, and preparation). Needed: [+ l_need +] (the army, the state and the <span style="color: #7A3C00;">**NSDAP**</span>). ?]
+[? if spd_red >= 2 : Strength for a council republic: [+ l_power +] (our voters, the left of the party, the Reichsbanner and its militancy, the Red Guards, relations with the KPD, unemployment, offices in the Reich and Prussia, and preparation). Needed: [+ l_need +] (the army, the state and the <span style="color: #7A3C00;">**NSDAP**</span>). ?]
 
 - @programme
 - @leadership
 - @action
-- @councils
 - @unity
+- @guards.start
 - @bid
 - @root: Not now.
 - @easy_discard
@@ -68,16 +68,6 @@ on-arrival: month_actions += 1; spd_red_timer = 3; resources -= 1; kpd_relation 
 
 In several districts, Social Democrats and Communists found joint strike committees and guard union offices together.
 
-@councils
-title: Prepare the works, the railways and the Reichsbanner for the day.
-subtitle: Preparation [+ spd_red_prep +] of 3. The Reichsbanner grows in strength and militancy. -1 resources
-view-if: spd_red >= 2 and spd_red_prep < 3
-choose-if: resources >= 1
-unavailable-subtitle: Not enough resources.
-on-arrival: month_actions += 1; spd_red_timer = 2; resources -= 1; spd_red_prep += 1; rb_strength += 120; rb_militancy += 0.04; left_strength += 2; reformist_dissent += 5; coup_progress += 0.5; pro_republic -= 1
-
-Works councils, railwaymen, power station workers and units of the Reichsbanner are given instructions for the day of an uprising.
-
 @unity
 title: A unity congress with the <span style="color: #700000;">**KPD**</span>.
 subtitle: Most of the KPD's voters join us. A Moscow-loyal rump remains.
@@ -97,7 +87,7 @@ The unity congress takes place in Gotha, as in 1875. A minority that is loyal to
 @bid
 title: Proclaim the council republic!
 subtitle: Strength [+ l_power +] against [+ l_need +]. There will be no way back.
-view-if: spd_red >= 2 and spd_red_prep >= 3
+view-if: spd_red >= 2 and g_ready = 1
 choose-if: l_power >= l_need_min
 unavailable-subtitle: It would be a massacre. (Strength [+ l_power +], and at least [+ l_need_min +] would be needed to dare it.)
 go-to: left_power.bid

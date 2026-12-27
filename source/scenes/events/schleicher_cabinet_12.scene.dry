@@ -394,7 +394,7 @@ if (Q.kpd_relation >= 40) {
 }
 Q.spd_points += ((1 - Q.labor_dissent/100)*Q.normalized_workers_total*(1 - Q.unemployed/100)*2.5) / 5;
 
-Q.rb_power = Q.rb_strength*Q.rb_militancy;
+Q.rb_power = Q.rb_strength*Q.rb_militancy + (Q.g_force || 0);
 if (Q.dissent > 0.15) {
     Q.rb_power *= (1 - Q.dissent/1.5);
 }

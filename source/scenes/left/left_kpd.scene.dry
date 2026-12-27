@@ -240,32 +240,22 @@ frequency: 90
 
 = Red Front Fighters
 
-[? if not rfb_banned : The <span style="color: #700000;">**RFB**</span> has [+ rfb_disp +] thousand members. ?][? if rfb_banned : The <span style="color: #700000;">**RFB**</span> has been banned, and continues to exist illegally. ?] It protects our meetings, and would be the core of our forces in an uprising.
+[? if not rfb_banned : The <span style="color: #700000;">**RFB**</span> has [+ rfb_disp +] thousand members. ?][? if rfb_banned : The <span style="color: #700000;">**RFB**</span> has been banned, and continues to exist illegally. ?] It protects our meetings, and the Red Guards recruit from its ranks.
 
-- @kc_rfb_drill
 - @kc_rfb_recruit
 - @kc_rfb_workers
 - @root: Not now.
 
-@kc_rfb_drill
-title: Improve their training.
-subtitle: Strengthens our squads. The state will respond with repression. Strengthens the [+ l_f3_name +]. -1 resources
-choose-if: resources >= 1
-unavailable-subtitle: Not enough resources.
-on-arrival: month_actions += 1; l_cd_kc_rfb = 5; l_def += 7; l_repress += 3; l_f3 += 1; resources -= 1
-
-Veterans of the Hamburg uprising of 1923 train small groups outside the city.
-
 @kc_rfb_recruit
 title: Recruit among the unemployed.
-subtitle: Popular with the unemployed. Strengthens our squads. The RFB grows. The state will respond with repression.
+subtitle: Popular with the unemployed. Strengthens the Red Guards. The RFB grows. The state will respond with repression.
 on-arrival: month_actions += 1; l_cd_kc_rfb = 5; l_def += 4; rfb_strength += 15; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_repress += 2
 
 Many unemployed young men join, more for the community than for the programme.
 
 @kc_rfb_workers
 title: Turn it into a self-defence organization for all workers.
-subtitle: Relations with the SPD improve. Strengthens our squads. Brings the workers of all parties closer together. State repression declines. Moscow will disapprove.
+subtitle: Relations with the SPD improve. Strengthens the Red Guards. Brings the workers of all parties closer together. State repression declines. Moscow will disapprove.
 on-arrival: month_actions += 1; l_cd_kc_rfb = 5; l_def += 5; l_front += 6; l_spd += 2; l_repress -= 1; l_moscow -= 2
 
 In several districts, Communists, Social Democrats and workers without a party now stand guard together.

@@ -282,7 +282,7 @@ Q.l_n_adv = Object.keys(Q).filter(k => k.startsWith('l_adv_') && Q[k]).length;
 Q.l_eff = 0.5 + Q.l_unity / 200;
 Q.l_votes = Q[own + '_votes']; Q.l_r_disp = Math.round((Q[own + '_r'] || 0) * 10) / 10;
 Q.rfb_disp = Math.round(Q.rfb_strength); Q.sa_disp = Math.round(Q.sa_strength);
-Q.l_power = Math.round(0.2 * Q.l_org + 0.22 * Q.l_def + 0.2 * Q.l_front + 0.13 * Q.l_unrest + 0.45 * Math.min(30, Q.l_votes) + 3 * Q.l_prep
+Q.l_power = Math.round(0.2 * Q.l_org + 0.22 * Q.l_def + 0.2 * Q.l_front + 0.13 * Q.l_unrest + 0.45 * Math.min(30, Q.l_votes) + 3 * Q.l_prep + Math.min(9, 0.13 * (Q.workers_militia || 0))
     + 2 * Math.min(4, Q.l_loyal || 0) + (Q.l_council_law ? 6 : 0) + (Q.l_in_gov ? 5 : 0) + (Q.l_p_in ? 3 : 0) + Math.min(3, Q.l_st_inw * 0.35) + 1.5 * Q.l_p_police + (Q.l_merged == 2 ? 5 : 0) - 0.06 * Q.l_repress);
 const pw = {org: 0.2 * Q.l_org, def: 0.22 * Q.l_def, front: 0.2 * Q.l_front, unrest: 0.13 * Q.l_unrest, votes: 0.45 * Math.min(30, Q.l_votes), prep: 3 * Q.l_prep, rep: -0.06 * Q.l_repress};
 for (const k in pw) Q['l_pw_' + k] = Math.round(pw[k]);
@@ -290,7 +290,7 @@ Q.l_pw_off = Q.l_power - Object.keys(pw).reduce((s, k) => s + Q['l_pw_' + k], 0)
 for (const i of [1, 2, 3]) { const f = String(Q['l_f' + i + '_name'] || ''); Q['l_f' + i + '_cap'] = f.charAt(0).toUpperCase() + f.slice(1); }
 [Q.l_f1_tip, Q.l_f2_tip, Q.l_f3_tip] = kpd ? ['They support the line of the Comintern.', 'They want to work with the SPD.', 'They want to fight the SPD and the state at once.']
     : ['They trust only the factories and the councils.', 'They want to unite the workers\' parties.', 'They want a revolutionary party with trained members.'];
-Q.l_need = Math.round((kpd ? 62 : 61) + 3 * (Q.dynamic_mode ? 0 : Q.difficulty || 0) + 0.35 * Q.nsdap_votes + (Q.sa_banned ? -3 : 0) + (Q.l_pgov == 'nazi' ? 4 : 0));
+Q.l_need = Math.round((kpd ? 65 : 63) + 3 * (Q.dynamic_mode ? 0 : Q.difficulty || 0) + 0.35 * Q.nsdap_votes + (Q.sa_banned ? -3 : 0) + (Q.l_pgov == 'nazi' ? 4 : 0));
 Q.l_need_min = Q.l_need - 12;
 
 // ---------------------------------------------------------------- the calendar
@@ -367,5 +367,6 @@ Q.shuffle_leadership_timer = Q.l_shuffle;
 Q.l_dissent = Math.max(0, Math.min(100, (70 - Q.l_unity) * 1.1)); Q.l_dissent_disp = Math.round(Q.l_dissent);
 Q.l_cabdis = Math.max(0, Math.round((60 - Q.l_cab) / 12)); Q.l_p_cabdis = Math.max(0, Math.round((60 - Q.l_p_cab) / 12));
 Q.unemployed_2 = Q.unemployed.toFixed(1);
+if (!Q.l_pending && Q.g_ev) Q.l_pending = 'guards.' + Q.g_ev;
 Q.l_next = Q.l_pending || (Q.difficulty < 0 ? 'main.main_easy' : 'main');
 !}

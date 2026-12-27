@@ -3164,6 +3164,8 @@ Lowered Catholics support for Other.
 - @sp_def
 - @sp_unity
 - @sp_repress
+- @sp_guards
+- @sp_guards_fund
 - @sp_army
 - @sp_bread
 - @sp_support
@@ -3259,3 +3261,19 @@ go-to: splits
 on-arrival: cr_support += 15
 
 The factories support us.
+
+@sp_guards
+title: Red Guards: +20 thousand members, training +15
+view-if: g_on = 1 and council_rep != 1
+go-to: splits
+on-arrival: workers_militia += 20; g_train += 15; l_def += 15 if player_left = 1; g_men_d += 20; g_train_d += 15
+
+The Red Guards grow.
+
+@sp_guards_fund
+title: Red Guards: defence fund +5
+view-if: g_on = 1 and council_rep != 1
+go-to: splits
+on-arrival: g_fund += 5
+
+A generous donation arrives.

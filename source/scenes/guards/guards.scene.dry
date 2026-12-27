@@ -1,0 +1,767 @@
+title: Red Guards
+new-page: true
+
+# The armed workers of the KPD, the USPD and a left SPD. workers_militia: thousands of members. g_train: training and
+# weapons, 0-100 (for the KPD and the USPD this is l_def). g_fund: defence fund. g_w, g_l, g_s: preparations, 0-2 each.
+# g_target: standing orders. The monthly tick is run by post_event.
+
+@tick
+on-arrival: {!
+const Z = ['on', 'train', 'fund', 'level', 'w', 'l', 's', 'target', 'cmd', 'banned', 'ban_t', 'age', 'clash', 'ev', 'ready', 'time', 't_org', 't_ops', 't_prep', 't_target', 't_fund', 'last_ban', 'last_depot', 'soldiers', 'upkeep', 'rb', 't_rb', 'force'];
+for (const k of Z) if (Q['g_' + k] === undefined || (typeof Q['g_' + k] == 'number' && isNaN(Q['g_' + k]))) Q['g_' + k] = (k == 'target' || k == 'ev') ? '' : 0;
+if (typeof Q.workers_militia != 'number' || isNaN(Q.workers_militia)) Q.workers_militia = 0;
+const left = Q.player_left == 1, kpd = Q.player_party == 'kpd', early = Q.early == 1, t = Q.time;
+const own = left ? (kpd ? 'kpd' : 'sapd') : 'spd', eff = left ? 0.5 + (Q.l_unity || 0) / 200 : 1 - (Q.dissent || 0);
+if (left && !Q.g_on) {
+    // the parties of the left have armed members from the beginning
+    Q.g_on = 1; Q.g_target = 'protect'; Q.g_fund = Math.max(Q.g_fund, 1); Q.g_time = t;
+    Q.workers_militia = Math.max(Q.workers_militia, early ? 10 : kpd ? 30 : 8);
+    // preparations made before the Red Guards existed (older saves)
+    if (!(Q.g_w + Q.g_l + Q.g_s) && Q.l_prep > 0) { const p = Math.min(3, Q.l_prep); Q.g_w = Math.min(2, p); Q.g_l = Math.min(2, p); Q.g_s = Math.min(2, p); }
+}
+if (left) Q.g_train = Q.l_def;
+if (Q.g_on && Q.g_time != t && !Q.council_rep) {
+    Q.g_time = t; Q.g_age += 1;
+    for (const k of ['org', 'ops', 'prep', 'target', 'fund', 'rb']) if (Q['g_t_' + k] > 0) Q['g_t_' + k] -= 1;
+    const add = (k, v) => { Q[k] = (Q[k] || 0) + v; }, vote = (c, v) => add(c + '_' + own, v * eff), press = v => left ? add('l_repress', v) : add('reformist_dissent', v * 0.5);
+    const train = v => { add('g_train', v); if (left) add('l_def', v); };
+    const m = Q.workers_militia, k = Math.min(1.6, m / 30) * (0.5 + Q.g_train / 100);
+    // members
+    const base = left ? (Q.l_org || 0) / 45 : (Q.left_strength || 0) / 50;
+    if (!early) Q.workers_militia *= 0.975;
+    Q.workers_militia += base * (Q.g_banned ? 0.4 : 1) * (Q.g_cmd == 1 ? 1.35 : 1);
+    if (Q.g_cmd == 2) train(0.5);
+    if (Q.g_cmd == 1 && left) { add('l_unity', 0.2); add('l_dem', 0.2); }
+    if (!left && Q.g_train > 22) Q.g_train -= 0.4;
+    // the members pay for up to 30 thousand; beyond that the fund has to help
+    Q.g_upkeep = m > 30 ? Math.ceil((m - 30) / 35) : 0;
+    if (Q.g_age % 6 == 0) {
+        if (Q.g_level) { if (Q.resources >= Q.g_level) { Q.resources -= Q.g_level; Q.g_fund += Q.g_level; } }
+        if (Q.g_upkeep) { if (Q.g_fund >= Q.g_upkeep) Q.g_fund -= Q.g_upkeep; else { Q.g_fund = 0; train(-4); Q.workers_militia *= 0.9; } }
+    }
+    // the Reichsbanner of the SPD: 1 = joint command, 2 = divided tasks, 0 = competition for the same members
+    if (!left && Q.rb_strength > 0 && (!early || t >= -46)) {
+        if (Q.g_rb == 1) { train(0.7); Q.rb_militancy = Math.min(0.45, (Q.rb_militancy || 0) + 0.002); }
+        if (Q.g_rb == 2) Q.workers_militia += 0.4;
+        if (!Q.g_rb && m >= 20) { Q.rb_strength = Math.max(0, Q.rb_strength - m * 0.08); Q.workers_militia += 0.2; add('reformist_dissent', 0.2); }
+    }
+    // standing orders
+    if (Q.g_target == 'freikorps' && (!early || t >= -46 || Q.freikorps < 1)) Q.g_target = 'protect';
+    if (Q.g_target == 'freikorps') { Q.freikorps = Math.max(0, Q.freikorps - 4 * k); train(0.4); press(0.8); Q.workers_militia -= 0.4; Q.g_clash += k; }
+    if (Q.g_target == 'sa') { add('unemployed_nsdap', -0.3 * k); add('workers_nsdap', -0.15 * k); if (!early) Q.sa_strength = Math.max(0, Q.sa_strength - 1.5 * k); train(0.4); press(0.5); Q.workers_militia -= 0.3; Q.g_clash += k; }
+    if (Q.g_target == 'strike') { vote('workers', 0.2 * k); if (left) add('l_org', 0.5 * k); else add('left_strength', 0.2 * k); if (early) add('councils', 0.6 * k); press(0.4); }
+    if (Q.g_target == 'estates') { vote('rural', 0.4 * k); press(0.5); add('dnvp_relation', -0.2); Q.g_clash += 0.4 * k; }
+    if (Q.g_target == 'protect') { vote('workers', 0.08 * k); if (left) add('l_front', 0.25); Q.workers_militia += 0.3; }
+    if (Q.g_target == 'quiet') { if (left) add('l_repress', -0.8); else add('reformist_dissent', -0.4); train(-0.3); }
+    for (const c of ['unemployed_nsdap', 'workers_nsdap']) Q[c] = Math.max(0, Q[c] || 0);
+    // the state
+    if (Q.g_banned) { Q.g_ban_t -= 1; if (Q.g_ban_t <= 0 && !(kpd && left && Q.rfb_banned && !early)) Q.g_banned = 0; }
+    else if (left && kpd && Q.rfb_banned && !early) { Q.g_banned = 1; Q.g_ban_t = 6; }
+    const since = x => t - (x || -999), inoffice = left ? Q.l_in_gov : Q.spd_in_government;
+    if (!Q.g_ev) {
+        if (Q.g_age == 4 && !Q.g_cmd) Q.g_ev = 'command';
+        else if (Q.g_clash >= 7) { Q.g_ev = 'revenge'; Q.g_clash = 0; }
+        else if (!Q.g_banned && !inoffice && t > -98 && since(Q.g_last_ban) > 20 && (Q.workers_militia >= 45 || (left && Q.l_repress >= 60))) { Q.g_ev = 'ban'; Q.g_last_ban = t; }
+        else if (Q.g_w >= 1 && !Q.g_banned && since(Q.g_last_depot) > 18 && ((left && Q.l_repress >= 50) || Q.g_w >= 2) && t % 3 == 0) { Q.g_ev = 'depot'; Q.g_last_depot = t; }
+        else if (Q.g_l >= 1 && !Q.g_soldiers && t % 4 == 0) { Q.g_ev = 'soldiers'; Q.g_soldiers = 1; }
+    }
+}
+if (Q.g_on) {
+    Q.workers_militia = Math.max(1, Math.min(200, Q.workers_militia)); Q.g_train = Math.max(0, Math.min(100, Q.g_train)); Q.g_fund = Math.max(0, Q.g_fund);
+    const p = Q.g_w + Q.g_l + Q.g_s;
+    Q.g_prep = p; Q.g_ready = Q.g_w && Q.g_l && Q.g_s && p >= 4 ? 1 : 0;
+    if (left) Q.l_prep = p / 2; else Q.spd_red_prep = p / 2;
+}
+// what the Red Guards of an SPD player add to the Reichsbanner in the street and in a civil war
+Q.g_force = Q.g_on && !left && !Q.council_rep ? Q.workers_militia * Q.g_train / 100 * (Q.g_rb == 1 ? 1.5 : 1) : 0;
+Q.g_force_d = Math.round(Q.g_force); Q.g_rb_d = Math.round(Q.rb_strength || 0);
+Q.g_men_d = Math.round(Q.workers_militia); Q.workers_militia_disp = Q.g_men_d; Q.g_train_d = Math.round(Q.g_train);
+!}
+
+# ---------------------------------------------------------------- the deck and the menu
+
+@deck
+title: Red Guards
+is-deck: true
+card-image: img/barricades.jpg
+view-if: g_on = 1 and council_rep != 1 and not rubicon
+
+- #guards_affairs
+
+@menu
+title: Red Guards
+is-pinned-card: true
+tags: lp_advisor
+card-image: img/spartakus.jpg
+view-if: g_on = 1 and council_rep != 1 and not rubicon
+new-page: true
+
+= Red Guards
+
+About [+ g_men_d +] thousand workers belong to our Red Guards. Training and weapons: [+ g_train_d +] of 100. Defence fund: [+ g_fund +]. Standing orders: [? if g_target = "protect" : protecting meetings and workers' districts?][? if g_target = "freikorps" : fighting the Freikorps?][? if g_target = "sa" : fighting the NSDAP on the streets?][? if g_target = "strike" : keeping out strikebreakers?][? if g_target = "estates" : supporting the farm workers?][? if g_target = "quiet" : staying out of sight?].
+
+[? if g_banned : **The Red Guards are banned.** Fewer people join until the ban is lifted. ?]
+
+Preparation for an uprising: weapons [+ g_w +] of 2, contacts in the barracks [+ g_l +] of 2, railways and power stations [+ g_s +] of 2. [? if g_upkeep > 0 : With this many members, the Red Guards cost [+ g_upkeep +] from the fund every six months. ?]
+
+- #guards_affairs
+- @root: Return to main
+
+# ---------------------------------------------------------------- how the SPD gets them
+
+@start
+title: Workers in Arms
+new-page: true
+is-card: true
+tags: party_affairs
+view-if: g_on != 1 and player_left != 1 and council_rep != 1 and not rubicon and ((early = 1 and (left_strength >= 22 or spd_red >= 1 or workers_militia >= 10)) or spd_red >= 1)
+card-image: img/spartakus.jpg
+frequency: 120
+
+= Workers in Arms
+
+The left of the party demands Red Guards: armed units of the factories that are responsible to the party and the works councils, and not to the state. The reformists regard this as preparation for a civil war.
+
+- @start_go
+- @root: Not now.
+- @easy_discard
+
+@start_go
+title: Found the Red Guards.
+subtitle: Opens a deck of its own. Reformist dissent rises, left dissent falls. Relations with the bourgeois parties worsen. -1 resources
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: {!
+Q.month_actions += 1; Q.resources -= 1; Q.g_on = 1; Q.g_fund = (Q.g_fund || 0) + 2; Q.g_train = Math.max(18, Q.g_train || 0); Q.g_target = 'protect'; Q.g_time = Q.time; Q.g_age = 0;
+Q.workers_militia = (Q.workers_militia || 0) + 8;
+const p = Q.spd_red_prep || 0; Q.g_w = Math.min(2, p); Q.g_s = Math.min(2, p); Q.g_l = p >= 3 ? 2 : 0;
+Q.left_strength += 4; Q.left_dissent -= 8; Q.reformist_dissent += 9; Q.labor_dissent += 3; Q.z_relation -= 5; Q.ddp_relation -= 5; Q.dvp_relation -= 7; Q.kpd_relation += 3;
+if (Q.early == 1) Q.uspd_relation += 3;
+!}
+
+The first units are formed in the metalworks of Berlin, Leipzig and the Ruhr. They elect delegates to a joint committee with the party.
+
+# ---------------------------------------------------------------- cards
+
+@fund
+title: The Defence Fund
+new-page: true
+is-card: true
+tags: guards_affairs
+view-if: g_on = 1 and g_t_fund <= 0
+card-image: img/no_money.jpg
+frequency: 90
+
+= The Defence Fund
+
+The fund contains [+ g_fund +]. It pays for rifles, lorries and the families of members who have been arrested. [? if g_level = 0 : The party does not contribute regularly. ?][? if g_level > 0 : The party contributes [+ g_level +] every six months. ?]
+
+- @fund_one
+- @fund_all
+- @fund_collect
+- @fund_moscow
+- @fund_level
+- @fund_stop
+- @fund_back
+- @root: Not now.
+- @easy_discard
+
+@fund_one
+title: Transfer 1 from the party treasury.
+subtitle: -1 resources, +1 defence fund
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: month_actions += 1; g_t_fund = 2; resources -= 1; g_fund += 1
+
+The treasurer enters it as an expense for sports equipment.
+
+@fund_all
+title: Transfer 3 from the party treasury.
+subtitle: -3 resources, +4 defence fund. [? if player_left = 1 : Internal dissent rises. ?][? if player_left != 1 : Reformist dissent rises. ?]
+choose-if: resources >= 3
+unavailable-subtitle: Requires 3 resources.
+on-arrival: month_actions += 1; g_t_fund = 2; resources -= 3; g_fund += 4; reformist_dissent += 5 if player_left != 1; l_unity -= 3 if player_left = 1
+
+With this sum, whole shipments can be bought at a better price.
+
+@fund_collect
+title: Collect money in the factories.
+subtitle: +1 defence fund. +2, if [? if player_left = 1 : our organization in the factories is 40 or more?][? if player_left != 1 : the strength of the left is 35 or more?]. [? if player_left = 1 : The state will respond with repression. ?][? if player_left != 1 : Reformist dissent rises. ?]
+on-arrival: month_actions += 1; g_t_fund = 3; g_fund += 1; g_fund += 1 if player_left = 1 and l_org >= 40; g_fund += 1 if player_left != 1 and left_strength >= 35; l_repress += 2 if player_left = 1; reformist_dissent += 1.2 if player_left != 1
+
+Stamps are sold at the factory gates on payday.
+
+@fund_moscow
+title: Ask Moscow for money.
+subtitle: Requires confidence of Moscow of 50. +3 defence fund. Members get less say.
+view-if: player_left = 1 and player_party = "kpd" and l_free != 1 and year >= 1920
+choose-if: l_moscow >= 50
+unavailable-subtitle: Requires confidence of Moscow of 50. Now: [+ l_moscow_disp +].
+on-arrival: month_actions += 1; g_t_fund = 5; g_fund += 3; l_moscow -= 3; l_dem -= 5; l_f1 += 3
+
+A courier brings the money through the Soviet trade mission. The Comintern will want to know how it was used.
+
+@fund_level
+title: Contribute regularly.
+subtitle: The party pays 1 more every six months, as long as it can.
+view-if: g_level < 2
+on-arrival: month_actions += 1; g_t_fund = 2; g_level += 1
+
+The contribution becomes a part of the budget.
+
+@fund_stop
+title: End the regular contribution.
+view-if: g_level > 0
+on-arrival: g_t_fund = 2; g_level = 0
+
+The Red Guards will have to pay for themselves.
+
+@fund_back
+title: Take 2 back for the party.
+subtitle: +2 resources, -2 defence fund
+choose-if: g_fund >= 2
+unavailable-subtitle: The fund does not contain enough.
+on-arrival: g_t_fund = 2; resources += 2; g_fund -= 2
+
+The commanders protest, but hand over the money.
+
+@org
+title: Recruiting and Training
+new-page: true
+is-card: true
+tags: guards_affairs
+view-if: g_on = 1 and g_t_org <= 0
+card-image: img/workers_3.jpg
+frequency: 120
+
+= Recruiting and Training
+
+The Red Guards have [+ g_men_d +] thousand members. Training and weapons: [+ g_train_d +] of 100. [? if g_train_d < 30 : Most of them have never fired a rifle. ?][? if g_train_d >= 30 and g_train_d < 60 : The veterans of the war have taught the younger members the basics. ?][? if g_train_d >= 60 : They are as well trained as many units of the Reichswehr. ?]
+
+- @org_drill
+- @org_veterans
+- @org_works
+- @org_women
+- @org_joint
+- @org_cut
+- @root: Not now.
+- @easy_discard
+
+@org_drill
+title: Train small groups outside the cities.
+subtitle: Training +9. [? if player_left = 1 : The state will respond with repression. ?][? if player_left != 1 : Reformist dissent rises. ?] -1 defence fund
+choose-if: g_fund >= 1
+unavailable-subtitle: The defence fund is empty.
+on-arrival: month_actions += 1; g_t_org = 2; g_fund -= 1; g_train += 9; l_def += 9 if player_left = 1; l_repress += 2 if player_left = 1; reformist_dissent += 1.2 if player_left != 1
+
+On Sundays, hiking clubs with remarkably heavy rucksacks leave for the forests.
+
+@org_veterans
+title: Recruit veterans of the front.
+subtitle: +10 thousand members, training +3. -1 defence fund
+choose-if: g_fund >= 1
+unavailable-subtitle: The defence fund is empty.
+on-arrival: month_actions += 1; g_t_org = 2; g_fund -= 1; workers_militia += 10; g_train += 3; l_def += 3 if player_left = 1; l_repress += 1 if player_left = 1; reformist_dissent += 0.6 if player_left != 1
+
+Many of them have been without work since they came home.
+
+@org_works
+title: Form units in the large factories.
+subtitle: +7 thousand members. [? if player_left = 1 : Strengthens our organization in the factories. ?][? if player_left != 1 : The left of the party becomes stronger. ?]
+on-arrival: month_actions += 1; g_t_org = 3; workers_militia += 7; g_train -= 1; l_def -= 1 if player_left = 1; l_org += 4 if player_left = 1; left_strength += 1.6 if player_left != 1
+
+Every department elects a group leader. The rifles have to be shared.
+
+@org_women
+title: Admit women as couriers, medics and guards.
+subtitle: +4 thousand members, training +2. Popular with workers. [? if player_left = 1 : Internal dissent falls. ?][? if player_left != 1 : Left dissent falls. ?]
+on-arrival: month_actions += 1; g_t_org = 3; workers_militia += 4; g_train += 2; l_def += 2 if player_left = 1; workers_kpd += 1*l_eff if player_left = 1 and player_party = "kpd"; workers_sapd += 1*l_eff if player_left = 1 and player_party = "uspd"; workers_spd += 1*(1-dissent) if player_left != 1; l_unity += 2 if player_left = 1; left_dissent -= 2 if player_left != 1
+
+Some commanders object, until they notice that the police hardly ever search women.
+
+@org_joint
+title: Build joint units with the other workers' parties.
+subtitle: +6 thousand members. Brings the workers of all parties closer together. [? if player_left != 1 : Relations with the KPD improve, relations with the bourgeois parties worsen. ?]
+on-arrival: month_actions += 1; g_t_org = 4; workers_militia += 6; l_front += 7 if player_left = 1; kpd_relation += 3.5 if player_left != 1; l_spd += 2 if player_left = 1; l_oth += 3 if player_left = 1; l_moscow -= 2 if player_left = 1 and player_party = "kpd"; z_relation -= 3 if player_left != 1; dvp_relation -= 3 if player_left != 1
+
+The units have a commander from each party. In practice, the older one decides.
+
+@org_cut
+title: Dismiss unreliable members.
+subtitle: The Red Guards lose a third of their members. Training +6. [? if player_left = 1 : State repression declines. ?][? if player_left != 1 : Reformist dissent falls. ?]
+view-if: workers_militia >= 25
+on-arrival: month_actions += 1; g_t_org = 3; workers_militia *= 0.67; g_train += 6; l_def += 6 if player_left = 1; l_repress -= 5 if player_left = 1; reformist_dissent -= 3 if player_left != 1
+
+Some of those dismissed had been informers of the police.
+
+@target
+title: Standing Orders
+new-page: true
+is-card: true
+tags: guards_affairs
+view-if: g_on = 1 and g_t_target <= 0
+card-image: img/redfront.jpg
+frequency: 100
+
+= Standing Orders
+
+What should the Red Guards do from day to day? The effect depends on their numbers and their training. At present, their orders are: [? if g_target = "protect" : protecting meetings and workers' districts?][? if g_target = "freikorps" : fighting the Freikorps?][? if g_target = "sa" : fighting the NSDAP on the streets?][? if g_target = "strike" : keeping out strikebreakers?][? if g_target = "estates" : supporting the farm workers?][? if g_target = "quiet" : staying out of sight?].
+
+- @tar_protect
+- @tar_freikorps
+- @tar_sa
+- @tar_strike
+- @tar_estates
+- @tar_quiet
+- @root: Leave the orders as they are.
+- @easy_discard
+
+@tar_protect
+title: Protect meetings and workers' districts.
+subtitle: Every month: a few more members. Brings the workers closer together. No risks.
+view-if: g_target != "protect"
+on-arrival: month_actions += 1; g_t_target = 3; g_target = "protect"
+
+The guards accompany speakers, and stand in front of the union houses at night.
+
+@tar_freikorps
+title: Fight the Freikorps.
+subtitle: Every month: the Freikorps lose men, our training improves. Losses, and revenge attacks. [? if player_left = 1 : The state will respond with repression. ?][? if player_left != 1 : Reformist dissent rises. ?]
+view-if: g_target != "freikorps" and early = 1 and freikorps >= 1 and time < -46
+on-arrival: month_actions += 1; g_t_target = 3; g_target = "freikorps"
+
+Recruiting offices are closed down, and transports are ambushed.
+
+@tar_sa
+title: Fight the <span style="color: #7A3C00;">**NSDAP**</span> on the streets.
+subtitle: Every month: the NSDAP loses support[? if early != 1 : and the SA loses men?], our training improves. Losses, and revenge attacks. [? if player_left = 1 : The state will respond with repression. ?][? if player_left != 1 : Reformist dissent rises. ?]
+view-if: g_target != "sa" and year >= 1923
+on-arrival: month_actions += 1; g_t_target = 3; g_target = "sa"
+
+Their meetings in working-class districts are no longer held without our presence.
+
+@tar_strike
+title: Keep strikebreakers out of the factories.
+subtitle: Every month: popular with workers. [? if player_left = 1 : Strengthens our organization in the factories. ?][? if player_left != 1 : The left of the party becomes stronger. ?] [? if early = 1 : The councils gain authority. ?] [? if player_left = 1 : The state will respond with repression. ?][? if player_left != 1 : Reformist dissent rises. ?]
+view-if: g_target != "strike"
+on-arrival: month_actions += 1; g_t_target = 3; g_target = "strike"
+
+The pickets are no longer alone when the lorries of the Technical Emergency Corps arrive.
+
+@tar_estates
+title: Support the farm workers against the estate owners.
+subtitle: Every month: popular with rural voters. Some revenge attacks. [? if player_left = 1 : The state will respond with repression. ?][? if player_left != 1 : Reformist dissent rises. ?]
+view-if: g_target != "estates"
+on-arrival: month_actions += 1; g_t_target = 3; g_target = "estates"
+
+In Pomerania and Mecklenburg, the estate owners employ armed men of their own.
+
+@tar_quiet
+title: Stay out of sight.
+subtitle: Every month: [? if player_left = 1 : State repression declines. ?][? if player_left != 1 : Reformist dissent falls. ?] Training declines slowly.
+view-if: g_target != "quiet"
+on-arrival: month_actions += 1; g_t_target = 3; g_target = "quiet"
+
+Weapons are oiled and buried, and nobody marches.
+
+@ops
+title: Orders for the Red Guards
+new-page: true
+is-card: true
+tags: guards_affairs
+view-if: g_on = 1 and g_t_ops <= 0
+card-image: img/barricades.jpg
+frequency: 120
+
+= Orders for the Red Guards
+
+The committee of the Red Guards has worked out several operations. [+ g_men_d +] thousand members, training [+ g_train_d +]. Defence fund: [+ g_fund +].
+
+- @ops_strike
+- @ops_occupy
+- @ops_depot
+- @ops_disarm
+- @ops_trains
+- @ops_free
+- @root: Not now.
+- @easy_discard
+
+@ops_strike
+title: Protect a strike.
+subtitle: Requires 8 thousand members. Popular with workers. [? if player_left = 1 : Strengthens our organization in the factories. ?][? if player_left != 1 : The left of the party becomes stronger. ?] Brings the workers of all parties closer together.
+choose-if: workers_militia >= 8
+unavailable-subtitle: Requires 8 thousand members.
+on-arrival: month_actions += 1; g_t_ops = 3; workers_kpd += 2*l_eff if player_left = 1 and player_party = "kpd"; workers_sapd += 2*l_eff if player_left = 1 and player_party = "uspd"; workers_spd += 2*(1-dissent) if player_left != 1; l_org += 3 if player_left = 1; left_strength += 1.2 if player_left != 1; l_front += 4 if player_left = 1; kpd_relation += 2 if player_left != 1; l_repress += 2 if player_left = 1; reformist_dissent += 1.2 if player_left != 1
+
+After eleven days, the employers in Bielefeld withdraw the wage cut.
+
+@ops_occupy
+title: Occupy factories.
+subtitle: Requires 18 thousand members and training of 28. Popular with workers, unpopular with the middle classes. [? if player_left = 1 : Strengthens our organization in the factories. ?][? if player_left != 1 : The left of the party becomes stronger. ?] [? if early = 1 : The councils gain authority. ?] [? if player_left = 1 : The state will respond with repression. ?][? if player_left != 1 : Reformist dissent rises. ?] -1 defence fund
+choose-if: workers_militia >= 18 and g_train >= 28 and g_fund >= 1
+unavailable-subtitle: Requires 18 thousand members, training of 28 and 1 from the defence fund.
+on-arrival: month_actions += 1; g_t_ops = 4; g_fund -= 1; workers_kpd += 3*l_eff if player_left = 1 and player_party = "kpd"; workers_sapd += 3*l_eff if player_left = 1 and player_party = "uspd"; workers_spd += 3*(1-dissent) if player_left != 1; old_middle_kpd -= 2*l_eff if player_left = 1 and player_party = "kpd"; old_middle_sapd -= 2*l_eff if player_left = 1 and player_party = "uspd"; old_middle_spd -= 2*(1-dissent) if player_left != 1; new_middle_kpd -= 1*l_eff if player_left = 1 and player_party = "kpd"; new_middle_sapd -= 1*l_eff if player_left = 1 and player_party = "uspd"; new_middle_spd -= 1*(1-dissent) if player_left != 1; l_org += 8 if player_left = 1; left_strength += 3.2 if player_left != 1; councils += 10 if early = 1; l_unrest += 6 if player_left = 1; l_repress += 7 if player_left = 1; reformist_dissent += 4.2 if player_left != 1; capital_strike_progress += 0.5; dvp_relation -= 5; ddp_relation -= 4; radicalization += 1
+
+For two weeks, the works councils run the factories on their own. The owners call for the police.
+
+@ops_depot
+title: Raid an arms depot of the Reichswehr.
+subtitle: Requires training of 38. One more step in the preparation of weapons, training +3. [? if player_left = 1 : The state will respond with repression. ?][? if player_left != 1 : Reformist dissent rises. ?] -1 defence fund
+view-if: g_w < 2
+choose-if: g_train >= 38 and g_fund >= 1
+unavailable-subtitle: Requires training of 38 and 1 from the defence fund.
+on-arrival: month_actions += 1; g_t_ops = 4; g_fund -= 1; g_w += 1; g_train += 3; l_def += 3 if player_left = 1; l_repress += 6 if player_left = 1; reformist_dissent += 3.6 if player_left != 1; coup_progress += 0.3
+
+Two lorries drive up with forged papers, and leave with four hundred rifles.
+
+@ops_disarm
+title: [? if early = 1 and freikorps >= 1 : Disarm a unit of the Freikorps.?][? if early != 1 or freikorps < 1 : Raid the barracks of a right-wing league.?]
+subtitle: Requires 25 thousand members and training of 45. Weakens the paramilitaries of the right. Training +6, we lose 3 thousand members. [? if player_left = 1 : The state will respond with repression. ?][? if player_left != 1 : Reformist dissent rises. ?] -1 defence fund
+choose-if: workers_militia >= 25 and g_train >= 45 and g_fund >= 1
+unavailable-subtitle: Requires 25 thousand members, training of 45 and 1 from the defence fund.
+on-arrival: month_actions += 1; g_t_ops = 4; g_fund -= 1; workers_militia -= 3; g_train += 6; l_def += 6 if player_left = 1; l_repress += 8 if player_left = 1; reformist_dissent += 4.8 if player_left != 1; freikorps -= 35 if early = 1; freikorps = 0 if freikorps < 0; sa_strength -= 25 if early != 1; sa_strength = 0 if sa_strength < 0; sh_strength -= 15; l_unity += 3 if player_left = 1; left_dissent -= 3 if player_left != 1; g_clash += 2
+
+They are surprised in their sleep, and surrender after a short exchange of fire.
+
+@ops_trains
+title: Stop the troop trains.
+subtitle: Requires [? if player_left = 1 : organization in the factories of 38?][? if player_left != 1 : a strength of the left of 32?]. One more step in the preparation of the railways. [? if early = 1 : The Freikorps are weakened. ?] [? if player_left = 1 : The state will respond with repression. ?][? if player_left != 1 : Reformist dissent rises. ?]
+view-if: g_s < 2
+choose-if: (player_left = 1 and l_org >= 38) or (player_left != 1 and left_strength >= 32)
+unavailable-subtitle: The railwaymen would not follow us yet.
+on-arrival: month_actions += 1; g_t_ops = 4; g_s += 1; l_repress += 4 if player_left = 1; reformist_dissent += 2.4 if player_left != 1; freikorps -= 12 if early = 1; freikorps = 0 if freikorps < 0; reichswehr_loyalty -= 0.01
+
+The signals between Erfurt and Halle remain red for a whole night. The railwaymen now know that it can be done.
+
+@ops_free
+title: Free our prisoners.
+subtitle: Requires training of 50. [? if player_left = 1 : Internal dissent falls. ?][? if player_left != 1 : Left dissent falls. ?] [? if player_left = 1 : The state will respond with repression. ?][? if player_left != 1 : Reformist dissent rises. ?] -1 defence fund
+view-if: player_left = 1
+choose-if: g_train >= 50 and g_fund >= 1
+unavailable-subtitle: Requires training of 50 and 1 from the defence fund.
+on-arrival: month_actions += 1; g_t_ops = 5; g_fund -= 1; l_unity += 9 if player_left = 1; left_dissent -= 9 if player_left != 1; unemployed_kpd += 2*l_eff if player_left = 1 and player_party = "kpd"; unemployed_sapd += 2*l_eff if player_left = 1 and player_party = "uspd"; unemployed_spd += 2*(1-dissent) if player_left != 1; l_repress += 6 if player_left = 1; reformist_dissent += 3.6 if player_left != 1
+
+Seven members are taken out of the prison of Moabit in broad daylight. No shot is fired.
+
+@prep
+title: Preparing the Uprising
+new-page: true
+is-card: true
+tags: guards_affairs
+view-if: g_on = 1 and g_t_prep <= 0 and g_prep < 6 and (player_left = 1 or spd_red >= 1)
+card-image: img/generalstrike.jpg
+frequency: 110
+
+= Preparing the Uprising
+
+An uprising needs weapons ([+ g_w +] of 2), contacts among soldiers and policemen ([+ g_l +] of 2), and control of railways, power stations and telephones ([+ g_s +] of 2). Each step makes us stronger on the day. Outside of a great crisis, at least one step in each and four in total are necessary.
+
+Strength for a council republic: [? if player_left = 1 : [+ l_power +]. Needed: [+ l_need +].?][? if player_left != 1 and early = 1 : [+ rev_power +]. Needed: [+ rev_need +].?][? if player_left != 1 and early != 1 : see the card "The Left of the Party".?]
+
+- @prep_guns
+- @prep_men
+- @prep_rails
+- @root: Not now.
+- @easy_discard
+
+@prep_guns
+title: Weapons.
+subtitle: Training +4. [? if player_left = 1 : The state will respond with repression. ?][? if player_left != 1 : Reformist dissent rises. ?] -2 defence fund
+view-if: g_w < 2
+choose-if: g_fund >= 2
+unavailable-subtitle: Requires 2 from the defence fund. An arms depot could also be raided.
+on-arrival: month_actions += 1; g_t_prep = 2; g_fund -= 2; g_w += 1; g_train += 4; l_def += 4 if player_left = 1; l_repress += 3 if player_left = 1; reformist_dissent += 1.8 if player_left != 1
+
+Weapons are bought in Suhl and brought across the Belgian border.
+
+@prep_men
+title: Soldiers and policemen.
+subtitle: The army becomes less reliable. -1 defence fund
+view-if: g_l < 2
+choose-if: g_fund >= 1
+unavailable-subtitle: The defence fund is empty.
+on-arrival: month_actions += 1; g_t_prep = 2; g_fund -= 1; g_l += 1; l_loyal += 1 if player_left = 1; reichswehr_loyalty -= 0.02; l_repress += 1 if player_left = 1; reformist_dissent += 0.6 if player_left != 1
+
+We have contacts in eleven barracks and thirty-one police stations.
+
+@prep_rails
+title: Railways, power stations and telephones.
+subtitle: [? if player_left = 1 : Strengthens our organization in the factories. ?][? if player_left != 1 : The left of the party becomes stronger. ?] -1 defence fund
+view-if: g_s < 2
+choose-if: g_fund >= 1
+unavailable-subtitle: The defence fund is empty.
+on-arrival: month_actions += 1; g_t_prep = 2; g_fund -= 1; g_s += 1; l_org += 4 if player_left = 1; left_strength += 1.6 if player_left != 1
+
+Railwaymen, telephone operators and power station workers know what they have to do on the day.
+
+@banner
+title: Red Guards and Reichsbanner
+new-page: true
+is-card: true
+tags: guards_affairs
+view-if: g_on = 1 and player_left != 1 and rb_strength > 0 and not rb_explode and g_t_rb <= 0 and (early != 1 or time >= -46)
+card-image: img/reichsbanner.jpg
+frequency: 110
+
+= Red Guards and Reichsbanner
+
+The Reichsbanner has [+ g_rb_d +] thousand members, and defends the republic together with Democrats and the Center. The Red Guards have [+ g_men_d +] thousand, and defend the workers' movement. In a street battle or a civil war, both would fight on our side.
+
+[? if g_rb = 0 : There is no agreement between them. They compete for the same members, and the Reichsbanner is losing people to the Red Guards every month. ?][? if g_rb = 1 : They have a joint command, train together, and are becoming more militant. ?][? if g_rb = 2 : They have divided their tasks. The Reichsbanner protects meetings, and the Red Guards protect the factories. ?]
+
+- @ban_joint
+- @ban_divide
+- @ban_cadres
+- @ban_teach
+- @ban_merge
+- @ban_apart
+- @root: Not now.
+- @easy_discard
+
+@ban_joint
+title: Create a joint command.
+subtitle: Every month, both become better trained. The Red Guards count for half as much again in a civil war. Left dissent falls, reformist dissent rises. The Center and the liberals are outraged.
+view-if: g_rb != 1
+choose-if: spd_red >= 1 or left_strength >= 35
+unavailable-subtitle: Requires a strength of the left of 35, or a revolutionary programme.
+on-arrival: month_actions += 1; g_t_rb = 5; g_rb = 1; rb_militancy += 0.03; rb_strength *= 0.93; left_dissent -= 6; reformist_dissent += 8; z_relation -= 7; ddp_relation -= 7; lvp_relation -= 7; kpd_relation += 3
+
+Karl Höltermann takes command, with a metalworker from the Red Guards as his deputy. Many members of the Center leave the Reichsbanner.
+
+@ban_divide
+title: Divide the tasks.
+subtitle: The Reichsbanner no longer loses members. The Red Guards grow a little every month. Reformist dissent falls.
+view-if: g_rb != 2
+on-arrival: month_actions += 1; g_t_rb = 5; g_rb = 2; reformist_dissent -= 5; left_dissent += 2
+
+Meetings and demonstrations belong to the Reichsbanner, factories and workers' districts to the Red Guards.
+
+@ban_cadres
+title: Send Red Guards into the Reichsbanner.
+subtitle: The Red Guards lose 6 thousand members. The Reichsbanner becomes more militant, the left of the party becomes stronger. Reformist dissent rises.
+choose-if: workers_militia >= 15
+unavailable-subtitle: Requires 15 thousand members.
+on-arrival: month_actions += 1; g_t_rb = 5; workers_militia -= 6; rb_militancy += 0.05; left_strength += 3; reformist_dissent += 4; z_relation -= 2; ddp_relation -= 2
+
+Within a few months, they lead a third of the local groups in Saxony and Berlin.
+
+@ban_teach
+title: Let the veterans of the Reichsbanner train our people.
+subtitle: Training +9. Reformist dissent rises. -1 defence fund
+choose-if: g_fund >= 1
+unavailable-subtitle: The defence fund is empty.
+on-arrival: month_actions += 1; g_t_rb = 5; g_fund -= 1; g_train += 9; l_def += 9 if player_left = 1; reformist_dissent += 2
+
+The instructors were sergeants at Verdun, and expect nobody to be late.
+
+@ban_merge
+title: Dissolve the Red Guards into the Reichsbanner.
+subtitle: The Red Guards and all preparations for an uprising come to an end. The Reichsbanner gains their members, and becomes more militant. Reformist dissent falls, left dissent rises sharply.
+on-arrival: {!
+Q.month_actions += 1; Q.rb_strength += Q.workers_militia; Q.rb_militancy += Math.min(0.1, Q.workers_militia * Q.g_train / 40000);
+Q.resources += Math.min(2, Q.g_fund); Q.workers_militia = 0; Q.g_on = 0; Q.g_rb = 0; Q.g_fund = 0; Q.g_level = 0; Q.g_train = 0; Q.g_w = 0; Q.g_l = 0; Q.g_s = 0; Q.g_prep = 0; Q.g_ready = 0; Q.g_ev = ''; Q.g_force = 0; Q.g_cmd = 0; Q.spd_red_prep = 0;
+Q.reformist_dissent -= 9; Q.left_dissent += 14; Q.labor_dissent -= 3; Q.z_relation += 4; Q.ddp_relation += 4;
+!}
+
+The banners are handed over at a ceremony in Magdeburg. Some units do not appear.
+
+@ban_apart
+title: End the agreement.
+subtitle: Each organization goes its own way again.
+view-if: g_rb > 0
+on-arrival: g_t_rb = 5; g_rb = 0
+
+They will soon compete for the same members.
+
+# ---------------------------------------------------------------- events. g_ev names the one that is due.
+
+@command
+title: Who Commands?
+subtitle: The Red Guards want to know who gives the orders.
+tags: event
+view-if: g_ev = "command" and g_on = 1 and player_left != 1 and council_rep != 1
+new-page: true
+face-image: img/workers_2.jpg
+
+= Who Commands?
+
+The delegates of the Red Guards demand that commanders are elected by their units, and can be dismissed by them. The former officers and sergeants among them want a central command that is appointed by the party.
+
+- @com_elected
+- @com_central
+
+@com_elected
+title: The units elect their commanders.
+subtitle: More people will join every month. [? if player_left = 1 : Internal dissent falls. ?][? if player_left != 1 : Left dissent falls. ?]
+on-arrival: g_ev = ""; l_pending = ""; g_cmd = 1; l_unity += 4 if player_left = 1; left_dissent -= 4 if player_left != 1; workers_militia += 3; l_dem += 4 if player_left = 1
+
+Most units elect the men who had already led them. A few choose the best speaker.
+
+@com_central
+title: The party appoints a central command.
+subtitle: Training improves every month.
+on-arrival: g_ev = ""; l_pending = ""; g_cmd = 2; g_train += 4; l_def += 4 if player_left = 1; l_dem -= 4 if player_left = 1; l_moscow += 3 if player_left = 1 and player_party = "kpd"
+
+A staff with maps, a telephone and a typist moves into the back room of a tavern in Neukölln.
+
+@revenge
+title: Revenge
+subtitle: One of our commanders has been murdered.
+tags: event
+view-if: g_ev = "revenge" and g_on = 1 and player_left != 1 and council_rep != 1
+new-page: true
+face-image: img/protest.jpg
+
+= Revenge
+
+One of our commanders has been taken from his home at night and shot. [? if early = 1 : Everyone knows which battalion the murderers belong to, and the public prosecutor has closed the investigation. ?][? if early != 1 : The murderers belong to the right-wing leagues, and the court accepts their claim of self-defence. ?] The units are demanding an answer.
+
+- @rev_funeral
+- @rev_strike
+- @rev_blood
+
+@rev_funeral
+title: A public funeral.
+subtitle: Popular with workers. Brings the workers of all parties closer together.
+on-arrival: g_ev = ""; l_pending = ""; workers_kpd += 2*l_eff if player_left = 1 and player_party = "kpd"; workers_sapd += 2*l_eff if player_left = 1 and player_party = "uspd"; workers_spd += 2*(1-dissent) if player_left != 1; l_front += 5 if player_left = 1; kpd_relation += 2.5 if player_left != 1; workers_militia += 3
+
+Thirty thousand people follow the coffin. Social Democrats and Communists walk side by side.
+
+@rev_strike
+title: A one-day strike.
+subtitle: [? if player_left = 1 : Strengthens our organization in the factories. ?][? if player_left != 1 : The left of the party becomes stronger. ?] [? if player_left = 1 : The state will respond with repression. ?][? if player_left != 1 : Reformist dissent rises. ?]
+on-arrival: g_ev = ""; l_pending = ""; l_org += 6 if player_left = 1; left_strength += 2.4 if player_left != 1; workers_kpd += 1*l_eff if player_left = 1 and player_party = "kpd"; workers_sapd += 1*l_eff if player_left = 1 and player_party = "uspd"; workers_spd += 1*(1-dissent) if player_left != 1; l_repress += 3 if player_left = 1; reformist_dissent += 1.8 if player_left != 1; rev_moment += 4 if early = 1
+
+Work stops in most of the large factories of the city.
+
+@rev_blood
+title: Find the murderers.
+subtitle: Training +4. The middle classes are afraid of us. [? if player_left = 1 : The state will respond with repression. ?][? if player_left != 1 : Reformist dissent rises. ?]
+on-arrival: g_ev = ""; l_pending = ""; g_train += 4; l_def += 4 if player_left = 1; l_unity += 3 if player_left = 1; left_dissent -= 3 if player_left != 1; new_middle_kpd -= 3*l_eff if player_left = 1 and player_party = "kpd"; new_middle_sapd -= 3*l_eff if player_left = 1 and player_party = "uspd"; new_middle_spd -= 3*(1-dissent) if player_left != 1; old_middle_kpd -= 1*l_eff if player_left = 1 and player_party = "kpd"; old_middle_sapd -= 1*l_eff if player_left = 1 and player_party = "uspd"; old_middle_spd -= 1*(1-dissent) if player_left != 1; l_repress += 8 if player_left = 1; reformist_dissent += 4.8 if player_left != 1; workers_militia -= 1; g_clash += 2
+
+Two of them are found. Attacks on our members become less frequent, but more brutal.
+
+@ban
+title: The Ban of the Red Guards
+subtitle: The government wants to dissolve them.
+tags: event
+view-if: g_ev = "ban" and g_on = 1 and player_left != 1 and council_rep != 1
+new-page: true
+face-image: img/jail.jpg
+
+= The Ban of the Red Guards
+
+The government regards [+ g_men_d +] thousand armed workers as a threat, and has ordered the dissolution of the Red Guards. Their weapons are to be handed over within ten days.
+
+- @ban_hide
+- @ban_club
+- @ban_defy
+- @ban_obey
+
+@ban_hide
+title: Go underground.
+subtitle: The Red Guards lose a quarter of their members. Banned for eight months. -1 defence fund
+choose-if: g_fund >= 1
+unavailable-subtitle: The defence fund is empty.
+on-arrival: g_ev = ""; l_pending = ""; g_fund -= 1; workers_militia *= 0.75; g_banned = 1; g_ban_t = 8; g_train += 2; l_def += 2 if player_left = 1
+
+The lists of members are burned. The weapons are hidden in cemeteries, allotments and disused mines.
+
+@ban_club
+title: Turn them into sports clubs.
+subtitle: Legal again after four months. Training -6. [? if player_left = 1 : State repression declines. ?][? if player_left != 1 : Reformist dissent falls. ?]
+on-arrival: g_ev = ""; l_pending = ""; g_banned = 1; g_ban_t = 4; g_train -= 6; l_def -= 6 if player_left = 1; l_repress -= 4 if player_left = 1; reformist_dissent -= 2.4 if player_left != 1
+
+The new cycling clubs have a surprising number of members who do not own a bicycle.
+
+@ban_defy
+title: Refuse, and show our strength in public.
+subtitle: Requires 35 thousand members and training of 40. No ban. [? if player_left = 1 : Internal dissent falls. ?][? if player_left != 1 : Left dissent falls. ?] [? if player_left = 1 : The state will respond with repression. ?][? if player_left != 1 : Reformist dissent rises. ?]
+choose-if: workers_militia >= 35 and g_train >= 40
+unavailable-subtitle: Requires 35 thousand members and training of 40.
+on-arrival: g_ev = ""; l_pending = ""; l_unity += 6 if player_left = 1; left_dissent -= 6 if player_left != 1; l_repress += 12 if player_left = 1; reformist_dissent += 7.2 if player_left != 1; workers_kpd += 2*l_eff if player_left = 1 and player_party = "kpd"; workers_sapd += 2*l_eff if player_left = 1 and player_party = "uspd"; workers_spd += 2*(1-dissent) if player_left != 1; new_middle_kpd -= 2*l_eff if player_left = 1 and player_party = "kpd"; new_middle_sapd -= 2*l_eff if player_left = 1 and player_party = "uspd"; new_middle_spd -= 2*(1-dissent) if player_left != 1; coup_progress += 1; l_org += 2 if player_left = 1; left_strength += 0.8 if player_left != 1
+
+Columns march through the government quarter for three hours. The police do not intervene, and the ban remains on paper.
+
+@ban_obey
+title: Hand over the weapons.
+subtitle: The Red Guards lose half of their members and most of their weapons. All preparations of weapons are lost. [? if player_left = 1 : State repression declines. ?][? if player_left != 1 : Reformist dissent falls. ?]
+on-arrival: g_ev = ""; l_pending = ""; workers_militia *= 0.5; g_train -= 14; l_def -= 14 if player_left = 1; g_w = 0; l_unity -= 10 if player_left = 1; left_dissent += 10 if player_left != 1; l_repress -= 14 if player_left = 1; reformist_dissent -= 8.4 if player_left != 1
+
+Most of the rifles that are handed over no longer work. It is still a heavy blow.
+
+@depot
+title: The Police Find a Depot
+subtitle: Someone has talked.
+tags: event
+view-if: g_ev = "depot" and g_on = 1 and player_left != 1 and council_rep != 1
+new-page: true
+face-image: img/jail.jpg
+
+= The Police Find a Depot
+
+The police have found weapons under the floor of a workers' library. The newspapers of the right print the photographs on their front pages. There must be an informer.
+
+- @dep_deny
+- @dep_find
+- @dep_move
+
+@dep_deny
+title: We know nothing about it.
+subtitle: One step in the preparation of weapons is lost.
+on-arrival: g_ev = ""; l_pending = ""; g_w -= 1; g_w = 0 if g_w < 0; l_repress += 1 if player_left = 1; reformist_dissent += 0.6 if player_left != 1
+
+The librarian is sentenced to six months in prison, and says nothing.
+
+@dep_find
+title: Look for the informer.
+subtitle: One step in the preparation of weapons is lost. Training +5. Internal distrust grows.
+on-arrival: g_ev = ""; l_pending = ""; g_w -= 1; g_w = 0 if g_w < 0; g_train += 5; l_def += 5 if player_left = 1; l_unity -= 4 if player_left = 1; left_dissent += 4 if player_left != 1
+
+He is found, and expelled with his photograph in the party newspaper. Two innocent members were suspected before him.
+
+@dep_move
+title: Move all the other weapons tonight.
+subtitle: No weapons are lost. [? if player_left = 1 : The state will respond with repression. ?][? if player_left != 1 : Reformist dissent rises. ?] -1 defence fund
+choose-if: g_fund >= 1
+unavailable-subtitle: The defence fund is empty.
+on-arrival: g_ev = ""; l_pending = ""; g_fund -= 1; l_repress += 3 if player_left = 1; reformist_dissent += 1.8 if player_left != 1
+
+Coal carts, a hearse and a brewery wagon are on the road until morning.
+
+@soldiers
+title: Soldiers at the Door
+subtitle: A company wants to come over to us.
+tags: event
+view-if: g_ev = "soldiers" and g_on = 1 and player_left != 1 and council_rep != 1
+new-page: true
+face-image: img/Reichswehr.jpg
+
+= Soldiers at the Door
+
+Our contacts in a barracks report that a whole company no longer wants to obey its officers. The soldiers ask whether they should desert now, or stay where they are.
+
+- @sol_stay
+- @sol_come
+- @sol_teach
+
+@sol_stay
+title: Stay, and wait for the day.
+subtitle: One more step in the preparation of contacts.
+on-arrival: g_ev = ""; l_pending = ""; g_l += 1; g_l = 2 if g_l > 2; reichswehr_loyalty -= 0.01
+
+They agree on a password.
+
+@sol_come
+title: Come over with your weapons.
+subtitle: +2 thousand members, training +8. [? if player_left = 1 : The state will respond with repression. ?][? if player_left != 1 : Reformist dissent rises. ?]
+on-arrival: g_ev = ""; l_pending = ""; workers_militia += 2; g_train += 8; l_def += 8 if player_left = 1; l_repress += 6 if player_left = 1; reformist_dissent += 3.6 if player_left != 1; reichswehr_loyalty -= 0.01
+
+They bring two machine guns. The officers notice their absence at breakfast.
+
+@sol_teach
+title: Train our people in secret.
+subtitle: Training +5.
+on-arrival: g_ev = ""; l_pending = ""; g_train += 5; l_def += 5 if player_left = 1
+
+Every Thursday evening, a sergeant explains the machine gun to metalworkers.

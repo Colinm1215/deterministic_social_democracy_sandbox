@@ -36,7 +36,7 @@ We propose joint action to the other workers' parties.
 
 @programme_guard
 title: Protect our people.
-subtitle: Popular with workers and the unemployed. Strengthens our squads.
+subtitle: Popular with workers and the unemployed. Strengthens the Red Guards.
 on-arrival: l_pending = ""; l_def += 8; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; unemployed_kpd += 1*l_eff if player_party = "kpd"; unemployed_sapd += 1*l_eff if player_party = "uspd"
 
 We organize the protection of our meetings and offices.
@@ -242,7 +242,7 @@ Twenty-five thousand workers go on strike, fewer than we had hoped.
 
 @blutmai_barricade
 title: Defend the barricades in Wedding.
-subtitle: Popular with the unemployed. Relations with the SPD worsen. Strengthens our squads. The state will respond with repression. Unrest among the workers grows. Divides the workers' movement.
+subtitle: Popular with the unemployed. Relations with the SPD worsen. Strengthens the Red Guards. The state will respond with repression. Unrest among the workers grows. Divides the workers' movement.
 on-arrival: l_pending = ""; l_def += 7; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; l_repress += 11; l_unrest += 6; l_spd -= 12; l_front -= 4; rfb_banned = 1; rfb_strength *= 0.7; blutmai = 1
 
 The fighting in Wedding continues for two days. The police use armoured cars. Afterwards, the <span style="color: #700000;">**RFB**</span> is banned in the whole Reich.
@@ -577,17 +577,17 @@ We publish the names and incomes of the participants.
 
 @harzburg_answer
 title: Organize a counter-rally in Berlin.
-subtitle: Relations with the SPD and the [+ l_oth_name +] improve. Brings the workers of all parties closer together. Strengthens our squads. Unrest among the workers grows.
+subtitle: Relations with the SPD and the [+ l_oth_name +] improve. Brings the workers of all parties closer together. Strengthens the Red Guards. Unrest among the workers grows.
 on-arrival: l_pending = ""; l_front += 8; l_spd += 4; l_oth += 4; l_def += 3; l_unrest += 2
 
 Members of all workers' parties attend the rally in the Sportpalast.
 
 @harzburg_defence
-title: Alert our squads.
-subtitle: Strengthens our squads. The state will respond with repression. The SA shrinks.
+title: Alert the Red Guards.
+subtitle: Strengthens the Red Guards. The state will respond with repression. The SA shrinks.
 on-arrival: l_pending = ""; l_def += 8; l_repress += 2; sa_strength -= 5
 
-Our squads are placed on alert.
+The Red Guards are placed on alert.
 
 @sapd
 title: The Expelled
@@ -665,14 +665,14 @@ Heinz Neumann wants to fight the <span style="color: #7A3C00;">**NSDAP**</span> 
 
 @neumann_yes
 title: Let him go.
-subtitle: Moscow will approve. Internal dissent falls. Weakens our squads. Strengthens the [+ l_f1_name +]. Weakens the [+ l_f3_name +].
+subtitle: Moscow will approve. Internal dissent falls. Weakens the Red Guards. Strengthens the [+ l_f1_name +]. Weakens the [+ l_f3_name +].
 on-arrival: l_pending = ""; l_moscow += 6; l_f3 -= 9; l_f1 += 5; l_unity += 4; l_def -= 3; l_neumann_out = 1
 
 Neumann loses his offices and is sent abroad.
 
 @neumann_keep
 title: He stays in Berlin.
-subtitle: Moscow will disapprove. Strengthens our squads. Weakens the NSDAP. Internal dissent rises. Strengthens the [+ l_f3_name +].
+subtitle: Moscow will disapprove. Strengthens the Red Guards. Weakens the NSDAP. Internal dissent rises. Strengthens the [+ l_f3_name +].
 on-arrival: l_pending = ""; l_moscow -= 10; l_f3 += 4; l_def += 3; workers_nsdap -= 0.6; unemployed_nsdap -= 1.0; new_middle_nsdap -= 0.6; old_middle_nsdap -= 0.6; rural_nsdap -= 0.6; catholics_nsdap -= 0.2; l_unity -= 3
 
 Neumann remains in Berlin. Moscow is displeased.
@@ -691,14 +691,14 @@ The Antifascist Action is meant to unite workers of all parties against the <spa
 
 @antifa_open
 title: Really anyone.
-subtitle: Popular with workers. Relations with the SPD and the [+ l_oth_name +] improve. Brings the workers of all parties closer together. Strengthens our squads. [? if player_party = "kpd" : Moscow will disapprove. ?]
+subtitle: Popular with workers. Relations with the SPD and the [+ l_oth_name +] improve. Brings the workers of all parties closer together. Strengthens the Red Guards. [? if player_party = "kpd" : Moscow will disapprove. ?]
 on-arrival: l_pending = ""; l_front += 11; l_def += 4; l_spd += 5; l_oth += 4; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_moscow -= 6 if player_party = "kpd"; kpd_truce = 1
 
 Whole groups of the Reichsbanner take part, against the orders of their leaders.
 
 @antifa_ours
 title: Under our leadership.
-subtitle: Popular with the unemployed. Strengthens our squads. Strengthens our organization in the factories. Brings the workers of all parties closer together. [? if player_party = "kpd" : Moscow will approve. ?]
+subtitle: Popular with the unemployed. Strengthens the Red Guards. Strengthens our organization in the factories. Brings the workers of all parties closer together. [? if player_party = "kpd" : Moscow will approve. ?]
 on-arrival: l_pending = ""; l_def += 6; l_org += 3; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_front += 2; l_moscow += 4 if player_party = "kpd"
 
 Many join, but few Social Democrats among them.
@@ -732,7 +732,7 @@ The <span style="color: #000000;">**Center**</span> regards Papen as a traitor, 
 
 @papen_guard
 title: Double watches.
-subtitle: Popular with the unemployed. Strengthens our squads.
+subtitle: Popular with the unemployed. Strengthens the Red Guards.
 on-arrival: l_pending = ""; l_def += 9; unemployed_kpd += 1*l_eff if player_party = "kpd"; unemployed_sapd += 1*l_eff if player_party = "uspd"; l_newgov = "papen"; next_election_year = 1932; next_election_month = 7; next_election_time = 55; sa_banned = 0; sa_strength += 60; sa_militancy += 0.1
 
 Almost a hundred people are killed in political violence in Prussia in June and July.
@@ -759,7 +759,7 @@ We pay for the defence of the accused workers. The evidence against them is fals
 
 @altona_guard
 title: Never again unprotected.
-subtitle: Popular with the unemployed. Strengthens our squads. The state will respond with repression. The SA shrinks.
+subtitle: Popular with the unemployed. Strengthens the Red Guards. The state will respond with repression. The SA shrinks.
 on-arrival: l_pending = ""; l_def += 7; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_repress += 4; sa_strength -= 8
 
 We organize the protection of the working-class districts.
@@ -829,7 +829,7 @@ She calls for a united front of all workers against fascism. Then she hands over
 
 @zetkin_speech_fight
 title: Call for resistance.
-subtitle: Popular with the unemployed and workers. Unrest among the workers grows. Strengthens our squads.
+subtitle: Popular with the unemployed and workers. Unrest among the workers grows. Strengthens the Red Guards.
 on-arrival: l_pending = ""; l_unrest += 7; l_def += 5; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; next_election_month = 11 if l_gov = "papen"; next_election_year = 1932 if l_gov = "papen"; next_election_time = 59 if l_gov = "papen"
 
 Twenty thousand people gather near the Reichstag to greet her.
@@ -885,7 +885,7 @@ General von Schleicher has become chancellor himself. He offers public works to 
 
 @schleicher_press
 title: "Now finish them off."
-subtitle: Popular with workers. Weakens the NSDAP. Brings the workers of all parties closer together. Strengthens our squads.
+subtitle: Popular with workers. Weakens the NSDAP. Brings the workers of all parties closer together. Strengthens the Red Guards.
 on-arrival: l_pending = ""; workers_nsdap -= 3.0; unemployed_nsdap -= 5.0; new_middle_nsdap -= 3.0; old_middle_nsdap -= 3.0; rural_nsdap -= 3.0; catholics_nsdap -= 1.0; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_front += 4; l_def += 3; l_newgov = "schleicher"
 
 We increase our efforts to win over disappointed supporters of the <span style="color: #7A3C00;">**NSDAP**</span>.
@@ -899,7 +899,7 @@ The unions negotiate with him without a result.
 
 @schleicher_ready
 title: Prepare for a coup.
-subtitle: Strengthens our squads. Strengthens our organization in the factories.
+subtitle: Strengthens the Red Guards. Strengthens our organization in the factories.
 on-arrival: l_pending = ""; l_def += 5; l_org += 3; l_illegal += 1; l_newgov = "schleicher"
 
 There are rumours about talks between Papen and Hitler.
@@ -931,7 +931,7 @@ go-to: left_events.january_won
 @january_rise
 title: To arms!
 choose-if: (l_power >= l_need - 12 and l_def >= 45)
-unavailable-subtitle: Requires strength of at least [+ l_need_min +], and defence squads of 45.
+unavailable-subtitle: Requires strength of at least [+ l_need_min +], and training of the Red Guards of 45.
 on-arrival: l_pending = ""; l_january = "rise"
 go-to: left_power.bid
 
@@ -1023,7 +1023,7 @@ In Austria, the Schutzbund has risen against the dictatorship of Dollfuss. The a
 
 @vienna_help
 title: Help refugees to escape.
-subtitle: Brings the workers of all parties closer together. Strengthens our squads. Internal dissent falls. -1 resources
+subtitle: Brings the workers of all parties closer together. Strengthens the Red Guards. Internal dissent falls. -1 resources
 choose-if: resources >= 1
 unavailable-subtitle: Not enough resources.
 on-arrival: l_pending = ""; l_front += 6; l_def += 4; resources -= 1; l_unity += 4
@@ -1032,7 +1032,7 @@ We help members of the Schutzbund to escape across the border.
 
 @vienna_learn
 title: Study the reasons for the defeat.
-subtitle: Strengthens our squads. Strengthens our organization in the factories.
+subtitle: Strengthens the Red Guards. Strengthens our organization in the factories.
 on-arrival: l_pending = ""; l_def += 7; l_org += 4
 
 Our report concludes that they had waited for too long.

@@ -48,9 +48,11 @@ Q.ledebour_advisor = 0;
 Q.thalheimer_advisor = 0;
 // playing as the USPD or the KPD (see left/), and the SPD's own revolutionary road
 for (const k of Object.keys(Q)) {
-    if (k.startsWith('l_') || k.startsWith('spd_red')) Q[k] = 0;
+    if (k.startsWith('l_') || k.startsWith('spd_red') || k.startsWith('g_')) Q[k] = 0;
 }
 Q.player_left = 0;
+// the Red Guards (see guards/)
+Q.g_on = 0; Q.g_target = ''; Q.g_ev = ''; Q.g_rb = 0; Q.g_force = 0; Q.workers_militia = 0;
 Q.player_party = 'spd';
 Q.sapd_name = 'SAPD';
 Q.l_pending = "";

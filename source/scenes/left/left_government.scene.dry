@@ -171,10 +171,10 @@ on-arrival: l_pending = ""; l_front += 5; l_putsch = 2; coup_progress = 2; l_loy
 As in 1920, the whole country is on strike. The troops have no trains, no telephones and no supplies. After two days, the soldiers begin to go back to their barracks, and Hindenburg withdraws the decree.
 
 @putsch_fight
-title: Arm our squads.
-subtitle: Weakens our squads.
+title: Arm the Red Guards.
+subtitle: Weakens the Red Guards.
 choose-if: (l_def >= 55)
-unavailable-subtitle: Requires defence squads 55. Now: [+ l_def_disp +].
+unavailable-subtitle: Requires training of the Red Guards of 55. Now: [+ l_def_disp +].
 on-arrival: l_pending = ""; l_def -= 15; l_putsch = 2; coup_progress = 3; l_unrest += 15
 
 After three days of fighting in Berlin, the troops surrender. More than two hundred people have been killed.

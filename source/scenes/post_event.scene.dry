@@ -285,7 +285,7 @@ if (Q.dissent < 0) {
 
 Q.sa_force = Q.sa_strength*Q.sa_militancy;
 Q.sh_force = Q.sh_strength*Q.sh_militancy;
-Q.rb_force = Q.rb_strength*Q.rb_militancy;
+Q.rb_force = Q.rb_strength*Q.rb_militancy + (Q.g_force || 0);
 Q.rfb_force = Q.rfb_strength*Q.rfb_militancy;
 Q.prussia_force = Q.prussian_police_strength*Q.prussian_police_militancy*Q.prussian_police_loyalty;
 if (Q.prussia_leader == "Strasser" || Q.prussia_leader == "Schleicher" || Q.prussia_leader == "Papen") Q.prussia_force = Q.prussian_police_strength*Q.prussian_police_militancy*(1 - Q.prussian_police_loyalty);
@@ -5166,6 +5166,8 @@ if ((!dynamicMode && !historicalMode && Q.difficulty != 1) || (Q.year == 1934 &&
   }
 }
 
+// the monthly turn of the Red Guards, before events are chosen
+this._runActions(this.game.scenes['guards.tick'].onArrival);
 Q.has_event = 0;
 // check if there are any cards in #event, and then go to main if not.
 var scene = this.game.scenes['post_event.events_choice'];

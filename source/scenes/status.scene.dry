@@ -108,7 +108,7 @@ Economic growth: [+ economic_growth_2 +]%
 
 [? if early = 1 and time < -90 : Authority of the councils: [+ councils_disp +] of 100 ?]
 
-[? if early = 1 and time < -46 : Workers' militia: [+ workers_militia_disp +] thousand ?]
+[? if early = 1 and time < -46 and g_on != 1 : Workers' militia: [+ workers_militia_disp +] thousand ?]
 
 [? if early = 1 and time < -80 : Freikorps: [+ freikorps_disp +] thousand ?]
 
@@ -310,11 +310,28 @@ Soviet relations: [+ soviet_relation +]
 
 @paramilitaries
 on-arrival: {!
+Q.g_men_d = Math.round(Q.workers_militia || 0); Q.g_train_d = Math.round((Q.player_left ? Q.l_def : Q.g_train) || 0);
 Q.rb_strength_2 = Q.rb_strength.toFixed(1);
 Q.rfb_strength_2 = Q.rfb_strength.toFixed(1);
 Q.sh_strength_2 = Q.sh_strength.toFixed(1);
 Q.sa_strength_2 = Q.sa_strength.toFixed(1);
 !}
+
+[? if g_on = 1 : <h1>Red Guards</h1> ?]
+
+[? if g_on = 1 : Members: [+ g_men_d +] thousand ?]
+
+[? if g_on = 1 : Training and weapons: [+ g_train_d +] of 100 ?]
+
+[? if g_on = 1 : Defence fund: [+ g_fund +][? if g_level > 0 : (+[+ g_level +] every six months)?] ?]
+
+[? if g_on = 1 : Orders: [? if g_target = "protect" : protecting meetings and workers' districts?][? if g_target = "freikorps" : fighting the Freikorps?][? if g_target = "sa" : fighting the NSDAP on the streets?][? if g_target = "strike" : keeping out strikebreakers?][? if g_target = "estates" : supporting the farm workers?][? if g_target = "quiet" : staying out of sight?] ?]
+
+[? if g_on = 1 : Preparation: weapons [+ g_w +]/2, barracks [+ g_l +]/2, railways [+ g_s +]/2 ?]
+
+[? if g_on = 1 and g_banned : **Banned** ?]
+
+[? if g_on = 1 and player_left != 1 and rb_strength > 0 and (early != 1 or time >= -46) : With the Reichsbanner: [? if g_rb = 0 : no agreement?][? if g_rb = 1 : joint command?][? if g_rb = 2 : divided tasks?]. They add [+ g_force_d +] to its strength in a civil war. ?]
 
 = Paramilitaries
 

@@ -336,14 +336,14 @@ Pictures of the wrecked chamber are printed all over the world.
 
 @brawl_back
 title: Return to the chamber the next morning.
-subtitle: Popular with workers and the unemployed. Internal dissent falls. Strengthens our squads. Brings the workers of all parties closer together.
+subtitle: Popular with workers and the unemployed. Internal dissent falls. Strengthens the Red Guards. Brings the workers of all parties closer together.
 on-arrival: l_pending = ""; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_unity += 5; l_def += 2; l_front += 4
 
 The deputies of the <span style="color: #c00000;">**SPD**</span> enter the chamber together with ours.
 
 @brawl_guards
 title: Organize guards of our own.
-subtitle: Strengthens our squads. The state will respond with repression. Weakens the NSDAP.
+subtitle: Strengthens the Red Guards. The state will respond with repression. Weakens the NSDAP.
 on-arrival: l_pending = ""; l_def += 6; l_repress += 3; workers_nsdap -= 0.6; unemployed_nsdap -= 1.0; new_middle_nsdap -= 0.6; old_middle_nsdap -= 0.6; rural_nsdap -= 0.6; catholics_nsdap -= 0.2
 
 Our own stewards now protect our deputies.
@@ -400,7 +400,7 @@ Our strength to hold Prussia: [+ l_p_hold +].
 
 @execution_defy
 title: Let them come. This is not Saxony.
-subtitle: Popular with workers. Brings the workers of all parties closer together. Strengthens our squads. Coalition dissent in Prussia falls. Unrest among the workers grows. The danger of a coup grows.
+subtitle: Popular with workers. Brings the workers of all parties closer together. Strengthens the Red Guards. Coalition dissent in Prussia falls. Unrest among the workers grows. The danger of a coup grows.
 choose-if: (l_p_hold >= 66)
 unavailable-subtitle: Requires strength to hold Prussia 66. Now: [+ l_p_hold +].
 on-arrival: l_pending = ""; l_front += 6; l_def += 3; l_p_cab += 8; l_unrest += 5; coup_progress += 1; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_p_reform += 1
@@ -437,10 +437,10 @@ Our strength to hold Prussia: [+ l_p_hold +].
 - @coup_strike
 
 @coup_hold
-title: Occupy the ministries, and call out the police, our squads and the factories.
+title: Occupy the ministries, and call out the police, the Red Guards and the factories.
 subtitle: Popular with workers. Brings the workers of all parties closer together. Weakens the NSDAP. Unrest among the workers grows.
 choose-if: (l_p_hold >= 72)
-unavailable-subtitle: Requires strength to hold Prussia 72 (now [+ l_p_hold +]). It is made up of workers' unity, organization, defence squads, relations with the <span style="color: #c00000;">**SPD**</span>, and our hold on the police.
+unavailable-subtitle: Requires strength to hold Prussia 72 (now [+ l_p_hold +]). It is made up of workers' unity, organization, the Red Guards, relations with the <span style="color: #c00000;">**SPD**</span>, and our hold on the police.
 on-arrival: l_pending = ""; l_front += 7; workers_kpd += 4*l_eff if player_party = "kpd"; workers_sapd += 4*l_eff if player_party = "uspd"; workers_nsdap -= 3.0; unemployed_nsdap -= 5.0; new_middle_nsdap -= 3.0; old_middle_nsdap -= 3.0; rural_nsdap -= 3.0; catholics_nsdap -= 1.0; l_unrest += 8; l_saved_prussia = 1; l_loyal += 2; l_p_cab += 20; coup_progress = 1
 go-to: left_government.form_mid
 
@@ -538,7 +538,7 @@ Five thousand unemployed workers are trained as policemen.
 
 @lp_police_ban
 title: [? if rfb_banned : Lift the ban on the RFB. ?][? if not rfb_banned : Restrict the use of force at demonstrations. ?]
-subtitle: Popular with workers. Strengthens our squads. State repression declines. Coalition dissent in Prussia rises. [? if player_party = "kpd" : Moscow will approve. ?]
+subtitle: Popular with workers. Strengthens the Red Guards. State repression declines. Coalition dissent in Prussia rises. [? if player_party = "kpd" : Moscow will approve. ?]
 on-arrival: month_actions += 1; l_cd_lp_police = 7; l_def += 6; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_repress -= 7; l_p_cab -= 5; l_moscow += 4 if player_party = "kpd"; rfb_strength += 25 if rfb_banned; rfb_banned = 0; l_p_reform += 1
 
 [? if l_pgov = "tol" : The Interior Minister agrees, because he needs our votes. ?][? if l_p_in : The restrictions on our organizations are lifted. ?]

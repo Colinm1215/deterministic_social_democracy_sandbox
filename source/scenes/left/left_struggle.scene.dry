@@ -105,7 +105,7 @@ The <span style="color: #7A3C00;">**SA**</span> has begun to open taverns and ho
 
 @ls_antifa_squads
 title: Organize patrols.
-subtitle: Strengthens our squads. [? if early != 1 or year >= 1923 : Weakens the NSDAP. ?] The state will respond with repression. The SA shrinks. -1 resources
+subtitle: Strengthens the Red Guards. [? if early != 1 or year >= 1923 : Weakens the NSDAP. ?] The state will respond with repression. The SA shrinks. -1 resources
 choose-if: resources >= 1
 unavailable-subtitle: Not enough resources.
 on-arrival: month_actions += 1; l_cd_ls_antifa = 4; l_def += 7; workers_nsdap -= 0.9; unemployed_nsdap -= 1.5; new_middle_nsdap -= 0.9; old_middle_nsdap -= 0.9; rural_nsdap -= 0.9; catholics_nsdap -= 0.3; l_repress += 3; sa_strength -= 6; resources -= 1
@@ -114,7 +114,7 @@ Patrols and house guards protect the district. The <span style="color: #7A3C00;"
 
 @ls_antifa_together
 title: Form joint committees with the <span style="color: #c00000;">**SPD**</span>, the Reichsbanner and the unions.
-subtitle: Relations with the SPD and the [+ l_oth_name +] improve. Brings the workers of all parties closer together. Strengthens our squads. [? if early != 1 or year >= 1923 : Weakens the NSDAP. ?]
+subtitle: Relations with the SPD and the [+ l_oth_name +] improve. Brings the workers of all parties closer together. Strengthens the Red Guards. [? if early != 1 or year >= 1923 : Weakens the NSDAP. ?]
 on-arrival: month_actions += 1; l_cd_ls_antifa = 4; l_front += 8; l_def += 3; workers_nsdap -= 0.9; unemployed_nsdap -= 1.5; new_middle_nsdap -= 0.9; old_middle_nsdap -= 0.9; rural_nsdap -= 0.9; catholics_nsdap -= 0.3; l_spd += 3; l_oth += 2
 
 A joint committee coordinates the protection of the district. Its members had mostly known each other as opponents.
@@ -357,59 +357,12 @@ on-arrival: month_actions += 1; l_cd_ls_fusion = 10; l_front += 2
 
 We declare that we are in favour of unity in principle.
 
-@ls_prep
-title: Preparing the Uprising
-new-page: true
-is-card: true
-tags: left_struggle
-view-if: l_cd_ls_prep <= 0 and (l_prep < 3 and (year >= 1930 or l_unrest >= 55 or early = 1))
-card-image: img/barricades.jpg
-frequency: 110
-
-= Preparing the Uprising
-
-An uprising needs weapons, support among soldiers and policemen, and control of railways, power stations and telephones. Of these three tasks, we have completed [+ l_prep +].
-
-Strength for a council republic: [+ l_power +]. Needed: [+ l_need +].
-
-- @ls_prep_guns
-- @ls_prep_men
-- @ls_prep_rails
-- @root: Not now.
-
-@ls_prep_guns
-title: Weapons.
-subtitle: Strengthens our squads. The state will respond with repression. -2 resources
-choose-if: resources >= 2 and (not l_prep_guns)
-unavailable-subtitle: Requires 2 resources.
-on-arrival: month_actions += 1; l_cd_ls_prep = 3; l_def += 5; l_repress += 4; resources -= 2; l_prep_guns = 1; l_prep += 1
-
-Weapons are brought across the Belgian border and from the factories of Suhl.
-
-@ls_prep_men
-title: Soldiers and police.
-subtitle: State repression declines. -1 resources
-choose-if: resources >= 1 and (not l_prep_men and l_loyal >= 1)
-unavailable-subtitle: Requires work among soldiers and police. Costs 1 resources.
-on-arrival: month_actions += 1; l_cd_ls_prep = 3; l_repress -= 4; resources -= 1; l_prep_men = 1; l_prep += 1; l_loyal += 1
-
-We have contacts in eleven barracks and thirty-one police stations.
-
-@ls_prep_rails
-title: Railways, power stations and telephones.
-subtitle: Strengthens our organization in the factories. -1 resources
-choose-if: resources >= 1 and (not l_prep_rails and l_org >= 40)
-unavailable-subtitle: Requires organization in the factories 40. Costs 1 resources.
-on-arrival: month_actions += 1; l_cd_ls_prep = 3; l_org += 4; resources -= 1; l_prep_rails = 1; l_prep += 1
-
-Railwaymen, telephone operators and power station workers know what they have to do on the day.
-
 @ls_rise
 title: The Council Republic
 new-page: true
 is-card: true
 tags: left_struggle
-view-if: l_cd_ls_rise <= 0 and (l_prep >= 3 and l_gov != "hitler")
+view-if: l_cd_ls_rise <= 0 and (g_ready = 1 and l_gov != "hitler")
 card-image: img/spartakus.jpg
 frequency: 120
 
@@ -419,7 +372,7 @@ The preparations are complete.
 
 Strength for a council republic: [+ l_power +]. Needed: [+ l_need +].
 
-Our strength consists of the organization in the factories, armed squads, the unity and unrest of the workers, our own votes, and the preparations. The army, the police and the <span style="color: #7A3C00;">**NSDAP**</span> count against us.
+Our strength consists of the organization in the factories, the Red Guards, the unity and unrest of the workers, our own votes, and the preparations. The army, the police and the <span style="color: #7A3C00;">**NSDAP**</span> count against us.
 
 - @ls_rise_go
 - @ls_rise_drill

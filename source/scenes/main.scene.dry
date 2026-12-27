@@ -1356,6 +1356,7 @@ max-cards: 3
 - @govt
 - @left_main.party
 - @left_main.govt
+- @guards.deck
 - @eco
 - @time
 - @time_2
@@ -2734,6 +2735,7 @@ max-cards: 4
 - @govt
 - @left_main.party
 - @left_main.govt
+- @guards.deck
 - @eco
 - @time
 - @time_2

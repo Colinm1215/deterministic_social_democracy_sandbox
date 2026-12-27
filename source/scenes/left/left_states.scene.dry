@@ -556,7 +556,7 @@ Our strength to resist: [+ l_st_hold +].
 title: Call a general strike, and block the railways.
 subtitle: Popular with workers. Brings the workers of all parties closer together. Unrest among the workers grows. The state will respond with repression. Coalition dissent in the states falls.
 choose-if: (l_st_hold >= 58)
-unavailable-subtitle: Requires strength 58 (now [+ l_st_hold +]). It is made up of workers' unity, organization, defence squads, and relations with the <span style="color: #c00000;">**SPD**</span>.
+unavailable-subtitle: Requires strength 58 (now [+ l_st_hold +]). It is made up of workers' unity, organization, the Red Guards, and relations with the <span style="color: #c00000;">**SPD**</span>.
 on-arrival: l_pending = ""; l_front += 6; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; l_unrest += 6; l_repress += 4; l_st_cabadd += 8; l_loyal += 1
 
 Railwaymen refuse to transport the troops. After nine days, the decree is withdrawn.
@@ -569,11 +569,11 @@ on-arrival: l_pending = ""; l_front -= 4; l_unity -= 5; workers_kpd -= 1 if play
 A Reich commissioner takes over the government.
 
 @march_bargain
-title: A bargain: we will disband the squads there.
-subtitle: Relations with the SPD improve. Weakens our squads. Internal dissent rises. [? if player_party = "kpd" : Moscow will disapprove. ?]
+title: A bargain: we will disband the Red Guards there.
+subtitle: Relations with the SPD improve. Weakens the Red Guards. Internal dissent rises. [? if player_party = "kpd" : Moscow will disapprove. ?]
 on-arrival: l_pending = ""; l_def -= 10; l_unity -= 4; l_spd += 3; l_moscow -= 4 if player_party = "kpd"
 
-We disband the armed squads in the state, and the government may stay.
+We disband the Red Guards in the state, and the government may stay.
 
 @frick
 title: The First Nazi Minister
@@ -641,11 +641,11 @@ on-arrival: l_pending = ""; workers_nsdap -= 3.6; unemployed_nsdap -= 6.0; new_m
 Best and others are arrested by the police of Hesse, although Leipzig protests.
 
 @boxheim_squads
-title: Prepare our squads.
-subtitle: Strengthens our squads. The state will respond with repression.
+title: Prepare the Red Guards.
+subtitle: Strengthens the Red Guards. The state will respond with repression.
 on-arrival: l_pending = ""; l_def += 7; l_repress += 2; l_illegal += 1
 
-Our squads are prepared for the worst.
+The Red Guards are prepared for the worst.
 
 @citizenship
 title: Hitler's Citizenship
@@ -695,7 +695,7 @@ The southern states are surprised by our support, and accept it.
 
 @uniforms_north
 title: Ban them in the north as well.
-subtitle: Popular with workers. Strengthens our squads. Unrest among the workers grows. The state will respond with repression. Weakens the NSDAP.
+subtitle: Popular with workers. Strengthens the Red Guards. Unrest among the workers grows. The state will respond with repression. Weakens the NSDAP.
 on-arrival: l_pending = ""; l_def += 5; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_unrest += 4; l_repress += 3; workers_nsdap -= 0.6; unemployed_nsdap -= 1.0; new_middle_nsdap -= 0.6; old_middle_nsdap -= 0.6; rural_nsdap -= 0.6; catholics_nsdap -= 0.2
 
 We enforce the ban ourselves in our districts.
@@ -883,7 +883,7 @@ Works councils find that some companies have paid money to the <span style="colo
 
 @sd_saxony_hundreds
 title: A joint workers' guard.
-subtitle: Strengthens our squads. Brings the workers of all parties closer together. The state will respond with repression. Coalition dissent in the states rises.
+subtitle: Strengthens the Red Guards. Brings the workers of all parties closer together. The state will respond with repression. Coalition dissent in the states rises.
 on-arrival: month_actions += 1; l_cd_sd_saxony = 8; l_def += 9; l_front += 4; l_repress += 4; l_st_cabadd -= 5; l_loyal += 1
 
 Members of all workers' parties train together.
@@ -929,7 +929,7 @@ Cooperatives sell their products without middlemen.
 
 @sd_thuringia_guard
 title: Clean out the police.
-subtitle: Strengthens our squads. State repression declines. Weakens the NSDAP. Coalition dissent in the states rises.
+subtitle: Strengthens the Red Guards. State repression declines. Weakens the NSDAP. Coalition dissent in the states rises.
 on-arrival: month_actions += 1; l_cd_sd_thuringia = 9; l_def += 4; l_repress -= 4; workers_nsdap -= 1.2; unemployed_nsdap -= 2.0; new_middle_nsdap -= 1.2; old_middle_nsdap -= 1.2; rural_nsdap -= 1.2; catholics_nsdap -= 0.4; l_st_cabadd -= 4
 
 Nazis are dismissed from the police.

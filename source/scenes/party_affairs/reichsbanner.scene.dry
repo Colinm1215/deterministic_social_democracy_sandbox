@@ -14,6 +14,8 @@ The *Reichsbanner* <span style="color: #000000;"><b><i>Schwarz</i></b></span>-<s
 
 [? if workers_spd < 46 or workers_spd < workers_nsdap or workers_spd < workers_kpd : The Reichsbanner is having a more difficult time recruiting, as the <span style="color: #c00000;">**SPD**</span> is no longer the dominant party among the workers. Many of its members have left. ?]
 
+[? if g_on = 1 and g_rb = 0 : Its leaders regard our Red Guards as competition, and want to know whom the party considers its real defence. ?]
+
 - @militant: Fund more military-style training and equipment for the Reichsbanner.
 - @militant_2: Use our existing resources to support more training for the Reichsbanner.
 - @same: Keep the Reichsbanner as it is.

@@ -468,7 +468,7 @@ Heinz Neumann belongs to the ultra-left, and wants to fight the <span style="col
 
 @neumann_beat
 title: Fight the <span style="color: #7A3C00;">**NSDAP**</span> on the streets.
-subtitle: Strengthens our squads. [? if early != 1 or year >= 1923 : Weakens the NSDAP. ?] The SA shrinks. The state will respond with repression. Strengthens the [+ l_f3_name +].
+subtitle: Strengthens the Red Guards. [? if early != 1 or year >= 1923 : Weakens the NSDAP. ?] The SA shrinks. The state will respond with repression. Strengthens the [+ l_f3_name +].
 choose-if: advisor_action_timer <= 0
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
 on-arrival: advisor_action_timer = 6; l_def += 8; workers_nsdap -= 1.2; unemployed_nsdap -= 2.0; new_middle_nsdap -= 1.2; old_middle_nsdap -= 1.2; rural_nsdap -= 1.2; catholics_nsdap -= 0.4; sa_strength -= 10; l_repress += 6; l_f3 += 5
@@ -911,7 +911,7 @@ A local branch of the metalworkers elects a committee from our ranks.
 
 @walcher_cadre
 title: Train experienced members.
-subtitle: Strengthens our squads. State repression declines.
+subtitle: Strengthens the Red Guards. State repression declines.
 choose-if: advisor_action_timer <= 0
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
 on-arrival: advisor_action_timer = 6; l_def += 4; l_repress -= 4; l_illegal += 1
@@ -972,7 +972,7 @@ Karl Liebknecht voted against the war credits in 1914. He is the most popular sp
 
 @karl_youth
 title: Lead the youth league.
-subtitle: Popular with the unemployed. Strengthens our squads. The state will respond with repression.
+subtitle: Popular with the unemployed. Strengthens the Red Guards. The state will respond with repression.
 choose-if: advisor_action_timer <= 0
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
 on-arrival: advisor_action_timer = 6; l_def += 7; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; l_repress += 3

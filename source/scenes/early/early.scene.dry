@@ -188,7 +188,7 @@ if (Q.prussia_leader == 'Hirsch' && at >= -93) Q.prussia_leader = 'Braun';
 // how strong a rising would be, and what stands against it; shown on the status page and on the cards
 Q.rev_party = Math.round(0.35 * Q.left_strength + (Q.spd_red >= 2 ? 10 : 0));
 Q.rev_councils = Math.round(0.25 * Q.councils + 4 * (Q.spd_red_prep || 0));
-Q.rev_arms = Math.round(Math.min(20, Q.workers_militia * 0.25));
+Q.rev_arms = Math.round(Math.min(22, Q.workers_militia * (Q.g_on ? 0.16 + Q.g_train / 280 : 0.25)));
 Q.rev_allies = Math.round((Q.uspd_merged ? 12 : 0.14 * Q.uspd_relation) + 0.08 * Q.kpd_relation);
 Q.rev_hour = Q.rev_moment || 0;
 Q.rev_power = Q.rev_party + Q.rev_councils + Q.rev_arms + Q.rev_allies + Q.rev_hour;
@@ -221,7 +221,7 @@ if (at >= 1) {
         // the party of 1927 goes on in left/left_turn
         Q.l_pending = ""; Q.l_newgov = 'marx'; Q.l_newpgov = 'weimar'; Q.l_seen_programme = 1; Q.l_last_time = 1; Q.rfb_strength = Math.max(100, Q.rfb_strength);
         if (Q.player_party == 'kpd') { Q.l_f1_name = "Thälmann's followers"; Q.l_f2_name = 'conciliators'; } else Q.l_f3_name = 'opposition communists';
-        Q.l_def = Math.max(Q.l_def, Q.player_party == 'kpd' ? 30 : 12); Q.l_prep = Math.min(1, Q.l_prep); Q.l_prep_guns = 0; Q.l_prep_men = 0; Q.l_prep_rails = 0;
+        Q.l_def = Math.max(Q.l_def, Q.player_party == 'kpd' ? 30 : 12); for (const k of ["g_w", "g_l", "g_s"]) Q[k] = Math.min(1, Q[k] || 0); if (Q.player_party == "kpd") Q.workers_militia = Math.max(25, Q.workers_militia);
         Q.sapd_name = Q.player_party == 'kpd' ? 'SAPD' : Q.l_name;
     }
 }

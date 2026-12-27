@@ -69,13 +69,13 @@ on-arrival: month_actions += 1; l_cd_lg_sa = 8; workers_nsdap -= 3.0; unemployed
 The police search all offices of the <span style="color: #7A3C00;">**SA**</span> and the SS on the same morning, and confiscate their funds.
 
 @lg_sa_guard
-title: Unite our squads and the Reichsbanner in a republican guard.
-subtitle: Strengthens our squads. The danger of a coup grows. Brings the workers of all parties closer together. Coalition dissent rises.
+title: Unite the Red Guards and the Reichsbanner in a republican guard.
+subtitle: Strengthens the Red Guards. The danger of a coup grows. Brings the workers of all parties closer together. Coalition dissent rises.
 choose-if: (l_gov != "tol")
 unavailable-subtitle: We are not in the government.
 on-arrival: month_actions += 1; l_cd_lg_sa = 8; l_def += 15; coup_progress += 2; l_front += 6; l_cab -= 6; l_reform += 1
 
-Our squads and the Reichsbanner are placed under the Interior Ministry.
+The Red Guards and the Reichsbanner are placed under the Interior Ministry.
 
 @lg_army
 title: Military Policy

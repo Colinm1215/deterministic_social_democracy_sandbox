@@ -48,7 +48,7 @@ title: Workers' Militia
 new-page: true
 is-card: true
 tags: party_affairs
-view-if: early = 1 and time < -46 and militia_card_t <= 0 and (time < -88 or left_strength >= 22 or workers_militia >= 5)
+view-if: g_on != 1 and early = 1 and time < -46 and militia_card_t <= 0 and (time < -88 or left_strength >= 22 or workers_militia >= 5)
 card-image: img/spartakus.jpg
 frequency: 100
 on-arrival: month_actions += 1; militia_card_t = 4
@@ -162,6 +162,7 @@ A general strike or a crisis of the state makes the situation more favourable fo
 - @lef_programme
 - @lef_lead
 - @lef_prepare
+- @guards.start
 - @lef_bid
 - @lef_leave
 - @root: Not now.
@@ -205,7 +206,7 @@ The new list is elected by a majority of thirty. [? if president = "Ebert" : Pre
 @lef_prepare
 title: Prepare the works, the railways and the power stations.
 subtitle: Preparation [+ spd_red_prep +] of 3. -1 resources
-view-if: spd_red >= 1 and spd_red_prep < 3
+view-if: g_on != 1 and spd_red >= 1 and spd_red_prep < 3
 choose-if: resources >= 1
 unavailable-subtitle: Not enough resources.
 on-arrival: month_actions += 1; spd_red_timer = 2; resources -= 1; spd_red_prep += 1; workers_militia += 5; councils += 4; left_strength += 2; reformist_dissent += 4; coup_progress += 0.5

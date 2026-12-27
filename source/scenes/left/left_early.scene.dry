@@ -73,6 +73,7 @@ const list = [
 if (!Q.l_pending && t >= Q.next_election_time) Q.l_pending = 'left_government.election';
 if (!Q.l_pending && t >= Q.next_election_time_prussia) Q.l_pending = 'left_prussia.election';
 if (!Q.l_pending) for (const [id, a, b, ok] of list) if (ok && t >= a && t <= b && !Q['l_seen_e_' + id]) { Q['l_seen_e_' + id] = 1; Q.l_pending = X + id; break; }
+if (!Q.l_pending && Q.g_ev) Q.l_pending = 'guards.' + Q.g_ev;
 Q.l_next = Q.l_pending || (Q.difficulty < 0 ? 'main.main_easy' : 'main');
 !}
 
@@ -124,7 +125,7 @@ Some local branches of the other parties respond.
 
 @fou_guard
 title: Organize armed workers.
-subtitle: Strengthens our squads. The state will respond with repression.
+subtitle: Strengthens the Red Guards. The state will respond with repression.
 on-arrival: l_pending = ""; l_def += 9; workers_militia += 5; l_repress += 3
 
 Many of our members have kept their rifles from the war.
@@ -268,7 +269,7 @@ Twelve million people are on strike. Kapp gives up after four days.
 
 @kap_arms
 title: Join the strike, and arm the workers.
-subtitle: Strengthens our squads and the workers' militia. The SPD will be alarmed.
+subtitle: Strengthens the Red Guards. The SPD will be alarmed.
 on-arrival: l_pending = ""; l_front += 7; l_def += 10; workers_militia += 20; councils += 8; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_repress += 5; l_spd -= 3
 
 Kapp gives up after four days. In the Ruhr and in Central Germany, armed workers control whole cities.
@@ -310,14 +311,14 @@ Most of the workers hand over their weapons. The Reichswehr marches in neverthel
 
 @rua_fight
 title: Hold the Ruhr.
-subtitle: Popular with workers in the Ruhr. We will lose many of our squads.
+subtitle: Popular with workers in the Ruhr. We will lose many of the Red Guards.
 on-arrival: l_pending = ""; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; l_def -= 10; workers_militia -= 14; l_repress += 8; l_unrest += 6; l_spd -= 6
 
 The front holds for two weeks. More than a thousand workers are killed, most of them after they had surrendered.
 
 @rua_hide
 title: Withdraw, and hide the weapons.
-subtitle: Strengthens our squads.
+subtitle: Strengthens the Red Guards.
 on-arrival: l_pending = ""; l_def += 6; l_repress += 3; workers_militia -= 6
 
 Rifles and machine guns disappear into disused mines.
@@ -468,7 +469,7 @@ A law for the protection of the Republic is passed. The judges who are to apply 
 
 @rth_arms
 title: Form joint defence units in the factories.
-subtitle: Strengthens our squads. The state will respond with repression.
+subtitle: Strengthens the Red Guards. The state will respond with repression.
 on-arrival: l_pending = ""; l_def += 9; workers_militia += 6; l_repress += 5; l_front += 3
 
 In Saxony and Thuringia, they are called the Proletarian Hundreds.
@@ -632,7 +633,7 @@ In Saxony and Thuringia, left Social Democrats want to form governments with the
 
 @oct_enter
 title: Enter the state governments.
-subtitle: Relations with the SPD improve. Strengthens our squads.
+subtitle: Relations with the SPD improve. Strengthens the Red Guards.
 on-arrival: l_pending = ""; l_spd += 8; l_front += 8; l_def += 6; workers_militia += 8; l_repress += 6; l_moscow += 4 if player_party = "kpd"
 
 After three weeks, the Reichswehr deposes the government of Saxony. The government of Thuringia resigns.
@@ -676,7 +677,7 @@ General von Seeckt, who has been given executive power, has banned the <span sty
 
 @ban_under
 title: Build an underground organization.
-subtitle: Strengthens our squads. -1 resources
+subtitle: Strengthens the Red Guards. -1 resources
 choose-if: resources >= 1
 unavailable-subtitle: Not enough resources.
 on-arrival: l_pending = ""; resources -= 1; l_def += 7; l_repress -= 8; l_unity += 3
@@ -825,8 +826,8 @@ on-arrival: l_pending = ""; workers_kpd += 2*l_eff if player_party = "kpd"; work
 Tens of thousands take part in Berlin.
 
 @vin_guard
-title: Prepare our squads for a similar situation.
-subtitle: Strengthens our squads. The state will respond with repression.
+title: Prepare the Red Guards for a similar situation.
+subtitle: Strengthens the Red Guards. The state will respond with repression.
 on-arrival: l_pending = ""; l_def += 7; l_repress += 3
 
 We study how the police operated.

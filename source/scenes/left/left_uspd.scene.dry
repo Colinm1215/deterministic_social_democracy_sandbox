@@ -182,7 +182,7 @@ on-arrival: month_actions += 1; l_cd_uc_bridge = 5; l_front += 7; l_spd += 4; l_
 Local representatives of both parties meet at our invitation. They agree to protect each other's meetings.
 
 @uc_guard
-title: Protection League
+title: Defending the Party
 new-page: true
 is-card: true
 tags: uspd_party
@@ -190,27 +190,17 @@ view-if: l_cd_uc_guard <= 0 and (player_party = "uspd")
 card-image: img/schutzbund.png
 frequency: 85
 
-= Protection League
+= Defending the Party
 
-[? if early = 1 : Our stewards protect strikes and meetings. The Freikorps and the nationalist leagues are much better armed. ?][? if early != 1 : We have no paramilitary organization of our own. Our meetings are increasingly attacked by the <span style="color: #7A3C00;">**SA**</span>. ?]
+[? if early = 1 : Our stewards protect strikes and meetings. The Freikorps and the nationalist leagues are much better armed. ?][? if early != 1 : Our meetings are increasingly attacked by the <span style="color: #7A3C00;">**SA**</span>. ?]
 
-- @uc_guard_build
 - @uc_guard_joint
 - @uc_guard_legal
 - @root: Not now.
 
-@uc_guard_build
-title: Build a protection league.
-subtitle: Strengthens our squads. The state will respond with repression. -1 resources
-choose-if: resources >= 1
-unavailable-subtitle: Not enough resources.
-on-arrival: month_actions += 1; l_cd_uc_guard = 5; l_def += 8; l_repress += 2; resources -= 1
-
-Members of the workers' sports clubs volunteer to protect our meetings.
-
 @uc_guard_joint
 title: Cooperate with the Reichsbanner and the RFB.
-subtitle: Relations with the SPD and the [+ l_oth_name +] improve. Strengthens our squads. Brings the workers of all parties closer together.
+subtitle: Relations with the SPD and the [+ l_oth_name +] improve. Strengthens the Red Guards. Brings the workers of all parties closer together.
 view-if: (early != 1 or year >= 1925)
 on-arrival: month_actions += 1; l_cd_uc_guard = 5; l_def += 4; l_front += 7; l_spd += 2; l_oth += 2
 
@@ -218,7 +208,7 @@ In Leipzig, all three organizations agree on a common plan for the protection of
 
 @uc_guard_legal
 title: Rely on lawyers instead.
-subtitle: Popular with the new middle class. State repression declines. Strengthens our squads.
+subtitle: Popular with the new middle class. State repression declines. Strengthens the Red Guards.
 on-arrival: month_actions += 1; l_cd_uc_guard = 5; l_repress -= 8; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"; l_def += 1
 
 Kurt Rosenfeld and Hans Litten defend our members in court without pay.
@@ -323,7 +313,7 @@ Our youth league is large in relation to the party, and more radical than the ex
 
 @uc_youth_lead
 title: Give them the platform.
-subtitle: Popular with the unemployed and workers. Strengthens our squads. Members get more say. Internal dissent rises.
+subtitle: Popular with the unemployed and workers. Strengthens the Red Guards. Members get more say. Internal dissent rises.
 on-arrival: month_actions += 1; l_cd_uc_youth = 6; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_def += 3; l_dem += 3; l_unity -= 2
 
 Two members of the youth league join the executive.
@@ -337,7 +327,7 @@ Several hundred young people attend courses on economics and history, and sports
 
 @uc_youth_street
 title: Confront the Hitler Youth.
-subtitle: Strengthens our squads. [? if early != 1 or year >= 1923 : Weakens the NSDAP. ?] The state will respond with repression.
+subtitle: Strengthens the Red Guards. [? if early != 1 or year >= 1923 : Weakens the NSDAP. ?] The state will respond with repression.
 view-if: (early != 1 or year >= 1927)
 on-arrival: month_actions += 1; l_cd_uc_youth = 6; l_def += 4; workers_nsdap -= 1.2; unemployed_nsdap -= 2.0; new_middle_nsdap -= 1.2; old_middle_nsdap -= 1.2; rural_nsdap -= 1.2; catholics_nsdap -= 0.4; l_repress += 2
 

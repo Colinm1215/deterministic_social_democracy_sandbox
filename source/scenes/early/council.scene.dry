@@ -27,7 +27,7 @@ Our strength is [+ rev_power +]. [+ rev_need +] would be needed to be sure.
 @bid_back
 title: Call it off, while there is still time.
 subtitle: The left will be bitterly disappointed.
-on-arrival: left_dissent += 15; left_strength -= 5; kpd_relation -= 5; councils -= 8 if early = 1; month_actions += 1; l_unity -= 12 if player_left = 1; l_prep = 1 if player_left = 1; spd_red_timer = 6
+on-arrival: left_dissent += 15; left_strength -= 5; kpd_relation -= 5; councils -= 8 if early = 1; month_actions += 1; l_unity -= 12 if player_left = 1; g_w = 1 if g_w > 1 and player_left = 1; g_l = 1 if g_l > 1 and player_left = 1; g_s = 1 if g_s > 1 and player_left = 1; spd_red_timer = 6
 go-to: root
 
 The order arrives in time in most districts.
@@ -48,9 +48,11 @@ view-if: not cr_won and not (player_left = 1 and rev_power < rev_need - 7)
 new-page: true
 face-image: img/jail.jpg
 on-arrival: {!
+if (Q.g_on) { Q.g_w = 0; Q.g_l = 0; Q.g_s = 0; Q.g_fund = 0; Q.g_train *= 0.6; Q.g_banned = 1; Q.g_ban_t = 12; Q.g_last_ban = Q.time; Q.g_target = 'quiet'; Q.g_ev = ''; }
 if (Q.player_left) {
+    Q.workers_militia *= 0.3;
     const o = Q.player_party == 'kpd' ? 'kpd' : 'sapd';
-    Q.l_prep = 0; Q.l_prep_guns = 0; Q.l_prep_men = 0; Q.l_prep_rails = 0; Q.month_actions += 1;
+    Q.l_prep = 0; Q.month_actions += 1;
     Q.l_def *= 0.35; Q.l_org *= 0.55; Q.l_front *= 0.7; Q.l_repress = 90; Q.l_unity -= 15; Q.l_loyal = 0; Q.l_spd -= 15;
     Q['workers_' + o] *= 0.75; Q['unemployed_' + o] *= 0.85; Q.rfb_banned = 1;
     for (const c of ['new_middle', 'old_middle', 'rural']) Q[c + '_nsdap'] += 5;
@@ -81,7 +83,7 @@ Q.council_rep = 1; Q.cr_month = 0; Q.cr_late = Q.early == 1 ? 0 : 1; Q.council_w
 Q.cr_party = Q.player_left ? (Q.player_party == 'kpd' ? 'KPD' : 'USPD') : 'SPD';
 const edge = c(n(Q.rev_power) - n(Q.rev_need), 0, 30), legal = Q.early_legal || 0;
 const mil = Q.player_left ? n(Q.l_def) * 0.9 + n(Q.l_front) * 0.3 : 0;
-Q.cr_army = Math.round((Q.cr_late ? 90 : 60) + mil + n(Q.workers_militia) * 1.2 + (Q.cr_late && !Q.player_left ? Math.min(60, n(Q.rb_strength) * n(Q.rb_militancy) / 5) : 0) + edge * 1.5 + (Q.early_soldiers ? 25 : 0) + (Q.early_hamburg ? 15 : 0));
+Q.cr_army = Math.round((Q.cr_late ? 90 : 60) + mil + n(Q.workers_militia) * (Q.cr_late ? 0.6 : 1.2) * (Q.g_on ? 0.8 + n(Q.g_train) / 150 : 1) + (Q.cr_late && !Q.player_left ? Math.min(60, n(Q.rb_strength) * n(Q.rb_militancy) / 5) : 0) + edge * 1.5 + (Q.early_soldiers ? 25 : 0) + (Q.early_hamburg ? 15 : 0));
 Q.cr_white = Math.round(95 + n(Q.freikorps) * 0.5 + (Q.cr_late ? 18 + Math.min(20, n(Q.sa_strength) * 0.04) : 0) + (legal ? 10 : 0) - (Q.early_purge ? 12 : 0));
 Q.cr_land = c(50 + edge * 0.5 + (Q.early_saxony == 2 ? 6 : 0) + (Q.spd_prussia ? 4 : 0), 45, 72);
 Q.cr_bread = Q.cr_late ? 62 : (Q.time < -100 ? 34 : 42);
@@ -90,7 +92,7 @@ Q.cr_dem = c(60 + n(Q.councils) * 0.12 + (legal ? 6 : 0) - (Q.cr_party == 'KPD' 
 Q.cr_trend = 'The front is not moving.'; Q.cr_industry = 45; Q.cr_low = 0; Q.cr_russia = 0; Q.cr_peace = 0; Q.cr_banned = 0; Q.cr_commission = 0; Q.cr_villages = 0; Q.cr_party_t = 0;
 for (const k of ['rally', 'vote', 'press', 'unions', 'army', 'bread', 'plan', 'foreign', 'white']) Q['cr_t_' + k] = 0;
 if (legal) { Q.cr_army += 40; Q.cr_bread += 12; Q.cr_land += 6; Q.cr_white -= 10; }
-Q.p_active = 0; Q.player_left = 0; Q.month_actions = 0; Q.l_pending = "";
+Q.g_ev = ''; Q.cr_guards = 0; Q.p_active = 0; Q.player_left = 0; Q.month_actions = 0; Q.l_pending = "";
 Q.chancellor = (Q.cr_party != 'SPD' ? (Q.l_rosa || (Q.early == 1 && Q.p_rosa)) : Q.luxemburg_advisor) ? 'Luxemburg' : Q.cr_party == 'KPD' ? (Q.cr_late && !Q.l_free ? 'Thälmann' : 'Thalheimer') : Q.cr_party == 'USPD' ? 'Däumig' : 'Rosenfeld';
 if (Q.cr_late && Q.cr_party == 'USPD') Q.chancellor = 'Rosenfeld';
 Q.chancellor_party = Q.cr_party;
@@ -884,3 +886,44 @@ Support among the workers: [+ cr_support_d +] of 100
 Power of the councils: [+ cr_dem_d +] of 100
 
 <small>Hunger and lack of support weaken the army. If the councils have no power left, the party governs alone. At 8% of the territory or 12 of support, the republic falls.</small>
+
+@guards
+title: The Red Guards
+new-page: true
+is-card: true
+tags: cr_govt
+view-if: g_on = 1 and cr_guards != 1 and cr_land < 100
+card-image: img/spartakus.jpg
+frequency: 150
+
+= The Red Guards
+
+The Red Guards carried the uprising. About [+ g_men_d +] thousand of them guard factories, bridges and warehouses. The staff of the army wants to have them at the front. The works councils want to keep them.
+
+- @gua_front
+- @gua_works
+- @gua_rear
+- @root: Not now.
+
+@gua_front
+title: They become the core of the army.
+subtitle: The army grows by about [+ g_men_d +] thousand, if they are well trained. The factories lose their guards.
+on-arrival: {! Q.month_actions += 1; Q.cr_guards = 1; Q.cr_army += Math.min(60, Q.workers_militia * (0.4 + Q.g_train / 150)); Q.cr_dem -= 4; Q.cr_industry -= 2; !}
+
+The first brigade consists of metalworkers from Berlin.
+
+@gua_works
+title: They remain in the factories, under the works councils.
+subtitle: The councils and the support of the workers become stronger.
+on-arrival: month_actions += 1; cr_guards = 1; cr_dem += 9; cr_support += 7; cr_industry += 4
+
+They protect the transports of grain and coal as well.
+
+@gua_rear
+title: They fight behind the lines of the generals.
+subtitle: The generals lose men. Requires training of 45.
+choose-if: g_train >= 45
+unavailable-subtitle: Requires training of 45. Now: [+ g_train_d +].
+on-arrival: {! Q.month_actions += 1; Q.cr_guards = 1; Q.cr_white = Math.max(5, Q.cr_white - Math.min(45, Q.workers_militia * (0.3 + Q.g_train / 200))); Q.cr_dem -= 2; !}
+
+Small groups destroy bridges and telephone lines in Pomerania and Bavaria.
