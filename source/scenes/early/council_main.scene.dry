@@ -16,8 +16,10 @@ max-cards: 3
 
 - @party
 - @govt
+- @economy
 - @decisions
 - @gov_decisions
+- @plan_decisions
 
 @party
 title: Party Affairs
@@ -32,6 +34,13 @@ card-image: img/reichstag_2.jpg
 is-deck: true
 
 - #cr_govt
+
+@economy
+title: The Plan
+card-image: img/factory.jpg
+is-deck: true
+
+- #cr_plan
 
 @decisions
 title: Party Decisions
@@ -59,4 +68,18 @@ new-page: true
 We can direct the affairs of the government without waiting for the right card.
 
 - #cr_govt
+- @root: Return to main
+
+@plan_decisions
+title: Economic Decisions
+is-pinned-card: true
+card-image: img/tractors.jpg
+view-if: council_rep = 1
+new-page: true
+
+= Economic Decisions
+
+The plan is worth [+ cr_pe_d +] of 100. Production: [+ cr_industry_d +]. Food supply: [+ cr_bread_d +]. [? if cr_order = 0 : Nobody has decided yet who makes the plan, so it has no effect. ?]
+
+- #cr_plan
 - @root: Return to main

@@ -90,7 +90,9 @@ Q.cr_bread = Q.cr_late ? 62 : (Q.time < -100 ? 34 : 42);
 Q.cr_support = c(52 + edge * 0.3 + (legal ? 6 : 0) + (Q.uspd_merged || Q.l_merged ? 5 : 0), 40, 75);
 Q.cr_dem = c(60 + n(Q.councils) * 0.12 + (legal ? 6 : 0) - (Q.cr_party == 'KPD' && !n(Q.p_rosa) && !n(Q.l_rosa) ? 12 : 0), 45, 78);
 Q.cr_trend = 'The front is not moving.'; Q.cr_industry = 45; Q.cr_low = 0; Q.cr_russia = 0; Q.cr_peace = 0; Q.cr_banned = 0; Q.cr_commission = 0; Q.cr_villages = 0; Q.cr_party_t = 0;
-for (const k of ['rally', 'vote', 'press', 'unions', 'army', 'bread', 'plan', 'foreign', 'white', 'credit', 'hours']) Q['cr_t_' + k] = 0;
+for (const k of ['rally', 'vote', 'press', 'unions', 'army', 'bread', 'plan', 'foreign', 'white', 'credit', 'hours', 'office', 'order', 'pay', 'books', 'free', 'arms']) Q['cr_t_' + k] = 0;
+for (const k of ['order', 'pay', 'free', 'staff', 'neurath', 'pictures', 'census', 'stocks', 'mil', 'off', 'rifles', 'f_doctor', 'f_meals', 'f_trams', 'f_rent']) Q['cr_' + k] = 0;
+Q.cr_pq = Q.cr_late ? 22 : 15; Q.cr_gap = 15; Q.cr_pe = 0;
 if (legal) { Q.cr_army += 40; Q.cr_bread += 12; Q.cr_land += 6; Q.cr_white -= 10; }
 Q.g_ev = ''; Q.cr_guards = 0; Q.p_active = 0; Q.player_left = 0; Q.month_actions = 0; Q.l_pending = "";
 Q.chancellor = (Q.cr_party != 'SPD' ? (Q.l_rosa || (Q.early == 1 && Q.p_rosa)) : Q.luxemburg_advisor) ? 'Luxemburg' : Q.cr_party == 'KPD' ? (Q.cr_late && !Q.l_free ? 'Thälmann' : 'Thalheimer') : Q.cr_party == 'USPD' ? 'Däumig' : 'Rosenfeld';
@@ -118,22 +120,45 @@ go-to: root
 @turn
 on-arrival: {!
 const c = (v, a, b) => Math.max(a, Math.min(b, v));
+// older saves
+for (const k of ['order', 'pay', 'free', 'staff', 'neurath', 'pictures', 'census', 'stocks', 'mil', 'off', 'rifles', 'f_doctor', 'f_meals', 'f_trams', 'f_rent'].concat(['pq', 'gap', 'pe'], ['office', 'order', 'pay', 'books', 'free', 'arms'].map(x => 't_' + x))) if (typeof Q['cr_' + k] != 'number' || isNaN(Q['cr_' + k])) Q['cr_' + k] = k == 'pq' ? 15 : k == 'gap' ? 15 : 0;
 if (Q.month_actions >= 1) {
     Q.month_actions = 0; Q.time += 1; Q.month += 1; Q.cr_month += 1;
     if (Q.month > 12) { Q.month = 1; Q.year += 1; Q.resources += Math.max(2, Q.dues || 2); }
-    for (const k of ['rally', 'vote', 'press', 'unions', 'army', 'bread', 'plan', 'foreign', 'white', 'credit', 'hours']) if (Q['cr_t_' + k] > 0) Q['cr_t_' + k] -= 1;
+    for (const k of ['rally', 'vote', 'press', 'unions', 'army', 'bread', 'plan', 'foreign', 'white', 'credit', 'hours', 'office', 'order', 'pay', 'books', 'free', 'arms']) if (Q['cr_t_' + k] > 0) Q['cr_t_' + k] -= 1;
     // the front moves towards the weaker side; hunger and distrust wear our army down
     const moral = 0.55 + Q.cr_support / 220 + Q.cr_bread / 400, ours = Q.cr_army * moral;
     Q.cr_moved = c((ours - Q.cr_white) * 0.06, -5, 4);
+    // a militia holds its ground better than it attacks; a regular army attacks better
+    if (Q.cr_mil == 1) Q.cr_moved *= Q.cr_moved > 0 ? 0.7 : 0.65;
+    if (Q.cr_mil == 2 && Q.cr_moved > 0) Q.cr_moved *= 1.2;
+    if (Q.cr_mil == 3 && Q.cr_moved < 0) Q.cr_moved *= 0.8;
     Q.cr_land = c(Q.cr_land + Q.cr_moved, 0, 100);
     if (Q.cr_land < 100) {
         Q.cr_white = Math.max(0, Q.cr_white + (Q.cr_month < 8 ? 9 : (Q.cr_month < 14 ? 5 : -1)) * (Q.cr_late ? 0.5 : 1) - (Q.cr_land - 50) * 0.08);
-        Q.cr_army = Math.max(10, Q.cr_army * 0.965);
+        Q.cr_army = Math.max(10, Q.cr_army * (Q.cr_mil == 2 ? 0.98 : Q.cr_mil == 3 ? 0.973 : 0.965) + (Q.cr_mil == 1 ? 3 * Q.cr_support / 60 : Q.cr_mil == 3 ? 2 : 0));
     } else { Q.cr_white = 0; }
     // bread: harvest in late summer, winter is hard; land and industry count
     const season = [-3, -4, -4, -3, -2, 0, 2, 6, 6, 3, -1, -2][Q.month - 1];
     Q.cr_bread = c(Q.cr_bread + season + (Q.cr_land - 55) * 0.05 + (Q.cr_industry - 45) * 0.06 + Q.cr_villages - (Q.cr_army > 220 ? 2 : (Q.cr_army > 150 ? 1 : 0)) - 3.6 - Math.max(0, Q.cr_bread - 55) * 0.12, 0, 100);
     Q.cr_industry = c(Q.cr_industry + (Q.cr_land - 60) * 0.03 - 0.6, 0, 100);
+    // the plan: capacity, less what false reports make useless
+    Q.cr_pq = c(Q.cr_pq - 0.6 + (Q.cr_order == 1 ? 0.6 : Q.cr_order == 2 ? -0.4 : 0) - Math.max(0, Q.cr_pq - 70) * 0.03, 0, 100);
+    Q.cr_gap = c(Q.cr_gap + (Q.cr_order ? 0.5 : 0) + (Q.cr_order == 1 ? 1.3 : Q.cr_order == 2 ? -1.3 : Q.cr_order == 3 ? -0.7 : 0) + (Q.cr_pay == 3 ? 0.9 : 0) + (Q.cr_dem < 36 ? 0.8 : 0), 0, 100);
+    Q.cr_pe = Q.cr_pq * (1 - Q.cr_gap / 130);
+    if (Q.cr_order) {
+        const e = c((Q.cr_pe - 25) / 22, -0.15, 1.6);
+        Q.cr_industry = c(Q.cr_industry + e + (Q.cr_order == 1 ? 0.5 : 0), 0, 100); Q.cr_bread = c(Q.cr_bread + 1.4 * e, 0, 100);
+        if (Q.cr_order == 1) Q.cr_dem -= 0.5;
+        if (Q.cr_order == 2) { Q.cr_dem += 0.5; Q.cr_support += 0.2; }
+    }
+    if (Q.cr_pay == 1) { Q.cr_support += Q.cr_bread < 25 ? -0.3 : 0.4; Q.cr_dem += 0.3; }
+    if (Q.cr_pay == 2) { Q.cr_bread = c(Q.cr_bread + 0.8, 0, 100); Q.cr_industry -= 0.5; }
+    if (Q.cr_pay == 3) { Q.cr_industry += 0.8; Q.cr_support -= 0.3; Q.cr_dem -= 0.3; }
+    Q.cr_support += 0.3 * Q.cr_free; Q.cr_industry = c(Q.cr_industry - 0.25 * Q.cr_free, 0, 100);
+    if (Q.cr_mil == 1) { Q.cr_dem += 0.35; Q.cr_industry = c(Q.cr_industry - 0.3, 0, 100); if (Q.cr_land < 100) Q.cr_support -= 0.2; }
+    if (Q.cr_mil == 3) Q.cr_industry = c(Q.cr_industry - 0.4, 0, 100);
+    if (Q.cr_mil == 2) { Q.cr_dem -= 0.6; Q.cr_industry = c(Q.cr_industry - 0.3, 0, 100); }
     if (Q.cr_reform) {
         // foreign banks do not lend, and trade suffers, until there is an agreement
         Q.cr_bread = c(Q.cr_bread - (Q.cr_credit ? 0.6 : 3), 0, 100); Q.cr_industry = c(Q.cr_industry - (Q.cr_credit ? 0.3 : 1.3) - (Q.cr_flight ? 0.5 : 0), 0, 100);
@@ -142,7 +167,8 @@ if (Q.month_actions >= 1) {
     Q.cr_support = c(Q.cr_support + (Q.cr_bread < 25 ? -3 : (Q.cr_bread < 40 ? -1 : (Q.cr_bread > 55 ? 0.6 : 0))) - 0.9 - Math.max(0, Q.cr_support - 60) * 0.06 + (Q.cr_dem > 65 ? 0.5 : (Q.cr_dem < 35 ? -1.2 : 0)) + (Q.cr_moved > 1 && Q.cr_land < 100 ? 0.8 : (Q.cr_moved < -1 ? -1 : 0)), 0, 100);
     Q.cr_dem = c(Q.cr_dem - (Q.cr_land < 100 ? 1.4 : 0.6) - (Q.cr_commission ? 0.7 : 0) - Math.max(0, Q.cr_dem - 70) * 0.05, 0, 100);
 }
-for (const k of ['army', 'white', 'land', 'bread', 'support', 'dem', 'industry']) Q['cr_' + k + '_d'] = Math.round(Math.max(0, Q['cr_' + k]));
+Q.cr_pq = c(Q.cr_pq, 0, 100); Q.cr_gap = c(Q.cr_gap, 0, 100); Q.cr_dem = c(Q.cr_dem, 0, 100); Q.cr_pe = Q.cr_pq * (1 - Q.cr_gap / 130);
+for (const k of ['army', 'white', 'land', 'bread', 'support', 'dem', 'industry', 'pq', 'pe']) Q['cr_' + k + '_d'] = Math.round(Math.max(0, Q['cr_' + k]));
 Q.cr_trend = Q.cr_land >= 100 ? (Q.cr_peaceful ? 'The army has sworn the new oath, and there is no civil war.' : 'The civil war has been won.') : (Q.cr_moved > 0.5 ? 'We are advancing.' : (Q.cr_moved < -0.5 ? 'We are being pushed back.' : 'The front is not moving.'));
 Q.cr_end = Q.cr_land <= 8 ? 'white' : (Q.cr_support <= 12 ? 'fall' : (Q.cr_month >= 24 ? 'congress' : ''));
 Q.cr_has = 0;
@@ -408,7 +434,7 @@ The members of the government receive the same ration as everybody else, which m
 title: Industry
 new-page: true
 is-card: true
-tags: cr_govt
+tags: cr_plan
 view-if: cr_t_plan <= 0
 card-image: img/factory.jpg
 on-arrival: month_actions += 1; cr_t_plan = 4
@@ -782,7 +808,7 @@ Q.cr_white = r >= 1.3 ? 0 : r >= 1 ? 50 : r >= 0.7 ? 95 : 125;
 Q.cr_army = c(80 + 60 * Math.min(1, n(Q.reichswehr_loyalty)) + Math.min(60, n(Q.rb_strength) * n(Q.rb_militancy) / 5) + n(Q.g_force) * 0.6, 80, 220);
 Q.cr_bread = 58; Q.cr_industry = c(34 + n(Q.rr_soc) * 0.12 + 6 * n(Q.rr_cadres), 35, 60);
 Q.cr_support = c(50 + (n(Q.rr_pop) - 50) * 0.5, 50, 64); Q.cr_dem = 64;
-Q.cr_credit = 0; Q.cr_flight = 1; Q.cr_reichstag = 0; Q.cr_seized = 0; Q.cr_trend = Q.cr_peaceful ? 'The army has sworn the new oath, and there is no civil war.' : 'The front is not moving.';
+Q.cr_pq = 24 + 5 * n(Q.rr_cadres); Q.cr_credit = 0; Q.cr_flight = 1; Q.cr_reichstag = 0; Q.cr_seized = 0; Q.cr_trend = Q.cr_peaceful ? 'The army has sworn the new oath, and there is no civil war.' : 'The front is not moving.';
 Q.cr_l_first = Q.rr_soc;
 Q.chancellor = Q.luxemburg_advisor ? 'Luxemburg' : Q.spd_red >= 2 ? 'Rosenfeld' : 'Breitscheid';
 !}
@@ -803,7 +829,7 @@ The banks of London and New York have stopped all credits. Many owners have take
 title: Foreign Credit
 new-page: true
 is-card: true
-tags: cr_govt
+tags: cr_plan
 view-if: cr_reform = 1 and cr_t_credit <= 0 and (cr_credit = 0 or cr_flight = 1)
 card-image: img/bankrun.jpg
 frequency: 140
@@ -1116,6 +1142,8 @@ Two years after the vote, the Second Congress of Councils meets in Berlin. [? if
 
 Socialists all over Europe are reading the minutes of the Reichstag of the last few years. The Comintern calls it an exception.
 
+[? if cr_order > 0 and cr_pe >= 45 : The plan for the next five years is printed as a brochure, and discussed in the factories. [? if cr_pay = 1 : The deduction from every hour is raised, because more things are to be free. ?]?][? if cr_order > 0 and cr_pe < 45 : The congress spends two days on the plan, which nobody has been able to keep to. ?] [? if cr_mil = 1 or cr_mil = 3 : The militia parades through Berlin in work clothes. ?][? if cr_mil = 2 : The army has asked for a parade, and been refused. ?]
+
 - @again
 
 @end_voted
@@ -1143,6 +1171,8 @@ Coal, steel and the big estates are common property. There is still not enough o
 
 Germany is the first industrial country that is governed by its workers. Nobody knows what the next ten years will bring, but it will not be the history that we know.
 
+[? if cr_order > 0 and cr_pe >= 45 : The plan for the next five years is printed as a brochure, and discussed in the factories. [? if cr_pay = 1 : The deduction from every hour is raised, because more things are to be free. ?]?][? if cr_order > 0 and cr_pe < 45 : The congress spends two days on the plan, which nobody has been able to keep to. ?] [? if cr_mil = 1 or cr_mil = 3 : The militia parades through Berlin in work clothes. ?][? if cr_mil = 2 : The army has asked for a parade, and been refused. ?]
+
 - @again
 
 @end_mixed
@@ -1155,6 +1185,8 @@ Two years after the [? if cr_reform : vote?][? if cr_reform != 1 : rising?], the
 
 The factories belong to the people, and are managed by an office. The councils still exist. They mostly confirm what the government has already decided.
 
+[? if cr_order = 1 : The planning office has become the largest building in Berlin. ?][? if cr_order = 2 : The accounts still hang at the gates, but the important deliveries are arranged by telephone. ?] [? if cr_pay = 3 : The bonuses are paid on time. ?]
+
 - @again
 
 @end_barracks
@@ -1166,6 +1198,8 @@ face-image: img/kpd_march.jpg
 Two years after the [? if cr_reform : vote?][? if cr_reform != 1 : rising?], the Second Congress of Councils lasts for one day. All decisions are unanimous. The security commission has a larger staff than the Ministry of Food.
 
 The generals and the landowners have been defeated, and will not return. Nor will the councils that defeated them. Some of the old shop stewards have been arrested, and others have been given offices.
+
+[? if cr_order = 1 : The plan has been fulfilled by 104 percent, according to the planning office. ?] [? if cr_mil = 2 : The army marches past the congress for three hours. ?][? if cr_mil = 1 : The rifles of the militia have been collected for repair, and not returned. ?]
 
 - @again
 
@@ -1188,7 +1222,7 @@ go-to: root.start_menu
 
 @status
 on-arrival: {!
-for (const k of ['army', 'white', 'land', 'bread', 'support', 'dem', 'industry']) Q['cr_' + k + '_d'] = Math.round(Math.max(0, Q['cr_' + k] || 0));
+for (const k of ['army', 'white', 'land', 'bread', 'support', 'dem', 'industry', 'pq', 'pe']) Q['cr_' + k + '_d'] = Math.round(Math.max(0, Q['cr_' + k] || 0));
 !}
 
 = Status
@@ -1222,6 +1256,14 @@ Production: [+ cr_industry_d +] of 100
 Support among the workers: [+ cr_support_d +] of 100
 
 Power of the councils: [+ cr_dem_d +] of 100
+
+[? if cr_order > 0 : The plan is worth: [+ cr_pe_d +] of 100 ?][? if cr_order = 0 : The plan: nobody has decided who makes it ?]
+
+Reports from the factories: [? if cr_gap < 20 : honest?][? if cr_gap >= 20 and cr_gap < 40 : a little too good?][? if cr_gap >= 40 and cr_gap < 60 : doubtful?][? if cr_gap >= 60 : mostly false?]
+
+Income: [? if cr_pay = 0 : wages and ration cards?][? if cr_pay = 1 : labour certificates?][? if cr_pay = 2 : rations in kind?][? if cr_pay = 3 : wages with bonuses?][? if cr_free > 0 : , [+ cr_free +] free goods?]
+
+Armed forces: [? if cr_mil = 0 : volunteers?][? if cr_mil = 1 : universal militia?][? if cr_mil = 2 : regular army?][? if cr_mil = 3 : militia with cadres?]
 
 [? if cr_reform = 1 : Foreign credit: [? if cr_credit = 0 : none?][? if cr_credit = 1 : agreement signed?] ?]
 
@@ -1269,3 +1311,738 @@ unavailable-subtitle: Requires training of 45. Now: [+ g_train_d +].
 on-arrival: {! Q.month_actions += 1; Q.cr_guards = 1; Q.cr_white = Math.max(5, Q.cr_white - Math.min(45, Q.workers_militia * (0.3 + Q.g_train / 200))); Q.cr_dem -= 2; !}
 
 Small groups destroy bridges and telephone lines in Pomerania and Bavaria.
+
+# ---------------------------------------------------------------- the plan (deck #cr_plan)
+# cr_order: who decides (1 centre, 2 enterprises, 3 congress and enterprises). cr_pay: 1 certificates, 2 rations in kind, 3 wages with
+# bonuses. cr_pq: planning capacity 0-100. cr_gap: false reports 0-100. cr_pe: what is left of cr_pq after false reports. cr_free: free goods 0-4.
+
+@office
+title: The Planning Office
+new-page: true
+is-card: true
+tags: cr_plan
+view-if: cr_t_office <= 0
+card-image: img/factory.jpg
+frequency: 130
+
+= The Planning Office
+
+Planning capacity: [+ cr_pq_d +] of 100. Reports from the factories: [? if cr_gap < 20 : honest?][? if cr_gap >= 20 and cr_gap < 40 : a little too good?][? if cr_gap >= 40 and cr_gap < 60 : doubtful?][? if cr_gap >= 60 : mostly false?]. In practice, the plan is worth [+ cr_pe_d +]. From 25, it improves production and the food supply every month. The capacity declines slowly if nobody takes care of it.
+
+[? if cr_order = 0 : Nobody has decided yet who makes the plan. Until then, it has no effect. ?]
+
+- @off_staff
+- @off_neurath
+- @off_pictures
+- @off_kind
+- @off_census
+- @off_recount
+- @off_stocks
+- @root: Not now.
+
+@off_staff
+title: [? if time < -96 : Take over the War Raw Materials Department, with its staff.?][? if time >= -96 : Take over the Statistical Office and the Coal Commissioner, with their staff.?]
+subtitle: Planning capacity +14. The councils lose some influence, and the reports become less honest.
+view-if: cr_staff != 1
+on-arrival: month_actions += 1; cr_t_office = 2; cr_staff = 1; cr_pq += 14; cr_dem -= 2; cr_gap += 5
+
+[? if time < -96 : The department has distributed every ton of copper in Germany since 1914. Its officials ask to whom they should now address their letters. ?][? if time >= -96 : The officials know every mine and every siding. They ask to whom they should now address their letters. ?]
+
+@off_neurath
+title: Invite Otto Neurath.
+subtitle: The economist believes that an economy can be planned in tons, hours and calories, without money. Planning capacity +10. -1 resources
+view-if: cr_neurath != 1
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: month_actions += 1; cr_t_office = 2; resources -= 1; cr_neurath = 1; cr_pq += 10
+
+[? if cr_late != 1 : Neurath has studied how the war was supplied, and concludes that peace could be supplied in the same way. He brings eleven assistants and a great many tables. ?][? if cr_late = 1 : Neurath leaves his museum in Vienna to his colleagues for a year. He brings eleven assistants and a great many tables. ?]
+
+@off_pictures
+title: Neurath: print the plan as pictures.
+subtitle: The reports become more honest. The councils and the support of the workers become stronger.
+view-if: cr_neurath = 1 and cr_late = 1 and cr_pictures < 2
+on-arrival: month_actions += 1; cr_t_office = 3; cr_pictures += 1; cr_gap -= 10; cr_dem += 3; cr_support += 3
+
+One small figure stands for ten thousand workers, and one sack for a thousand tons of grain. The posters hang in every canteen.
+
+@off_kind
+title: Neurath: draw up a balance in kind.
+subtitle: So many tons of coal for so many tons of steel. Planning capacity +8.
+view-if: cr_neurath = 1 and cr_late != 1 and cr_pictures < 2
+on-arrival: month_actions += 1; cr_t_office = 3; cr_pictures += 1; cr_pq += 8
+
+It shows that the locomotive works have been promised more steel than there is.
+
+@off_census
+title: Count all workers and machines with punched cards.
+subtitle: Planning capacity +12. Necessary for labour certificates. -1 resources
+view-if: cr_census != 1
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: month_actions += 1; cr_t_office = 2; resources -= 1; cr_census = 1; cr_pq += 12
+
+[? if cr_late != 1 : The machines of the German Hollerith Company work in three shifts. Four hundred women read the totals from the dials, and copy them by hand. ?][? if cr_late = 1 : The machines of the German Hollerith Company work in three shifts, and print their totals themselves. ?] For the first time, the government knows how many turners there are.
+
+@off_recount
+title: Bring the census up to date.
+subtitle: Planning capacity +7. The reports become a little more honest.
+view-if: cr_census = 1 and cr_pq < 90
+on-arrival: month_actions += 1; cr_t_office = 3; cr_pq += 7; cr_gap -= 4
+
+Several thousand workers turn out to have been counted twice, and one shipyard not at all.
+
+@off_stocks
+title: Build up reserves of coal and grain.
+subtitle: Shortages in one place no longer stop everything else. Planning capacity +8. The food supply declines a little now.
+view-if: cr_stocks < 2
+on-arrival: month_actions += 1; cr_t_office = 2; cr_stocks += 1; cr_pq += 8; cr_bread -= 5
+
+The reserves are guarded by the works councils of the warehouses.
+
+@order
+title: Who Makes the Plan?
+new-page: true
+is-card: true
+tags: cr_plan
+view-if: cr_t_order <= 0
+card-image: img/muller_cabinet.jpg
+frequency: 150
+
+= Who Makes the Plan?
+
+[? if cr_order = 0 : Every ministry, every region and every large factory has a plan of its own. ?][? if cr_order = 1 : A central planning office gives every factory its orders. ?][? if cr_order = 2 : The enterprises calculate in hours of labour, and agree on deliveries among themselves. ?][? if cr_order = 3 : The Congress of Councils decides on the large proportions, and the enterprises keep public accounts in hours of labour. ?]
+
+- @ord_centre
+- @ord_books
+- @ord_both
+- @root: Leave it as it is.
+
+@ord_centre
+title: One office, one plan.
+subtitle: Every month: production grows and planning improves, but the councils lose influence and the reports become less honest. Planning capacity +8.
+view-if: cr_order != 1
+on-arrival: month_actions += 1; cr_t_order = 6; cr_support -= 2 if cr_order > 0; cr_order = 1; cr_pq += 8; cr_army += 5
+
+The factories carry out the plan. They may propose changes, and receive a printed answer.
+
+@ord_books
+title: The enterprises calculate in hours of labour, and plan together.
+subtitle: Every month: the councils and support become stronger, and the reports more honest. Planning declines faster, because nobody decides on the proportions.
+view-if: cr_order != 2
+on-arrival: month_actions += 1; cr_t_order = 6; cr_support -= 2 if cr_order > 0; cr_order = 2; cr_dem += 5; cr_gap -= 8
+
+Machines, materials and work are all recorded in hours. The accounts hang next to the gate, where everybody can read them.
+
+@ord_both
+title: The congress decides on the proportions, and the enterprises keep public accounts.
+subtitle: Every month: the reports become a little more honest. No other losses, but no quick gains. Requires councils with influence of 50, and planning capacity of 35. -1 resources
+view-if: cr_order != 3
+choose-if: cr_dem >= 50 and cr_pq >= 35 and resources >= 1
+unavailable-subtitle: Requires influence of the councils of 50 (now [+ cr_dem_d +]), planning capacity of 35 (now [+ cr_pq_d +]) and 1 resource.
+on-arrival: month_actions += 1; cr_t_order = 6; resources -= 1; cr_support -= 2 if cr_order > 0; cr_order = 3; cr_dem += 2; cr_pq += 3; cr_gap -= 4
+
+The congress votes on how much is used for machines, housing and food. The decision binds every district, including those that voted against it.
+
+@pay
+title: Wages, Certificates or Rations?
+new-page: true
+is-card: true
+tags: cr_plan
+view-if: cr_t_pay <= 0
+card-image: img/no_money.jpg
+frequency: 130
+
+= Wages, Certificates or Rations?
+
+[? if cr_pay = 0 : People are still paid in marks, and most things that they need can only be bought with ration cards. ?][? if cr_pay = 1 : Everybody receives a certificate for the hours that he has worked. It is cancelled when it is used, and cannot be saved, lent or sold. ?][? if cr_pay = 2 : Food, clothes and coal are distributed by ration cards. Money is used for little else. ?][? if cr_pay = 3 : Wages are paid in marks, with bonuses for those who produce more than the norm. ?]
+
+- @pay_hours
+- @pay_kind
+- @pay_bonus
+- @root: Leave it as it is.
+
+@pay_hours
+title: Labour certificates.
+subtitle: Every month: support and the councils become stronger. If there is little food, the certificates are worth little, and support declines instead. Requires a census.
+view-if: cr_pay != 1
+choose-if: cr_census = 1
+unavailable-subtitle: Requires a census of all workers (The Planning Office).
+on-arrival: month_actions += 1; cr_t_pay = 5; cr_support += 3; cr_support -= 4 if cr_pay > 0; cr_pay = 1; cr_dem += 2
+
+An hour is deducted from every five, for schools, hospitals, new machines and those who cannot work. A loaf of bread costs twenty-two minutes.
+
+@pay_kind
+title: Rations in kind for everybody.
+subtitle: Every month: the food supply improves, but production declines. The safest choice in a famine.
+view-if: cr_pay != 2
+on-arrival: month_actions += 1; cr_t_pay = 5; cr_support -= 2 if cr_pay > 0; cr_pay = 2; cr_bread += 5
+
+Miners receive the largest card. Former shareholders receive the smallest, and a shovel.
+
+@pay_bonus
+title: Wages with bonuses for high production.
+subtitle: Every month: production grows. Support and the councils become weaker, and the reports less honest.
+view-if: cr_pay != 3
+on-arrival: month_actions += 1; cr_t_pay = 5; cr_support -= 2 if cr_pay > 0; cr_pay = 3; cr_industry += 4
+
+The norms are the subject of long discussions, and the stopwatches return.
+
+@books
+title: The Reports of the Factories
+new-page: true
+is-card: true
+tags: cr_plan
+view-if: cr_order > 0 and cr_t_books <= 0
+card-image: img/workers_3.jpg
+frequency: 110
+
+= The Reports of the Factories
+
+Reports from the factories: [? if cr_gap < 20 : honest?][? if cr_gap >= 20 and cr_gap < 40 : a little too good?][? if cr_gap >= 40 and cr_gap < 60 : doubtful?][? if cr_gap >= 60 : mostly false?]. Planning capacity is [+ cr_pq_d +], but with these reports, the plan is only worth [+ cr_pe_d +].
+
+- @boo_open
+- @boo_inspect
+- @boo_rail
+- @boo_consumers
+- @root: Not now.
+
+@boo_open
+title: Read the accounts aloud at the works meeting.
+subtitle: The reports become more honest. The councils become stronger, and production declines a little.
+on-arrival: month_actions += 1; cr_t_books = 3; cr_gap -= 15; cr_dem += 3; cr_industry -= 1
+
+In one factory in Chemnitz, the meeting lasts until three in the morning. Afterwards, the numbers are correct.
+
+@boo_inspect
+title: Create an inspectorate that is independent of the planning office.
+subtitle: The reports become much more honest. The councils lose some influence. -1 resources
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: month_actions += 1; cr_t_books = 3; resources -= 1; cr_gap -= 24; cr_dem -= 2
+
+The inspectors arrive without notice, and count the lathes.
+
+@boo_rail
+title: Compare the reports with the waybills of the railway.
+subtitle: The reports become more honest. Planning capacity +3. Requires a census.
+choose-if: cr_census = 1
+unavailable-subtitle: Requires a census (The Planning Office).
+on-arrival: month_actions += 1; cr_t_books = 3; cr_gap -= 13; cr_pq += 3
+
+A steel works has reported eight thousand tons, and the railway has carried five.
+
+@boo_consumers
+title: Let consumers help to set the targets.
+subtitle: Planning capacity +5. Support grows, and the reports become a little more honest.
+on-arrival: month_actions += 1; cr_t_books = 3; cr_pq += 5; cr_support += 3; cr_gap -= 5
+
+The target for shoes now includes sizes.
+
+@free
+title: Free Goods
+new-page: true
+is-card: true
+tags: cr_plan
+view-if: cr_order > 0 and cr_free < 4 and cr_t_free <= 0
+card-image: img/workers.jpg
+frequency: 100
+
+= Free Goods
+
+Some things could be given to everybody without wages, certificates or cards. Each of them costs production every month, and makes the republic more popular every month. The plan has to be worth at least 35. It is worth [+ cr_pe_d +] now.
+
+- @fre_doctor
+- @fre_meals
+- @fre_trams
+- @fre_rent
+- @root: Not now.
+
+@fre_doctor
+title: Doctors and medicine.
+view-if: cr_f_doctor != 1
+choose-if: cr_pe >= 35
+unavailable-subtitle: The plan has to be worth 35.
+on-arrival: month_actions += 1; cr_t_free = 4; cr_f_doctor = 1; cr_free += 1; cr_support += 5
+
+The waiting rooms are full of people who have been ill for years.
+
+@fre_meals
+title: Meals in schools and factories, and places in kindergartens.
+subtitle: More women can work in the factories.
+view-if: cr_f_meals != 1
+choose-if: cr_pe >= 35 and cr_bread >= 30
+unavailable-subtitle: The plan has to be worth 35, and the food supply has to be at least 30.
+on-arrival: month_actions += 1; cr_t_free = 4; cr_f_meals = 1; cr_free += 1; cr_support += 4; cr_industry += 4; cr_bread -= 3
+
+The menu is decided by a committee, and criticized by everybody else.
+
+@fre_trams
+title: Trams and local trains.
+view-if: cr_f_trams != 1
+choose-if: cr_pe >= 35
+unavailable-subtitle: The plan has to be worth 35.
+on-arrival: month_actions += 1; cr_t_free = 4; cr_f_trams = 1; cr_free += 1; cr_support += 4; cr_dem += 1
+
+The conductors are trained as drivers.
+
+@fre_rent
+title: Housing.
+view-if: cr_f_rent != 1
+choose-if: cr_pe >= 45
+unavailable-subtitle: The plan has to be worth 45, because repairs have to be planned as well.
+on-arrival: month_actions += 1; cr_t_free = 4; cr_f_rent = 1; cr_free += 1; cr_support += 7
+
+Tenants' councils distribute the large apartments of the west among families from the back courtyards.
+
+# ---------------------------------------------------------------- the people in arms. cr_mil: 1 militia, 2 regular army, 3 militia with
+# permanent cadres. cr_off: 1 elected, 2 elected and examined, 3 appointed. cr_rifles: 1 at home, 2 in district armouries.
+
+@arms
+title: The People in Arms
+new-page: true
+is-card: true
+tags: cr_govt
+view-if: cr_t_arms <= 0
+card-image: img/spartakus.jpg
+frequency: 140
+
+= The People in Arms
+
+[? if cr_mil = 0 : The army consists of volunteers, Red Guards and regiments that came over to us. Every unit has its own rules. ?][? if cr_mil = 1 : All workers receive military training, and belong to a unit of the militia in their district. There is no standing army. ?][? if cr_mil = 2 : There is a regular army under one command. ?][? if cr_mil = 3 : The militia is supported by permanent cadres: instructors, artillery, engineers and signals, under one command. ?]
+
+[? if cr_off = 1 : The officers are elected. ?][? if cr_off = 2 : The officers are elected, and have to pass an examination. ?][? if cr_off = 3 : The officers are appointed. ?] [? if cr_rifles = 1 : The rifles are kept at home. ?][? if cr_rifles = 2 : The weapons are kept in district armouries. ?]
+
+- @mil_all
+- @mil_army
+- @mil_cadre
+- @mil_officers
+- @mil_rifles
+- @root: Leave it as it is.
+
+@mil_all
+title: Universal militia, and no standing army.
+subtitle: [? if cr_land < 100 : Every month, new members join, depending on our support. It loses ground more slowly than an army, but also gains it more slowly. ?]Every month, the councils become stronger, and production a little weaker.
+view-if: cr_mil != 1
+on-arrival: {! Q.month_actions += 1; Q.cr_t_arms = 4; if (Q.cr_mil == 2) Q.cr_army *= 0.85; Q.cr_mil = 1; Q.cr_dem += 4; Q.cr_support += 2; if (Q.cr_land >= 100) Q.cr_army *= 0.6; else Q.cr_army += 6 + Math.min(12, 0.2 * (Q.g_on ? Q.workers_militia || 0 : 0)); !}
+
+Training takes place on two evenings a week, and in paid time. Switzerland is mentioned as an example, usually by people who have never been there.
+
+@mil_army
+title: A regular army under one command.
+subtitle: [? if cr_land < 100 : Every month, it loses fewer men, and it advances faster. ?]Every month, the councils and production become weaker.
+view-if: cr_mil != 2
+on-arrival: {! Q.month_actions += 1; Q.cr_t_arms = 4; Q.cr_mil = 2; Q.cr_dem -= 4; if (Q.cr_land < 100) Q.cr_army += 14; !}
+
+The soldiers' councils are limited to questions of food, leave and education.
+
+@mil_cadre
+title: Universal militia with permanent cadres.
+subtitle: [? if cr_land < 100 : A little of both: some new members every month, fewer losses, and no weakness in attack. ?]The councils do not lose influence, but production becomes a little weaker every month. Requires well-trained Red Guards (45) or an army of 130 thousand. -1 resources
+view-if: cr_mil != 3
+choose-if: resources >= 1 and ((g_on = 1 and g_train >= 45) or cr_army >= 130)
+unavailable-subtitle: Requires 1 resource, and well-trained Red Guards (45) or an army of 130 thousand.
+on-arrival: {! Q.month_actions += 1; Q.cr_t_arms = 4; Q.resources -= 1; Q.cr_mil = 3; Q.cr_dem += 1; if (Q.cr_land < 100) Q.cr_army += 8; !}
+
+The cadres teach, and serve the guns. In peace, they are not allowed to command more than a battalion.
+
+@mil_officers
+title: Decide how officers are chosen.
+view-if: cr_mil > 0
+go-to: officers
+
+@mil_rifles
+title: Decide where the weapons are kept.
+view-if: cr_mil = 1 or cr_mil = 3
+go-to: rifles
+
+@officers
+new-page: true
+
+= The Officers
+
+[? if cr_mil = 2 : Even in a regular army, many units expect to elect their commanders. ?][? if cr_mil != 2 : The units of the militia elect their commanders. Some have chosen experienced sergeants, and others the best speaker. ?]
+
+- @ofi_elect
+- @ofi_exam
+- @ofi_appoint
+- @arms: Back.
+
+@ofi_elect
+title: The units elect them, and can dismiss them.
+subtitle: The councils become much stronger, the army a little weaker.
+view-if: cr_off != 1
+on-arrival: month_actions += 1; cr_t_arms = 4; cr_off = 1; cr_dem += 6; cr_support += 1; cr_army -= 6
+
+A battery in Halle dismisses three commanders in one month, and then reinstates the first.
+
+@ofi_exam
+title: They are elected, but have to pass an examination.
+subtitle: The army and the councils become a little stronger.
+view-if: cr_off != 2
+on-arrival: month_actions += 1; cr_t_arms = 4; cr_off = 2; cr_dem += 2; cr_army += 7
+
+They have to read maps, calculate distances, and explain an order. In action, their orders are binding.
+
+@ofi_appoint
+title: The command appoints them.
+subtitle: The army becomes stronger, the councils weaker.
+view-if: cr_off != 3
+on-arrival: month_actions += 1; cr_t_arms = 4; cr_off = 3; cr_dem -= 6; cr_army += 15
+
+Many of the appointed officers had already been officers.
+
+@rifles
+new-page: true
+
+= The Weapons
+
+A militia that has to collect its rifles first can be surprised. A militia that keeps them at home cannot be disarmed, not by the generals and not by us.
+
+- @rif_home
+- @rif_depot
+- @arms: Back.
+
+@rif_home
+title: Rifles are kept at home. Machine guns and artillery stay in the armouries.
+subtitle: Support and the councils become stronger. Some of the weapons will end up with our enemies.
+view-if: cr_rifles != 1
+on-arrival: month_actions += 1; cr_t_arms = 4; cr_rifles = 1; cr_dem += 4; cr_support += 3; cr_army += 5 if cr_land < 100
+
+The rifle hangs next to the coats in the hallway.
+
+@rif_depot
+title: All weapons are kept in district armouries.
+subtitle: The army becomes a little stronger. The councils lose some influence.
+view-if: cr_rifles != 2
+on-arrival: month_actions += 1; cr_t_arms = 4; cr_rifles = 2; cr_dem -= 2; cr_army += 9
+
+The keys are held by the district council and by the commander. The door opens only with both.
+
+# ---------------------------------------------------------------- events of the plan and the militia
+
+@ev_order
+title: Three Plans for Coal
+subtitle: Nobody has decided who decides.
+tags: cr_event
+view-if: cr_month = 3 and cr_order = 0
+max-visits: 1
+new-page: true
+face-image: img/muller_cabinet.jpg
+
+= Three Plans for Coal
+
+The railways, the steel works and the gasworks have each planned to use the same coal. The planning office demands a single plan with binding orders. The delegates of the metalworkers want the enterprises to keep accounts in hours of labour, and to agree among themselves.
+
+- @evd_centre
+- @evd_books
+- @evd_later
+
+@evd_centre
+title: One office, one plan.
+subtitle: Production grows, the councils lose influence, and reports become less honest every month.
+on-arrival: cr_order = 1; cr_pq += 8; cr_t_order = 4
+
+The railways receive the coal. The gasworks receive an explanation.
+
+@evd_books
+title: The enterprises keep the accounts, and plan together.
+subtitle: The councils become stronger and the reports more honest every month. Nobody decides on the proportions.
+on-arrival: cr_order = 2; cr_dem += 5; cr_gap -= 8; cr_t_order = 4
+
+They meet in a hotel in Essen, and share the coal after two days.
+
+@evd_later
+title: Decide this case, and the principle later.
+subtitle: The plan has no effect until we decide ("Who Makes the Plan?").
+on-arrival: cr_industry -= 3
+
+Each of the three receives a third. The trains, the furnaces and the gas lamps all stop a little.
+
+@ev_reports
+title: Paper Locomotives
+subtitle: The reports are better than reality.
+tags: cr_event
+view-if: cr_order > 0 and cr_gap >= 42
+max-visits: 1
+new-page: true
+face-image: img/factory.jpg
+
+= Paper Locomotives
+
+According to the reports, sixty-two locomotives were repaired last month. The railwaymen have received thirty-eight. The missing ones exist in the books of four different workshops, which had all been afraid of being the only one to miss its target.
+
+- @evr2_publish
+- @evr2_punish
+- @evr2_quiet
+
+@evr2_publish
+title: Publish the real numbers of the whole economy.
+subtitle: The reports become much more honest, and the councils stronger. Support declines.
+on-arrival: cr_gap -= 28; cr_dem += 5; cr_support -= 5; cr_pq += 3
+
+The foreign press quotes them with pleasure for a week. After that, it has to quote the improvements as well.
+
+@evr2_punish
+title: Put the directors of the four workshops on trial.
+subtitle: The reports become more honest for the time being. The councils lose influence.
+on-arrival: cr_gap -= 16; cr_dem -= 6; cr_industry += 2
+
+The next reports contain more numbers, and more signatures.
+
+@evr2_quiet
+title: Correct the plan quietly.
+subtitle: Nobody notices at first. The reports do not improve.
+on-arrival: cr_gap += 8; cr_industry -= 4; cr_support += 1
+
+The timetable is adapted to the locomotives that exist.
+
+@ev_nails
+title: Eleven Tons of Nails
+subtitle: The target has been met.
+tags: cr_event
+view-if: (cr_order = 1 or cr_order = 3) and cr_month >= 9 and cr_month <= 20
+max-visits: 1
+new-page: true
+face-image: img/workers_3.jpg
+
+= Eleven Tons of Nails
+
+A factory in Westphalia has exceeded its target, which is measured in tons. It has produced only the largest nails, because they are the heaviest. The building workers cannot use them, and ask who planned this.
+
+- @evn2_users
+- @evn2_detail
+- @evn2_leave
+
+@evn2_users
+title: The users of a product take part in setting the target.
+on-arrival: cr_pq += 7; cr_support += 2; cr_industry -= 2; cr_dem += 2
+
+The building workers send two delegates, and a sample.
+
+@evn2_detail
+title: The planning office prescribes the sizes as well.
+on-arrival: cr_pq += 3; cr_gap += 7; cr_industry += 2; cr_dem -= 2
+
+The new target for nails is nine pages long.
+
+@evn2_leave
+title: Tons are easy to count. Leave it.
+on-arrival: cr_industry += 3; cr_support -= 4; cr_pq -= 5
+
+The large nails are sold to a shipyard, which had not asked for them.
+
+@ev_share
+title: The Mines and the Rest
+subtitle: The miners want to keep more for themselves.
+tags: cr_event
+view-if: (cr_order = 2 or cr_order = 3) and cr_month >= 7 and cr_month <= 20
+max-visits: 1
+new-page: true
+face-image: img/Mann_der_Arbeit.jpg
+
+= The Mines and the Rest
+
+The enterprises of the Ruhr propose to exchange coal only for goods that contain the same number of hours. Old mines with thin seams need twice as many hours as new ones. The weavers of Silesia calculate that they would have to work until Christmas for their coal.
+
+- @evs2_bind
+- @evs2_average
+- @evs2_let
+
+@evs2_bind
+title: The Congress of Councils decides, and its decision is binding.
+subtitle: The economy belongs to all workers, and not to those who happen to stand on the coal.
+on-arrival: cr_pq += 7; cr_industry += 3; cr_support += 1; cr_dem -= 3
+
+The miners protest, and deliver. Two of their delegates are recalled, and one is elected again.
+
+@evs2_average
+title: Use the average hours of the whole industry, and share the difference.
+on-arrival: cr_pq += 4; cr_dem += 3; cr_industry -= 1
+
+The calculation takes a month. The good mines support the bad ones, and the weavers receive their coal.
+
+@evs2_let
+title: The enterprises should settle this among themselves.
+on-arrival: cr_dem += 2; cr_pq -= 8; cr_industry -= 4; cr_support -= 3
+
+They do. Silesia buys coal from Poland.
+
+@ev_equal
+title: Equal Hours
+subtitle: A mother of five has written to the newspaper.
+tags: cr_event
+view-if: cr_pay = 1 and cr_month >= 6 and cr_month <= 20
+max-visits: 1
+new-page: true
+face-image: img/workers_2.jpg
+
+= Equal Hours
+
+For the same hours, everybody receives the same certificate. A turner in Spandau supports five children with it, and her neighbour supports a dog. Her letter is discussed in hundreds of factories. The economists answer that Marx had foreseen the problem in 1875.
+
+- @eve_children
+- @eve_free
+- @eve_same
+
+@eve_children
+title: Additional certificates for children.
+on-arrival: cr_support += 6; cr_industry -= 2; cr_bread -= 2
+
+They are paid from the general deductions, which rise by four minutes an hour.
+
+@eve_free
+title: Whatever children need should be free.
+subtitle: Counts as a free good. Requires a plan that is worth 35.
+choose-if: cr_pe >= 35 and cr_free < 4 and cr_f_meals != 1
+unavailable-subtitle: [? if cr_f_meals = 1 : School meals and kindergartens are already free. ?][? if cr_f_meals != 1 : The plan has to be worth 35. ?]
+on-arrival: cr_f_meals = 1; cr_free += 1; cr_support += 5; cr_dem += 2; cr_bread -= 3
+
+Milk, school meals and children's shoes disappear from the price lists.
+
+@eve_same
+title: An hour is an hour.
+on-arrival: cr_support -= 4; cr_industry += 3
+
+The principle is defended successfully. The letter is still being discussed.
+
+@ev_market
+title: The Second Market
+subtitle: Everything can be had behind the Alexanderplatz.
+tags: cr_event
+view-if: cr_pay > 0 and cr_pay < 3 and cr_month >= 5 and cr_bread < 45
+max-visits: 1
+new-page: true
+face-image: img/street.jpg
+
+= The Second Market
+
+Butter, coal and boots are traded for watches and foreign money. Many of the customers are our own members. A part of the goods comes from the warehouses of the republic.
+
+- @evm_guard
+- @evm_allow
+- @evm_raid
+
+@evm_guard
+title: Let the works councils control the warehouses.
+on-arrival: cr_gap -= 9; cr_dem += 3; cr_bread += 3; cr_industry -= 1
+
+Every sack now has three signatures, and arrives.
+
+@evm_allow
+title: Allow the farmers to sell what remains after their deliveries.
+on-arrival: cr_bread += 9; cr_villages += 0.3; cr_support -= 3; cr_pq -= 3
+
+The markets are full, and expensive.
+
+@evm_raid
+title: Raid it.
+on-arrival: cr_bread += 4; cr_support -= 2; cr_dem -= 4
+
+Two lorries of goods are confiscated. On the next day, the market is one street further.
+
+@ev_districts
+title: Every District Its Own War
+subtitle: Two units have waited for each other.
+tags: cr_event
+view-if: cr_mil = 1 and cr_land < 100 and cr_month >= 5
+max-visits: 1
+new-page: true
+face-image: img/kpd_march.jpg
+
+= Every District Its Own War
+
+The militia of Dortmund has taken a town, and the militia of Bochum has gone home for the night shift. In the morning, the town was lost. The districts have eleven commands, and three different maps.
+
+- @evx_one
+- @evx_council
+- @evx_none
+
+@evx_one
+title: One command for all districts.
+subtitle: Its orders are binding until the end of the war.
+on-arrival: cr_army += 20; cr_dem -= 5; cr_land += 2
+
+The districts keep their flags, and receive new maps.
+
+@evx_council
+title: A council of delegates from the front.
+on-arrival: cr_army += 9; cr_dem += 2
+
+It meets in a railway carriage, and decides faster than the ministries do.
+
+@evx_none
+title: The districts know their own streets best.
+on-arrival: cr_dem += 5; cr_land -= 5; cr_support += 1
+
+In their own streets, they cannot be beaten. The front runs through other streets as well.
+
+@ev_caste
+title: The New Officers
+subtitle: They have a dining room of their own.
+tags: cr_event
+view-if: cr_mil = 2 and cr_month >= 8
+max-visits: 1
+new-page: true
+face-image: img/Reichswehr.jpg
+
+= The New Officers
+
+In several divisions, the officers have introduced separate kitchens, orderlies and salutes. The soldiers' councils of the Third Army demand that it stops. The command answers that it has won battles.
+
+- @evy_same
+- @evy_recall
+- @evy_accept
+
+@evy_same
+title: The same pay, food and quarters for all ranks.
+on-arrival: cr_dem += 5; cr_support += 3; cr_army -= 4
+
+Some of the officers resign. The food in the common kitchen improves noticeably.
+
+@evy_recall
+title: The soldiers may recall them.
+on-arrival: cr_dem += 9; cr_army -= 13; cr_off = 1
+
+A third of the officers is replaced within a month.
+
+@evy_accept
+title: The command knows what it needs.
+on-arrival: cr_army += 9; cr_dem -= 7
+
+The generals of the other side recognise the tablecloths.
+
+@ev_rifles
+title: Rifles in the Wrong Hallway
+subtitle: Weapons of the militia have been used against us.
+tags: cr_event
+view-if: cr_rifles = 1 and cr_month >= 7
+max-visits: 1
+new-page: true
+face-image: img/barricades.jpg
+
+= Rifles in the Wrong Hallway
+
+In Göttingen, a students' league has attacked the council building with rifles that had been issued to the militia. Two people are dead. Nobody knows how many other rifles have found new owners.
+
+- @evz_list
+- @evz_collect
+- @evz_trust
+
+@evz_list
+title: Register every rifle, and let the units answer for their members.
+on-arrival: cr_dem += 1; cr_army += 2; cr_industry -= 1
+
+Every rifle receives a number and an owner. Several leagues receive a visit.
+
+@evz_collect
+title: Collect them, and open armouries in the districts.
+on-arrival: cr_rifles = 2; cr_dem -= 5; cr_support -= 4; cr_army += 5
+
+Most rifles are returned. Some are reported as stolen on the day before.
+
+@evz_trust
+title: One attack in a country of armed workers is not many.
+on-arrival: cr_support += 2; cr_dem += 3; cr_white += 6; cr_land -= 2 if cr_land < 100
+
+The neighbours had disarmed the students before the police arrived.

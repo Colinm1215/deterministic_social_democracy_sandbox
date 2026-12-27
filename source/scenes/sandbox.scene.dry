@@ -3151,7 +3151,7 @@ Lowered Catholics support for Other.
 
 = Splits and the Council Republic
 
-[? if council_rep = 1 : Workers' army: [+ cr_army_d +] thousand. Bread: [+ cr_bread +]. Support: [+ cr_support +]. ?]
+[? if council_rep = 1 : Workers' army: [+ cr_army_d +] thousand. Bread: [+ cr_bread_d +]. Support: [+ cr_support_d +]. Planning capacity: [+ cr_pq_d +]. ?]
 [? if player_left = 1 : Strength for a council republic: [+ l_power +]. Needed: [+ l_need +]. ?]
 [? if early = 1 and council_rep != 1 : Councils: [+ councils +]. Militia: [+ workers_militia +] thousand. Freikorps: [+ freikorps +] thousand. ?]
 
@@ -3171,6 +3171,7 @@ Lowered Catholics support for Other.
 - @sp_army
 - @sp_bread
 - @sp_support
+- @sp_plan
 - @sandbox_menu: Return to Sandbox
 
 @sp_split
@@ -3252,15 +3253,21 @@ Volunteers arrive.
 title: Bread +15
 view-if: council_rep = 1
 go-to: splits
-on-arrival: cr_bread += 15
+on-arrival: cr_bread += 15; cr_bread_d += 15
 
 A train with grain arrives.
+
+@sp_plan
+title: +20 planning capacity, a census, and honest reports
+view-if: council_rep = 1
+on-arrival: {! const c = x => Math.max(0, Math.min(100, x)); Q.cr_pq = c((Q.cr_pq || 0) + 20); Q.cr_gap = 5; Q.cr_census = 1; Q.cr_pe = Q.cr_pq * (1 - Q.cr_gap / 130); Q.cr_pq_d = Math.round(Q.cr_pq); Q.cr_pe_d = Math.round(Q.cr_pe); !}
+go-to: splits
 
 @sp_support
 title: Support +15
 view-if: council_rep = 1
 go-to: splits
-on-arrival: cr_support += 15
+on-arrival: cr_support += 15; cr_support_d += 15
 
 The factories support us.
 
