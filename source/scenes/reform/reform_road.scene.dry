@@ -1,0 +1,312 @@
+title: The Road of Reform
+new-page: true
+
+# Socialism by law: from economic democracy to a council republic by a vote. rr: 0 not adopted, 1 programme adopted.
+# rr_soc: how much of the economy is socialized, 0-100. rr_maj: Reichstag seats for socialization laws, per cent. rr_pop: support in
+# a referendum, per cent. rr_def / rr_opp: who would defend and who would attack the new constitution. The tick is run by post_event.
+
+@tick
+on-arrival: {!
+for (const k of ['on', 'camp', 'coal', 'banks', 'land', 'chem', 'congress', 'timer', 'ltimer', 'time', 'cadres', 'priests', 'pay', 'delay']) if (typeof Q['rr_' + k] != 'number' || isNaN(Q['rr_' + k])) Q['rr_' + k] = 0;
+const n = v => (typeof v == 'number' && !isNaN(v)) ? v : 0, m3 = v => Math.min(3, n(v));
+if (Q.rr_time != Q.time) {
+    Q.rr_time = Q.time;
+    if (Q.rr_timer > 0) Q.rr_timer -= 1;
+    if (Q.rr_ltimer > 0) Q.rr_ltimer -= 1;
+    Q.rr_camp = Math.max(0, Q.rr_camp - 0.25);
+}
+Q.rr_soc = Math.min(100, Math.round(6 * m3(Q.works_councils) + 4 * m3(Q.cooperatives) + 5 * m3(Q.socializations) + 9 * m3(Q.nationalization_progress) + 3 * m3(Q.factory_takeovers) + 2 * m3(Q.socialised)
+    + 14 * Q.rr_coal + 10 * Q.rr_banks + 10 * Q.rr_land + 12 * Q.rr_chem));
+const kr = n(Q.kpd_relation), zr = n(Q.z_relation) + (Q.rr_priests ? 6 : 0);
+Q.rr_m_kpd = kr >= 45 ? n(Q.kpd_r) : 0; Q.rr_m_z = zr >= 55 ? n(Q.z_r) / 3 : 0;
+Q.rr_maj = Math.round(10 * (n(Q.spd_r) + n(Q.sapd_r) + Q.rr_m_kpd + Q.rr_m_z)) / 10;
+Q.rr_p_kpd = n(Q.kpd_votes) * (kr >= 40 ? 0.95 : kr >= 20 ? 0.75 : 0.5); Q.rr_p_z = n(Q.z_votes) * Math.max(0, Math.min(0.5, (zr - 35) / 60));
+Q.rr_pop = Math.round(n(Q.spd_votes) + n(Q.sapd_votes) + Q.rr_p_kpd + Q.rr_p_z + Q.rr_camp + Math.min(4, 0.5 * n(Q.economic_democracy)));
+const army = n(Q.reichswehr_strength) * n(Q.reichswehr_militancy), loyal = Math.max(0, Math.min(1, n(Q.reichswehr_loyalty)));
+Q.rr_def = Math.round((n(Q.rb_strength) * n(Q.rb_militancy) + n(Q.g_force)) * (1 - n(Q.dissent) / 2) + (Q.spd_prussia ? n(Q.prussian_police_strength) * n(Q.prussian_police_militancy) * n(Q.prussian_police_loyalty) : 0)
+    + n(Q.workers_spd_normalized) * (2 - n(Q.dissent)) * (2 - n(Q.unemployed) / 100) + army * loyal + (Q.president_ideology == 'Left' ? 25 : 0) + (n(Q.march_on_berlin_seen) && n(Q.coup_progress) < 8 ? 20 : 0));
+Q.rr_opp = Math.round((Q.sa_banned ? 0.5 : 1) * n(Q.sa_strength) * n(Q.sa_militancy) + (Q.sh_banned ? 0.5 : 1) * n(Q.sh_strength) * n(Q.sh_militancy) + army * (1 - loyal) + 4 * n(Q.coup_progress) + (['Left', 'Moderate'].includes(Q.president_ideology) ? 0 : 25));
+Q.rr_ready = Q.rr_on && Q.rr_soc >= 60 && Q.rr_congress && (Q.rr_pop >= 60 || Q.rr_maj >= 66.7) ? 1 : 0;
+Q.rr_wc_next = n(Q.works_councils) + 1;
+Q.rr_z_d = Math.round(n(Q.z_relation)); Q.rr_k_d = Math.round(kr); Q.rr_camp_d = Math.round(Q.rr_camp); Q.rr_left_d = Math.round(n(Q.left_strength));
+!}
+
+# ---------------------------------------------------------------- the card with the checklist
+
+@road
+title: The Road of Reform
+new-page: true
+is-card: true
+tags: party_affairs
+view-if: early != 1 and player_left != 1 and council_rep != 1 and not rubicon and time >= 5 and rr_timer <= 0
+card-image: img/Reichstagsfraktion_der_SPD.jpg
+frequency: 100
+on-arrival: {! this._runActions(this.game.scenes['reform_road.tick'].onArrival); !}
+
+= The Road of Reform
+
+[? if rr_on = 0 : At their congress in Hamburg in 1928, the unions adopted a report by Fritz Naphtali: political democracy has to be completed by economic democracy. Works councils, public enterprises and cooperatives would take over one industry after the other, by law. Some in the party want more: at the end, the works councils should govern the country as well, if the voters want it. ?][? if rr_on : The party wants to reach socialism by law, and to have the voters decide on a republic of the councils. ?]
+
+[? if rr_on : **Socialized economy:** [+ rr_soc +] of 60. It grows with our socialization laws, and with works councils, cooperatives and public enterprises ("Economic Democracy" and the Left economic plan). ?]
+
+[? if rr_on : **Congress of Works Councils:** [? if rr_congress : established by law.?][? if not rr_congress : not established yet (a socialization law).?] ?]
+
+[? if rr_on : **Support in a referendum:** [+ rr_pop +]%. 50% are needed for a law, 60% for a new constitution. Our voters count, most of the KPD's if relations are good (now [+ rr_k_d +]), some Catholic workers (relations with the Center: [+ rr_z_d +]), and [+ rr_camp_d +]% from our campaign. ?]
+
+[? if rr_on : **Votes in the Reichstag:** [+ rr_maj +]%. 50% are needed for a law, two thirds for a new constitution. The <span style="color: #700000;">**KPD**</span> votes with us from relations of 45, a third of the <span style="color: #000000;">Center</span> from relations of 55. ?]
+
+[? if rr_on : **If the right attacks:** [+ rr_def +] on our side, [+ rr_opp +] on theirs. The Reichsbanner, the Red Guards, the Prussian police, our workers and loyal soldiers would defend us. The SA, the Stahlhelm and disloyal soldiers would not. ?]
+
+- @programme
+- @vote
+- @campaign
+- @priests
+- @cadres
+- @root: Not now.
+- @easy_discard
+
+@programme
+title: Adopt the road of reform as our programme.
+subtitle: Allows socialization laws. Labor and left dissent fall, reformist dissent rises a little. The liberal parties are alarmed. -1 resources
+view-if: rr_on = 0
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: month_actions += 1; resources -= 1; rr_on = 1; rr_timer = 2; labor_dissent -= 8; labor_strength += 5; left_dissent -= 5; reformist_dissent += 3; workers_spd += 3*(1-dissent); dvp_relation -= 6; lvp_relation -= 5; ddp_relation -= 2; capital_strike_progress += 0.5; economy_goal_spd += 1
+
+Naphtali presents the programme to the party congress. The left considers it too slow, and votes for it. The employers' association orders two hundred copies.
+
+@campaign
+title: Campaign for economic democracy.
+subtitle: +5% support in a referendum, up to 15%. The support slowly declines again. -1 resources
+view-if: rr_on
+choose-if: resources >= 1 and rr_camp < 14
+unavailable-subtitle: [? if resources < 1 : Not enough resources. ?][? if rr_camp >= 14 : Everybody has heard of it by now. ?]
+on-arrival: month_actions += 1; resources -= 1; rr_timer = 2; rr_camp += 5; rr_camp = 15 if rr_camp > 15; workers_spd += 2*(1-dissent); new_middle_spd += 1*(1-dissent); dvp_relation -= 1
+
+Speakers explain what a factory costs, what it earns, and who gets the difference. The meetings are better attended than expected.
+
+@priests
+title: Win over the Christian unions.
+subtitle: Relations with the Center improve. More of its workers support our laws. -1 resources
+view-if: rr_on and not rr_priests
+choose-if: resources >= 1 and z_relation >= 35
+unavailable-subtitle: Requires 1 resource, and relations with the Center of 35 (now [+ rr_z_d +]).
+on-arrival: month_actions += 1; resources -= 1; rr_timer = 3; rr_priests = 1; z_relation += 4; catholics_spd += 2*(1-dissent); left_dissent += 2
+
+The miners of the Ruhr find an encyclical that can be read as a demand for public ownership of the coal mines.
+
+@cadres
+title: Train workers to run factories.
+subtitle: The unions become stronger. Socialized industry will work better in a council republic. -1 resources
+view-if: rr_on and rr_cadres < 2
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: month_actions += 1; resources -= 1; rr_timer = 3; rr_cadres += 1; labor_strength += 5; labor_dissent -= 4; economic_growth += 0.1
+
+The union schools teach bookkeeping, engineering and patience.
+
+# ---------------------------------------------------------------- socialization laws
+
+@laws
+title: Socialization Laws
+new-page: true
+is-card: true
+tags: govt_affairs, cabinet
+view-if: early != 1 and player_left != 1 and council_rep != 1 and not rubicon and rr_on = 1 and spd_in_government and not schleicher_spd and rr_ltimer <= 0 and (rr_coal + rr_banks + rr_land + rr_chem + rr_congress < 5 or works_councils < 3)
+card-image: img/factory.jpg
+frequency: 130
+on-arrival: {! this._runActions(this.game.scenes['reform_road.tick'].onArrival); !}
+
+= Socialization Laws
+
+According to Article 156 of the constitution, the Reich can transfer suitable enterprises to common ownership by law. The Reichstag has never made use of it on a large scale.
+
+Votes in the Reichstag: [+ rr_maj +]%. Support in a referendum: [+ rr_pop +]%. A law needs 50% of either. Socialized economy: [+ rr_soc +] of 100.
+
+- @law_councils
+- @law_coal
+- @law_banks
+- @law_land
+- @law_chem
+- @law_congress
+- @root: Not now.
+- @easy_discard
+- @cancel_advisor_action
+
+@law_councils
+title: [? if works_councils < 1 : Seats for the works councils on the boards of all companies.?][? if works_councils = 1 : National and sectoral works councils.?][? if works_councils = 2 : A say for the works councils in wages and prices.?]
+subtitle: Step [+ rr_wc_next +] of 3. Socialized economy +6. Popular with workers. Labor dissent falls. The same steps can be taken with "Economic Democracy", if we hold the Labor Ministry.
+view-if: works_councils < 3
+on-arrival: rr_law = "councils"; rr_pay = 0
+go-to: route
+
+@law_coal
+title: Coal and steel.
+subtitle: Socialized economy +14. Popular with workers.
+view-if: rr_coal = 0
+on-arrival: rr_law = "coal"
+go-to: route
+
+@law_banks
+title: The big banks.
+subtitle: Socialized economy +10. Capital strikes become less likely. [? if black_thursday_seen : After the crash, this is popular with the old middle class as well. ?]
+view-if: rr_banks = 0
+on-arrival: rr_law = "banks"
+go-to: route
+
+@law_land
+title: The big estates.
+subtitle: Socialized economy +10. Popular with rural voters. The DNVP is furious, and so is Hindenburg.
+view-if: rr_land = 0
+on-arrival: rr_law = "land"
+go-to: route
+
+@law_chem
+title: Chemicals and electricity.
+subtitle: Socialized economy +12. Popular with workers and the unemployed.
+view-if: rr_chem = 0
+on-arrival: rr_law = "chem"
+go-to: route
+
+@law_congress
+title: A Congress of Works Councils.
+subtitle: Article 165 promised a workers' council for the whole country. It would be elected in the factories, and could propose and delay laws. Necessary for a republic of the councils. Left dissent falls.
+view-if: rr_congress = 0
+choose-if: works_councils >= 2
+unavailable-subtitle: Requires national and sectoral works councils first.
+on-arrival: rr_law = "congress"; rr_pay = 0
+go-to: route
+
+@route
+new-page: true
+
+= The Vote
+
+[? if rr_law = "coal" : The bill transfers coal and steel to a public corporation, governed by miners, consumers and the Reich. ?][? if rr_law = "banks" : The bill merges the big banks into one public bank. ?][? if rr_law = "land" : The bill transfers estates of more than 100 hectares to cooperatives and settlers. ?][? if rr_law = "chem" : The bill transfers IG Farben and the power companies to public corporations. ?][? if rr_law = "councils" : The bill extends the rights of the works councils, which have been largely powerless since 1920. ?][? if rr_law = "congress" : The bill establishes a Congress of Works Councils, which can propose laws and delay them for a year. ?]
+
+- @paid_reichstag
+- @paid_referendum
+- @free_reichstag
+- @free_referendum
+- @con_reichstag
+- @con_referendum
+- @laws: Consider another law.
+
+@paid_reichstag
+title: Reichstag, with compensation for the owners.
+subtitle: The employers protest. Coalition partners may be unhappy. -1 budget
+view-if: rr_law != "congress" and rr_law != "councils"
+choose-if: rr_maj >= 50 and budget >= 1
+unavailable-subtitle: Requires 50% of the Reichstag (now [+ rr_maj +]%) and 1 from the budget.
+on-arrival: rr_way = "reichstag"; rr_pay = 1
+go-to: passed
+
+@paid_referendum
+title: Referendum, with compensation for the owners.
+subtitle: The employers protest. -1 budget, -2 resources
+view-if: rr_law != "congress" and rr_law != "councils"
+choose-if: rr_pop >= 50 and budget >= 1 and resources >= 2
+unavailable-subtitle: Requires support of 50% (now [+ rr_pop +]%), 1 from the budget, and 2 resources.
+on-arrival: rr_way = "referendum"; rr_pay = 1
+go-to: passed
+
+@free_reichstag
+title: Reichstag, without compensation.
+subtitle: More popular with workers and the left. The danger of a capital strike and a coup grows considerably.
+view-if: rr_law != "congress" and rr_law != "councils"
+choose-if: rr_maj >= 50
+unavailable-subtitle: Requires 50% of the Reichstag (now [+ rr_maj +]%).
+on-arrival: rr_way = "reichstag"; rr_pay = 0
+go-to: passed
+
+@free_referendum
+title: Referendum, without compensation.
+subtitle: More popular with workers and the left. The danger of a capital strike and a coup grows considerably. -2 resources
+view-if: rr_law != "congress" and rr_law != "councils"
+choose-if: rr_pop >= 50 and resources >= 2
+unavailable-subtitle: Requires support of 50% (now [+ rr_pop +]%) and 2 resources.
+on-arrival: rr_way = "referendum"; rr_pay = 0
+go-to: passed
+
+@con_reichstag
+title: Reichstag.
+view-if: rr_law = "congress" or rr_law = "councils"
+choose-if: rr_maj >= 50
+unavailable-subtitle: Requires 50% of the Reichstag (now [+ rr_maj +]%).
+on-arrival: rr_way = "reichstag"
+go-to: passed
+
+@con_referendum
+title: Referendum.
+subtitle: -2 resources
+view-if: rr_law = "congress" or rr_law = "councils"
+choose-if: rr_pop >= 50 and resources >= 2
+unavailable-subtitle: Requires support of 50% (now [+ rr_pop +]%) and 2 resources.
+on-arrival: rr_way = "referendum"
+go-to: passed
+
+@passed
+new-page: true
+on-arrival: {!
+const L = Q.rr_law, d = 1 - (Q.dissent || 0), a = (k, v) => { Q[k] = (Q[k] || 0) + v; };
+Q.month_actions += 1; if (L == 'councils') { Q.works_councils = (Q.works_councils || 0) + 1; a('economic_democracy', 1); } else Q['rr_' + L] = 1; Q.rr_ltimer = 3;
+if (Q.rr_way == 'referendum') { a('resources', -2); a('hindenburg_angry', 3); a('strife', 0.5); }
+else { a('hindenburg_angry', 6); if (!Q.in_spd_majority && !Q.in_left_front) a('coalition_dissent', 1); }
+if (L == 'councils') { a('workers_spd', 5 * d); a('labor_dissent', -6); a('labor_strength', 6); a('capital_strike_progress', 1); a('dvp_relation', -5); a('lvp_relation', -5); a('ddp_relation', -3); a('economy_goal_spd', 1); }
+else if (L != 'congress') {
+    if (Q.rr_pay) { a('budget', -1); a('capital_strike_progress', 1); a('workers_spd', 3 * d); }
+    else { a('capital_strike_progress', 2.5); a('coup_progress', 1.5); a('workers_spd', 5 * d); a('left_dissent', -4); a('left_strength', 2); a('z_relation', -3); a('new_middle_spd', -2); }
+    a('dvp_relation', -7); a('lvp_relation', -6); a('ddp_relation', -4); a('labor_dissent', -4); a('kpd_relation', 2);
+}
+if (L == 'coal') { a('workers_spd', 3 * d); a('workers_kpd', -1); a('labor_strength', 4); }
+if (L == 'banks') { a('capital_strike_progress', -1.5); if (Q.black_thursday_seen) a('old_middle_spd', 4 * d); a('economic_growth', 0.3); }
+if (L == 'land') { a('rural_spd', 7 * d); a('rural_nsdap', -3 * d); a('dnvp_relation', -15); a('hindenburg_angry', 15); a('coup_progress', 1); }
+if (L == 'chem') { a('unemployed_spd', 4 * d); a('workers_spd', 1 * d); if (Q.unemployed > 8) a('unemployed', -1); }
+if (L == 'congress') { a('left_dissent', -8); a('labor_dissent', -4); a('workers_spd', 4 * d); a('workers_kpd', -2 * d); a('kpd_relation', 5); a('ddp_relation', -6); a('z_relation', -4); a('dvp_relation', -8); a('lvp_relation', -7); a('coup_progress', 1); }
+this._runActions(this.game.scenes['reform_road.tick'].onArrival);
+!}
+
+= The Law Is Passed
+
+[? if rr_way = "reichstag" : The Reichstag passes the bill after a session of nineteen hours. ?][? if rr_way = "referendum" : [+ rr_pop +]% vote for the bill. In Berlin and Saxony, the queues reach around the block. ?]
+
+[? if rr_law = "coal" : The mines and steel works of the Ruhr get new boards. Half of the members are elected by the workers. ?][? if rr_law = "banks" : Small savers keep their accounts, and the directors lose theirs. ?][? if rr_law = "land" : In Pomerania, the first estates are measured. The owners have placed guards at the gates. ?][? if rr_law = "chem" : The new boards find contracts that nobody in the Reichstag had ever heard of. ?][? if rr_law = "councils" and works_councils = 1 : Delegates of the workers take their seats next to the owners, and ask to see the books. ?][? if rr_law = "councils" and works_councils = 2 : The miners and the metalworkers elect the first councils for their whole industry. ?][? if rr_law = "councils" and works_councils >= 3 : Wages and prices in the large industries can no longer be decided without the works councils. ?][? if rr_law = "congress" : The first congress is elected in 40 thousand factories. It meets in the building of the former Prussian House of Lords. ?]
+
+[? if rr_law != "congress" and rr_law != "councils" and rr_pay : The owners receive bonds, and complain about the interest. ?][? if rr_law != "congress" and rr_law != "councils" and not rr_pay : The owners receive nothing, and appeal to the Supreme Court, the president and the officers. ?]
+
+Socialized economy: [+ rr_soc +] of 100.
+
+# ---------------------------------------------------------------- the vote on the constitution
+
+@vote
+title: Put the constitution of the councils to the vote!
+subtitle: The works councils would govern the country. This is the end of the old republic, and there will be no way back.
+view-if: rr_on and rr_soc >= 40
+choose-if: rr_ready = 1 and spd_in_government
+unavailable-subtitle: [? if not spd_in_government : We have to be in the government. ?][? if rr_soc < 60 : The economy is not socialized enough ([+ rr_soc +] of 60). ?][? if not rr_congress : The Congress of Works Councils has to be established first. ?][? if rr_pop < 60 and rr_maj < 66.7 : It would not find a majority (support [+ rr_pop +]% of 60, or [+ rr_maj +]% of the Reichstag of 66.7). ?]
+go-to: ballot
+
+@ballot
+new-page: true
+face-image: img/weimar_constitution.jpg
+
+= The Constitution of the Councils
+
+The draft was written by the Congress of Works Councils. Deputies are elected in factories, offices and villages, and can be recalled at any time. The means of production are common property. The Reichstag would become a chamber that can object to laws. [? if rr_maj >= 66.7 : Two thirds of the Reichstag support it. ?][? if rr_maj < 66.7 : The Reichstag has refused it, and the voters decide. ?]
+
+Staff officers are asking what oath they would have to swear. If they attack, we have [+ rr_def +], and they have [+ rr_opp +]. [? if rr_def >= 1.3 * rr_opp : They know that they would lose. ?][? if rr_def < 1.3 * rr_opp and rr_def >= rr_opp : A few garrisons might try it. ?][? if rr_def < rr_opp : They believe that they could win. ?]
+
+- @hold
+- @wait
+
+@hold
+title: Hold the vote.
+subtitle: [? if rr_def >= 1.3 * rr_opp : The council republic would begin in peace. ?][? if rr_def < 1.3 * rr_opp and rr_def >= rr_opp : There would be revolts, but we would hold most of the country. ?][? if rr_def < rr_opp : It would mean a civil war. ?]
+go-to: council.found_law
+
+@wait
+title: Make sure of the soldiers and the police first.
+subtitle: The vote can be held later. The Reichsbanner and loyal officers prepare for it.
+on-arrival: month_actions += 1; rr_timer = 3; rr_delay += 1; rb_strength += 60 if rr_delay <= 3; rb_militancy += 0.02 if rr_delay <= 3; reichswehr_loyalty += 0.03 if rr_delay <= 3; left_dissent += 3; coup_progress += 0.5
+
+The Prussian police and the Reichsbanner practise the defence of Berlin. The military attachés take notes.

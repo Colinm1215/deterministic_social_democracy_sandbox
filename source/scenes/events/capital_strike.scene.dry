@@ -13,6 +13,7 @@ Our policies have greatly angered the capitalists. Investment has fallen, and fa
 What can we do?
 
 - @seize
+- @by_law
 - @capital_controls
 - @propaganda
 - @nothing
@@ -25,6 +26,16 @@ on-arrival: nationalization_progress += 1; coup_progress += 6; unemployed -= 2; 
 
 If the capitalists are going to attack us, then we must hit them back. We have empowered the workers to seize and take full control of the factories that the capitalists have idled. The <span style="color: #7A3C00;">fascists</span>, of course, call us thieves and looters.
 
+
+@by_law
+title: Put the idle factories under the works councils by law.
+subtitle: The road of reform. Workers and the unemployed return to us. The Left economic plan advances. The danger of a coup grows.
+view-if: rr_on = 1
+choose-if: rr_maj >= 50 or rr_pop >= 50
+unavailable-subtitle: Requires 50% of the Reichstag (now [+ rr_maj +]%) or in a referendum (now [+ rr_pop +]%).
+on-arrival: nationalization_progress += 1; coup_progress += 3; unemployed -= 3; workers_spd += 12*(1-dissent); unemployed_spd += 10*(1-dissent); new_middle_spd += 3*(1-dissent); workers_nsdap -= 6*(1-dissent); unemployed_nsdap -= 7*(1-dissent); left_dissent -= 5; labor_dissent -= 5; dvp_relation -= 5; lvp_relation -= 5; rr_camp += 4
+
+The law consists of three paragraphs. Whoever closes a factory without necessity loses it to the workforce. Within a month, most of the owners have reopened.
 
 @capital_controls
 title: Enact capital controls to lessen the impact.

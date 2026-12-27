@@ -5168,6 +5168,7 @@ if ((!dynamicMode && !historicalMode && Q.difficulty != 1) || (Q.year == 1934 &&
 
 // the monthly turn of the Red Guards, before events are chosen
 this._runActions(this.game.scenes['guards.tick'].onArrival);
+if (Q.early != 1 && !Q.player_left && !Q.council_rep) this._runActions(this.game.scenes['reform_road.tick'].onArrival);
 Q.has_event = 0;
 // check if there are any cards in #event, and then go to main if not.
 var scene = this.game.scenes['post_event.events_choice'];

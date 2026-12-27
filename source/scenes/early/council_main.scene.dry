@@ -4,9 +4,9 @@ max-cards: 3
 
 {!<div class="scrollable-box">!}
 
-{!<p class="both">!}[? if cr_month < 2 : The council republic is [? if cr_month < 1 : a few days?][? if cr_month >= 1 : a month?] old. In Berlin, the general strike has ended, and armed workers guard the banks and ministries. ?]{!</p>!}
+{!<p class="both">!}[? if cr_month < 2 : The council republic is [? if cr_month < 1 : a few days?][? if cr_month >= 1 : a month?] old. [? if cr_reform != 1 : In Berlin, the general strike has ended, and armed workers guard the banks and ministries. ?][? if cr_reform = 1 : In Berlin, the offices are open as usual, and the delegates of the councils look for theirs. ?] ?]{!</p>!}
 
-{!<p class="both">!}[+ cr_trend +] The workers' army has [+ cr_army_d +] thousand men, and the generals have [+ cr_white_d +] thousand. [+ cr_land_d +] percent of the country is under the control of the councils.{!</p>!}
+{!<p class="both">!}[+ cr_trend +] [? if cr_peaceful != 1 : The workers' army has [+ cr_army_d +] thousand men, and the generals have [+ cr_white_d +] thousand. [+ cr_land_d +] percent of the country is under the control of the councils. ?][? if cr_reform = 1 and cr_credit = 0 : Foreign banks do not lend us anything. ?][? if cr_reform = 1 and cr_industry < 38 : Many factories are short of raw materials. ?]{!</p>!}
 
 {!<p class="other">!}[? if cr_bread < 25 : In the cities, people are going hungry. ?][? if cr_bread >= 25 and cr_bread < 40 : Food is scarce, and there are complaints about the rations. ?][? if cr_bread >= 40 : The food rations are being delivered. ?] [? if cr_dem < 36 : The councils have little influence on the decisions of the government. ?]{!</p>!}
 

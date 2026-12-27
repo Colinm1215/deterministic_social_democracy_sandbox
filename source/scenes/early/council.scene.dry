@@ -90,7 +90,7 @@ Q.cr_bread = Q.cr_late ? 62 : (Q.time < -100 ? 34 : 42);
 Q.cr_support = c(52 + edge * 0.3 + (legal ? 6 : 0) + (Q.uspd_merged || Q.l_merged ? 5 : 0), 40, 75);
 Q.cr_dem = c(60 + n(Q.councils) * 0.12 + (legal ? 6 : 0) - (Q.cr_party == 'KPD' && !n(Q.p_rosa) && !n(Q.l_rosa) ? 12 : 0), 45, 78);
 Q.cr_trend = 'The front is not moving.'; Q.cr_industry = 45; Q.cr_low = 0; Q.cr_russia = 0; Q.cr_peace = 0; Q.cr_banned = 0; Q.cr_commission = 0; Q.cr_villages = 0; Q.cr_party_t = 0;
-for (const k of ['rally', 'vote', 'press', 'unions', 'army', 'bread', 'plan', 'foreign', 'white']) Q['cr_t_' + k] = 0;
+for (const k of ['rally', 'vote', 'press', 'unions', 'army', 'bread', 'plan', 'foreign', 'white', 'credit', 'hours']) Q['cr_t_' + k] = 0;
 if (legal) { Q.cr_army += 40; Q.cr_bread += 12; Q.cr_land += 6; Q.cr_white -= 10; }
 Q.g_ev = ''; Q.cr_guards = 0; Q.p_active = 0; Q.player_left = 0; Q.month_actions = 0; Q.l_pending = "";
 Q.chancellor = (Q.cr_party != 'SPD' ? (Q.l_rosa || (Q.early == 1 && Q.p_rosa)) : Q.luxemburg_advisor) ? 'Luxemburg' : Q.cr_party == 'KPD' ? (Q.cr_late && !Q.l_free ? 'Thälmann' : 'Thalheimer') : Q.cr_party == 'USPD' ? 'Däumig' : 'Rosenfeld';
@@ -121,7 +121,7 @@ const c = (v, a, b) => Math.max(a, Math.min(b, v));
 if (Q.month_actions >= 1) {
     Q.month_actions = 0; Q.time += 1; Q.month += 1; Q.cr_month += 1;
     if (Q.month > 12) { Q.month = 1; Q.year += 1; Q.resources += Math.max(2, Q.dues || 2); }
-    for (const k of ['rally', 'vote', 'press', 'unions', 'army', 'bread', 'plan', 'foreign', 'white']) if (Q['cr_t_' + k] > 0) Q['cr_t_' + k] -= 1;
+    for (const k of ['rally', 'vote', 'press', 'unions', 'army', 'bread', 'plan', 'foreign', 'white', 'credit', 'hours']) if (Q['cr_t_' + k] > 0) Q['cr_t_' + k] -= 1;
     // the front moves towards the weaker side; hunger and distrust wear our army down
     const moral = 0.55 + Q.cr_support / 220 + Q.cr_bread / 400, ours = Q.cr_army * moral;
     Q.cr_moved = c((ours - Q.cr_white) * 0.06, -5, 4);
@@ -134,11 +134,16 @@ if (Q.month_actions >= 1) {
     const season = [-3, -4, -4, -3, -2, 0, 2, 6, 6, 3, -1, -2][Q.month - 1];
     Q.cr_bread = c(Q.cr_bread + season + (Q.cr_land - 55) * 0.05 + (Q.cr_industry - 45) * 0.06 + Q.cr_villages - (Q.cr_army > 220 ? 2 : (Q.cr_army > 150 ? 1 : 0)) - 3.6 - Math.max(0, Q.cr_bread - 55) * 0.12, 0, 100);
     Q.cr_industry = c(Q.cr_industry + (Q.cr_land - 60) * 0.03 - 0.6, 0, 100);
+    if (Q.cr_reform) {
+        // foreign banks do not lend, and trade suffers, until there is an agreement
+        Q.cr_bread = c(Q.cr_bread - (Q.cr_credit ? 0.6 : 3), 0, 100); Q.cr_industry = c(Q.cr_industry - (Q.cr_credit ? 0.3 : 1.3) - (Q.cr_flight ? 0.5 : 0), 0, 100);
+        Q.cr_support = c(Q.cr_support + (Q.cr_bread < 10 ? -2 : 0) + (Q.cr_industry < 35 ? -1.2 : Q.cr_industry > 60 ? 0.4 : 0), 0, 100);
+    }
     Q.cr_support = c(Q.cr_support + (Q.cr_bread < 25 ? -3 : (Q.cr_bread < 40 ? -1 : (Q.cr_bread > 55 ? 0.6 : 0))) - 0.9 - Math.max(0, Q.cr_support - 60) * 0.06 + (Q.cr_dem > 65 ? 0.5 : (Q.cr_dem < 35 ? -1.2 : 0)) + (Q.cr_moved > 1 && Q.cr_land < 100 ? 0.8 : (Q.cr_moved < -1 ? -1 : 0)), 0, 100);
     Q.cr_dem = c(Q.cr_dem - (Q.cr_land < 100 ? 1.4 : 0.6) - (Q.cr_commission ? 0.7 : 0) - Math.max(0, Q.cr_dem - 70) * 0.05, 0, 100);
 }
 for (const k of ['army', 'white', 'land', 'bread', 'support', 'dem', 'industry']) Q['cr_' + k + '_d'] = Math.round(Math.max(0, Q['cr_' + k]));
-Q.cr_trend = Q.cr_land >= 100 ? 'The civil war has been won.' : (Q.cr_moved > 0.5 ? 'We are advancing.' : (Q.cr_moved < -0.5 ? 'We are being pushed back.' : 'The front is not moving.'));
+Q.cr_trend = Q.cr_land >= 100 ? (Q.cr_peaceful ? 'The army has sworn the new oath, and there is no civil war.' : 'The civil war has been won.') : (Q.cr_moved > 0.5 ? 'We are advancing.' : (Q.cr_moved < -0.5 ? 'We are being pushed back.' : 'The front is not moving.'));
 Q.cr_end = Q.cr_land <= 8 ? 'white' : (Q.cr_support <= 12 ? 'fall' : (Q.cr_month >= 24 ? 'congress' : ''));
 Q.cr_has = 0;
 if (!Q.cr_end) { const ch = this._compileChoices(this.game.scenes['council.events']); if (ch && ch.some(x => x.id != 'root')) Q.cr_has = 1; }
@@ -514,7 +519,7 @@ Some of them keep their word, and others do not.
 title: The Other Socialists
 subtitle: The right wing of the old <span style="color: #c00000;">**SPD**</span> demands a parliament.
 tags: cr_event
-view-if: cr_month = 2
+view-if: cr_month = 2 and cr_reform != 1
 max-visits: 1
 new-page: true
 face-image: img/SPD_logo.jpg
@@ -696,7 +701,7 @@ The queues for bread become longer.
 title: An Offer of Peace
 subtitle: The Allies want to know with whom they have to deal.
 tags: cr_event
-view-if: cr_month = 16 and cr_land >= 50
+view-if: cr_month = 16 and cr_land >= 50 and cr_reform != 1
 max-visits: 1
 new-page: true
 face-image: img/france_map.jpg
@@ -734,7 +739,7 @@ The war continues, and the blockade remains in force.
 title: The End of the Civil War
 subtitle: Königsberg has surrendered.
 tags: cr_event
-view-if: cr_land >= 100
+view-if: cr_land >= 100 and cr_peaceful != 1
 max-visits: 1
 new-page: true
 face-image: img/workers_3.jpg
@@ -760,13 +765,319 @@ Bridges and railways are rebuilt quickly, under military discipline.
 
 # ---------------------------------------------------------------- endings
 
+# ---------------------------------------------------------------- the road of reform
+
+@found_law
+new-page: true
+face-image: img/workers_2.jpg
+set-bg: img/reichstag_2.jpg
+on-arrival: {!
+const n = v => (typeof v == 'number' && !isNaN(v)) ? v : 0, c = (v, a, b) => Math.max(a, Math.min(b, Math.round(v)));
+Q.rev_power = 0; Q.rev_need = 0; Q.early_legal = 0;
+this._runActions(this.game.scenes['council.found'].onArrival);
+const r = n(Q.rr_def) / Math.max(1, n(Q.rr_opp));
+Q.cr_reform = 1; Q.cr_peaceful = r >= 1.3 ? 1 : 0;
+Q.cr_land = r >= 1.3 ? 100 : r >= 1 ? 84 : r >= 0.7 ? 66 : 54;
+Q.cr_white = r >= 1.3 ? 0 : r >= 1 ? 50 : r >= 0.7 ? 95 : 125;
+Q.cr_army = c(80 + 60 * Math.min(1, n(Q.reichswehr_loyalty)) + Math.min(60, n(Q.rb_strength) * n(Q.rb_militancy) / 5) + n(Q.g_force) * 0.6, 80, 220);
+Q.cr_bread = 58; Q.cr_industry = c(34 + n(Q.rr_soc) * 0.12 + 6 * n(Q.rr_cadres), 35, 60);
+Q.cr_support = c(50 + (n(Q.rr_pop) - 50) * 0.5, 50, 64); Q.cr_dem = 64;
+Q.cr_credit = 0; Q.cr_flight = 1; Q.cr_reichstag = 0; Q.cr_seized = 0; Q.cr_trend = Q.cr_peaceful ? 'The army has sworn the new oath, and there is no civil war.' : 'The front is not moving.';
+Q.cr_l_first = Q.rr_soc;
+Q.chancellor = Q.luxemburg_advisor ? 'Luxemburg' : Q.spd_red >= 2 ? 'Rosenfeld' : 'Breitscheid';
+!}
+
+= The Republic of the Councils
+
+[? if rr_maj >= 66.7 : The Reichstag adopts the constitution of the councils by two thirds of its votes. ?][? if rr_maj < 66.7 : [+ rr_pop +]% of the voters have voted for the constitution of the councils. ?] The Congress of Works Councils elects a Council of People's Commissars, chaired by [+ chancellor +].
+
+[? if cr_peaceful : The chief of the army command resigns, and his successor swears the new oath. A few hundred officers leave for Hungary and Italy. ?][? if cr_peaceful != 1 and cr_land >= 80 : The garrisons of East Prussia and Upper Bavaria refuse the new oath, and march on the nearest cities. ?][? if cr_land < 80 : A large part of the army refuses the new oath. The generals have formed a government of their own in Königsberg. About [+ cr_land +] percent of the country is under our control. ?]
+
+The banks of London and New York have stopped all credits. Many owners have taken their money, their patents and their engineers abroad.
+
+[? if cr_peaceful : The council republic has to feed the cities, keep the factories running, and remain a republic of the councils. In two years, the next congress will be elected, and it could elect somebody else. ?][? if cr_peaceful != 1 : The council republic has to win against the generals, feed the cities, and remain a republic of the councils. The next congress will meet in two years. ?]
+
+- @found_go
+
+@credit
+title: Foreign Credit
+new-page: true
+is-card: true
+tags: cr_govt
+view-if: cr_reform = 1 and cr_t_credit <= 0 and (cr_credit = 0 or cr_flight = 1)
+card-image: img/bankrun.jpg
+frequency: 140
+on-arrival: month_actions += 1; cr_t_credit = 4
+
+= Foreign Credit
+
+[? if cr_credit = 0 : Foreign banks do not lend us anything. Imports of grain, cotton and ore have to be paid in advance, and industry suffers. ?][? if cr_credit : There is a trade agreement with the banks of London and New York. ?] [? if cr_flight : Money and machines are being smuggled out of the country. ?]
+
+- @cre_agree
+- @cre_barter
+- @cre_control
+- @cre_seize
+
+@cre_agree
+title: Sign an agreement with the banks, and pay the old debts.
+subtitle: Imports of food and raw materials return to normal. Unpopular with workers, and the councils lose influence.
+view-if: cr_credit = 0
+on-arrival: cr_credit = 1; cr_support -= 5; cr_dem -= 4
+
+The bankers are polite. They ask who will sign for the government in five years.
+
+@cre_barter
+title: Barter machines for grain with Denmark, Romania and the Soviet Union.
+subtitle: The food supply improves, industry declines a little.
+on-arrival: cr_bread += 13; cr_industry -= 2
+
+Locomotives go east, and butter comes from the north.
+
+@cre_control
+title: Let the bank employees control all transfers.
+subtitle: Ends the flight of capital. The councils gain influence.
+view-if: cr_flight = 1
+on-arrival: cr_flight = 0; cr_industry += 3; cr_dem += 2
+
+The clerks have known for years which customers have accounts in Zurich.
+
+@cre_seize
+title: Seize foreign factories until the credits return.
+subtitle: Industry and support grow. There will not be an agreement with the banks for some time.
+view-if: cr_credit = 0 and cr_seized != 1
+on-arrival: cr_seized = 1; cr_industry += 7; cr_support += 3; cr_bread -= 7; cr_t_credit = 8
+
+Opel in Rüsselsheim gets a works council instead of a director from Detroit.
+
+@hours
+title: Hours and Wages
+new-page: true
+is-card: true
+tags: cr_party
+view-if: cr_reform = 1 and cr_t_hours <= 0
+card-image: img/union_2.jpg
+frequency: 110
+on-arrival: month_actions += 1; cr_t_hours = 5
+
+= Hours and Wages
+
+The Congress of Councils discusses who should benefit from socialized industry first. Production: [+ cr_industry_d +] of 100. Support: [+ cr_support_d +] of 100.
+
+- @hou_short
+- @hou_invest
+- @hou_equal
+- @hou_ask
+
+@hou_short
+title: The seven-hour day.
+subtitle: Popular. Production declines.
+on-arrival: cr_support += 7; cr_industry -= 5
+
+In the evening, the allotments and the adult education centres are full.
+
+@hou_invest
+title: New machines first, higher wages later.
+subtitle: Production grows. Unpopular.
+on-arrival: cr_industry += 9; cr_support -= 4
+
+The delegates are shown the plans of a new power station, and vote for it without enthusiasm.
+
+@hou_equal
+title: Raise the lowest wages.
+subtitle: Support grows a little, the councils gain influence. Some specialists leave.
+on-arrival: cr_support += 4; cr_dem += 3; cr_industry -= 2
+
+Women in the textile industry earn as much as men for the first time.
+
+@hou_ask
+title: Let every factory decide for itself.
+subtitle: The councils gain influence. Production declines a little.
+on-arrival: cr_dem += 7; cr_support += 1; cr_industry -= 3
+
+Zeiss works six days, and Siemens works five. Both consider the others mad.
+
+@ev_servants
+title: The Civil Servants
+subtitle: A hundred thousand officials are waiting for instructions.
+tags: cr_event
+view-if: cr_reform = 1 and cr_month = 2
+max-visits: 1
+new-page: true
+face-image: img/reichstag_1.jpg
+
+= The Civil Servants
+
+They have served an emperor, a republic and several emergency decrees. They will serve us as well, but slowly. Files get lost, and letters are answered after six weeks.
+
+- @evs_watch
+- @evs_replace
+- @evs_keep
+
+@evs_watch
+title: Elected delegates supervise every office.
+on-arrival: cr_dem += 7; cr_industry -= 2
+
+The files are found again.
+
+@evs_replace
+title: Replace the upper ranks.
+on-arrival: cr_support += 4; cr_industry -= 6; cr_dem += 2
+
+For a few months, nobody knows how the railway timetable is made.
+
+@evs_keep
+title: Guarantee their pensions, and leave them alone.
+on-arrival: cr_industry += 5; cr_dem -= 7
+
+The administration works better than before, and decides more than before.
+
+@ev_reichstag
+title: The Old Reichstag
+subtitle: It still exists.
+tags: cr_event
+view-if: cr_reform = 1 and cr_month = 4
+max-visits: 1
+new-page: true
+face-image: img/reichstag_2.jpg
+
+= The Old Reichstag
+
+Under the new constitution, the Reichstag may object to laws. It objects to all of them. Some of our own deputies think that this is its purpose, and others want to close it.
+
+- @evr_keep
+- @evr_consumers
+- @evr_close
+
+@evr_keep
+title: Leave it as it is. It can delay, and not prevent.
+on-arrival: cr_reichstag = 1; cr_dem += 6; cr_support += 2; cr_industry -= 3
+
+The debates are broadcast on the radio, and are quite popular.
+
+@evr_consumers
+title: Replace it with a chamber of consumers, tenants and cooperatives.
+on-arrival: cr_reichstag = 2; cr_dem += 3; cr_bread += 5
+
+The new chamber talks about bread prices, and is rarely wrong.
+
+@evr_close
+title: Close it.
+on-arrival: cr_reichstag = 3; cr_dem -= 9; cr_industry += 3; cr_support -= 2
+
+The deputies find the doors locked. A few of them hold a session in a restaurant.
+
+@ev_owners
+title: The Former Owners
+subtitle: The bonds are due.
+tags: cr_event
+view-if: cr_reform = 1 and cr_month = 6
+max-visits: 1
+new-page: true
+face-image: img/factory.jpg
+
+= The Former Owners
+
+The interest on the compensation is due for the first time. It would cost as much as all new housing of this year. Most of the bonds belong to a few hundred families, and the rest to widows and small savers.
+
+- @evo2_small
+- @evo2_pay
+- @evo2_none
+
+@evo2_small
+title: Pay the small savers only.
+on-arrival: cr_support += 5; cr_dem += 1; cr_credit = 0 if cr_support < 45
+
+The Thyssen family sues in The Hague.
+
+@evo2_pay
+title: Pay everybody. A contract is a contract.
+on-arrival: cr_support -= 7; cr_credit = 1; cr_industry += 3
+
+Foreign banks are impressed. The building workers are not.
+
+@evo2_none
+title: Cancel all of them.
+on-arrival: cr_support += 3; cr_industry += 2; cr_bread -= 8; cr_credit = 0; cr_flight = 1
+
+The housing programme is doubled. The ports of the west are closed to our ships for a while.
+
+@ev_strike
+title: A Strike Against Ourselves
+subtitle: The dockers of Hamburg have stopped work.
+tags: cr_event
+view-if: cr_reform = 1 and cr_month = 10
+max-visits: 1
+new-page: true
+face-image: img/generalstrike.jpg
+
+= A Strike Against Ourselves
+
+The dockers demand higher wages, and the recall of the port director, whom their own council elected last year. The unions have not decided which side they are on.
+
+- @evk_recall
+- @evk_wages
+- @evk_break
+
+@evk_recall
+title: They elected him, so they can recall him.
+on-arrival: cr_dem += 8; cr_industry -= 3
+
+The new director is a crane operator. The cranes are repaired first.
+
+@evk_wages
+title: Raise the wages.
+on-arrival: cr_support += 6; cr_industry -= 5
+
+The railwaymen have the same demand a week later.
+
+@evk_break
+title: Nobody can strike against the workers' state.
+on-arrival: cr_industry += 4; cr_dem -= 11; cr_support -= 7
+
+The army unloads the ships. Photographs of it are sold in all countries.
+
+@ev_neighbours
+title: The Neighbours
+subtitle: Vienna has a question.
+tags: cr_event
+view-if: cr_reform = 1 and cr_month = 16
+max-visits: 1
+new-page: true
+face-image: img/france_map.jpg
+
+= The Neighbours
+
+The Austrian socialists want to hold the same vote, and ask for a common economy with us. France has announced that it would regard this as a breach of the peace treaty.
+
+- @evn_union
+- @evn_trade
+- @evn_no
+
+@evn_union
+title: One economy, from Hamburg to Vienna.
+on-arrival: cr_support += 7; cr_industry += 5; cr_credit = 0; cr_bread -= 4
+
+France calls up two classes of reservists, and leaves it at that.
+
+@evn_trade
+title: Trade, advice, and no treaty.
+on-arrival: cr_industry += 4; cr_support += 1; cr_bread += 3
+
+Vienna receives coal, and forty bookkeepers.
+
+@evn_no
+title: We cannot afford a conflict with France.
+on-arrival: cr_credit = 1; cr_support -= 5; cr_dem -= 1
+
+Paris thanks us in a very friendly letter. Vienna does not answer.
+
 @end_white
 new-page: true
 face-image: img/Reichswehr.jpg
 
 = The Generals Enter Berlin
 
-After [+ cr_month +] months, the front has collapsed. The volunteers of the generals are marching through the Brandenburg Gate. Courts-martial are sitting in every district. Those leaders who were not caught are in Prague, Vienna or Moscow,.
+After [+ cr_month +] months, the front has collapsed. The volunteers of the generals are marching through the Brandenburg Gate. Courts-martial are sitting in every district. Those leaders who were not caught are in Prague, Vienna or Moscow.
 
 For the time being, nobody mentions elections. The generals are looking for a civilian who could speak to the people for them.
 
@@ -782,15 +1093,42 @@ face-image: img/Kollwitz_Hospital.jpg
 
 After [+ cr_month +] months, the government of the councils calls for a demonstration, and almost nobody comes. The works councils of Berlin declare that they no longer recognise it. [? if cr_bread < 25 : People are hungry, and do not want to hear anything else. ?][? if cr_dem < 35 : Many say that these are no longer their councils. ?]
 
-A provisional government of the unions negotiates an armistice with the generals. It lasts for three weeks. What comes after it is not a republic.
+[? if cr_land < 100 : A provisional government of the unions negotiates an armistice with the generals. It lasts for three weeks. What comes after it is not a republic. ?][? if cr_land >= 100 : The Congress of Councils dissolves itself, and calls elections to a Reichstag. The owners return with their lawyers. ?]
 
 - @again
 
 @end_congress
 on-arrival: {!
-Q.cr_final = Q.cr_land < 60 ? 'split' : (Q.cr_dem >= 58 && Q.cr_support >= 45 ? 'councils' : (Q.cr_dem < 36 ? 'barracks' : 'mixed'));
+Q.cr_final = Q.cr_land < 60 ? 'split' : Q.cr_reform && Q.cr_dem >= 45 && (Q.cr_support < 38 || Q.cr_bread < 10) ? 'voted' : Q.cr_reform && Q.cr_dem >= 55 && Q.cr_support >= 45 ? 'law' : (Q.cr_dem >= 58 && Q.cr_support >= 45 ? 'councils' : (Q.cr_dem < 36 ? 'barracks' : 'mixed'));
 !}
-go-to: end_split if cr_final = "split"; end_councils if cr_final = "councils"; end_barracks if cr_final = "barracks"; end_mixed if cr_final = "mixed"
+go-to: end_split if cr_final = "split"; end_law if cr_final = "law"; end_voted if cr_final = "voted"; end_councils if cr_final = "councils"; end_barracks if cr_final = "barracks"; end_mixed if cr_final = "mixed"
+
+@end_law
+achievement: council_republic
+new-page: true
+face-image: img/workers_2.jpg
+
+= Socialism by Law
+
+Two years after the vote, the Second Congress of Councils meets in Berlin. [? if cr_reichstag = 1 : The old Reichstag sends its objections, and some of them are accepted. ?] The opposition has gained seats, and criticizes the government for the price of butter. Three commissars are recalled.
+
+[? if cr_industry >= 60 : The socialized industries produce more than under their former owners. ?][? if cr_industry < 60 : The socialized industries produce about as much as under their former owners, with shorter hours. ?] [? if cr_peaceful : There was no civil war. ?][? if cr_peaceful != 1 : The revolt of the generals has not been forgotten, and it has not been repeated. ?] [? if cr_credit : London and Paris trade with us, and warn their own workers against our example. ?][? if cr_credit = 0 : The banks of London and Paris still refuse to lend us money. ?]
+
+Socialists all over Europe are reading the minutes of the Reichstag of the last few years. The Comintern calls it an exception.
+
+- @again
+
+@end_voted
+new-page: true
+face-image: img/reichstag_1.jpg
+
+= Voted Out
+
+Two years after the vote, the government loses the elections to the Second Congress of Councils. In the villages and offices, and in some factories as well, the opposition is ahead. The commissars hand over their offices, as the constitution requires.
+
+The new government returns the shops and the smaller factories to their owners. It does not dare to touch the mines, the banks and the works councils. The party goes into opposition, with the largest membership in its history.
+
+- @again
 
 @end_councils
 achievement: council_republic
@@ -799,7 +1137,7 @@ face-image: img/workers_2.jpg
 
 = The Republic of the Councils
 
-Two years after the rising, the Second Congress of Councils meets in Berlin. The opposition holds a third of the seats and uses them. The Council of People's Commissars gives an account of its work, and three of its members are voted out.
+Two years after the [? if cr_reform : vote?][? if cr_reform != 1 : rising?], the Second Congress of Councils meets in Berlin. The opposition holds a third of the seats and uses them. The Council of People's Commissars gives an account of its work, and three of its members are voted out.
 
 Coal, steel and the big estates are common property. There is still not enough of everything. [? if cr_land >= 100 : The civil war has been won, ?][? if cr_land < 100 : The generals only hold the edges of the country, ?] [? if cr_peace >= 2 : and the Allies have sent ambassadors. ?][? if cr_peace < 2 : and the republic has no allies yet except the workers of other countries. ?] [? if cr_russia : In Moscow, the German example is being discussed with some irritation. ?]
 
@@ -813,7 +1151,7 @@ face-image: img/workers.jpg
 
 = A Republic in Need
 
-Two years after the rising, the Second Congress of Councils meets in Berlin. The government has a safe majority, because the opposition was not allowed to stand everywhere. [? if cr_bread < 40 : The delegates ask about bread, and receive evasive answers. ?][? if cr_bread >= 40 : There is enough to eat, and not much more. ?]
+Two years after the [? if cr_reform : vote?][? if cr_reform != 1 : rising?], the Second Congress of Councils meets in Berlin. The government has a safe majority, because the opposition was not allowed to stand everywhere. [? if cr_bread < 40 : The delegates ask about bread, and receive evasive answers. ?][? if cr_bread >= 40 : There is enough to eat, and not much more. ?]
 
 The factories belong to the people, and are managed by an office. The councils still exist. They mostly confirm what the government has already decided.
 
@@ -825,7 +1163,7 @@ face-image: img/kpd_march.jpg
 
 = The Party Governs
 
-Two years after the rising, the Second Congress of Councils lasts for one day. All decisions are unanimous. The security commission has a larger staff than the Ministry of Food.
+Two years after the [? if cr_reform : vote?][? if cr_reform != 1 : rising?], the Second Congress of Councils lasts for one day. All decisions are unanimous. The security commission has a larger staff than the Ministry of Food.
 
 The generals and the landowners have been defeated, and will not return. Nor will the councils that defeated them. Some of the old shop stewards have been arrested, and others have been given offices.
 
@@ -845,7 +1183,7 @@ On our side, the works belong to the workers, and the ration cards are valid unt
 
 @again
 title: Return to the title screen.
-on-arrival: started = 0; council_rep = 0; early = 0; player_left = 0; p_active = 0; p_done = 0; l_pending = ""
+on-arrival: started = 0; council_rep = 0; cr_reform = 0; cr_peaceful = 0; early = 0; player_left = 0; p_active = 0; p_done = 0; l_pending = ""
 go-to: root.start_menu
 
 @status
@@ -865,13 +1203,13 @@ Chair of the People's Commissars: [+ chancellor +]
 
 Month [+ cr_month +] of 24
 
-= The Civil War
+[? if cr_peaceful != 1 : <h1>The Civil War</h1> ?]
 
-Territory under control: [+ cr_land_d +]%
+[? if cr_peaceful != 1 : Territory under control: [+ cr_land_d +]% ?]
 
-Workers' army: [+ cr_army_d +] thousand
+[? if cr_peaceful != 1 : Workers' army: [+ cr_army_d +] thousand ?]
 
-The generals: [+ cr_white_d +] thousand
+[? if cr_peaceful != 1 : The generals: [+ cr_white_d +] thousand ?]
 
 [+ cr_trend +]
 
@@ -884,6 +1222,10 @@ Production: [+ cr_industry_d +] of 100
 Support among the workers: [+ cr_support_d +] of 100
 
 Power of the councils: [+ cr_dem_d +] of 100
+
+[? if cr_reform = 1 : Foreign credit: [? if cr_credit = 0 : none?][? if cr_credit = 1 : agreement signed?] ?]
+
+[? if cr_reform = 1 and cr_flight = 1 : Capital is being moved abroad. ?]
 
 <small>Hunger and lack of support weaken the army. If the councils have no power left, the party governs alone. At 8% of the territory or 12 of support, the republic falls.</small>
 

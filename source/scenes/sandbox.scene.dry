@@ -3166,6 +3166,8 @@ Lowered Catholics support for Other.
 - @sp_repress
 - @sp_guards
 - @sp_guards_fund
+- @sp_reform
+- @sp_reform_vote
 - @sp_army
 - @sp_bread
 - @sp_support
@@ -3277,3 +3279,17 @@ go-to: splits
 on-arrival: g_fund += 5
 
 A generous donation arrives.
+
+@sp_reform
+title: The road of reform: pass all laws
+view-if: council_rep != 1 and early != 1 and player_left != 1
+go-to: splits
+on-arrival: rr_on = 1; rr_coal = 1; rr_banks = 1; rr_land = 1; rr_chem = 1; rr_congress = 1; works_councils = 3; rr_timer = 0; rr_camp = 15
+
+The Reichstag passes everything in one night.
+
+@sp_reform_vote
+title: Found a council republic by a vote
+view-if: council_rep != 1 and early != 1 and player_left != 1
+on-arrival: {! this._runActions(this.game.scenes['reform_road.tick'].onArrival); !}
+go-to: council.found_law
