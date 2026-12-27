@@ -26,21 +26,21 @@ title: Spend two billion on housing, roads and railways.
 subtitle: Popular with workers and the unemployed. Unemployment falls. Weakens the NSDAP. Capital flight increases. Coalition dissent rises.
 choose-if: (l_gov != "tol")
 unavailable-subtitle: We are not in the government.
-on-arrival: month_actions += 1; l_cd_lg_works = 6; unemployed -= 3; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; unemployed_kpd += 4*l_eff if player_party = "kpd"; unemployed_sapd += 4*l_eff if player_party = "uspd"; workers_nsdap -= 3.0; unemployed_nsdap -= 5.0; new_middle_nsdap -= 3.0; old_middle_nsdap -= 3.0; rural_nsdap -= 3.0; catholics_nsdap -= 1.0; capital_strike_progress += 1; l_cab -= 4; works_program += 1; l_reform += 1; budget -= 2; inflation += 1
+on-arrival: month_actions += 1; l_cd_lg_works = 6; unemployed -= 3; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; unemployed_kpd += 4*l_eff if player_party = "kpd"; unemployed_sapd += 4*l_eff if player_party = "uspd"; workers_nsdap -= 3.0; unemployed_nsdap -= 5.0; new_middle_nsdap -= 3.0; old_middle_nsdap -= 3.0; rural_nsdap -= 3.0; catholics_nsdap -= 1.0; capital_strike_progress += 1; l_cab -= 4; works_program += 1; l_reform += 1; budget -= 2; inflation += 1; l_aau += 2*(3*l_eff) if player_party = "kapd"; l_aau += 1*(4*l_eff) if player_party = "kapd"
 
 Housing, road and railway projects give work to several hundred thousand people.
 
 @lg_works_dole
 title: Restore unemployment benefits.
 subtitle: Popular with the unemployed and workers. Weakens the NSDAP. Coalition dissent rises.
-on-arrival: month_actions += 1; l_cd_lg_works = 6; unemployed_kpd += 5*l_eff if player_party = "kpd"; unemployed_sapd += 5*l_eff if player_party = "uspd"; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; workers_nsdap -= 1.2; unemployed_nsdap -= 2.0; new_middle_nsdap -= 1.2; old_middle_nsdap -= 1.2; rural_nsdap -= 1.2; catholics_nsdap -= 0.4; l_cab -= 2; budget -= 1; l_reform += 1
+on-arrival: month_actions += 1; l_cd_lg_works = 6; unemployed_kpd += 5*l_eff if player_party = "kpd"; unemployed_sapd += 5*l_eff if player_party = "uspd"; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; workers_nsdap -= 1.2; unemployed_nsdap -= 2.0; new_middle_nsdap -= 1.2; old_middle_nsdap -= 1.2; rural_nsdap -= 1.2; catholics_nsdap -= 0.4; l_cab -= 2; budget -= 1; l_reform += 1; l_aau += 1*(5*l_eff) if player_party = "kapd"; l_aau += 2*(2*l_eff) if player_party = "kapd"
 
 Unemployment benefits are raised to the level before the crisis.
 
 @lg_works_hours
 title: Forty hours, with full pay.
 subtitle: Popular with workers and the unemployed. Unemployment falls. Capital flight increases. Coalition dissent rises.
-on-arrival: month_actions += 1; l_cd_lg_works = 6; workers_kpd += 4*l_eff if player_party = "kpd"; workers_sapd += 4*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; unemployed -= 1; capital_strike_progress += 1.5; l_cab -= 3; l_reform += 1
+on-arrival: month_actions += 1; l_cd_lg_works = 6; workers_kpd += 4*l_eff if player_party = "kpd"; workers_sapd += 4*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; unemployed -= 1; capital_strike_progress += 1.5; l_cab -= 3; l_reform += 1; l_aau += 2*(4*l_eff) if player_party = "kapd"; l_aau += 1*(2*l_eff) if player_party = "kapd"
 
 The forty-hour week is introduced without a cut in weekly wages. The employers announce a lawsuit.
 
@@ -112,7 +112,7 @@ We appoint reliable officials in the Reichswehr Ministry, who inform us about th
 @lg_army_friend
 title: Reassure them.
 subtitle: Unpopular with workers and the unemployed. The danger of a coup declines. Coalition dissent falls. Internal dissent rises.
-on-arrival: month_actions += 1; l_cd_lg_army = 9; coup_progress -= 3; workers_kpd -= 2 if player_party = "kpd"; workers_sapd -= 2 if player_party = "uspd"; unemployed_kpd -= 1 if player_party = "kpd"; unemployed_sapd -= 1 if player_party = "uspd"; l_cab += 4; l_unity -= 5
+on-arrival: month_actions += 1; l_cd_lg_army = 9; coup_progress -= 3; workers_kpd -= 2 if player_party = "kpd"; workers_sapd -= 2 if player_party = "uspd"; unemployed_kpd -= 1 if player_party = "kpd"; unemployed_sapd -= 1 if player_party = "uspd"; l_cab += 4; l_unity -= 5; l_aau -= 2*(2) if player_party = "kapd"; l_aau -= 1*(1) if player_party = "kapd"
 
 The generals are satisfied for the moment. Our members are not.
 
@@ -139,21 +139,21 @@ title: Socialise coal and steel.
 subtitle: Popular with workers and the unemployed. Capital flight increases. The danger of a coup grows. Coalition dissent rises. Support for socialism grows.
 choose-if: (l_gov = "left" or l_cab >= 60)
 unavailable-subtitle: Requires government cohesion 60.
-on-arrival: month_actions += 1; l_cd_lg_own = 9; workers_kpd += 5*l_eff if player_party = "kpd"; workers_sapd += 5*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; capital_strike_progress += 3; coup_progress += 1.5; l_cab -= 9; socialism += 4; l_reform += 2; nationalization_progress = 1
+on-arrival: month_actions += 1; l_cd_lg_own = 9; workers_kpd += 5*l_eff if player_party = "kpd"; workers_sapd += 5*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; capital_strike_progress += 3; coup_progress += 1.5; l_cab -= 9; socialism += 4; l_reform += 2; nationalization_progress = 1; l_aau += 2*(5*l_eff) if player_party = "kapd"; l_aau += 1*(2*l_eff) if player_party = "kapd"
 
 Coal and steel become public property. Elected councils of workers take part in the management.
 
 @lg_own_banks
 title: Take over the big banks.
 subtitle: Popular with the new middle class and workers. Capital flight increases. Coalition dissent rises. Support for socialism grows.
-on-arrival: month_actions += 1; l_cd_lg_own = 9; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; capital_strike_progress += 2; l_cab -= 4; socialism += 2; l_reform += 1
+on-arrival: month_actions += 1; l_cd_lg_own = 9; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; capital_strike_progress += 2; l_cab -= 4; socialism += 2; l_reform += 1; l_aau += 2*(2*l_eff) if player_party = "kapd"
 
 Since the crisis of 1931, the state already owns large parts of the banks. We take over the rest.
 
 @lg_own_tax
 title: Limit ourselves to a tax on large fortunes.
 subtitle: Popular with workers. Capital flight increases. Coalition dissent falls. +1 resources
-on-arrival: month_actions += 1; l_cd_lg_own = 9; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; capital_strike_progress += 1; l_cab += 1; resources += 1; budget += 2
+on-arrival: month_actions += 1; l_cd_lg_own = 9; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; capital_strike_progress += 1; l_cab += 1; resources += 1; budget += 2; l_aau += 2*(2*l_eff) if player_party = "kapd"
 
 The levy brings in some money. A part of the fortunes has been moved to Switzerland.
 
@@ -210,7 +210,7 @@ title: Carry out Article 165.
 subtitle: Popular with workers. Strengthens our organization in the factories. Members get more say. The danger of a coup grows. Coalition dissent rises.
 choose-if: (not l_council_law)
 unavailable-subtitle: It is already law.
-on-arrival: month_actions += 1; l_cd_lg_councils = 10; l_org += 14; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; l_dem += 8; coup_progress += 2; l_cab -= 8; l_council_law = 1; l_reform += 2
+on-arrival: month_actions += 1; l_cd_lg_councils = 10; l_org += 14; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; l_dem += 8; coup_progress += 2; l_cab -= 8; l_council_law = 1; l_reform += 2; l_aau += 2*(3*l_eff) if player_party = "kapd"
 
 Councils are elected in forty thousand works. Employers complain that there are now two governments.
 
@@ -241,7 +241,7 @@ Other countries observe the first government of the German left with interest or
 @lg_east_soviet
 title: Conclude a trade agreement with the Soviet Union.
 subtitle: Popular with workers. Relations with the Center worsen. Unemployment falls. Coalition dissent rises. [? if player_party = "kpd" : Moscow will approve. ?]
-on-arrival: month_actions += 1; l_cd_lg_east = 9; unemployed -= 1.5; l_moscow += 8 if player_party = "kpd"; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_cab -= 3; l_z -= 4; soviet_relation += 1
+on-arrival: month_actions += 1; l_cd_lg_east = 9; unemployed -= 1.5; l_moscow += 8 if player_party = "kpd"; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_cab -= 3; l_z -= 4; soviet_relation += 1; l_aau += 2*(2*l_eff) if player_party = "kapd"
 
 The Soviet Union orders machines from German factories and pays with grain.
 
@@ -273,14 +273,14 @@ Coalition dissent: [+ l_cabdis : coalition_dissent +]. Our partners demand conce
 @lg_partner_give
 title: Give way this time.
 subtitle: Unpopular with workers. Relations with the SPD improve. Coalition dissent falls. Internal dissent rises. [? if player_party = "kpd" : Moscow will disapprove. ?]
-on-arrival: month_actions += 1; l_cd_lg_partner = 4; l_cab += 13; l_spd += 4; workers_kpd -= 1 if player_party = "kpd"; workers_sapd -= 1 if player_party = "uspd"; l_unity -= 4; l_moscow -= 3 if player_party = "kpd"
+on-arrival: month_actions += 1; l_cd_lg_partner = 4; l_cab += 13; l_spd += 4; workers_kpd -= 1 if player_party = "kpd"; workers_sapd -= 1 if player_party = "uspd"; l_unity -= 4; l_moscow -= 3 if player_party = "kpd"; l_aau -= 2*(1) if player_party = "kapd"
 
 We find a compromise. Our members are disappointed.
 
 @lg_partner_street
 title: Put pressure on them with demonstrations.
 subtitle: Popular with workers. Coalition dissent rises. Brings the workers of all parties closer together. Strengthens our organization in the factories. Unrest among the workers grows.
-on-arrival: month_actions += 1; l_cd_lg_partner = 4; l_cab -= 5; l_front += 4; l_org += 3; l_unrest += 4; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"
+on-arrival: month_actions += 1; l_cd_lg_partner = 4; l_cab -= 5; l_front += 4; l_org += 3; l_unrest += 4; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_aau += 2*(2*l_eff) if player_party = "kapd"
 
 Two hundred thousand people demonstrate in Berlin for our demands.
 

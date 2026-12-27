@@ -11,7 +11,7 @@ const Z = ['on', 'train', 'fund', 'level', 'w', 'l', 's', 'target', 'cmd', 'bann
 for (const k of Z) if (Q['g_' + k] === undefined || (typeof Q['g_' + k] == 'number' && isNaN(Q['g_' + k]))) Q['g_' + k] = (k == 'target' || k == 'ev') ? '' : 0;
 if (typeof Q.workers_militia != 'number' || isNaN(Q.workers_militia)) Q.workers_militia = 0;
 const left = Q.player_left == 1, kpd = Q.player_party == 'kpd', early = Q.early == 1, t = Q.time;
-const own = left ? (kpd ? 'kpd' : 'sapd') : 'spd', eff = left ? 0.5 + (Q.l_unity || 0) / 200 : 1 - (Q.dissent || 0);
+const kapd = left && Q.player_party == 'kapd', own = left ? (kapd ? 'kapd' : kpd ? 'kpd' : 'sapd') : 'spd', eff = left ? 0.5 + (Q.l_unity || 0) / 200 : 1 - (Q.dissent || 0);
 if (left && !Q.g_on) {
     // the parties of the left have armed members from the beginning
     Q.g_on = 1; Q.g_target = 'protect'; Q.g_fund = Math.max(Q.g_fund, 1); Q.g_time = t;
@@ -23,7 +23,7 @@ if (left) Q.g_train = Q.l_def;
 if (Q.g_on && Q.g_time != t && !Q.council_rep) {
     Q.g_time = t; Q.g_age += 1;
     for (const k of ['org', 'ops', 'prep', 'target', 'fund', 'rb']) if (Q['g_t_' + k] > 0) Q['g_t_' + k] -= 1;
-    const add = (k, v) => { Q[k] = (Q[k] || 0) + v; }, vote = (c, v) => add(c + '_' + own, v * eff), press = v => left ? add('l_repress', v) : add('reformist_dissent', v * 0.5);
+    const add = (k, v) => { Q[k] = (Q[k] || 0) + v; }, vote = (c, v) => { add(c + '_' + own, v * eff); if (kapd) add('l_aau', 2 * v * eff); }, press = v => left ? add('l_repress', v) : add('reformist_dissent', v * 0.5);
     const train = v => { add('g_train', v); if (left) add('l_def', v); };
     const m = Q.workers_militia, k = Math.min(1.6, m / 30) * (0.5 + Q.g_train / 100);
     // members
@@ -275,7 +275,7 @@ Every department elects a group leader. The rifles have to be shared.
 @org_women
 title: Admit women as couriers, medics and guards.
 subtitle: +4 thousand members, training +2. Popular with workers. [? if player_left = 1 : Internal dissent falls. ?][? if player_left != 1 : Left dissent falls. ?]
-on-arrival: month_actions += 1; g_t_org = 3; workers_militia += 4; g_train += 2; l_def += 2 if player_left = 1; workers_kpd += 1*l_eff if player_left = 1 and player_party = "kpd"; workers_sapd += 1*l_eff if player_left = 1 and player_party = "uspd"; workers_spd += 1*(1-dissent) if player_left != 1; l_unity += 2 if player_left = 1; left_dissent -= 2 if player_left != 1
+on-arrival: month_actions += 1; g_t_org = 3; workers_militia += 4; g_train += 2; l_def += 2 if player_left = 1; workers_kpd += 1*l_eff if player_left = 1 and player_party = "kpd"; workers_sapd += 1*l_eff if player_left = 1 and player_party = "uspd"; workers_spd += 1*(1-dissent) if player_left != 1; l_unity += 2 if player_left = 1; left_dissent -= 2 if player_left != 1; l_aau += 2*(1*l_eff) if player_left = 1 and player_party = "kapd"
 
 Some commanders object, until they notice that the police hardly ever search women.
 
@@ -391,7 +391,7 @@ title: Protect a strike.
 subtitle: Requires 8 thousand members. Popular with workers. [? if player_left = 1 : Strengthens our organization in the factories. ?][? if player_left != 1 : The left of the party becomes stronger. ?] Brings the workers of all parties closer together.
 choose-if: workers_militia >= 8
 unavailable-subtitle: Requires 8 thousand members.
-on-arrival: month_actions += 1; g_t_ops = 3; workers_kpd += 2*l_eff if player_left = 1 and player_party = "kpd"; workers_sapd += 2*l_eff if player_left = 1 and player_party = "uspd"; workers_spd += 2*(1-dissent) if player_left != 1; l_org += 3 if player_left = 1; left_strength += 1.2 if player_left != 1; l_front += 4 if player_left = 1; kpd_relation += 2 if player_left != 1; l_repress += 2 if player_left = 1; reformist_dissent += 1.2 if player_left != 1
+on-arrival: month_actions += 1; g_t_ops = 3; workers_kpd += 2*l_eff if player_left = 1 and player_party = "kpd"; workers_sapd += 2*l_eff if player_left = 1 and player_party = "uspd"; workers_spd += 2*(1-dissent) if player_left != 1; l_org += 3 if player_left = 1; left_strength += 1.2 if player_left != 1; l_front += 4 if player_left = 1; kpd_relation += 2 if player_left != 1; l_repress += 2 if player_left = 1; reformist_dissent += 1.2 if player_left != 1; l_aau += 2*(2*l_eff) if player_left = 1 and player_party = "kapd"
 
 After eleven days, the employers in Bielefeld withdraw the wage cut.
 
@@ -400,7 +400,7 @@ title: Occupy factories.
 subtitle: Requires 18 thousand members and training of 28. Popular with workers, unpopular with the middle classes. [? if player_left = 1 : Strengthens our organization in the factories. ?][? if player_left != 1 : The left of the party becomes stronger. ?] [? if early = 1 : The councils gain authority. ?] [? if player_left = 1 : The state will respond with repression. ?][? if player_left != 1 : Reformist dissent rises. ?] -1 defence fund
 choose-if: workers_militia >= 18 and g_train >= 28 and g_fund >= 1
 unavailable-subtitle: Requires 18 thousand members, training of 28 and 1 from the defence fund.
-on-arrival: month_actions += 1; g_t_ops = 4; g_fund -= 1; workers_kpd += 3*l_eff if player_left = 1 and player_party = "kpd"; workers_sapd += 3*l_eff if player_left = 1 and player_party = "uspd"; workers_spd += 3*(1-dissent) if player_left != 1; old_middle_kpd -= 2*l_eff if player_left = 1 and player_party = "kpd"; old_middle_sapd -= 2*l_eff if player_left = 1 and player_party = "uspd"; old_middle_spd -= 2*(1-dissent) if player_left != 1; new_middle_kpd -= 1*l_eff if player_left = 1 and player_party = "kpd"; new_middle_sapd -= 1*l_eff if player_left = 1 and player_party = "uspd"; new_middle_spd -= 1*(1-dissent) if player_left != 1; l_org += 8 if player_left = 1; left_strength += 3.2 if player_left != 1; councils += 10 if early = 1; l_unrest += 6 if player_left = 1; l_repress += 7 if player_left = 1; reformist_dissent += 4.2 if player_left != 1; capital_strike_progress += 0.5; dvp_relation -= 5; ddp_relation -= 4; radicalization += 1
+on-arrival: month_actions += 1; g_t_ops = 4; g_fund -= 1; workers_kpd += 3*l_eff if player_left = 1 and player_party = "kpd"; workers_sapd += 3*l_eff if player_left = 1 and player_party = "uspd"; workers_spd += 3*(1-dissent) if player_left != 1; old_middle_kpd -= 2*l_eff if player_left = 1 and player_party = "kpd"; old_middle_sapd -= 2*l_eff if player_left = 1 and player_party = "uspd"; old_middle_spd -= 2*(1-dissent) if player_left != 1; new_middle_kpd -= 1*l_eff if player_left = 1 and player_party = "kpd"; new_middle_sapd -= 1*l_eff if player_left = 1 and player_party = "uspd"; new_middle_spd -= 1*(1-dissent) if player_left != 1; l_org += 8 if player_left = 1; left_strength += 3.2 if player_left != 1; councils += 10 if early = 1; l_unrest += 6 if player_left = 1; l_repress += 7 if player_left = 1; reformist_dissent += 4.2 if player_left != 1; capital_strike_progress += 0.5; dvp_relation -= 5; ddp_relation -= 4; radicalization += 1; l_aau += 2*(3*l_eff) if player_left = 1 and player_party = "kapd"
 
 For two weeks, the works councils run the factories on their own. The owners call for the police.
 
@@ -439,7 +439,7 @@ subtitle: Requires training of 50. [? if player_left = 1 : Internal dissent fall
 view-if: player_left = 1
 choose-if: g_train >= 50 and g_fund >= 1
 unavailable-subtitle: Requires training of 50 and 1 from the defence fund.
-on-arrival: month_actions += 1; g_t_ops = 5; g_fund -= 1; l_unity += 9 if player_left = 1; left_dissent -= 9 if player_left != 1; unemployed_kpd += 2*l_eff if player_left = 1 and player_party = "kpd"; unemployed_sapd += 2*l_eff if player_left = 1 and player_party = "uspd"; unemployed_spd += 2*(1-dissent) if player_left != 1; l_repress += 6 if player_left = 1; reformist_dissent += 3.6 if player_left != 1
+on-arrival: month_actions += 1; g_t_ops = 5; g_fund -= 1; l_unity += 9 if player_left = 1; left_dissent -= 9 if player_left != 1; unemployed_kpd += 2*l_eff if player_left = 1 and player_party = "kpd"; unemployed_sapd += 2*l_eff if player_left = 1 and player_party = "uspd"; unemployed_spd += 2*(1-dissent) if player_left != 1; l_repress += 6 if player_left = 1; reformist_dissent += 3.6 if player_left != 1; l_aau += 1*(2*l_eff) if player_left = 1 and player_party = "kapd"
 
 Seven members are taken out of the prison of Moabit in broad daylight. No shot is fired.
 
@@ -623,14 +623,14 @@ One of our commanders has been taken from his home at night and shot. [? if earl
 @rev_funeral
 title: A public funeral.
 subtitle: Popular with workers. Brings the workers of all parties closer together.
-on-arrival: g_ev = ""; l_pending = ""; workers_kpd += 2*l_eff if player_left = 1 and player_party = "kpd"; workers_sapd += 2*l_eff if player_left = 1 and player_party = "uspd"; workers_spd += 2*(1-dissent) if player_left != 1; l_front += 5 if player_left = 1; kpd_relation += 2.5 if player_left != 1; workers_militia += 3
+on-arrival: g_ev = ""; l_pending = ""; workers_kpd += 2*l_eff if player_left = 1 and player_party = "kpd"; workers_sapd += 2*l_eff if player_left = 1 and player_party = "uspd"; workers_spd += 2*(1-dissent) if player_left != 1; l_front += 5 if player_left = 1; kpd_relation += 2.5 if player_left != 1; workers_militia += 3; l_aau += 2*(2*l_eff) if player_left = 1 and player_party = "kapd"
 
 Thirty thousand people follow the coffin. Social Democrats and Communists walk side by side.
 
 @rev_strike
 title: A one-day strike.
 subtitle: [? if player_left = 1 : Strengthens our organization in the factories. ?][? if player_left != 1 : The left of the party becomes stronger. ?] [? if player_left = 1 : The state will respond with repression. ?][? if player_left != 1 : Reformist dissent rises. ?]
-on-arrival: g_ev = ""; l_pending = ""; l_org += 6 if player_left = 1; left_strength += 2.4 if player_left != 1; workers_kpd += 1*l_eff if player_left = 1 and player_party = "kpd"; workers_sapd += 1*l_eff if player_left = 1 and player_party = "uspd"; workers_spd += 1*(1-dissent) if player_left != 1; l_repress += 3 if player_left = 1; reformist_dissent += 1.8 if player_left != 1; rev_moment += 4 if early = 1
+on-arrival: g_ev = ""; l_pending = ""; l_org += 6 if player_left = 1; left_strength += 2.4 if player_left != 1; workers_kpd += 1*l_eff if player_left = 1 and player_party = "kpd"; workers_sapd += 1*l_eff if player_left = 1 and player_party = "uspd"; workers_spd += 1*(1-dissent) if player_left != 1; l_repress += 3 if player_left = 1; reformist_dissent += 1.8 if player_left != 1; rev_moment += 4 if early = 1; l_aau += 2*(1*l_eff) if player_left = 1 and player_party = "kapd"
 
 Work stops in most of the large factories of the city.
 
@@ -679,7 +679,7 @@ title: Refuse, and show our strength in public.
 subtitle: Requires 35 thousand members and training of 40. No ban. [? if player_left = 1 : Internal dissent falls. ?][? if player_left != 1 : Left dissent falls. ?] [? if player_left = 1 : The state will respond with repression. ?][? if player_left != 1 : Reformist dissent rises. ?]
 choose-if: workers_militia >= 35 and g_train >= 40
 unavailable-subtitle: Requires 35 thousand members and training of 40.
-on-arrival: g_ev = ""; l_pending = ""; l_unity += 6 if player_left = 1; left_dissent -= 6 if player_left != 1; l_repress += 12 if player_left = 1; reformist_dissent += 7.2 if player_left != 1; workers_kpd += 2*l_eff if player_left = 1 and player_party = "kpd"; workers_sapd += 2*l_eff if player_left = 1 and player_party = "uspd"; workers_spd += 2*(1-dissent) if player_left != 1; new_middle_kpd -= 2*l_eff if player_left = 1 and player_party = "kpd"; new_middle_sapd -= 2*l_eff if player_left = 1 and player_party = "uspd"; new_middle_spd -= 2*(1-dissent) if player_left != 1; coup_progress += 1; l_org += 2 if player_left = 1; left_strength += 0.8 if player_left != 1
+on-arrival: g_ev = ""; l_pending = ""; l_unity += 6 if player_left = 1; left_dissent -= 6 if player_left != 1; l_repress += 12 if player_left = 1; reformist_dissent += 7.2 if player_left != 1; workers_kpd += 2*l_eff if player_left = 1 and player_party = "kpd"; workers_sapd += 2*l_eff if player_left = 1 and player_party = "uspd"; workers_spd += 2*(1-dissent) if player_left != 1; new_middle_kpd -= 2*l_eff if player_left = 1 and player_party = "kpd"; new_middle_sapd -= 2*l_eff if player_left = 1 and player_party = "uspd"; new_middle_spd -= 2*(1-dissent) if player_left != 1; coup_progress += 1; l_org += 2 if player_left = 1; left_strength += 0.8 if player_left != 1; l_aau += 2*(2*l_eff) if player_left = 1 and player_party = "kapd"
 
 Columns march through the government quarter for three hours. The police do not intervene, and the ban remains on paper.
 

@@ -23,7 +23,7 @@ What is our first task?
 @programme_works
 title: Into the factories.
 subtitle: Popular with workers. Strengthens our organization in the factories.
-on-arrival: l_pending = ""; l_org += 8; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"
+on-arrival: l_pending = ""; l_org += 8; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_aau += 2*(1*l_eff) if player_party = "kapd"
 
 We concentrate on the large factories.
 
@@ -37,7 +37,7 @@ We propose joint action to the other workers' parties.
 @programme_guard
 title: Protect our people.
 subtitle: Popular with workers and the unemployed. Strengthens the Red Guards.
-on-arrival: l_pending = ""; l_def += 8; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; unemployed_kpd += 1*l_eff if player_party = "kpd"; unemployed_sapd += 1*l_eff if player_party = "uspd"
+on-arrival: l_pending = ""; l_def += 8; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; unemployed_kpd += 1*l_eff if player_party = "kpd"; unemployed_sapd += 1*l_eff if player_party = "uspd"; l_aau += 2*(1*l_eff) if player_party = "kapd"; l_aau += 1*(1*l_eff) if player_party = "kapd"
 
 We organize the protection of our meetings and offices.
 
@@ -57,7 +57,7 @@ The Sixth Congress of the Comintern has declared that a "third period" of capita
 @comintern_6_accept
 title: "Class against class."
 subtitle: Popular with the unemployed. Relations with the SPD worsen. Moscow will approve. Divides the workers' movement. Strengthens the [+ l_f3_name +] and the [+ l_f1_name +].
-on-arrival: l_pending = ""; l_moscow += 12; l_f3 += 8; l_f1 += 4; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_spd -= 10; l_front -= 8; l_line = 0
+on-arrival: l_pending = ""; l_moscow += 12; l_f3 += 8; l_f1 += 4; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_spd -= 10; l_front -= 8; l_line = 0; l_aau += 1*(2*l_eff) if player_party = "kapd"
 
 We adopt the resolution. Clara Zetkin and the conciliators have reservations.
 
@@ -91,14 +91,14 @@ In the election, the <span style="color: #c00000;">**SPD**</span> campaigned wit
 @cruiser_petition
 title: Start a referendum against the cruiser.
 subtitle: Popular with workers and the new middle class. Relations with the SPD worsen. Takes voters from the SPD. Strengthens our organization in the factories.
-on-arrival: l_pending = ""; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; workers_spd -= 2; new_middle_kpd += 1*l_eff if player_party = "kpd"; new_middle_sapd += 1*l_eff if player_party = "uspd"; l_spd -= 4; l_org += 2
+on-arrival: l_pending = ""; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; workers_spd -= 2; new_middle_kpd += 1*l_eff if player_party = "kpd"; new_middle_sapd += 1*l_eff if player_party = "uspd"; l_spd -= 4; l_org += 2; l_aau += 2*(3*l_eff) if player_party = "kapd"
 
 We collect 1.2 million signatures, far fewer than the four million that were needed. Many Social Democratic voters have signed.
 
 @cruiser_left
 title: Appeal to disappointed members of the <span style="color: #c00000;">**SPD**</span>.
 subtitle: Popular with workers. Relations with the SPD improve. Takes voters from the SPD. Brings the workers of all parties closer together.
-on-arrival: l_pending = ""; l_spd += 6; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; workers_spd -= 1; l_front += 3
+on-arrival: l_pending = ""; l_spd += 6; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; workers_spd -= 1; l_front += 3; l_aau += 2*(1*l_eff) if player_party = "kapd"
 
 Many members of the <span style="color: #c00000;">**SPD**</span> are outraged by their own ministers, and listen to us.
 
@@ -107,7 +107,7 @@ title: Collect money for school meals.
 subtitle: Popular with the unemployed, workers and Catholics. -1 resources
 choose-if: resources >= 1
 unavailable-subtitle: Not enough resources.
-on-arrival: l_pending = ""; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; catholics_kpd += 1*l_eff if player_party = "kpd"; catholics_sapd += 1*l_eff if player_party = "uspd"; resources -= 1
+on-arrival: l_pending = ""; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; catholics_kpd += 1*l_eff if player_party = "kpd"; catholics_sapd += 1*l_eff if player_party = "uspd"; resources -= 1; l_aau += 1*(3*l_eff) if player_party = "kapd"; l_aau += 2*(1*l_eff) if player_party = "kapd"
 
 We collect money for school meals in the working-class districts.
 
@@ -134,7 +134,7 @@ Thälmann returns to the leadership. Most members of the central committee withd
 @wittorf_remove
 title: Uphold the decision. A thief's friend cannot lead the party.
 subtitle: Popular with workers. Relations with the SPD improve. Moscow will disapprove. Members get more say. Internal dissent rises. Strengthens the [+ l_f2_name +]. Weakens the [+ l_f1_name +].
-on-arrival: l_pending = ""; l_moscow -= 26; l_dem += 10; l_f2 += 13; l_f1 -= 7; l_unity -= 9; l_spd += 4; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_wittorf = "removed"
+on-arrival: l_pending = ""; l_moscow -= 26; l_dem += 10; l_f2 += 13; l_f1 -= 7; l_unity -= 9; l_spd += 4; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_wittorf = "removed"; l_aau += 2*(1*l_eff) if player_party = "kapd"
 
 The central committee upholds its decision. Arthur Ewert and the conciliators take over the leadership. Moscow does not accept it.
 
@@ -163,7 +163,7 @@ title: Organize soup kitchens and strike pay.
 subtitle: Popular with workers. Brings the workers of all parties closer together. -1 resources
 choose-if: resources >= 1
 unavailable-subtitle: Not enough resources.
-on-arrival: l_pending = ""; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; l_front += 5; resources -= 1
+on-arrival: l_pending = ""; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; l_front += 5; resources -= 1; l_aau += 2*(3*l_eff) if player_party = "kapd"
 
 We organize soup kitchens. Families in other cities take in the children of the locked-out workers.
 
@@ -172,14 +172,14 @@ title: Occupy the works!
 subtitle: Popular with workers. Strengthens our organization in the factories. Unrest among the workers grows. The state will respond with repression.
 choose-if: (l_org >= 40)
 unavailable-subtitle: Requires organization in the factories 40.
-on-arrival: l_pending = ""; l_org += 4; l_unrest += 9; l_repress += 5; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"
+on-arrival: l_pending = ""; l_org += 4; l_unrest += 9; l_repress += 5; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_aau += 2*(1*l_eff) if player_party = "kapd"
 
 Workers occupy a rolling mill in Hörde for two days, until the police arrive.
 
 @ruhr_law
 title: Demand that the state expropriate them for breach of law.
 subtitle: Popular with workers and the new middle class. Support for socialism grows. Takes voters from the SPD.
-on-arrival: l_pending = ""; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; socialism += 2; workers_spd -= 1; new_middle_kpd += 1*l_eff if player_party = "kpd"; new_middle_sapd += 1*l_eff if player_party = "uspd"
+on-arrival: l_pending = ""; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; socialism += 2; workers_spd -= 1; new_middle_kpd += 1*l_eff if player_party = "kpd"; new_middle_sapd += 1*l_eff if player_party = "uspd"; l_aau += 2*(2*l_eff) if player_party = "kapd"
 
 The government does not expropriate them. In the end, Minister Severing decides on a smaller wage increase.
 
@@ -199,7 +199,7 @@ face-image: img/left_wing.jpg
 @brandler_out
 title: [? if player_party = "kpd" : Expel them. ?][? if player_party = "uspd" : Keep our distance. ?]
 subtitle: [? if player_party = "kpd" : Unpopular with workers. Moscow will approve. Internal dissent falls. Weakens our organization in the factories. Weakens the [+ l_f2_name +]. ?][? if player_party = "uspd" : Relations with the [+ l_oth_name +] improve. ?]
-on-arrival: l_pending = ""; l_moscow += 9 if player_party = "kpd"; l_unity += 3 if player_party = "kpd"; l_f2 -= 9 if player_party = "kpd"; l_org -= 5 if player_party = "kpd"; workers_kpd -= 2 if player_party = "kpd"; l_oth += 4 if player_party = "uspd"
+on-arrival: l_pending = ""; l_moscow += 9 if player_party = "kpd"; l_unity += 3 if player_party = "kpd"; l_f2 -= 9 if player_party = "kpd"; l_org -= 5 if player_party = "kpd"; workers_kpd -= 2 if player_party = "kpd"; l_oth += 4 if player_party = "uspd"; l_aau -= 2*(2) if player_party = "kapd"
 
 [? if player_party = "kpd" : Several thousand members leave the party with them, among them many works councillors. ?][? if player_party = "uspd" : The KPO founds its own organization without our help. ?]
 
@@ -236,28 +236,28 @@ title: A protest strike.
 subtitle: Popular with workers. Relations with the SPD worsen. Unrest among the workers grows. Strengthens our organization in the factories. The state will respond with repression. Takes voters from the SPD.
 choose-if: (l_org >= 32)
 unavailable-subtitle: Requires organization in the factories 32.
-on-arrival: l_pending = ""; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; l_unrest += 8; l_org += 3; l_repress += 6; workers_spd -= 3; l_spd -= 9
+on-arrival: l_pending = ""; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; l_unrest += 8; l_org += 3; l_repress += 6; workers_spd -= 3; l_spd -= 9; l_aau += 2*(3*l_eff) if player_party = "kapd"
 
 Twenty-five thousand workers go on strike, fewer than we had hoped.
 
 @blutmai_barricade
 title: Defend the barricades in Wedding.
 subtitle: Popular with the unemployed. Relations with the SPD worsen. Strengthens the Red Guards. The state will respond with repression. Unrest among the workers grows. Divides the workers' movement.
-on-arrival: l_pending = ""; l_def += 7; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; l_repress += 11; l_unrest += 6; l_spd -= 12; l_front -= 4; rfb_banned = 1; rfb_strength *= 0.7; blutmai = 1
+on-arrival: l_pending = ""; l_def += 7; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; l_repress += 11; l_unrest += 6; l_spd -= 12; l_front -= 4; rfb_banned = 1; rfb_strength *= 0.7; blutmai = 1; l_aau += 1*(3*l_eff) if player_party = "kapd"
 
 The fighting in Wedding continues for two days. The police use armoured cars. Afterwards, the <span style="color: #700000;">**RFB**</span> is banned in the whole Reich.
 
 @blutmai_inquiry
 title: Demand a public inquiry.
 subtitle: Popular with the new middle class and workers. Relations with the SPD worsen. Brings the workers of all parties closer together. Members get more say. State repression declines.
-on-arrival: l_pending = ""; new_middle_kpd += 3*l_eff if player_party = "kpd"; new_middle_sapd += 3*l_eff if player_party = "uspd"; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_spd -= 3; l_front += 4; l_dem += 3; l_repress -= 3; blutmai = 1
+on-arrival: l_pending = ""; new_middle_kpd += 3*l_eff if player_party = "kpd"; new_middle_sapd += 3*l_eff if player_party = "uspd"; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_spd -= 3; l_front += 4; l_dem += 3; l_repress -= 3; blutmai = 1; l_aau += 2*(2*l_eff) if player_party = "kapd"
 
 A committee of well-known writers and lawyers hears witnesses. It finds that the police fired without reason.
 
 @blutmai_social
 title: Call the <span style="color: #c00000;">**SPD**</span> "social fascists".
 subtitle: Popular with the unemployed and workers. Relations with the SPD worsen. Divides the workers' movement. Strengthens the [+ l_f3_name +]. [? if player_party = "kpd" : Moscow will approve. ?]
-on-arrival: l_pending = ""; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_spd -= 15; l_front -= 9; l_moscow += 8 if player_party = "kpd"; l_f3 += 5; blutmai = 1
+on-arrival: l_pending = ""; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_spd -= 15; l_front -= 9; l_moscow += 8 if player_party = "kpd"; l_f3 += 5; blutmai = 1; l_aau += 1*(3*l_eff) if player_party = "kapd"; l_aau += 2*(1*l_eff) if player_party = "kapd"
 
 After the events in Berlin, many workers believe it.
 
@@ -283,7 +283,7 @@ Many Social Democrats attend the funeral as well.
 @levi_jorns
 title: Continue his last case.
 subtitle: Popular with workers and the new middle class. State repression declines.
-on-arrival: l_pending = ""; l_repress -= 4; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; new_middle_kpd += 1*l_eff if player_party = "kpd"; new_middle_sapd += 1*l_eff if player_party = "uspd"
+on-arrival: l_pending = ""; l_repress -= 4; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; new_middle_kpd += 1*l_eff if player_party = "kpd"; new_middle_sapd += 1*l_eff if player_party = "uspd"; l_aau += 2*(2*l_eff) if player_party = "kapd"
 
 Levi had fought against the Reich prosecutor Jorns, who had protected the murderers of Liebknecht and Luxemburg. We continue the case.
 
@@ -303,21 +303,21 @@ Shares in New York have lost a third of their value within a week. American bank
 @crash_plan
 title: Demand public works, shorter hours and control of the banks.
 subtitle: Popular with workers and the new middle class. Support for socialism grows. Internal dissent falls.
-on-arrival: l_pending = ""; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"; socialism += 2; l_unity += 2; black_thursday_seen = 1; l_crash = 1; economic_growth -= 3; unemployed += 2
+on-arrival: l_pending = ""; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"; socialism += 2; l_unity += 2; black_thursday_seen = 1; l_crash = 1; economic_growth -= 3; unemployed += 2; l_aau += 2*(2*l_eff) if player_party = "kapd"
 
 Our programme demands public works, shorter working hours and control of the banks. It is discussed even among Social Democrats.
 
 @crash_queues
 title: Organize the unemployed.
 subtitle: Popular with the unemployed. Strengthens our organization in the factories. Unrest among the workers grows.
-on-arrival: l_pending = ""; unemployed_kpd += 4*l_eff if player_party = "kpd"; unemployed_sapd += 4*l_eff if player_party = "uspd"; l_org += 2; l_unrest += 4; black_thursday_seen = 1; l_crash = 1; economic_growth -= 3; unemployed += 2
+on-arrival: l_pending = ""; unemployed_kpd += 4*l_eff if player_party = "kpd"; unemployed_sapd += 4*l_eff if player_party = "uspd"; l_org += 2; l_unrest += 4; black_thursday_seen = 1; l_crash = 1; economic_growth -= 3; unemployed += 2; l_aau += 1*(4*l_eff) if player_party = "kapd"
 
 We organize the unemployed in front of the labour exchanges.
 
 @crash_final
 title: Declare that this is the final crisis of capitalism.
 subtitle: Popular with the unemployed. Unrest among the workers grows. Divides the workers' movement. [? if player_party = "kpd" : Moscow will approve. ?]
-on-arrival: l_pending = ""; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; l_unrest += 6; l_moscow += 4 if player_party = "kpd"; l_front -= 3; black_thursday_seen = 1; l_crash = 1; economic_growth -= 3; unemployed += 2
+on-arrival: l_pending = ""; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; l_unrest += 6; l_moscow += 4 if player_party = "kpd"; l_front -= 3; black_thursday_seen = 1; l_crash = 1; economic_growth -= 3; unemployed += 2; l_aau += 1*(3*l_eff) if player_party = "kapd"
 
 The crisis is real. Whether it is the final one remains to be seen.
 
@@ -337,7 +337,7 @@ The Young Plan reduces the reparations, but Germany is to pay them until 1988. A
 @young_neither
 title: Oppose both the plan and Hugenberg.
 subtitle: Popular with workers and the unemployed. Weakens the NSDAP. [? if player_party = "kpd" : Moscow will approve. ?]
-on-arrival: l_pending = ""; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; unemployed_kpd += 1*l_eff if player_party = "kpd"; unemployed_sapd += 1*l_eff if player_party = "uspd"; l_moscow += 2 if player_party = "kpd"; workers_nsdap -= 0.9; unemployed_nsdap -= 1.5; new_middle_nsdap -= 0.9; old_middle_nsdap -= 0.9; rural_nsdap -= 0.9; catholics_nsdap -= 0.3
+on-arrival: l_pending = ""; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; unemployed_kpd += 1*l_eff if player_party = "kpd"; unemployed_sapd += 1*l_eff if player_party = "uspd"; l_moscow += 2 if player_party = "kpd"; workers_nsdap -= 0.9; unemployed_nsdap -= 1.5; new_middle_nsdap -= 0.9; old_middle_nsdap -= 0.9; rural_nsdap -= 0.9; catholics_nsdap -= 0.3; l_aau += 2*(1*l_eff) if player_party = "kapd"; l_aau += 1*(1*l_eff) if player_party = "kapd"
 
 Our position is correct, but difficult to explain.
 
@@ -371,14 +371,14 @@ The Grand Coalition has broken up over the contributions to unemployment insuran
 @muller_falls_tol
 title: Offer the <span style="color: #c00000;">**SPD**</span> our votes, if it is willing to fight.
 subtitle: Popular with workers. Relations with the SPD improve. Brings the workers of all parties closer together. [? if player_party = "kpd" : Moscow will disapprove. ?]
-on-arrival: l_pending = ""; l_spd += 8; l_front += 5; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_moscow -= 8 if player_party = "kpd"; l_newgov = "bruning"
+on-arrival: l_pending = ""; l_spd += 8; l_front += 5; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_moscow -= 8 if player_party = "kpd"; l_newgov = "bruning"; l_aau += 2*(1*l_eff) if player_party = "kapd"
 
 The <span style="color: #c00000;">**SPD**</span> declines, but some of its deputies want to stay in contact with us.
 
 @muller_falls_streets
 title: "They have gone. Now we begin."
 subtitle: Popular with workers and the unemployed. Unrest among the workers grows. Takes voters from the SPD.
-on-arrival: l_pending = ""; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_unrest += 4; workers_spd -= 2; l_newgov = "bruning"
+on-arrival: l_pending = ""; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_unrest += 4; workers_spd -= 2; l_newgov = "bruning"; l_aau += 2*(3*l_eff) if player_party = "kapd"; l_aau += 1*(2*l_eff) if player_party = "kapd"
 
 We call for demonstrations against the new government.
 
@@ -407,7 +407,7 @@ title: Campaign with all our resources.
 subtitle: Popular with workers and the unemployed. -1 resources
 choose-if: resources >= 1
 unavailable-subtitle: Not enough resources.
-on-arrival: l_pending = ""; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; resources -= 1; next_election_year = 1930; next_election_month = 9; next_election_time = 33
+on-arrival: l_pending = ""; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; resources -= 1; next_election_year = 1930; next_election_month = 9; next_election_time = 33; l_aau += 2*(3*l_eff) if player_party = "kapd"; l_aau += 1*(3*l_eff) if player_party = "kapd"
 
 We hold more meetings than in any election before.
 
@@ -441,14 +441,14 @@ More than 100,000 metalworkers in Berlin are on strike against a wage cut of eig
 @metal_common
 title: Elect a joint strike leadership in the factories.
 subtitle: Popular with workers. Relations with the SPD improve. Brings the workers of all parties closer together. Strengthens our organization in the factories. [? if player_party = "kpd" : Moscow will disapprove. ?]
-on-arrival: l_pending = ""; l_front += 9; l_org += 6; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_spd += 3; l_moscow -= 2 if player_party = "kpd"
+on-arrival: l_pending = ""; l_front += 9; l_org += 6; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_spd += 3; l_moscow -= 2 if player_party = "kpd"; l_aau += 2*(2*l_eff) if player_party = "kapd"
 
 The union accepts arbitration after two weeks. The joint strike committee continues for another week, and gains respect.
 
 @metal_own
 title: Form a strike leadership of our own.
 subtitle: Popular with workers and the unemployed. Relations with the SPD worsen. Strengthens our organization in the factories. Divides the workers' movement. Strengthens the [+ l_f3_name +]. [? if player_party = "kpd" : Moscow will approve. ?]
-on-arrival: l_pending = ""; l_org += 5; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; unemployed_kpd += 1*l_eff if player_party = "kpd"; unemployed_sapd += 1*l_eff if player_party = "uspd"; l_front -= 5; l_spd -= 5; l_f3 += 3; l_moscow += 4 if player_party = "kpd"
+on-arrival: l_pending = ""; l_org += 5; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; unemployed_kpd += 1*l_eff if player_party = "kpd"; unemployed_sapd += 1*l_eff if player_party = "uspd"; l_front -= 5; l_spd -= 5; l_f3 += 3; l_moscow += 4 if player_party = "kpd"; l_aau += 2*(2*l_eff) if player_party = "kapd"; l_aau += 1*(1*l_eff) if player_party = "kapd"
 
 We denounce the arbitration as a betrayal, but cannot prevent the end of the strike.
 
@@ -457,7 +457,7 @@ title: Extend the strike to the power stations.
 subtitle: Popular with workers. Unrest among the workers grows. Strengthens our organization in the factories. The state will respond with repression.
 choose-if: (l_org >= 48)
 unavailable-subtitle: Requires organization in the factories 48.
-on-arrival: l_pending = ""; l_unrest += 10; l_org += 5; l_repress += 5; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"
+on-arrival: l_pending = ""; l_unrest += 10; l_org += 5; l_repress += 5; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_aau += 2*(2*l_eff) if player_party = "kapd"
 
 Berlin is without electricity for eleven hours. The wage cut is reduced.
 
@@ -476,14 +476,14 @@ Rosa Luxemburg will be sixty in March. Instead of a ceremony, she wants to speak
 @rosa_works_ask
 title: Let her speak about the tasks of the party.
 subtitle: Popular with workers. Members get more say. Brings the workers of all parties closer together. Internal dissent rises.
-on-arrival: l_pending = ""; l_dem += 9; l_front += 6; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; l_unity -= 2
+on-arrival: l_pending = ""; l_dem += 9; l_front += 6; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; l_unity -= 2; l_aau += 2*(3*l_eff) if player_party = "kapd"
 
 She says that an organization is worth as much as the action of the masses it leads, and that the party must learn to follow the initiative of the workers and to give it direction.
 
 @rosa_works_ask_unity
 title: Let her speak to the workers of the <span style="color: #c00000;">**SPD**</span>.
 subtitle: Popular with workers. Relations with the SPD improve. Brings the workers of all parties closer together. Relations between the SPD and the KPD improve.
-on-arrival: l_pending = ""; l_front += 9; l_spd += 7; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; kpd_relation += 3
+on-arrival: l_pending = ""; l_front += 9; l_spd += 7; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; kpd_relation += 3; l_aau += 2*(2*l_eff) if player_party = "kapd"
 
 She says that their leaders have defended the capitalist state since 1914, and that it will not defend them. She calls on them to fight together with us against wage cuts and fascism.
 
@@ -510,7 +510,7 @@ We explain to small savers and shopkeepers what the banks have done with their m
 @banks_seize
 title: "Expropriate the banks!"
 subtitle: Popular with workers and the unemployed. Support for socialism grows. Unrest among the workers grows.
-on-arrival: l_pending = ""; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; socialism += 3; l_unrest += 4
+on-arrival: l_pending = ""; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; socialism += 3; l_unrest += 4; l_aau += 2*(3*l_eff) if player_party = "kapd"; l_aau += 1*(2*l_eff) if player_party = "kapd"
 
 The state takes over a large part of the banks in any case, in order to return them later.
 
@@ -537,14 +537,14 @@ The Stahlhelm, Hugenberg and Hitler have forced a referendum for the dissolution
 @referendum_join
 title: [? if player_party = "kpd" : Take part in the referendum. ?][? if player_party = "uspd" : Tell people to stay at home. ?]
 subtitle: [? if player_party = "kpd" : Unpopular with workers. Relations with the SPD worsen. Moscow will approve. Divides the workers' movement. Members get less say. Internal dissent rises. Strengthens the [+ l_f3_name +] and the [+ l_f2_name +]. ?][? if player_party = "uspd" : Relations with the [+ l_oth_name +] improve. Divides the workers' movement. ?]
-on-arrival: l_pending = ""; l_moscow += 14 if player_party = "kpd"; l_front -= 15 if player_party = "kpd"; l_spd -= 18 if player_party = "kpd"; l_dem -= 6 if player_party = "kpd"; l_f3 += 5 if player_party = "kpd"; l_f2 += 3 if player_party = "kpd"; workers_kpd -= 2 if player_party = "kpd"; l_front -= 2 if player_party = "uspd"; l_oth += 3 if player_party = "uspd"; l_unity -= 5 if player_party = "kpd"
+on-arrival: l_pending = ""; l_moscow += 14 if player_party = "kpd"; l_front -= 15 if player_party = "kpd"; l_spd -= 18 if player_party = "kpd"; l_dem -= 6 if player_party = "kpd"; l_f3 += 5 if player_party = "kpd"; l_f2 += 3 if player_party = "kpd"; workers_kpd -= 2 if player_party = "kpd"; l_front -= 2 if player_party = "uspd"; l_oth += 3 if player_party = "uspd"; l_unity -= 5 if player_party = "kpd"; l_aau -= 2*(2) if player_party = "kapd"
 
 [? if player_party = "kpd" : The referendum fails with 37 percent. Many of our own voters did not understand why we voted together with the <span style="color: #7A3C00;">**NSDAP**</span>. ?][? if player_party = "uspd" : The referendum fails with 37 percent. ?]
 
 @referendum_refuse
 title: Refuse. We do not march in the same column as Hitler.
 subtitle: Popular with workers and the new middle class. Relations with the SPD improve. Brings the workers of all parties closer together. Members get more say. Weakens the NSDAP. [? if player_party = "kpd" : Moscow will disapprove. ?][? if player_party = "kpd" : Strengthens the [+ l_f2_name +]. ?]
-on-arrival: l_pending = ""; l_front += 9; l_spd += 13; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; new_middle_kpd += 1*l_eff if player_party = "kpd"; new_middle_sapd += 1*l_eff if player_party = "uspd"; l_dem += 4; l_moscow -= 20 if player_party = "kpd"; l_f2 += 7 if player_party = "kpd"; workers_nsdap -= 0.6; unemployed_nsdap -= 1.0; new_middle_nsdap -= 0.6; old_middle_nsdap -= 0.6; rural_nsdap -= 0.6; catholics_nsdap -= 0.2
+on-arrival: l_pending = ""; l_front += 9; l_spd += 13; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; new_middle_kpd += 1*l_eff if player_party = "kpd"; new_middle_sapd += 1*l_eff if player_party = "uspd"; l_dem += 4; l_moscow -= 20 if player_party = "kpd"; l_f2 += 7 if player_party = "kpd"; workers_nsdap -= 0.6; unemployed_nsdap -= 1.0; new_middle_nsdap -= 0.6; old_middle_nsdap -= 0.6; rural_nsdap -= 0.6; catholics_nsdap -= 0.2; l_aau += 2*(2*l_eff) if player_party = "kapd"
 
 [? if player_party = "kpd" : The referendum fails clearly without us. The Prussian government takes note of it, and so does Moscow. ?][? if player_party = "uspd" : Our posters list everyone who recommends voting yes. The referendum fails. ?]
 
@@ -571,7 +571,7 @@ In Bad Harzburg, the <span style="color: #7A3C00;">**NSDAP**</span>, the <span s
 @harzburg_list
 title: Publish the names of the donors.
 subtitle: Popular with workers and the unemployed. Weakens the NSDAP.
-on-arrival: l_pending = ""; workers_nsdap -= 2.4; unemployed_nsdap -= 4.0; new_middle_nsdap -= 2.4; old_middle_nsdap -= 2.4; rural_nsdap -= 2.4; catholics_nsdap -= 0.8; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"
+on-arrival: l_pending = ""; workers_nsdap -= 2.4; unemployed_nsdap -= 4.0; new_middle_nsdap -= 2.4; old_middle_nsdap -= 2.4; rural_nsdap -= 2.4; catholics_nsdap -= 0.8; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_aau += 2*(2*l_eff) if player_party = "kapd"; l_aau += 1*(2*l_eff) if player_party = "kapd"
 
 We publish the names and incomes of the participants.
 
@@ -631,7 +631,7 @@ Paul von Hindenburg is standing for re-election at the age of 84. The <span styl
 @president_own
 title: [? if player_party = "kpd" : Nominate Ernst Thälmann. ?][? if player_party = "uspd" : Support Ernst Thälmann. ?]
 subtitle: Popular with workers and the unemployed. Relations with the SPD worsen. Internal dissent falls. [? if player_party = "kpd" : Moscow will approve. ?][? if player_party = "uspd" : Relations with the [+ l_oth_name +] improve. ?]
-on-arrival: l_pending = ""; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; l_moscow += 6 if player_party = "kpd"; l_spd -= 6; l_oth += 12 if player_party = "uspd"; l_unity += 3
+on-arrival: l_pending = ""; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; l_moscow += 6 if player_party = "kpd"; l_spd -= 6; l_oth += 12 if player_party = "uspd"; l_unity += 3; l_aau += 2*(2*l_eff) if player_party = "kapd"; l_aau += 1*(3*l_eff) if player_party = "kapd"
 
 Hindenburg wins in the second round with [? if not l_st_nohitler : 53 percent. Hitler receives 37 percent. ?][? if l_st_nohitler : 61 percent. Epp receives 26 percent. ?]
 
@@ -640,14 +640,14 @@ title: Propose a joint candidate of all workers' parties[? if l_rosa : : Rosa Lu
 subtitle: Popular with workers and the new middle class. Relations with the SPD improve. Brings the workers of all parties closer together. Members get more say. Weakens the NSDAP. [? if player_party = "kpd" : Moscow will disapprove. ?]
 choose-if: (l_front >= 45 and l_spd >= 35)
 unavailable-subtitle: Requires workers' unity 45 and relations with the <span style="color: #c00000;">**SPD**</span> of 35.
-on-arrival: l_pending = ""; l_front += 13; l_spd += 7; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; new_middle_kpd += 3*l_eff if player_party = "kpd"; new_middle_sapd += 3*l_eff if player_party = "uspd"; l_dem += 3; workers_nsdap -= 1.8; unemployed_nsdap -= 3.0; new_middle_nsdap -= 1.8; old_middle_nsdap -= 1.8; rural_nsdap -= 1.8; catholics_nsdap -= 0.6; l_moscow -= 12 if player_party = "kpd"; hindenburg_angry += 5; l_unity_candidate = 1
+on-arrival: l_pending = ""; l_front += 13; l_spd += 7; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; new_middle_kpd += 3*l_eff if player_party = "kpd"; new_middle_sapd += 3*l_eff if player_party = "uspd"; l_dem += 3; workers_nsdap -= 1.8; unemployed_nsdap -= 3.0; new_middle_nsdap -= 1.8; old_middle_nsdap -= 1.8; rural_nsdap -= 1.8; catholics_nsdap -= 0.6; l_moscow -= 12 if player_party = "kpd"; hindenburg_angry += 5; l_unity_candidate = 1; l_aau += 2*(3*l_eff) if player_party = "kapd"
 
 [? if l_rosa : Luxemburg uses the campaign to call for a mass strike against the emergency decrees and against the <span style="color: #7A3C00;">**NSDAP**</span>. ?] Nine million people vote for the candidate of the workers. This is not enough to win, but members of both parties have campaigned together. Hindenburg wins narrowly in the second round.
 
 @president_hind
 title: Support Hindenburg against Hitler.
 subtitle: Unpopular with workers and the unemployed. Relations with the SPD and the Center improve. Weakens the NSDAP. Brings the workers of all parties closer together. Internal dissent rises. [? if player_party = "kpd" : Moscow will disapprove. ?]
-on-arrival: l_pending = ""; l_spd += 11; l_z += 7; workers_nsdap -= 1.2; unemployed_nsdap -= 2.0; new_middle_nsdap -= 1.2; old_middle_nsdap -= 1.2; rural_nsdap -= 1.2; catholics_nsdap -= 0.4; l_front += 3; workers_kpd -= 3 if player_party = "kpd"; workers_sapd -= 3 if player_party = "uspd"; unemployed_kpd -= 4 if player_party = "kpd"; unemployed_sapd -= 4 if player_party = "uspd"; l_unity -= 9; l_moscow -= 20 if player_party = "kpd"
+on-arrival: l_pending = ""; l_spd += 11; l_z += 7; workers_nsdap -= 1.2; unemployed_nsdap -= 2.0; new_middle_nsdap -= 1.2; old_middle_nsdap -= 1.2; rural_nsdap -= 1.2; catholics_nsdap -= 0.4; l_front += 3; workers_kpd -= 3 if player_party = "kpd"; workers_sapd -= 3 if player_party = "uspd"; unemployed_kpd -= 4 if player_party = "kpd"; unemployed_sapd -= 4 if player_party = "uspd"; l_unity -= 9; l_moscow -= 20 if player_party = "kpd"; l_aau -= 2*(3) if player_party = "kapd"; l_aau -= 1*(4) if player_party = "kapd"
 
 Hindenburg is re-elected. Many of our members did not follow the recommendation.
 
@@ -692,14 +692,14 @@ The Antifascist Action is meant to unite workers of all parties against the <spa
 @antifa_open
 title: Really anyone.
 subtitle: Popular with workers. Relations with the SPD and the [+ l_oth_name +] improve. Brings the workers of all parties closer together. Strengthens the Red Guards. [? if player_party = "kpd" : Moscow will disapprove. ?]
-on-arrival: l_pending = ""; l_front += 11; l_def += 4; l_spd += 5; l_oth += 4; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_moscow -= 6 if player_party = "kpd"; kpd_truce = 1
+on-arrival: l_pending = ""; l_front += 11; l_def += 4; l_spd += 5; l_oth += 4; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_moscow -= 6 if player_party = "kpd"; kpd_truce = 1; l_aau += 2*(2*l_eff) if player_party = "kapd"
 
 Whole groups of the Reichsbanner take part, against the orders of their leaders.
 
 @antifa_ours
 title: Under our leadership.
 subtitle: Popular with the unemployed. Strengthens the Red Guards. Strengthens our organization in the factories. Brings the workers of all parties closer together. [? if player_party = "kpd" : Moscow will approve. ?]
-on-arrival: l_pending = ""; l_def += 6; l_org += 3; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_front += 2; l_moscow += 4 if player_party = "kpd"
+on-arrival: l_pending = ""; l_def += 6; l_org += 3; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_front += 2; l_moscow += 4 if player_party = "kpd"; l_aau += 1*(2*l_eff) if player_party = "kapd"
 
 Many join, but few Social Democrats among them.
 
@@ -719,12 +719,13 @@ President Hindenburg has dismissed Brüning. The new chancellor is Franz von Pap
 @papen_strike
 title: "The barons' cabinet!"
 subtitle: Popular with workers, the unemployed and Catholics. Unrest among the workers grows.
-on-arrival: l_pending = ""; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; l_unrest += 7; catholics_kpd += 1*l_eff if player_party = "kpd"; catholics_sapd += 1*l_eff if player_party = "uspd"; l_newgov = "papen"; next_election_year = 1932; next_election_month = 7; next_election_time = 55; sa_banned = 0; sa_strength += 60; sa_militancy += 0.1
+on-arrival: l_pending = ""; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; l_unrest += 7; catholics_kpd += 1*l_eff if player_party = "kpd"; catholics_sapd += 1*l_eff if player_party = "uspd"; l_newgov = "papen"; next_election_year = 1932; next_election_month = 7; next_election_time = 55; sa_banned = 0; sa_strength += 60; sa_militancy += 0.1; l_aau += 2*(3*l_eff) if player_party = "kapd"; l_aau += 1*(3*l_eff) if player_party = "kapd"
 
 The government cuts unemployment benefits by a quarter. Our demonstrations are well attended.
 
 @papen_front
 title: Form a front against Papen that includes the <span style="color: #000000;">Center</span>.
+view-if: player_party != "kapd"
 subtitle: Popular with Catholics. Relations with the Center and the SPD improve. Brings the workers of all parties closer together. [? if player_party = "kpd" : Moscow will disapprove. ?]
 on-arrival: l_pending = ""; l_z += 10; l_spd += 6; l_front += 5; l_moscow -= 5 if player_party = "kpd"; catholics_kpd += 2*l_eff if player_party = "kpd"; catholics_sapd += 2*l_eff if player_party = "uspd"; l_newgov = "papen"; next_election_year = 1932; next_election_month = 7; next_election_time = 55; sa_banned = 0; sa_strength += 60; sa_militancy += 0.1
 
@@ -733,7 +734,7 @@ The <span style="color: #000000;">**Center**</span> regards Papen as a traitor, 
 @papen_guard
 title: Double watches.
 subtitle: Popular with the unemployed. Strengthens the Red Guards.
-on-arrival: l_pending = ""; l_def += 9; unemployed_kpd += 1*l_eff if player_party = "kpd"; unemployed_sapd += 1*l_eff if player_party = "uspd"; l_newgov = "papen"; next_election_year = 1932; next_election_month = 7; next_election_time = 55; sa_banned = 0; sa_strength += 60; sa_militancy += 0.1
+on-arrival: l_pending = ""; l_def += 9; unemployed_kpd += 1*l_eff if player_party = "kpd"; unemployed_sapd += 1*l_eff if player_party = "uspd"; l_newgov = "papen"; next_election_year = 1932; next_election_month = 7; next_election_time = 55; sa_banned = 0; sa_strength += 60; sa_militancy += 0.1; l_aau += 1*(1*l_eff) if player_party = "kapd"
 
 Almost a hundred people are killed in political violence in Prussia in June and July.
 
@@ -753,21 +754,21 @@ Seven thousand <span style="color: #7A3C00;">**SA**</span> men have marched thro
 @altona_trial
 title: Defend the accused in court.
 subtitle: Popular with workers and the unemployed. State repression declines. Brings the workers of all parties closer together.
-on-arrival: l_pending = ""; l_repress -= 3; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_front += 3
+on-arrival: l_pending = ""; l_repress -= 3; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_front += 3; l_aau += 2*(2*l_eff) if player_party = "kapd"; l_aau += 1*(2*l_eff) if player_party = "kapd"
 
 We pay for the defence of the accused workers. The evidence against them is false.
 
 @altona_guard
 title: Never again unprotected.
 subtitle: Popular with the unemployed. Strengthens the Red Guards. The state will respond with repression. The SA shrinks.
-on-arrival: l_pending = ""; l_def += 7; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_repress += 4; sa_strength -= 8
+on-arrival: l_pending = ""; l_def += 7; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_repress += 4; sa_strength -= 8; l_aau += 1*(2*l_eff) if player_party = "kapd"
 
 We organize the protection of the working-class districts.
 
 @altona_march
 title: Organize a joint funeral march.
 subtitle: Popular with workers. Relations with the SPD improve. Brings the workers of all parties closer together. Unrest among the workers grows.
-on-arrival: l_pending = ""; l_front += 9; l_spd += 4; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_unrest += 3
+on-arrival: l_pending = ""; l_front += 9; l_spd += 4; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_unrest += 3; l_aau += 2*(2*l_eff) if player_party = "kapd"
 
 Members of the Reichsbanner take part in the funeral march.
 
@@ -786,10 +787,11 @@ Papen has deposed the government of Prussia by decree. The Social Democratic min
 
 @prussia_general
 title: Call a general strike, together with the workers of the <span style="color: #c00000;">**SPD**</span>.
+view-if: player_party != "kapd"
 subtitle: Popular with workers. Brings the workers of all parties closer together. Weakens the NSDAP. Unrest among the workers grows.
 choose-if: (l_front >= 52 and l_front + l_org >= 100 and l_spd >= 38)
 unavailable-subtitle: Requires workers' unity 52, unity plus organization 100, and relations with the <span style="color: #c00000;">**SPD**</span> of 38.
-on-arrival: l_pending = ""; l_front += 6; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; workers_nsdap -= 2.4; unemployed_nsdap -= 4.0; new_middle_nsdap -= 2.4; old_middle_nsdap -= 2.4; rural_nsdap -= 2.4; catholics_nsdap -= 0.8; l_unrest += 8; l_saved_prussia = 1; l_loyal += 2
+on-arrival: l_pending = ""; l_front += 6; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; workers_nsdap -= 2.4; unemployed_nsdap -= 4.0; new_middle_nsdap -= 2.4; old_middle_nsdap -= 2.4; rural_nsdap -= 2.4; catholics_nsdap -= 0.8; l_unrest += 8; l_saved_prussia = 1; l_loyal += 2; l_aau += 2*(3*l_eff) if player_party = "kapd"
 go-to: left_government.form_mid
 
 The strike begins in the afternoon, and the members of the <span style="color: #c00000;">**SPD**</span> join it before their executive has decided. On the third day, Papen has to withdraw the decree.
@@ -797,14 +799,14 @@ The strike begins in the afternoon, and the members of the <span style="color: #
 @prussia_alone
 title: Call it by ourselves.
 subtitle: Popular with workers and the unemployed. Unrest among the workers grows. The state will respond with repression. Weakens our organization in the factories.
-on-arrival: l_pending = ""; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_unrest += 6; l_repress += 6; l_org -= 4; l_newpgov = "papen"
+on-arrival: l_pending = ""; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_unrest += 6; l_repress += 6; l_org -= 4; l_newpgov = "papen"; l_aau += 2*(1*l_eff) if player_party = "kapd"; l_aau += 1*(2*l_eff) if player_party = "kapd"
 
 Few follow our call. After years of attacks on both sides, the Social Democratic workers wait for their own leaders.
 
 @prussia_bitter
 title: "The Iron Front has not fired a shot."
 subtitle: Popular with workers and the unemployed. Relations with the SPD worsen. Takes voters from the SPD. Divides the workers' movement. Helps the NSDAP.
-on-arrival: l_pending = ""; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; workers_spd -= 5; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_spd -= 5; l_front -= 3; workers_nsdap += 1.2; unemployed_nsdap += 2.0; new_middle_nsdap += 1.2; old_middle_nsdap += 1.2; rural_nsdap += 1.2; catholics_nsdap += 0.4; l_newpgov = "papen"
+on-arrival: l_pending = ""; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; workers_spd -= 5; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_spd -= 5; l_front -= 3; workers_nsdap += 1.2; unemployed_nsdap += 2.0; new_middle_nsdap += 1.2; old_middle_nsdap += 1.2; rural_nsdap += 1.2; catholics_nsdap += 0.4; l_newpgov = "papen"; l_aau += 2*(3*l_eff) if player_party = "kapd"; l_aau += 1*(2*l_eff) if player_party = "kapd"
 
 The Iron Front did not fight, and neither did we.
 
@@ -823,14 +825,14 @@ By tradition, the oldest member opens the new Reichstag. This is Clara Zetkin, w
 @zetkin_speech_speak
 title: Appeal for a united front.
 subtitle: Popular with workers and the new middle class. Relations with the SPD improve. Brings the workers of all parties closer together. Weakens the NSDAP. [? if player_party = "kpd" : Moscow will disapprove. ?]
-on-arrival: l_pending = ""; l_front += 10; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"; l_spd += 4; workers_nsdap -= 1.8; unemployed_nsdap -= 3.0; new_middle_nsdap -= 1.8; old_middle_nsdap -= 1.8; rural_nsdap -= 1.8; catholics_nsdap -= 0.6; l_moscow -= 2 if player_party = "kpd"; next_election_month = 11 if l_gov = "papen"; next_election_year = 1932 if l_gov = "papen"; next_election_time = 59 if l_gov = "papen"
+on-arrival: l_pending = ""; l_front += 10; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"; l_spd += 4; workers_nsdap -= 1.8; unemployed_nsdap -= 3.0; new_middle_nsdap -= 1.8; old_middle_nsdap -= 1.8; rural_nsdap -= 1.8; catholics_nsdap -= 0.6; l_moscow -= 2 if player_party = "kpd"; next_election_month = 11 if l_gov = "papen"; next_election_year = 1932 if l_gov = "papen"; next_election_time = 59 if l_gov = "papen"; l_aau += 2*(3*l_eff) if player_party = "kapd"
 
 She calls for a united front of all workers against fascism. Then she hands over the chair to Hermann Göring, whom the majority has elected as president of the Reichstag.[? if l_gov = "papen" : Papen dissolves this Reichstag as well. There will be new elections in November. ?]
 
 @zetkin_speech_fight
 title: Call for resistance.
 subtitle: Popular with the unemployed and workers. Unrest among the workers grows. Strengthens the Red Guards.
-on-arrival: l_pending = ""; l_unrest += 7; l_def += 5; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; next_election_month = 11 if l_gov = "papen"; next_election_year = 1932 if l_gov = "papen"; next_election_time = 59 if l_gov = "papen"
+on-arrival: l_pending = ""; l_unrest += 7; l_def += 5; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; next_election_month = 11 if l_gov = "papen"; next_election_year = 1932 if l_gov = "papen"; next_election_time = 59 if l_gov = "papen"; l_aau += 1*(3*l_eff) if player_party = "kapd"; l_aau += 2*(1*l_eff) if player_party = "kapd"
 
 Twenty thousand people gather near the Reichstag to greet her.
 
@@ -852,21 +854,21 @@ title: Continue the strike, but without the <span style="color: #7A3C00;">**NSDA
 subtitle: Popular with workers. Relations with the SPD improve. Strengthens our organization in the factories. Brings the workers of all parties closer together. Weakens the NSDAP. Unrest among the workers grows.
 choose-if: (l_org >= 40)
 unavailable-subtitle: Requires organization in the factories 40.
-on-arrival: l_pending = ""; workers_kpd += 4*l_eff if player_party = "kpd"; workers_sapd += 4*l_eff if player_party = "uspd"; l_org += 5; l_front += 5; workers_nsdap -= 1.8; unemployed_nsdap -= 3.0; new_middle_nsdap -= 1.8; old_middle_nsdap -= 1.8; rural_nsdap -= 1.8; catholics_nsdap -= 0.6; l_spd += 2; l_unrest += 5
+on-arrival: l_pending = ""; workers_kpd += 4*l_eff if player_party = "kpd"; workers_sapd += 4*l_eff if player_party = "uspd"; l_org += 5; l_front += 5; workers_nsdap -= 1.8; unemployed_nsdap -= 3.0; new_middle_nsdap -= 1.8; old_middle_nsdap -= 1.8; rural_nsdap -= 1.8; catholics_nsdap -= 0.6; l_spd += 2; l_unrest += 5; l_aau += 2*(4*l_eff) if player_party = "kapd"
 
 The strike committee refuses to cooperate with the Nazis. After four days, the wage cut is withdrawn.
 
 @transport_anyone
 title: With whoever's on strike.
 subtitle: Popular with workers and the unemployed. Relations with the SPD worsen. Strengthens our organization in the factories. Unrest among the workers grows. Divides the workers' movement. Helps the NSDAP. Strengthens the [+ l_f3_name +].
-on-arrival: l_pending = ""; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; l_org += 3; l_unrest += 8; l_spd -= 10; l_front -= 9; workers_nsdap += 1.2; unemployed_nsdap += 2.0; new_middle_nsdap += 1.2; old_middle_nsdap += 1.2; rural_nsdap += 1.2; catholics_nsdap += 0.4; l_f3 += 4
+on-arrival: l_pending = ""; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; l_org += 3; l_unrest += 8; l_spd -= 10; l_front -= 9; workers_nsdap += 1.2; unemployed_nsdap += 2.0; new_middle_nsdap += 1.2; old_middle_nsdap += 1.2; rural_nsdap += 1.2; catholics_nsdap += 0.4; l_f3 += 4; l_aau += 2*(2*l_eff) if player_party = "kapd"; l_aau += 1*(3*l_eff) if player_party = "kapd"
 
 The strike paralyses Berlin. That we stood on the picket lines together with the Nazis damages our reputation among Social Democrats.
 
 @transport_mediate
 title: Support the union's compromise.
 subtitle: Unpopular with workers and the unemployed. Relations with the SPD improve. Brings the workers of all parties closer together. Internal dissent rises.
-on-arrival: l_pending = ""; l_spd += 7; l_front += 2; workers_kpd -= 3 if player_party = "kpd"; workers_sapd -= 3 if player_party = "uspd"; unemployed_kpd -= 3 if player_party = "kpd"; unemployed_sapd -= 3 if player_party = "uspd"; l_unity -= 5
+on-arrival: l_pending = ""; l_spd += 7; l_front += 2; workers_kpd -= 3 if player_party = "kpd"; workers_sapd -= 3 if player_party = "uspd"; unemployed_kpd -= 3 if player_party = "kpd"; unemployed_sapd -= 3 if player_party = "uspd"; l_unity -= 5; l_aau -= 2*(3) if player_party = "kapd"; l_aau -= 1*(3) if player_party = "kapd"
 
 The wage cut is reduced by half. Nobody is satisfied.
 
@@ -886,14 +888,15 @@ General von Schleicher has become chancellor himself. He offers public works to 
 @schleicher_press
 title: "Now finish them off."
 subtitle: Popular with workers. Weakens the NSDAP. Brings the workers of all parties closer together. Strengthens the Red Guards.
-on-arrival: l_pending = ""; workers_nsdap -= 3.0; unemployed_nsdap -= 5.0; new_middle_nsdap -= 3.0; old_middle_nsdap -= 3.0; rural_nsdap -= 3.0; catholics_nsdap -= 1.0; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_front += 4; l_def += 3; l_newgov = "schleicher"
+on-arrival: l_pending = ""; workers_nsdap -= 3.0; unemployed_nsdap -= 5.0; new_middle_nsdap -= 3.0; old_middle_nsdap -= 3.0; rural_nsdap -= 3.0; catholics_nsdap -= 1.0; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_front += 4; l_def += 3; l_newgov = "schleicher"; l_aau += 2*(1*l_eff) if player_party = "kapd"
 
 We increase our efforts to win over disappointed supporters of the <span style="color: #7A3C00;">**NSDAP**</span>.
 
 @schleicher_talk
 title: Listen to his offer to the unions.
+view-if: player_party != "kapd"
 subtitle: Popular with workers. Strengthens our organization in the factories. Unemployment falls. Internal dissent rises. [? if player_party = "kpd" : Moscow will disapprove. ?]
-on-arrival: l_pending = ""; l_org += 4; unemployed -= 0.5; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_moscow -= 5 if player_party = "kpd"; l_unity -= 4; l_newgov = "schleicher"
+on-arrival: l_pending = ""; l_org += 4; unemployed -= 0.5; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_moscow -= 5 if player_party = "kpd"; l_unity -= 4; l_newgov = "schleicher"; l_aau += 2*(1*l_eff) if player_party = "kapd"
 
 The unions negotiate with him without a result.
 
@@ -938,7 +941,7 @@ go-to: left_power.bid
 @january_call
 title: Call for a strike of our own.
 subtitle: Popular with workers. Members get more say. The state will respond with repression.
-on-arrival: l_pending = ""; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_dem += 2; l_repress += 20; l_newgov = "hitler"; l_illegal += 1
+on-arrival: l_pending = ""; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_dem += 2; l_repress += 20; l_newgov = "hitler"; l_illegal += 1; l_aau += 2*(2*l_eff) if player_party = "kapd"
 
 Only in a few places, such as the village of Mössingen in Württemberg, do the workers go on strike.
 
@@ -963,6 +966,7 @@ The general strike against Hitler has been followed in the whole country. The <s
 
 @jw_front
 title: Form a government of all workers' parties.
+view-if: player_party != "kapd"
 subtitle: A people's front takes over, with us in it. Internal dissent falls.
 on-arrival: l_pending = ""; l_newgov = "pop"; l_seen_january = 1; l_unity += 5; workers_nsdap *= 0.6; unemployed_nsdap *= 0.6; new_middle_nsdap *= 0.7; old_middle_nsdap *= 0.75; rural_nsdap *= 0.8; sa_strength *= 0.6; coup_progress = 3; month_actions += 1
 
@@ -998,7 +1002,7 @@ There were rumours that Hindenburg would appoint Hitler as chancellor. But the <
 @no_january_push
 title: They are weak. Push.
 subtitle: Popular with workers and the unemployed. Unrest among the workers grows. Strengthens our organization in the factories.
-on-arrival: l_pending = ""; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_unrest += 6; l_org += 3
+on-arrival: l_pending = ""; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_unrest += 6; l_org += 3; l_aau += 2*(3*l_eff) if player_party = "kapd"; l_aau += 1*(2*l_eff) if player_party = "kapd"
 
 We use the weakness of the government.
 
@@ -1096,7 +1100,7 @@ face-image: img/left_wing.jpg
 
 = A Split in the Party
 
-The conflict between the factions can no longer be controlled. [? if player_party = "kpd" : A part of the functionaries in Berlin has stopped working for the leadership. ?][? if player_party = "uspd" : One of the factions wants to found its own party. ?]
+The conflict between the factions can no longer be controlled. [? if player_party = "kpd" : A part of the functionaries in Berlin has stopped working for the leadership. ?][? if player_party != "kpd" : One of the factions wants to found its own party. ?]
 
 - @splinter_let
 - @splinter_plead
@@ -1104,7 +1108,7 @@ The conflict between the factions can no longer be controlled. [? if player_part
 @splinter_let
 title: Let them go.
 subtitle: Unpopular with workers, the unemployed and the new middle class. Internal dissent falls. Weakens our organization in the factories. Members get less say.
-on-arrival: l_pending = ""; l_unity += 24; workers_kpd -= 4 if player_party = "kpd"; workers_sapd -= 4 if player_party = "uspd"; unemployed_kpd -= 3 if player_party = "kpd"; unemployed_sapd -= 3 if player_party = "uspd"; new_middle_kpd -= 1 if player_party = "kpd"; new_middle_sapd -= 1 if player_party = "uspd"; l_org -= 7; l_dem -= 3; l_splinter_time = time
+on-arrival: l_pending = ""; l_unity += 24; workers_kpd -= 4 if player_party = "kpd"; workers_sapd -= 4 if player_party = "uspd"; unemployed_kpd -= 3 if player_party = "kpd"; unemployed_sapd -= 3 if player_party = "uspd"; new_middle_kpd -= 1 if player_party = "kpd"; new_middle_sapd -= 1 if player_party = "uspd"; l_org -= 7; l_dem -= 3; l_splinter_time = time; l_aau -= 2*(4) if player_party = "kapd"; l_aau -= 1*(3) if player_party = "kapd"
 
 They leave the party.
 

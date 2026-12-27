@@ -126,7 +126,7 @@ const ST = {
 };
 const stN = v => (typeof v == 'number' && !isNaN(v)) ? v : 0;
 const stR = (s, p) => stN(Q['l_st_' + s + '_' + p]);
-const stOwn = Q.player_party == 'kpd' ? 'kpd' : 'sapd';
+const stOwn = Q.player_party == 'uspd' ? 'sapd' : Q.player_party;
 // counts the votes of a state from the polls in the Reich; boost and brown are factors for us and for the NSDAP
 const stCount = (s, boost, brown) => {
     const v = {spd: stN(Q.spd_votes), kpd: stN(Q.kpd_votes), sapd: Q.sapd_formed ? stN(Q.sapd_votes) : 0, z: stN(Q.z_votes), ddp: stN(Q.ddp_votes) + stN(Q.lvp_votes),
@@ -211,7 +211,7 @@ const ST = {
 };
 const stN = v => (typeof v == 'number' && !isNaN(v)) ? v : 0;
 const stR = (s, p) => stN(Q['l_st_' + s + '_' + p]);
-const stOwn = Q.player_party == 'kpd' ? 'kpd' : 'sapd';
+const stOwn = Q.player_party == 'uspd' ? 'sapd' : Q.player_party;
 // counts the votes of a state from the polls in the Reich; boost and brown are factors for us and for the NSDAP
 const stCount = (s, boost, brown) => {
     const v = {spd: stN(Q.spd_votes), kpd: stN(Q.kpd_votes), sapd: Q.sapd_formed ? stN(Q.sapd_votes) : 0, z: stN(Q.z_votes), ddp: stN(Q.ddp_votes) + stN(Q.lvp_votes),
@@ -449,7 +449,7 @@ const ST = {
 };
 const stN = v => (typeof v == 'number' && !isNaN(v)) ? v : 0;
 const stR = (s, p) => stN(Q['l_st_' + s + '_' + p]);
-const stOwn = Q.player_party == 'kpd' ? 'kpd' : 'sapd';
+const stOwn = Q.player_party == 'uspd' ? 'sapd' : Q.player_party;
 // counts the votes of a state from the polls in the Reich; boost and brown are factors for us and for the NSDAP
 const stCount = (s, boost, brown) => {
     const v = {spd: stN(Q.spd_votes), kpd: stN(Q.kpd_votes), sapd: Q.sapd_formed ? stN(Q.sapd_votes) : 0, z: stN(Q.z_votes), ddp: stN(Q.ddp_votes) + stN(Q.lvp_votes),
@@ -526,7 +526,7 @@ face-image: img/reichstag_1.jpg
 @falls_blame
 title: Say whose fault it was.
 subtitle: Popular with workers. Relations with the SPD worsen. Divides the workers' movement.
-on-arrival: l_pending = ""; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_spd -= 4; l_front -= 1; l_st_fallname = ""
+on-arrival: l_pending = ""; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_spd -= 4; l_front -= 1; l_st_fallname = ""; l_aau += 2*(1*l_eff) if player_party = "kapd"
 
 We make the <span style="color: #c00000;">**SPD**</span> responsible.
 
@@ -557,14 +557,14 @@ title: Call a general strike, and block the railways.
 subtitle: Popular with workers. Brings the workers of all parties closer together. Unrest among the workers grows. The state will respond with repression. Coalition dissent in the states falls.
 choose-if: (l_st_hold >= 58)
 unavailable-subtitle: Requires strength 58 (now [+ l_st_hold +]). It is made up of workers' unity, organization, the Red Guards, and relations with the <span style="color: #c00000;">**SPD**</span>.
-on-arrival: l_pending = ""; l_front += 6; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; l_unrest += 6; l_repress += 4; l_st_cabadd += 8; l_loyal += 1
+on-arrival: l_pending = ""; l_front += 6; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; l_unrest += 6; l_repress += 4; l_st_cabadd += 8; l_loyal += 1; l_aau += 2*(3*l_eff) if player_party = "kapd"
 
 Railwaymen refuse to transport the troops. After nine days, the decree is withdrawn.
 
 @march_court
 title: Yield, and go to court.
 subtitle: Unpopular with workers. Divides the workers' movement. Internal dissent rises.
-on-arrival: l_pending = ""; l_front -= 4; l_unity -= 5; workers_kpd -= 1 if player_party = "kpd"; workers_sapd -= 1 if player_party = "uspd"; l_st_drop = 1
+on-arrival: l_pending = ""; l_front -= 4; l_unity -= 5; workers_kpd -= 1 if player_party = "kpd"; workers_sapd -= 1 if player_party = "uspd"; l_st_drop = 1; l_aau -= 2*(1) if player_party = "kapd"
 
 A Reich commissioner takes over the government.
 
@@ -598,14 +598,14 @@ The paintings that he had removed from the museum are shown in union houses. Man
 @frick_warn
 title: Warn that the <span style="color: #7A3C00;">**NSDAP**</span> would govern the Reich in the same way.
 subtitle: Popular with workers. Relations with the SPD improve. Weakens the NSDAP.
-on-arrival: l_pending = ""; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; workers_nsdap -= 1.8; unemployed_nsdap -= 3.0; new_middle_nsdap -= 1.8; old_middle_nsdap -= 1.8; rural_nsdap -= 1.8; catholics_nsdap -= 0.6; l_spd += 2
+on-arrival: l_pending = ""; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; workers_nsdap -= 1.8; unemployed_nsdap -= 3.0; new_middle_nsdap -= 1.8; old_middle_nsdap -= 1.8; rural_nsdap -= 1.8; catholics_nsdap -= 0.6; l_spd += 2; l_aau += 2*(1*l_eff) if player_party = "kapd"
 
 A pamphlet about his decrees is sold in large numbers.
 
 @frick_schools
 title: Organize school strikes.
 subtitle: Popular with the unemployed and workers. Strengthens our organization in the factories. Unrest among the workers grows. The state will respond with repression.
-on-arrival: l_pending = ""; unemployed_kpd += 1*l_eff if player_party = "kpd"; unemployed_sapd += 1*l_eff if player_party = "uspd"; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_org += 2; l_unrest += 3; l_repress += 3
+on-arrival: l_pending = ""; unemployed_kpd += 1*l_eff if player_party = "kpd"; unemployed_sapd += 1*l_eff if player_party = "uspd"; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_org += 2; l_unrest += 3; l_repress += 3; l_aau += 1*(1*l_eff) if player_party = "kapd"; l_aau += 2*(2*l_eff) if player_party = "kapd"
 
 Thousands of children stay away from school in protest.
 
@@ -627,7 +627,7 @@ title: Print it, a million copies.
 subtitle: Popular with the new middle class and workers. Weakens the NSDAP. -1 resources
 choose-if: resources >= 1
 unavailable-subtitle: Not enough resources.
-on-arrival: l_pending = ""; workers_nsdap -= 2.4; unemployed_nsdap -= 4.0; new_middle_nsdap -= 2.4; old_middle_nsdap -= 2.4; rural_nsdap -= 2.4; catholics_nsdap -= 0.8; new_middle_kpd += 3*l_eff if player_party = "kpd"; new_middle_sapd += 3*l_eff if player_party = "uspd"; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; resources -= 1
+on-arrival: l_pending = ""; workers_nsdap -= 2.4; unemployed_nsdap -= 4.0; new_middle_nsdap -= 2.4; old_middle_nsdap -= 2.4; rural_nsdap -= 2.4; catholics_nsdap -= 0.8; new_middle_kpd += 3*l_eff if player_party = "kpd"; new_middle_sapd += 3*l_eff if player_party = "uspd"; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; resources -= 1; l_aau += 2*(1*l_eff) if player_party = "kapd"
 
 The documents are read by many people who had believed that Hitler would respect the laws.
 
@@ -696,7 +696,7 @@ The southern states are surprised by our support, and accept it.
 @uniforms_north
 title: Ban them in the north as well.
 subtitle: Popular with workers. Strengthens the Red Guards. Unrest among the workers grows. The state will respond with repression. Weakens the NSDAP.
-on-arrival: l_pending = ""; l_def += 5; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_unrest += 4; l_repress += 3; workers_nsdap -= 0.6; unemployed_nsdap -= 1.0; new_middle_nsdap -= 0.6; old_middle_nsdap -= 0.6; rural_nsdap -= 0.6; catholics_nsdap -= 0.2
+on-arrival: l_pending = ""; l_def += 5; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_unrest += 4; l_repress += 3; workers_nsdap -= 0.6; unemployed_nsdap -= 1.0; new_middle_nsdap -= 0.6; old_middle_nsdap -= 0.6; rural_nsdap -= 0.6; catholics_nsdap -= 0.2; l_aau += 2*(2*l_eff) if player_party = "kapd"
 
 We enforce the ban ourselves in our districts.
 
@@ -712,7 +712,7 @@ title: State Politics
 new-page: true
 is-card: true
 tags: left_struggle
-view-if: l_cd_st_talks <= 0 and (l_st_nok > 0 and time >= 3)
+view-if: (l_cd_st_talks <= 0 and (l_st_nok > 0 and time >= 3)) and player_party != "kapd"
 card-image: img/states.png
 frequency: 90
 
@@ -733,7 +733,7 @@ go-to: left_states.talks
 @st_talks_councils
 title: Work in the town councils instead.
 subtitle: Popular with workers and the unemployed. Brings the workers of all parties closer together. Strengthens our organization in the factories.
-on-arrival: month_actions += 1; l_cd_st_talks = 8; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; unemployed_kpd += 1*l_eff if player_party = "kpd"; unemployed_sapd += 1*l_eff if player_party = "uspd"; l_front += 3; l_org += 2
+on-arrival: month_actions += 1; l_cd_st_talks = 8; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; unemployed_kpd += 1*l_eff if player_party = "kpd"; unemployed_sapd += 1*l_eff if player_party = "uspd"; l_front += 3; l_org += 2; l_aau += 2*(1*l_eff) if player_party = "kapd"; l_aau += 1*(1*l_eff) if player_party = "kapd"
 
 Our members in the town councils build housing and schools where they can.
 
@@ -774,7 +774,7 @@ We send money and experts.
 @sd_partner_line
 title: They are to carry out the programme, and nothing else.
 subtitle: Popular with workers. Coalition dissent in the states rises. Strengthens our organization in the factories. Internal dissent falls. [? if player_party = "kpd" : Moscow will approve. ?]
-on-arrival: month_actions += 1; l_cd_sd_partner = 4; l_st_cabadd -= 7; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_org += 2; l_unity += 3; l_moscow += 3 if player_party = "kpd"; l_st_reform += 1
+on-arrival: month_actions += 1; l_cd_sd_partner = 4; l_st_cabadd -= 7; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_org += 2; l_unity += 3; l_moscow += 3 if player_party = "kpd"; l_st_reform += 1; l_aau += 2*(2*l_eff) if player_party = "kapd"
 
 Our ministers carry out as much of the programme as the budget allows.
 
@@ -813,7 +813,7 @@ The <span style="color: #7A3C00;">**SA**</span> may no longer appear in uniform.
 @sd_police_amnesty
 title: An amnesty for political prisoners.
 subtitle: Popular with the unemployed and workers. Brings the workers of all parties closer together. Coalition dissent in the states rises.
-on-arrival: month_actions += 1; l_cd_sd_police = 7; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_front += 2; l_st_cabadd -= 4; l_st_reform += 1
+on-arrival: month_actions += 1; l_cd_sd_police = 7; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_front += 2; l_st_cabadd -= 4; l_st_reform += 1; l_aau += 1*(2*l_eff) if player_party = "kapd"; l_aau += 2*(2*l_eff) if player_party = "kapd"
 
 Political prisoners of the left are released.
 
@@ -838,21 +838,21 @@ The Reich has reduced the states' share of the taxes, while more and more people
 @sd_money_refuse
 title: We will not cut anything. Let them come and get it.
 subtitle: Popular with workers and the unemployed. Coalition dissent in the states rises. Unrest among the workers grows.
-on-arrival: month_actions += 1; l_cd_sd_money = 8; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; unemployed_kpd += 4*l_eff if player_party = "kpd"; unemployed_sapd += 4*l_eff if player_party = "uspd"; l_st_cabadd -= 7; l_unrest += 3; l_st_reform += 1
+on-arrival: month_actions += 1; l_cd_sd_money = 8; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; unemployed_kpd += 4*l_eff if player_party = "kpd"; unemployed_sapd += 4*l_eff if player_party = "uspd"; l_st_cabadd -= 7; l_unrest += 3; l_st_reform += 1; l_aau += 2*(2*l_eff) if player_party = "kapd"; l_aau += 1*(4*l_eff) if player_party = "kapd"
 
 We refuse to cut. Some salaries are paid in vouchers of the state.
 
 @sd_money_tax
 title: A tax on department stores, villas and hunting.
 subtitle: Popular with workers and the old middle class. Coalition dissent in the states rises. +1 resources
-on-arrival: month_actions += 1; l_cd_sd_money = 8; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; old_middle_kpd += 2*l_eff if player_party = "kpd"; old_middle_sapd += 2*l_eff if player_party = "uspd"; resources += 1; l_st_cabadd -= 3
+on-arrival: month_actions += 1; l_cd_sd_money = 8; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; old_middle_kpd += 2*l_eff if player_party = "kpd"; old_middle_sapd += 2*l_eff if player_party = "uspd"; resources += 1; l_st_cabadd -= 3; l_aau += 2*(1*l_eff) if player_party = "kapd"
 
 The new taxes affect department stores, villas and hunting grounds.
 
 @sd_money_cut
 title: Cut spending.
 subtitle: Unpopular with workers and the unemployed. Coalition dissent in the states falls. Internal dissent rises.
-on-arrival: month_actions += 1; l_cd_sd_money = 8; l_st_cabadd += 7; workers_kpd -= 3 if player_party = "kpd"; workers_sapd -= 3 if player_party = "uspd"; unemployed_kpd -= 3 if player_party = "kpd"; unemployed_sapd -= 3 if player_party = "uspd"; l_unity -= 7
+on-arrival: month_actions += 1; l_cd_sd_money = 8; l_st_cabadd += 7; workers_kpd -= 3 if player_party = "kpd"; workers_sapd -= 3 if player_party = "uspd"; unemployed_kpd -= 3 if player_party = "kpd"; unemployed_sapd -= 3 if player_party = "uspd"; l_unity -= 7; l_aau -= 2*(3) if player_party = "kapd"; l_aau -= 1*(3) if player_party = "kapd"
 
 We cut spending, and lose support.
 
@@ -877,7 +877,7 @@ Saxony is the most industrialized state in Germany. In 1923, its workers' govern
 @sd_saxony_control
 title: Give the works councils access to the books.
 subtitle: Popular with workers. Strengthens our organization in the factories. Brings the workers of all parties closer together. Coalition dissent in the states rises.
-on-arrival: month_actions += 1; l_cd_sd_saxony = 8; l_org += 7; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; l_front += 3; l_st_cabadd -= 4; l_st_reform += 1
+on-arrival: month_actions += 1; l_cd_sd_saxony = 8; l_org += 7; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; l_front += 3; l_st_cabadd -= 4; l_st_reform += 1; l_aau += 2*(3*l_eff) if player_party = "kapd"
 
 Works councils find that some companies have paid money to the <span style="color: #7A3C00;">**SA**</span>.
 
@@ -891,7 +891,7 @@ Members of all workers' parties train together.
 @sd_saxony_schools
 title: Introduce common schools.
 subtitle: Popular with workers and the new middle class. Relations with the Center worsen. Members get more say.
-on-arrival: month_actions += 1; l_cd_sd_saxony = 8; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; new_middle_kpd += 3*l_eff if player_party = "kpd"; new_middle_sapd += 3*l_eff if player_party = "uspd"; l_dem += 3; l_z -= 4; l_st_reform += 1
+on-arrival: month_actions += 1; l_cd_sd_saxony = 8; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; new_middle_kpd += 3*l_eff if player_party = "kpd"; new_middle_sapd += 3*l_eff if player_party = "uspd"; l_dem += 3; l_z -= 4; l_st_reform += 1; l_aau += 2*(1*l_eff) if player_party = "kapd"
 
 All children attend the same school for eight years.
 
@@ -916,7 +916,7 @@ In 1921, Education Minister Greil reformed the schools of Thuringia, until the w
 @sd_thuringia_greil
 title: Continue the school reform of 1922.
 subtitle: Popular with the new middle class and workers. Members get more say. Coalition dissent in the states rises.
-on-arrival: month_actions += 1; l_cd_sd_thuringia = 9; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_dem += 4; l_st_cabadd -= 3; l_st_reform += 1
+on-arrival: month_actions += 1; l_cd_sd_thuringia = 9; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_dem += 4; l_st_cabadd -= 3; l_st_reform += 1; l_aau += 2*(2*l_eff) if player_party = "kapd"
 
 Workers receive grants to study in Jena.
 
@@ -955,7 +955,7 @@ Half of the ships in the port are laid up, and many dockers and seamen are unemp
 @sd_hamburg_docks
 title: Hire dockers through the works councils.
 subtitle: Popular with workers and the unemployed. Strengthens our organization in the factories. Coalition dissent in the states rises.
-on-arrival: month_actions += 1; l_cd_sd_hamburg = 8; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_org += 5; l_st_cabadd -= 3; l_st_reform += 1
+on-arrival: month_actions += 1; l_cd_sd_hamburg = 8; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_org += 5; l_st_cabadd -= 3; l_st_reform += 1; l_aau += 2*(3*l_eff) if player_party = "kapd"; l_aau += 1*(2*l_eff) if player_party = "kapd"
 
 Dockers are no longer hired in pubs, but through an office controlled by the works councils.
 
@@ -971,7 +971,7 @@ title: Build housing.
 subtitle: Popular with workers, the new middle class and the unemployed. Unemployment falls. Coalition dissent in the states rises. -1 resources
 choose-if: resources >= 1
 unavailable-subtitle: Not enough resources.
-on-arrival: month_actions += 1; l_cd_sd_hamburg = 8; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; unemployed -= 0.2; l_st_cabadd -= 1; resources -= 1; l_st_reform += 1
+on-arrival: month_actions += 1; l_cd_sd_hamburg = 8; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; unemployed -= 0.2; l_st_cabadd -= 1; resources -= 1; l_st_reform += 1; l_aau += 2*(2*l_eff) if player_party = "kapd"; l_aau += 1*(2*l_eff) if player_party = "kapd"
 
 Large brick estates are built in Barmbek and on the Veddel.
 
@@ -1039,14 +1039,14 @@ title: Dessau keeps its Bauhaus.
 subtitle: Popular with the new middle class and workers. Members get more say. Weakens the NSDAP.
 choose-if: (l_st_in_anhalt or l_st_tol_anhalt)
 unavailable-subtitle: We are not in the government of Anhalt.
-on-arrival: month_actions += 1; l_cd_sd_small = 9; new_middle_kpd += 4*l_eff if player_party = "kpd"; new_middle_sapd += 4*l_eff if player_party = "uspd"; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_dem += 2; workers_nsdap -= 0.6; unemployed_nsdap -= 1.0; new_middle_nsdap -= 0.6; old_middle_nsdap -= 0.6; rural_nsdap -= 0.6; catholics_nsdap -= 0.2; l_st_reform += 1
+on-arrival: month_actions += 1; l_cd_sd_small = 9; new_middle_kpd += 4*l_eff if player_party = "kpd"; new_middle_sapd += 4*l_eff if player_party = "uspd"; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_dem += 2; workers_nsdap -= 0.6; unemployed_nsdap -= 1.0; new_middle_nsdap -= 0.6; old_middle_nsdap -= 0.6; rural_nsdap -= 0.6; catholics_nsdap -= 0.2; l_st_reform += 1; l_aau += 2*(1*l_eff) if player_party = "kapd"
 
 The Bauhaus in Dessau can continue its work.
 
 @sd_small_estates
 title: Break up the ducal estates.
 subtitle: Popular with rural voters and the unemployed. Weakens the NSDAP. Coalition dissent in the states rises.
-on-arrival: month_actions += 1; l_cd_sd_small = 9; rural_kpd += 4*l_eff if player_party = "kpd"; rural_sapd += 4*l_eff if player_party = "uspd"; unemployed_kpd += 1*l_eff if player_party = "kpd"; unemployed_sapd += 1*l_eff if player_party = "uspd"; workers_nsdap -= 1.8; unemployed_nsdap -= 3.0; new_middle_nsdap -= 1.8; old_middle_nsdap -= 1.8; rural_nsdap -= 1.8; catholics_nsdap -= 0.6; l_st_cabadd -= 3; l_st_reform += 1
+on-arrival: month_actions += 1; l_cd_sd_small = 9; rural_kpd += 4*l_eff if player_party = "kpd"; rural_sapd += 4*l_eff if player_party = "uspd"; unemployed_kpd += 1*l_eff if player_party = "kpd"; unemployed_sapd += 1*l_eff if player_party = "uspd"; workers_nsdap -= 1.8; unemployed_nsdap -= 3.0; new_middle_nsdap -= 1.8; old_middle_nsdap -= 1.8; rural_nsdap -= 1.8; catholics_nsdap -= 0.6; l_st_cabadd -= 3; l_st_reform += 1; l_aau += 1*(1*l_eff) if player_party = "kapd"
 
 The estates of the former dukes are divided among small farmers.
 

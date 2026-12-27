@@ -12,7 +12,7 @@ Q.l_coup_disp = Math.max(0, Math.round(Q.coup_progress)); Q.l_cap_disp = Math.ma
 
 Resources available: [+ resources +]
 
-[? if player_party = "kpd" : <span style="color: #700000;">**KPD**</span> ?][? if player_party = "uspd" and l_name = "USPD" : <span style="color: #a0002a;">**USPD**</span> ?][? if player_party = "uspd" and l_name != "USPD" : <span style="color: #9B0000;">**[+ l_name +]**</span> ?] position: [? if l_in_gov : in government - ?][? if l_gov = "left" : Workers' government ?][? if l_gov = "pop" : People's Front ?][? if l_gov = "tol" : toleration ?][? if not l_in_gov and l_gov != "tol" : opposition ?]
+[? if player_party = "kpd" : <span style="color: #700000;">**KPD**</span> ?][? if player_party = "kapd" : <span style="color: #5A0010;">**[+ l_name +]**</span> ?][? if player_party = "uspd" and l_name = "USPD" : <span style="color: #a0002a;">**USPD**</span> ?][? if player_party = "uspd" and l_name != "USPD" : <span style="color: #9B0000;">**[+ l_name +]**</span> ?] position: [? if l_in_gov : in government - ?][? if l_gov = "left" : Workers' government ?][? if l_gov = "pop" : People's Front ?][? if l_gov = "tol" : toleration ?][? if not l_in_gov and l_gov != "tol" and player_party != "kapd" : opposition ?][? if player_party = "kapd" : outside of parliament ?]
 
 [? if l_in_gov or l_gov = "tol" : Coalition dissent: [+ l_cabdis : coalition_dissent +] ?]
 
@@ -20,7 +20,7 @@ Resources available: [+ resources +]
 
 [? if l_in_gov : Capital flight: [+ l_cap_disp +] / 10 ?]
 
-Prussian government: [? if l_p_in : in government - ?][? if l_pgov = "left" : Workers' government ?][? if l_pgov = "pop" : People's Front ?][? if l_pgov = "tol" : toleration ?][? if not l_p_in and l_pgov != "tol" : opposition ?]
+[? if player_party != "kapd" : Prussian government: ?][? if l_p_in : in government - ?][? if l_pgov = "left" : Workers' government ?][? if l_pgov = "pop" : People's Front ?][? if l_pgov = "tol" : toleration ?][? if not l_p_in and l_pgov != "tol" and player_party != "kapd" : opposition ?]
 
 [? if l_p_in or l_pgov = "tol" : Prussian coalition dissent: [+ l_p_cabdis : coalition_dissent +] ?]
 
@@ -30,7 +30,7 @@ Prussian government: [? if l_p_in : in government - ?][? if l_pgov = "left" : Wo
 
 Internal dissent: [+ l_dissent : dissent +] [+ l_dissent_disp +]
 
-Position towards the other workers' parties: [? if player_party = "kpd" and l_line = 0 : class against class ?][? if player_party = "kpd" and l_line = 1 : united front from below ?][? if player_party = "kpd" and l_line = 2 : united front ?][? if player_party = "uspd" and l_line = 0 : councils only ?][? if player_party = "uspd" and l_line = 1 : united front ?][? if player_party = "uspd" and l_line = 2 : left government ?]
+Position towards the other workers' parties: [? if player_party = "kpd" and l_line = 0 : class against class ?][? if player_party = "kpd" and l_line = 1 : united front from below ?][? if player_party = "kpd" and l_line = 2 : united front ?][? if player_party = "uspd" and l_line = 0 : councils only ?][? if player_party = "uspd" and l_line = 1 : united front ?][? if player_party = "uspd" and l_line = 2 : left government ?][? if player_party = "kapd" and l_line = 0 : factory organizations alone ?][? if player_party = "kapd" and l_line >= 1 : action committees from below ?]
 
 [? if player_party = "kpd" and not l_free : Confidence of Moscow: [+ l_moscow_disp : relationships +] [+ l_moscow_disp +] ?][? if player_party = "kpd" and l_free : Independent of Moscow ?]
 
@@ -89,6 +89,8 @@ Red Guards: [+ g_men_d +] thousand [? if g_banned : (banned)?]
 
 <span class="tooltip-text" title="Grows with work in the factories and the unions.">Organization in the factories</span>: [+ l_org_disp : strength +] [+ l_org_disp +]
 
+[? if player_party = "kapd" : <span class="tooltip-text" title="We take no part in elections. Whoever we convince joins the factory organizations. We win fewer members if internal dissent is high.">Members of the factory organizations</span>: [+ l_aau_disp +] thousand ?]
+
 <span class="tooltip-text" title="Training and weapons. Grows with drill and operations.">Red Guards, training</span>: [+ l_def_disp : strength +] [+ l_def_disp +]
 
 <span class="tooltip-text" title="How far workers of all parties act together.">Unity of the workers</span>: [+ l_front_disp : strength +] [+ l_front_disp +]
@@ -97,7 +99,7 @@ Red Guards: [+ g_men_d +] thousand [? if g_banned : (banned)?]
 
 <span class="tooltip-text" title="Bans, arrests and trials.">State repression</span>: [+ l_repress_disp : strength +] [+ l_repress_disp +]
 
-<span class="tooltip-text" title="Organization [+ l_pw_org +], Red Guards [+ l_pw_def +], unity [+ l_pw_front +], unrest [+ l_pw_unrest +], voters [+ l_pw_votes +], preparations [+ l_pw_prep +], [? if early = 1 : councils, militia and the situation ?][? if early != 1 : offices and soldiers ?] [+ l_pw_off +], repression [+ l_pw_rep +].">Strength for a council republic</span>: [+ l_power +], needed: [+ l_need +]
+<span class="tooltip-text" title="Organization [+ l_pw_org +], Red Guards [+ l_pw_def +], unity [+ l_pw_front +], unrest [+ l_pw_unrest +], [? if player_party = "kapd" : members of the AAU?][? if player_party != "kapd" : voters?] [+ l_pw_votes +], preparations [+ l_pw_prep +], [? if early = 1 : councils, militia and the situation ?][? if early != 1 : offices and soldiers ?] [+ l_pw_off +], repression [+ l_pw_rep +].">Strength for a council republic</span>: [+ l_power +], needed: [+ l_need +]
 
 @politics
 
@@ -105,7 +107,7 @@ Red Guards: [+ g_men_d +] thousand [? if g_banned : (banned)?]
 
 <span style="color: #c00000;">**SPD**</span>: [+ l_spd : relationships +] [+ l_spd_disp +]
 
-[? if player_party = "uspd" : <span style="color: #700000;">**KPD**</span>: ?][? if player_party = "kpd" : [+ l_oth_name +]: ?] [+ l_oth : relationships +] [+ l_oth_disp +]
+[? if player_party != "kpd" : <span style="color: #700000;">**KPD**</span>: ?][? if player_party = "kpd" : [+ l_oth_name +]: ?] [+ l_oth : relationships +] [+ l_oth_disp +]
 
 <span style="color: #000000;">**Center**</span>: [+ l_z : relationships +] [+ l_z_disp +]
 

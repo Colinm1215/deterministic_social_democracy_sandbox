@@ -4,16 +4,28 @@ new-page: true
 # Sets up a game as the USPD or the KPD (player_left = 1) in the ordinary 1928 engine.
 
 @from_split
-on-arrival: {! Q.l_start = "split"; Q.player_party = Q.p_party == "kpd" ? "kpd" : "uspd"; Q.l_name = Q.p_party_name; !}
+on-arrival: {! Q.l_start = "split"; Q.player_party = Q.p_party == "kpd" || Q.p_party == "kapd" ? Q.p_party : "uspd"; Q.l_name = Q.p_party_name; !}
 go-to: begin
 
 @from_halle
 on-arrival: {! Q.l_start = "halle"; Q.player_party = "kpd"; Q.l_name = "KPD"; !}
 go-to: begin
 
+@from_opposition
+on-arrival: {! Q.l_start = "opposition"; Q.player_party = "kapd"; Q.l_name = "KPD opposition"; !}
+go-to: begin
+
+@from_kpd
+on-arrival: {! Q.l_start = "opposition"; Q.player_party = "kapd"; Q.l_name = "KAPD"; !}
+go-to: begin
+
+@from_kapd
+on-arrival: {! Q.l_start = "halle_late"; Q.player_party = "kpd"; Q.l_name = "KPD"; !}
+go-to: begin
+
 @call
 title: Break with the party
-subtitle: Leave the <span style="color: #c00000;">**SPD**</span> with the left wing, and lead the USPD, the SAPD or the KPD. The stronger the left, the more workers follow.
+subtitle: Leave the <span style="color: #c00000;">**SPD**</span> with the left wing, and lead the USPD, the SAPD, the KPD or the KAPD. The stronger the left, the more workers follow.
 view-if: left_split = 0 and spd_red < 2 and player_left != 1 and council_rep != 1 and not rubicon and time >= -105 and year < 1933
 choose-if: advisor_action_timer = 0 and (left_strength >= 25 or left_dissent >= 30)
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?][? if advisor_action_timer <= 0 : Requires a strength of the left of 25, or left dissent of 30. ?]
@@ -32,6 +44,7 @@ Which party do we want to be?
 - @found_uspd
 - @found_sapd
 - @found_kpd
+- @found_kapd
 - @found_back
 
 @found_uspd
@@ -53,6 +66,13 @@ subtitle: [? if early = 1 and time < -86 : A small and persecuted party that wan
 on-arrival: p_party = "kpd"; p_party_name = "KPD"
 go-to: from_split
 
+@found_kapd
+title: Join the <span style="color: #5A0010;">**KAPD**</span>.
+subtitle: Council communists who take no part in elections. [? if early = 1 : They build their own organizations in the factories, and depend neither on Moscow nor on votes. ?][? if early != 1 : Few of them are left, but they depend neither on Moscow nor on votes. ?] Difficult.
+view-if: early != 1 or time >= -92
+on-arrival: p_party = "kapd"; p_party_name = "KAPD"
+go-to: from_split
+
 @found_back
 title: No. We stay in the <span style="color: #c00000;">**SPD**</span>.
 subtitle: Go on leading the <span style="color: #c00000;">**SPD**</span>.
@@ -60,13 +80,15 @@ go-to: left_split.stay if left_split = 1 and early != 1; root if left_split != 1
 
 @begin
 on-arrival: {!
-const kpd = Q.player_party == 'kpd', st = Q.l_start, keep = {l_name: Q.l_name, l_start: st};
+const kpd = Q.player_party == 'kpd', kapd = Q.player_party == 'kapd', plan0 = Q.l_plan || 0, st = Q.l_start, keep = {l_name: Q.l_name, l_start: st};
 for (const k of Object.keys(Q)) if (k.startsWith('l_')) Q[k] = 0;
 // everything the party game reads must exist from the start
 for (const k of ["bid", "cab", "cab_disp", "cap_disp", "changed", "council_law", "coup_disp", "crash", "def", "def_disp", "dem", "dem_disp", "eff", "end", "f1", "f1_disp", "f1_name", "f2", "f2_disp", "f2_name", "f3", "f3_disp", "f3_name", "form_due", "free", "front", "front_disp", "gov", "gov_since", "govname", "illegal", "in_gov", "january", "karl", "kpo", "last_time", "leo", "lf", "line", "loyal", "merged", "mid", "moscow", "moscow_disp", "n_adv", "need", "need_min", "neumann_out", "oppgov", "org", "org_disp", "oth", "oth_disp", "oth_name", "own_r", "pf", "p_in", "p_cab", "p_cab_disp", "p_police", "p_reform", "p_hold", "p_rules", "p_snap", "p_since", "p_mid", "p_due", "p_keep", "p_own", "p_lf", "p_pf", "p_wei", "p_wei0", "p_tolsum", "p_far", "p_street", "power", "prep", "prep_guns", "prep_men", "prep_rails", "putsch", "r_disp", "reform", "repress", "repress_disp", "rgo", "rosa", "sapd_due", "saved_prussia", "shuffle", "spd", "spd_disp", "splinter_time", "split_kpd", "street", "tolsum", "unity", "unity_candidate", "unity_disp", "unrest", "unrest_disp", "votes", "wittorf", "z", "z_disp"]) Q['l_' + k] = 0;
 for (const k of ["lg_works", "lg_sa", "lg_army", "lg_own", "lg_land", "lg_councils", "lg_east", "lg_partner", "ls_rally", "ls_strike", "ls_jobless", "ls_antifa", "ls_tribune", "ls_rent", "ls_soldiers", "ls_centre", "ls_novote", "ls_fusion", "ls_prep", "ls_rise", "ls_hq", "uc_press", "uc_shop", "uc_line", "uc_bridge", "uc_guard", "uc_money", "uc_currents", "uc_youth", "uc_minds", "uc_split", "uc_dissidents", "uc_women", "uc_country", "kc_press", "kc_cells", "kc_unions", "kc_line", "kc_moscow", "kc_rfb", "kc_money", "kc_cadres", "kc_culture", "kc_women", "kc_nation", "kc_villages", "kc_spd", "lp_talks", "lp_police", "lp_brown", "lp_houses", "lp_schools", "lp_estates", "lp_mines", "lp_partner", "st_talks", "sd_partner", "sd_police", "sd_money", "sd_saxony", "sd_thuringia", "sd_hamburg", "sd_south", "sd_small"]) Q['l_cd_' + k] = 0;
 for (const k of ["thalmann", "zetkin", "munzenberg", "neumann", "ulbricht", "ewert", "pieck", "thalheimer", "theodor", "ledebour", "rosenfeld", "seydewitz", "sender", "siemsen", "levi", "walcher", "rosa", "karl", "jogiches"]) Q['l_adv_' + k] = 0;
 Object.assign(Q, keep);
+if (kapd) for (const k of ['workers', 'unemployed', 'new_middle', 'old_middle', 'rural', 'catholics']) Q[k + '_kapd'] = 0;
+if (kapd) { Q.kapd_votes = 0; Q.kapd_r = 0; Q.kapd_r_prussia = 0; }
 const n = (v, d) => (typeof v == 'number' && !isNaN(v)) ? v : d;
 for (const k of Object.keys(Q)) if (/^(?!l_).*_advisor$/.test(k)) Q[k] = 0;
 Q.n_advisors = 0; Q.kpd_relation_gain = Q.kpd_relation_gain || 0; Q.month_activities = 0;
@@ -74,9 +96,11 @@ if (!Q.player_left && Q.g_on) Q.workers_militia *= 0.7; Q.g_ev = ''; Q.g_rb = 0;
 Q.player_left = 1; Q.p_active = 0; Q.rubicon = 0; Q.month_actions = 0;
 Q.l_pending = ""; Q.l_newgov = ""; Q.l_pgov = ""; Q.l_newpgov = ""; Q.l_was_org = null;
 const set = o => { for (const k in o) Q['l_' + k] = o[k]; };
-if (kpd) set({org: 30, def: 34, front: 15, unrest: 20, repress: 34, unity: 56, moscow: 62, dem: 30, spd: 22, oth: 20, z: 8, f1: 55, f2: 25, f3: 20, line: 1});
+if (kapd) set({org: 24, def: 18, front: 15, unrest: 20, repress: 34, unity: 54, moscow: 0, dem: 74, spd: 10, oth: 18, z: 2, f1: 40, f2: 36, f3: 24, line: 0, aau: 14});
+else if (kpd) set({org: 30, def: 34, front: 15, unrest: 20, repress: 34, unity: 56, moscow: 62, dem: 30, spd: 22, oth: 20, z: 8, f1: 55, f2: 25, f3: 20, line: 1});
 else set({org: 24, def: 12, front: 28, unrest: 20, repress: 26, unity: 54, moscow: 0, dem: 68, spd: 38, oth: 34, z: 16, f1: 42, f2: 40, f3: 18, line: 1});
-set(kpd ? {f1_name: "Thälmann's followers", f2_name: 'conciliators', f3_name: 'ultra-left', oth_name: 'SAPD and the small left'}
+set(kapd ? {f1_name: 'supporters of the party', f2_name: 'opponents of a party', f3_name: 'activists', oth_name: 'KPD'}
+        : kpd ? {f1_name: "Thälmann's followers", f2_name: 'conciliators', f3_name: 'ultra-left', oth_name: 'SAPD and the small left'}
         : {f1_name: 'council socialists', f2_name: 'left parliamentarians', f3_name: 'opposition communists', oth_name: 'KPD'});
 Q.advisor_action_timer = 0; Q.dues = kpd ? 3 : 2; Q.base_dues = Q.dues;
 
@@ -93,14 +117,16 @@ const form = (w, u, m, fromSpd, fromKpd) => {
     Q.workers_sapd += w; Q.unemployed_sapd += u; Q.new_middle_sapd += m; Q.catholics_sapd += w * 0.15; Q.rural_sapd += w * 0.1;
     Q.workers_spd -= fromSpd; Q.unemployed_spd -= fromSpd * 0.6; Q.new_middle_spd -= m * 0.6; Q.workers_kpd -= fromKpd; Q.unemployed_kpd -= fromKpd;
 };
-Q.sapd_name = Q.early == 1 ? 'USPD' : kpd ? 'SAPD' : Q.l_name;
-let adv = kpd ? ['thalmann', 'pieck', 'munzenberg'] : ['theodor', 'ledebour', 'levi'];
+Q.sapd_name = Q.early == 1 ? 'USPD' : kpd || kapd ? 'SAPD' : Q.l_name;
+let adv = kapd ? ['scharrer', 'pannekoek', 'weiland'] : kpd ? ['thalmann', 'pieck', 'munzenberg'] : ['theodor', 'ledebour', 'levi'];
 if (st == '1928') { if (!kpd) form(7, 6, 3, 4, 2); }
 if (st == 'split') {
     const s = n(Q.left_strength, 20) * (Q.left_split ? 2 : 1), w = Math.max(6, Math.min(22, s * 0.32));
     if (Q.p_done || Q.early == 1) { Q.l_rosa = Q.p_rosa ? 1 : 0; Q.l_karl = Q.p_karl ? 1 : 0; Q.l_leo = Q.p_leo ? 1 : 0; }
     Q.left_split = 1; Q.left_strength = Math.min(Q.left_strength, 10); Q.left_dissent = 10;
-    if (kpd) {
+    if (kapd) {
+        Q.l_aau += w * (Q.early == 1 ? 3 : 1.5); Q.workers_spd -= w * 0.25; Q.l_org += s * 0.1; Q.l_spd = 12;
+    } else if (kpd) {
         Q.workers_kpd += w * 0.7; Q.unemployed_kpd += w * 0.6; Q.workers_spd -= w * 0.7; Q.l_f2 += 14; Q.l_spd = 18; Q.l_org += 6; adv = ['zetkin', 'ewert', 'pieck'];
         if (Q.kpd_leader == 'Conciliators') { Q.l_line = 2; Q.l_moscow = 44; Q.l_f2 += 12; } else if (Q.year * 12 + Q.month > 1928 * 12 + 8) Q.l_line = 0;
     } else {
@@ -114,8 +140,15 @@ if (Q.early == 1) {
     // the years before 1928, see left_early
     const big = Q.time < -86;
     if (!kpd) Q.l_oth_name = 'KPD'; else Q.l_oth_name = 'USPD';
-    if (kpd) {
+    if (kapd) {
+        const strong = Q.time < -86, w0 = Q.l_aau - 14;
+        set({org: strong ? 34 : 27, def: strong ? 27 : 20, front: 18, unrest: 40, repress: 46, unity: 54, moscow: 0, dem: 74, spd: 6, oth: 24, z: 2, f1: 42, f2: 34, f3: 24, line: 0, aau: (st == 'opposition' ? (Q.time < -96 ? 48 : 58) : strong ? 36 : 20) + Math.max(0, w0)});
+        Q.l_oth_name = 'KPD'; Q.l_plan = plan0;
+        if (st == 'opposition') { Q.workers_kpd *= 0.8; Q.unemployed_kpd *= 0.85; }
+        adv = Q.time < -94 ? ['schroder', 'appel', 'ruhle'] : Q.time < -86 ? ['schroder', 'appel', 'gorter'] : Q.time < -49 ? ['schroder', 'appel', 'scharrer'] : ['scharrer', 'pannekoek', 'gorter'];
+    } else if (kpd) {
         set({f1_name: 'supporters of Moscow', f2_name: 'supporters of the united front', f3_name: 'ultra-left', f1: big ? 25 : 40, f2: big ? 40 : 30, f3: big ? 35 : 30, org: big ? 20 : 30, def: 20, front: 24, unrest: 40, repress: 44, unity: 54, moscow: 55, dem: 50, spd: 14, oth: 40, line: 1});
+        if (st == 'halle_late') { Q.l_f3 += 10; Q.l_org += 8; Q.l_moscow -= 6; }
         if (st == 'halle') { Q.l_org += 14; Q.l_unity -= 6; Q.workers_sapd -= 14; Q.workers_kpd += 16; Q.unemployed_sapd -= 14; Q.unemployed_kpd += 14; Q.new_middle_sapd -= 1; }
         Q.l_rosa = Q.p_rosa ? 1 : 0; Q.l_karl = Q.p_karl ? 1 : 0; Q.l_leo = Q.p_leo ? 1 : 0;
         if (Q.l_rosa) { Q.l_f2 += 8; Q.l_dem += 10; }

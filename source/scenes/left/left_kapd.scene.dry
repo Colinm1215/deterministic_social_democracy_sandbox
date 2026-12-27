@@ -1,0 +1,1449 @@
+title: The KAPD
+new-page: true
+
+# The Communist Workers' Party (player_party = "kapd"): cards, advisors and events. It takes no part in elections;
+# what other parties win in votes, it wins as members of its factory organizations (l_aau, in thousands).
+
+@kx_aau
+title: The Factory Organizations
+new-page: true
+is-card: true
+tags: kapd_party
+view-if: l_cd_kx_aau <= 0 and player_party = "kapd"
+card-image: img/factory.jpg
+frequency: 160
+
+= The Factory Organizations
+
+The General Workers' Union (AAU) organizes workers by factory, and not by trade. Its members elect delegates who can be recalled at any time. About [+ l_aau_disp +] thousand people belong to it.
+
+- @kx_aau_chem
+- @kx_aau_mines
+- @kx_aau_books
+- @kx_aau_delegates
+- @root: Not now.
+- @easy_discard
+
+@kx_aau_chem
+title: Send organizers to the chemical works.
+subtitle: +18 thousand members, if we are united. Strengthens our organization in the factories. -1 resources
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: month_actions += 1; l_cd_kx_aau = 4; resources -= 1; l_aau += 18*1.33*l_eff; l_org += 4
+
+At the Leuna works, twenty thousand people work in shifts. Many of them are new to the industry, and have never belonged to a union.
+
+@kx_aau_mines
+title: Organize the miners of the Ruhr.
+subtitle: +12 thousand members. Unrest among the workers grows.
+on-arrival: month_actions += 1; l_cd_kx_aau = 4; l_aau += 12*1.33*l_eff; l_unrest += 4; l_repress += 1
+
+The miners want a shift of six hours. The old unions have promised them a commission.
+
+@kx_aau_books
+title: "Out of the unions!"
+subtitle: +22 thousand members. Relations with the SPD and the KPD worsen. Divides the workers' movement.
+on-arrival: month_actions += 1; l_cd_kx_aau = 4; l_aau += 22*1.33*l_eff; l_spd -= 7; l_oth -= 6; l_front -= 5; workers_spd -= 0.6; workers_kpd -= 0.4
+
+In several factories, union books are torn up at the gate. The officials of the unions demand that our members be dismissed.
+
+@kx_aau_delegates
+title: Train delegates.
+subtitle: Strengthens our organization in the factories. Members get more say.
+on-arrival: month_actions += 1; l_cd_kx_aau = 4; l_org += 6; l_dem += 4; l_unity += 1
+
+In evening courses, delegates learn to read a balance sheet and to chair a meeting.
+
+@kx_press
+title: Our Newspaper
+new-page: true
+is-card: true
+tags: kapd_party
+view-if: l_cd_kx_press <= 0 and player_party = "kapd"
+card-image: img/paper.jpg
+frequency: 100
+
+= Our Newspaper
+
+The <em>Communist Workers' Newspaper</em> appears in Berlin. It is banned often, and always short of money.
+
+- @kx_press_works
+- @kx_press_street
+- @kx_press_secret
+- @root: Not now.
+- @easy_discard
+
+@kx_press_works
+title: Print more letters from the factories.
+subtitle: +8 thousand members. Members get more say.
+on-arrival: month_actions += 1; l_cd_kx_press = 5; l_aau += 8*1.33*l_eff; l_dem += 3
+
+The articles become shorter. The typesetters complain about the handwriting.
+
+@kx_press_street
+title: Sell it at the gates of the labour exchanges.
+subtitle: +6 thousand members. Unrest among the workers grows.
+on-arrival: month_actions += 1; l_cd_kx_press = 5; l_aau += 6*1.33*l_eff; l_unrest += 5; l_repress += 1
+
+Unemployed members sell the paper, and keep a part of the price.
+
+@kx_press_secret
+title: Move the printing press.
+subtitle: State repression declines. -1 resources
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: month_actions += 1; l_cd_kx_press = 5; resources -= 1; l_repress -= 9; l_illegal += 1
+
+The new press stands in the cellar of a joinery in Neukölln.
+
+@kx_line
+title: Questions of Tactics
+new-page: true
+is-card: true
+tags: kapd_party
+view-if: l_cd_kx_line <= 0 and player_party = "kapd"
+card-image: img/arbeiterbew.jpg
+frequency: 90
+
+= Questions of Tactics
+
+[? if l_line = 0 : At present, our members work for the factory organizations alone, and do not sign calls together with other parties. ?][? if l_line >= 1 : At present, our members form action committees together with workers of all parties, but not with their leaders. ?]
+
+- @kx_line_alone
+- @kx_line_below
+- @kx_line_debate
+- @root: Not now.
+- @easy_discard
+
+@kx_line_alone
+title: The factory organization, and nothing else.
+subtitle: Internal dissent falls. Divides the workers' movement. +10 thousand members
+view-if: l_line != 0
+on-arrival: month_actions += 1; l_cd_kx_line = 9; l_line = 0; l_unity += 8; l_front -= 5; l_aau += 10*1.33*l_eff
+
+We will not hide our aims in order to be invited to a meeting.
+
+@kx_line_below
+title: Action committees with workers of all parties.
+subtitle: Every month, the workers come closer together. Relations with the other parties improve. Internal dissent rises.
+view-if: l_line != 1
+on-arrival: month_actions += 1; l_cd_kx_line = 9; l_line = 1; l_front += 8; l_oth += 6; l_spd += 3; l_unity -= 6; l_f3 += 3
+
+The committees are elected in the factories. Party leaders are not invited.
+
+@kx_line_debate
+title: Call a conference of all districts.
+subtitle: Internal dissent falls. Members get more say.
+on-arrival: month_actions += 1; l_cd_kx_line = 9; l_unity += 5; l_dem += 5
+
+The conference lasts for three days, and passes eleven resolutions.
+
+@kx_kpd
+title: The KPD and Us
+new-page: true
+is-card: true
+tags: kapd_party
+view-if: l_cd_kx_kpd <= 0 and player_party = "kapd"
+card-image: img/kpd_2.jpg
+frequency: 90
+
+= The KPD and Us
+
+Most of the workers who want a revolution still belong to the <span style="color: #700000;">**KPD**</span>. Relations with it: [+ l_oth : relationships +] [+ l_oth_disp +]
+
+- @kx_kpd_win
+- @kx_kpd_defend
+- @kx_kpd_polemic
+- @root: Not now.
+- @easy_discard
+
+@kx_kpd_win
+title: Win over its opposition.
+subtitle: +12 thousand members. Relations with the KPD worsen.
+on-arrival: month_actions += 1; l_cd_kx_kpd = 6; l_aau += 12*1.33*l_eff; l_oth -= 9; workers_kpd -= 1.2; l_org += 2
+
+Two branches come over together with their typewriters.
+
+@kx_kpd_defend
+title: Propose joint defence of the factories.
+subtitle: Relations with the KPD improve. Strengthens the Red Guards. Brings the workers closer together. Internal dissent rises.
+on-arrival: month_actions += 1; l_cd_kx_kpd = 6; l_oth += 9; l_def += 5; l_front += 5; l_unity -= 3
+
+The local leaders agree. Their central committee is informed afterwards.
+
+@kx_kpd_polemic
+title: Publish a reply to "Left-Wing Communism".
+subtitle: Internal dissent falls. Relations with the KPD worsen. +5 thousand members
+view-if: time >= -90 or early != 1
+on-arrival: month_actions += 1; l_cd_kx_kpd = 6; l_unity += 7; l_oth -= 6; l_dem += 2; l_aau += 5*1.33*l_eff
+
+Herman Gorter writes that the workers of Western Europe stand alone, without a peasantry to help them, and that their revolution will therefore depend on their own understanding far more than in Russia.
+
+@kx_committees
+title: Action Committees
+new-page: true
+is-card: true
+tags: kapd_party
+view-if: l_cd_kx_committees <= 0 and player_party = "kapd"
+card-image: img/workers_3.jpg
+frequency: 110
+
+= Action Committees
+
+In many factories, the legal works councils can only advise the employers. Our delegates propose to elect action committees that can call a strike.
+
+- @kx_committees_elect
+- @kx_committees_wildcat
+- @kx_committees_open
+- @root: Not now.
+- @easy_discard
+
+@kx_committees_elect
+title: Elect them in all large factories.
+subtitle: [? if early = 1 : Strengthens the councils. ?]Strengthens our organization in the factories. Unrest among the workers grows.
+on-arrival: month_actions += 1; l_cd_kx_committees = 5; councils += 7 if early = 1; l_org += 4; l_unrest += 3
+
+The works councils object, and are not asked.
+
+@kx_committees_wildcat
+title: Lead a strike against the will of the union.
+subtitle: +15 thousand members. Unrest among the workers grows. The state will respond with repression. Requires organization in the factories of 38. -1 resources
+choose-if: resources >= 1 and l_org >= 38
+unavailable-subtitle: Requires organization in the factories of 38 (now [+ l_org_disp +]) and 1 resource.
+on-arrival: month_actions += 1; l_cd_kx_committees = 5; resources -= 1; l_aau += 15*1.33*l_eff; l_unrest += 7; l_repress += 4; l_spd -= 3; l_org += 3
+
+The strike lasts for nine days. The union declares it to be over twice.
+
+@kx_committees_open
+title: Open the committees to unorganized workers.
+subtitle: Brings the workers of all parties closer together. Members get more say.
+on-arrival: month_actions += 1; l_cd_kx_committees = 5; l_front += 7; l_dem += 3; l_aau += 4*1.33*l_eff
+
+Two thirds of the elected delegates have never belonged to a party.
+
+@kx_money
+title: Fundraising
+new-page: true
+is-card: true
+tags: kapd_party
+view-if: l_cd_kx_money <= 0 and player_party = "kapd"
+card-image: img/no_money.jpg
+frequency: 110
+
+= Fundraising
+
+We receive nothing from Moscow and nothing from the state. At present, the party has [+ resources +] resources.
+
+- @kx_money_dues
+- @kx_money_collect
+- @kx_money_rob
+- @root: Not now.
+- @easy_discard
+
+@kx_money_dues
+title: Raise the contributions.
+subtitle: More regular income. -8 thousand members
+choose-if: dues <= 4
+unavailable-subtitle: The members cannot pay more than this.
+on-arrival: month_actions += 1; l_cd_kx_money = 6; dues += 1; l_aau -= 8
+
+The stamp for the membership book now costs an hour's wage.
+
+@kx_money_collect
+title: Collect for our prisoners and their families.
+subtitle: +1 resources. +2, if the workers' unity is 35 or more. State repression declines.
+on-arrival: month_actions += 1; l_cd_kx_money = 6; resources += 1; resources += 1 if l_front >= 35; l_repress -= 3
+
+The money is counted in front of everybody, and most of it reaches the families.
+
+@kx_money_rob
+title: Expropriate a bank.
+subtitle: +4 resources. The state will respond with severe repression. Relations with the other parties worsen. Members get less say.
+on-arrival: month_actions += 1; l_cd_kx_money = 6; resources += 4; l_repress += 14; l_spd -= 4; l_oth -= 4; l_dem -= 5; l_f3 += 5; new_middle_kpd -= 0.4
+
+Six men with masks need four minutes for it. Not all of them want to give up the profession afterwards.
+
+@kx_groups
+title: The Party Factions
+new-page: true
+is-card: true
+tags: kapd_party
+view-if: l_cd_kx_groups <= 0 and player_party = "kapd"
+card-image: img/left_wing.jpg
+frequency: 90
+
+= The Party Factions
+
+[+ l_f1_cap +]: [+ l_f1_disp +]. [+ l_f2_cap +]: [+ l_f2_disp +]. [+ l_f3_cap +]: [+ l_f3_disp +].
+
+- @kx_groups_party
+- @kx_groups_union
+- @kx_groups_deed
+- @root: Not now.
+- @easy_discard
+
+@kx_groups_party
+title: A clear programme and a firm party.
+subtitle: Strengthens the Red Guards and the supporters of the party. Internal dissent falls. Members get less say.
+on-arrival: month_actions += 1; l_cd_kx_groups = 7; l_f1 += 9; l_def += 4; l_unity += 5; l_dem -= 4
+
+New members are accepted only after a trial period of six months.
+
+@kx_groups_union
+title: More independence for the factory organizations.
+subtitle: +10 thousand members. Strengthens the opponents of a party. Members get more say.
+on-arrival: month_actions += 1; l_cd_kx_groups = 7; l_f2 += 9; l_aau += 10*1.33*l_eff; l_dem += 5; l_org += 2
+
+The delegates no longer have to belong to the party.
+
+@kx_groups_deed
+title: Give the activists something to do.
+subtitle: Strengthens the Red Guards. Unrest among the workers grows. The state will respond with repression.
+on-arrival: month_actions += 1; l_cd_kx_groups = 7; l_f3 += 9; l_def += 6; l_unrest += 4; l_repress += 5; g_fund += 1
+
+They had already started.
+
+@kx_culture
+title: Youth and Culture
+new-page: true
+is-card: true
+tags: kapd_party
+view-if: l_cd_kx_culture <= 0 and player_party = "kapd"
+card-image: img/campaign.jpg
+frequency: 70
+
+= Youth and Culture
+
+Artists and writers feel attracted to us. Some of our members in the factories ask what they are good for.
+
+- @kx_culture_stage
+- @kx_culture_youth
+- @kx_culture_women
+- @root: Not now.
+- @easy_discard
+
+@kx_culture_stage
+title: Support the Proletarian Theatre.
+subtitle: +7 thousand members. Members get more say. -1 resources
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: month_actions += 1; l_cd_kx_culture = 7; resources -= 1; l_aau += 7*1.33*l_eff; l_dem += 3; l_front += 4
+
+The plays are performed in beer halls. The audience is asked to interrupt.
+
+@kx_culture_youth
+title: Found groups of the Communist Workers' Youth.
+subtitle: Strengthens our organization in the factories and the Red Guards.
+on-arrival: month_actions += 1; l_cd_kx_culture = 7; l_org += 3; l_def += 4; l_aau += 4*1.33*l_eff
+
+The youth groups hike, swim, read, and expel each other.
+
+@kx_culture_women
+title: Organize the women in the textile mills.
+subtitle: +9 thousand members. Brings the workers closer together.
+on-arrival: month_actions += 1; l_cd_kx_culture = 7; l_aau += 9*1.33*l_eff; l_front += 3; l_dem += 2
+
+In Saxony, more than half of the textile workers are women. Few of the old unions have ever elected one as a delegate.
+
+@kx_world
+title: The Communist Left Abroad
+new-page: true
+is-card: true
+tags: kapd_party
+view-if: l_cd_kx_world <= 0 and player_party = "kapd" and (early != 1 or time >= -90)
+card-image: img/international.jpg
+frequency: 70
+
+= The Communist Left Abroad
+
+There are groups with similar aims in the Netherlands, Britain, Bulgaria and Italy.
+
+- @kx_world_dutch
+- @kx_world_sailors
+- @kx_world_russia
+- @root: Not now.
+- @easy_discard
+
+@kx_world_dutch
+title: Exchange texts with the Dutch comrades.
+subtitle: Internal dissent falls. Members get more say.
+on-arrival: month_actions += 1; l_cd_kx_world = 7; l_unity += 5; l_dem += 4
+
+Anton Pannekoek is a well-known astronomer, and answers letters at night.
+
+@kx_world_sailors
+title: Use the seamen of Hamburg as couriers.
+subtitle: +1 resources, +1 defence fund. The state will respond with repression.
+on-arrival: month_actions += 1; l_cd_kx_world = 7; resources += 1; g_fund += 1; l_repress += 3
+
+Newspapers go out, and other things come back.
+
+@kx_world_russia
+title: Help the persecuted opposition in Russia.
+subtitle: +6 thousand members. Members get more say. Relations with the KPD worsen.
+view-if: time >= -58
+on-arrival: month_actions += 1; l_cd_kx_world = 7; l_aau += 6*1.33*l_eff; l_oth -= 5; l_dem += 4; l_spd += 1
+
+The Workers' Group around Gavril Myasnikov has been banned. We publish its manifesto.
+
+@kx_plan
+title: How Would the Councils Run the Economy?
+new-page: true
+is-card: true
+tags: kapd_party
+view-if: l_cd_kx_plan <= 0 and player_party = "kapd" and l_plan < 3 and (early != 1 or time >= -75)
+card-image: img/tractors.jpg
+frequency: 80
+
+= How Would the Councils Run the Economy?
+
+Every delegate knows his own factory. Nobody knows how much of its products the others need. Study groups in the AAU want to work it out. Steps completed: [+ l_plan +] of 3.
+
+- @kx_plan_hours
+- @kx_plan_stock
+- @root: Not now.
+- @easy_discard
+
+@kx_plan_hours
+title: Calculate in hours of labour.
+subtitle: Prepares the planned economy of a council republic. Members get more say.
+on-arrival: month_actions += 1; l_cd_kx_plan = 6; l_plan += 1; l_dem += 3
+
+How many hours are in a pair of boots? The answer needs the tannery, the machine works, the power station, and three evenings.
+
+@kx_plan_stock
+title: Record the machines and stocks of every factory.
+subtitle: Prepares the planned economy of a council republic. Strengthens our organization in the factories. -1 resources
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: month_actions += 1; l_cd_kx_plan = 6; l_plan += 1; l_org += 5; resources -= 1
+
+The employers would pay well for these lists.
+
+@kx_leave
+title: The Ultra-Left Wants to Leave
+new-page: true
+is-card: true
+tags: kpd_party
+view-if: player_party = "kpd" and early = 1 and time >= -92 and l_f3 >= 38 and l_cd_kx_leave <= 0
+card-image: img/left_wing.jpg
+frequency: 60
+
+= The Ultra-Left Wants to Leave
+
+A part of the <span style="color: #700000;">**KPD**</span> no longer wants to work in the unions or in parliament. The **KAPD** has offered to take them in.
+
+- @kx_leave_go
+- @kx_leave_stay
+- @root: Not now.
+- @easy_discard
+
+@kx_leave_go
+title: Go with them, and lead the KAPD.
+subtitle: You will lead the KAPD from now on. It takes no part in elections, and builds its own organizations in the factories.
+on-arrival: p_party = "kapd"; p_party_name = "KAPD"
+go-to: left_start.from_kpd
+
+@kx_leave_stay
+title: Persuade them to stay.
+subtitle: Internal dissent falls. Weakens the ultra-left.
+on-arrival: month_actions += 1; l_cd_kx_leave = 10; l_f3 -= 8; l_unity += 4
+
+They stay for now, and keep their own membership lists.
+
+@add_schroder
+title: Karl Schröder
+subtitle: Karl Schröder is a writer and a doctor of philosophy, and wrote much of the programme of the KAPD.
+is-card: true
+card-image: img/portraits/placeholder.jpg
+tags: left_add
+view-if: l_adv_schroder != 1 and l_n_adv < 3 and player_party = "kapd" and l_ok_schroder = 1
+on-arrival: l_adv_schroder = 1; l_n_adv += 1; l_changed = 1
+go-to: left_advisors.committee
+
+@rm_schroder
+title: Remove Karl Schröder
+tags: left_rm
+view-if: l_adv_schroder = 1
+on-arrival: l_adv_schroder = 0; l_n_adv -= 1; l_changed = 1
+go-to: left_advisors.committee
+
+@schroder
+title: Karl Schröder
+new-page: true
+is-pinned-card: true
+tags: lp_advisor
+card-image: img/portraits/placeholder.jpg
+view-if: l_adv_schroder = 1 and player_party = "kapd"
+
+= Karl Schröder
+
+Karl Schröder is a writer and a doctor of philosophy, and wrote much of the programme of the KAPD.
+
+- @schroder_programme
+- @schroder_school
+- @root: Return to main
+
+@schroder_programme
+title: Explain the programme.
+subtitle: Internal dissent falls. Strengthens the supporters of the party.
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [+ advisor_action_timer +] months before the next advisor action.
+on-arrival: advisor_action_timer = 6; l_unity += 9; l_f1 += 4
+go-to: root
+
+He speaks for two hours without notes.
+
+@schroder_school
+title: Hold a course for delegates.
+subtitle: Strengthens our organization in the factories. Members get more say.
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [+ advisor_action_timer +] months before the next advisor action.
+on-arrival: advisor_action_timer = 6; l_org += 6; l_dem += 4
+go-to: root
+
+Every lecture ends with questions, and most questions with another lecture.
+
+@add_appel
+title: Jan Appel
+subtitle: Jan Appel is a shipyard worker from Hamburg, and was one of the leaders of the strikes there in 1918.
+is-card: true
+card-image: img/portraits/placeholder.jpg
+tags: left_add
+view-if: l_adv_appel != 1 and l_n_adv < 3 and player_party = "kapd" and l_ok_appel = 1
+on-arrival: l_adv_appel = 1; l_n_adv += 1; l_changed = 1
+go-to: left_advisors.committee
+
+@rm_appel
+title: Remove Jan Appel
+tags: left_rm
+view-if: l_adv_appel = 1
+on-arrival: l_adv_appel = 0; l_n_adv -= 1; l_changed = 1
+go-to: left_advisors.committee
+
+@appel
+title: Jan Appel
+new-page: true
+is-pinned-card: true
+tags: lp_advisor
+card-image: img/portraits/placeholder.jpg
+view-if: l_adv_appel = 1 and player_party = "kapd"
+
+= Jan Appel
+
+Jan Appel is a shipyard worker from Hamburg, and was one of the leaders of the strikes there in 1918.
+
+- @appel_yards
+- @appel_hours
+- @root: Return to main
+
+@appel_yards
+title: Go to the shipyards.
+subtitle: +18 thousand members. Unrest among the workers grows.
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [+ advisor_action_timer +] months before the next advisor action.
+on-arrival: advisor_action_timer = 6; l_aau += 18*1.33*l_eff; l_unrest += 3
+go-to: root
+
+He is known at Blohm & Voss, and not only by the workers.
+
+@appel_hours
+title: Work out a unit of account.
+subtitle: Prepares the planned economy of a council republic, up to 3 steps. Strengthens our organization in the factories.
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [+ advisor_action_timer +] months before the next advisor action.
+on-arrival: advisor_action_timer = 6; l_plan += 1 if l_plan < 3; l_org += 3
+go-to: root
+
+He asks how a society without money would know what things cost.
+
+@add_ruhle
+title: Otto Rühle
+subtitle: Otto Rühle was the second member of the Reichstag to vote against the war credits. He believes that the revolution is not the business of a party.
+is-card: true
+card-image: img/workers_2.jpg
+tags: left_add
+view-if: l_adv_ruhle != 1 and l_n_adv < 3 and player_party = "kapd" and l_ok_ruhle = 1
+on-arrival: l_adv_ruhle = 1; l_n_adv += 1; l_changed = 1
+go-to: left_advisors.committee
+
+@rm_ruhle
+title: Remove Otto Rühle
+tags: left_rm
+view-if: l_adv_ruhle = 1
+on-arrival: l_adv_ruhle = 0; l_n_adv -= 1; l_changed = 1
+go-to: left_advisors.committee
+
+@ruhle
+title: Otto Rühle
+new-page: true
+is-pinned-card: true
+tags: lp_advisor
+card-image: img/workers_2.jpg
+view-if: l_adv_ruhle = 1 and player_party = "kapd"
+
+= Otto Rühle
+
+Otto Rühle was the second member of the Reichstag to vote against the war credits. He believes that the revolution is not the business of a party.
+
+- @ruhle_council
+- @ruhle_children
+- @root: Return to main
+
+@ruhle_council
+title: "The revolution is not a party affair."
+subtitle: +15 thousand members. Members get more say. Strengthens the opponents of a party.
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [+ advisor_action_timer +] months before the next advisor action.
+on-arrival: advisor_action_timer = 6; l_aau += 15*1.33*l_eff; l_dem += 6; l_f2 += 5
+go-to: root
+
+The hall in Dresden is full. The members of the party committee sit in the last row.
+
+@ruhle_children
+title: Speak about the proletarian child.
+subtitle: Brings the workers of all parties closer together. +5 thousand members
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [+ advisor_action_timer +] months before the next advisor action.
+on-arrival: advisor_action_timer = 6; l_front += 6; l_aau += 5*1.33*l_eff
+go-to: root
+
+Workers of all parties come to hear him speak about their children.
+
+@add_jung
+title: Franz Jung
+subtitle: Franz Jung is a writer from the circle of the Berlin Dadaists, and is wanted by the police in several states.
+is-card: true
+card-image: img/portraits/placeholder.jpg
+tags: left_add
+view-if: l_adv_jung != 1 and l_n_adv < 3 and player_party = "kapd" and l_ok_jung = 1
+on-arrival: l_adv_jung = 1; l_n_adv += 1; l_changed = 1
+go-to: left_advisors.committee
+
+@rm_jung
+title: Remove Franz Jung
+tags: left_rm
+view-if: l_adv_jung = 1
+on-arrival: l_adv_jung = 0; l_n_adv -= 1; l_changed = 1
+go-to: left_advisors.committee
+
+@jung
+title: Franz Jung
+new-page: true
+is-pinned-card: true
+tags: lp_advisor
+card-image: img/portraits/placeholder.jpg
+view-if: l_adv_jung = 1 and player_party = "kapd"
+
+= Franz Jung
+
+Franz Jung is a writer from the circle of the Berlin Dadaists, and is wanted by the police in several states.
+
+- @jung_adventure
+- @jung_guards
+- @root: Return to main
+
+@jung_adventure
+title: Let him organize something.
+subtitle: +2 resources, +1 defence fund. The state will respond with repression.
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [+ advisor_action_timer +] months before the next advisor action.
+on-arrival: advisor_action_timer = 6; resources += 2; g_fund += 1; l_repress += 6
+go-to: root
+
+It is better not to ask where the lorry comes from.
+
+@jung_guards
+title: Send him to the fighting groups.
+subtitle: Strengthens the Red Guards and the activists.
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [+ advisor_action_timer +] months before the next advisor action.
+on-arrival: advisor_action_timer = 6; l_def += 8; l_f3 += 4
+go-to: root
+
+He gives them leaflets, a plan, and a second plan.
+
+@add_gorter
+title: Herman Gorter
+subtitle: Herman Gorter is one of the best-known poets of the Netherlands, and the author of an open letter to Lenin.
+is-card: true
+card-image: img/portraits/placeholder.jpg
+tags: left_add
+view-if: l_adv_gorter != 1 and l_n_adv < 3 and player_party = "kapd" and l_ok_gorter = 1
+on-arrival: l_adv_gorter = 1; l_n_adv += 1; l_changed = 1
+go-to: left_advisors.committee
+
+@rm_gorter
+title: Remove Herman Gorter
+tags: left_rm
+view-if: l_adv_gorter = 1
+on-arrival: l_adv_gorter = 0; l_n_adv -= 1; l_changed = 1
+go-to: left_advisors.committee
+
+@gorter
+title: Herman Gorter
+new-page: true
+is-pinned-card: true
+tags: lp_advisor
+card-image: img/portraits/placeholder.jpg
+view-if: l_adv_gorter = 1 and player_party = "kapd"
+
+= Herman Gorter
+
+Herman Gorter is one of the best-known poets of the Netherlands, and the author of an open letter to Lenin.
+
+- @gorter_letter
+- @gorter_unity
+- @root: Return to main
+
+@gorter_letter
+title: Publish his open letter in the factories.
+subtitle: Internal dissent falls. +8 thousand members. Relations with the KPD worsen.
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [+ advisor_action_timer +] months before the next advisor action.
+on-arrival: advisor_action_timer = 6; l_unity += 6; l_aau += 8*1.33*l_eff; l_oth -= 4
+go-to: root
+
+Lenin has read it. He does not agree.
+
+@gorter_unity
+title: Ask him to mediate between the factions.
+subtitle: Internal dissent falls. Members get more say.
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [+ advisor_action_timer +] months before the next advisor action.
+on-arrival: advisor_action_timer = 6; l_unity += 8; l_dem += 3
+go-to: root
+
+He crosses the border illegally, and catches a cold.
+
+@add_scharrer
+title: Adam Scharrer
+subtitle: Adam Scharrer is a locksmith who writes novels, and edits the newspaper of the KAPD.
+is-card: true
+card-image: img/portraits/placeholder.jpg
+tags: left_add
+view-if: l_adv_scharrer != 1 and l_n_adv < 3 and player_party = "kapd" and l_ok_scharrer = 1
+on-arrival: l_adv_scharrer = 1; l_n_adv += 1; l_changed = 1
+go-to: left_advisors.committee
+
+@rm_scharrer
+title: Remove Adam Scharrer
+tags: left_rm
+view-if: l_adv_scharrer = 1
+on-arrival: l_adv_scharrer = 0; l_n_adv -= 1; l_changed = 1
+go-to: left_advisors.committee
+
+@scharrer
+title: Adam Scharrer
+new-page: true
+is-pinned-card: true
+tags: lp_advisor
+card-image: img/portraits/placeholder.jpg
+view-if: l_adv_scharrer = 1 and player_party = "kapd"
+
+= Adam Scharrer
+
+Adam Scharrer is a locksmith who writes novels, and edits the newspaper of the KAPD.
+
+- @scharrer_paper
+- @scharrer_hide
+- @root: Return to main
+
+@scharrer_paper
+title: Write about the war as the soldiers saw it.
+subtitle: +9 thousand members. Weakens the NSDAP.
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [+ advisor_action_timer +] months before the next advisor action.
+on-arrival: advisor_action_timer = 6; l_aau += 9*1.33*l_eff; unemployed_nsdap -= 1.5; workers_nsdap -= 0.8; new_middle_nsdap -= 0.6
+go-to: root
+
+His book is about the workers who were sent to the front, and is read aloud in the canteens.
+
+@scharrer_hide
+title: Prepare secret addresses.
+subtitle: State repression declines. Strengthens our organization in the factories.
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [+ advisor_action_timer +] months before the next advisor action.
+on-arrival: advisor_action_timer = 6; l_repress -= 8; l_illegal += 1; l_org += 3
+go-to: root
+
+Every group knows one other group, and no more.
+
+@add_pannekoek
+title: Anton Pannekoek
+subtitle: Anton Pannekoek is an astronomer in Amsterdam. Before the war, he taught at the party school in Berlin and wrote for the socialist press in Bremen.
+is-card: true
+card-image: img/portraits/placeholder.jpg
+tags: left_add
+view-if: l_adv_pannekoek != 1 and l_n_adv < 3 and player_party = "kapd" and l_ok_pannekoek = 1
+on-arrival: l_adv_pannekoek = 1; l_n_adv += 1; l_changed = 1
+go-to: left_advisors.committee
+
+@rm_pannekoek
+title: Remove Anton Pannekoek
+tags: left_rm
+view-if: l_adv_pannekoek = 1
+on-arrival: l_adv_pannekoek = 0; l_n_adv -= 1; l_changed = 1
+go-to: left_advisors.committee
+
+@pannekoek
+title: Anton Pannekoek
+new-page: true
+is-pinned-card: true
+tags: lp_advisor
+card-image: img/portraits/placeholder.jpg
+view-if: l_adv_pannekoek = 1 and player_party = "kapd"
+
+= Anton Pannekoek
+
+Anton Pannekoek is an astronomer in Amsterdam. Before the war, he taught at the party school in Berlin and wrote for the socialist press in Bremen.
+
+- @pannekoek_councils
+- @pannekoek_crisis
+- @root: Return to main
+
+@pannekoek_councils
+title: Ask him to write about workers' councils.
+subtitle: Members get more say. Strengthens our organization in the factories. Internal dissent falls.
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [+ advisor_action_timer +] months before the next advisor action.
+on-arrival: advisor_action_timer = 6; l_dem += 6; l_org += 4; l_unity += 4
+go-to: root
+
+He replies that the workers will have to do it themselves, and explains this on forty pages.
+
+@pannekoek_crisis
+title: Ask him about the collapse of capitalism.
+subtitle: Internal dissent falls.
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [+ advisor_action_timer +] months before the next advisor action.
+on-arrival: advisor_action_timer = 6; l_unity += 9
+go-to: root
+
+He does not think that it will collapse by itself.
+
+@add_weiland
+title: Alfred Weiland
+subtitle: Alfred Weiland is a young toolmaker in Berlin, and builds up groups in the factories and among the unemployed.
+is-card: true
+card-image: img/portraits/placeholder.jpg
+tags: left_add
+view-if: l_adv_weiland != 1 and l_n_adv < 3 and player_party = "kapd" and l_ok_weiland = 1
+on-arrival: l_adv_weiland = 1; l_n_adv += 1; l_changed = 1
+go-to: left_advisors.committee
+
+@rm_weiland
+title: Remove Alfred Weiland
+tags: left_rm
+view-if: l_adv_weiland = 1
+on-arrival: l_adv_weiland = 0; l_n_adv -= 1; l_changed = 1
+go-to: left_advisors.committee
+
+@weiland
+title: Alfred Weiland
+new-page: true
+is-pinned-card: true
+tags: lp_advisor
+card-image: img/portraits/placeholder.jpg
+view-if: l_adv_weiland = 1 and player_party = "kapd"
+
+= Alfred Weiland
+
+Alfred Weiland is a young toolmaker in Berlin, and builds up groups in the factories and among the unemployed.
+
+- @weiland_jobless
+- @weiland_patrol
+- @root: Return to main
+
+@weiland_jobless
+title: Organize the labour exchanges.
+subtitle: +10 thousand members. Unrest among the workers grows.
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [+ advisor_action_timer +] months before the next advisor action.
+on-arrival: advisor_action_timer = 6; l_aau += 10*1.33*l_eff; l_unrest += 5
+go-to: root
+
+A committee is elected in the queue.
+
+@weiland_patrol
+title: Protect our districts from the SA.
+subtitle: Strengthens the Red Guards. Weakens the NSDAP. The SA shrinks.
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [+ advisor_action_timer +] months before the next advisor action.
+on-arrival: advisor_action_timer = 6; l_def += 6; sa_strength -= 6; unemployed_nsdap -= 1.5; workers_nsdap -= 0.6
+go-to: root
+
+The tavern at the corner changes its owner again.
+
+@election
+title: The Reichstag Elections
+new-page: true
+face-image: img/Rothe_Wahlen_1903.jpg
+
+= The Reichstag Elections
+
+A new Reichstag will be elected. We do not take part, and have to explain why.
+
+- @election_boycott
+- @election_factory
+- @election_quiet
+
+@election_boycott
+title: Call for a boycott.
+subtitle: +14 thousand members. Relations with the other parties worsen. Fewer workers vote.
+on-arrival: l_pending = ""; l_aau += 14*1.33*l_eff; l_spd -= 4; l_oth -= 5; workers_kpd -= 1; workers_spd -= 1; unemployed_kpd -= 1
+go-to: left_government.vote
+
+"The parliament does not decide about the factories." The poster hangs next to all the others.
+
+@election_factory
+title: Hold elections of our own: for the councils.
+subtitle: Requires organization in the factories of 40. Strengthens our organization in the factories. [? if early = 1 : Strengthens the councils. ?]Brings the workers closer together.
+choose-if: l_org >= 40
+unavailable-subtitle: Requires organization in the factories of 40. Now: [+ l_org_disp +].
+on-arrival: l_pending = ""; l_org += 5; councils += 8 if early = 1; l_front += 5; l_aau += 8*1.33*l_eff
+go-to: left_government.vote
+
+On election day, ballot boxes also stand in four hundred factories.
+
+@election_quiet
+title: Let everybody do what they want.
+subtitle: Relations with the KPD improve. Internal dissent rises.
+on-arrival: l_pending = ""; l_oth += 5; l_unity -= 4
+go-to: left_government.vote
+
+Some of our members vote for the <span style="color: #700000;">**KPD**</span>, and tell nobody.
+
+@after_reich
+on-arrival: {!
+Q.l_form_due = 0; Q.l_mid = 0;
+if (Q.early != 1) {
+    const g = Q.l_gov, grand = Q.spd_r + Q.z_r + Q.ddp_r + Q.dvp_r;
+    if (g == 'marx') Q.l_newgov = Q.year < 1930 && grand >= 50 ? 'muller' : Q.year < 1930 ? 'marx' : 'bruning';
+}
+!}
+
+The new Reichstag is meeting. The other parties begin talks about a government. We do not take part in them.
+
+- @root: Continue...
+
+@prussia
+title: The Prussian Elections
+on-arrival: l_pending = ""
+go-to: left_prussia.vote
+
+@after_prussia
+on-arrival: {!
+const s = p => Q[p + '_r_prussia'] || 0;
+if (Q.early != 1) Q.l_newpgov = s('nsdap') + s('dnvp') + s('dnf') >= 50 ? 'nazi' : s('spd') + s('z') + s('ddp') + s('lvp') >= 46 ? 'weimar' : 'caretaker';
+!}
+
+Prussia has elected a new Landtag. We do not take part in the elections there either.
+
+- @root: Continue...
+
+@heidelberg
+title: The Congress of Heidelberg
+new-page: true
+face-image: img/arbeiterbew.jpg
+
+= The Congress of Heidelberg
+
+The <span style="color: #700000;">**KPD**</span> is holding its second congress in secret, in several places near Heidelberg. The leadership around Paul Levi wants to take part in elections and to work in the unions. Whoever rejects this is to be expelled. This would be about half of the party, and almost all of its members in Berlin and Hamburg. [? if l_rosa : Rosa Luxemburg is also in favour of taking part in elections. At the founding congress, she was outvoted on this question, and accepted it. ?]
+
+- @heidelberg_expel
+- @heidelberg_keep
+- @heidelberg_lead
+
+@heidelberg_expel
+title: Expel them.
+subtitle: We will lose members, above all in the factories. Internal dissent falls.
+on-arrival: l_pending = ""; l_f3 -= 18; l_f2 += 8; l_unity += 14; l_org -= 7; workers_kpd -= 1; l_spd += 2
+
+In Berlin, a few dozen members remain. The expelled half continues to hold meetings, and will found a party of its own, the KAPD, in April.
+
+@heidelberg_keep
+title: Keep the party together.
+subtitle: No one is expelled. Internal dissent rises. Members get more say.
+on-arrival: l_pending = ""; l_unity -= 7; l_dem += 7; l_org += 3; l_f3 += 6
+
+The question of elections is postponed. The question of the unions is left to the districts.
+
+@heidelberg_lead
+title: Side with those who are to be expelled, and lead them.
+subtitle: You will lead the KAPD from now on. It takes no part in elections, and builds its own organizations in the factories.
+on-arrival: l_pending = ""; p_party = "kapd"; p_party_name = "KPD opposition"
+go-to: left_start.from_opposition
+
+@founding
+title: The Communist Workers' Party
+new-page: true
+face-image: img/workers_2.jpg
+
+= The Communist Workers' Party
+
+[? if early = 1 and time <= -88 : In April 1920, the opposition founds a party of its own in Berlin, the Communist Workers' Party of Germany (**KAPD**). Its delegates represent almost forty thousand members. ?][? if early != 1 or time > -88 : We are now leading the Communist Workers' Party of Germany (**KAPD**). It was founded in 1920 by the left wing of the <span style="color: #700000;">**KPD**</span>. ?][? if early != 1 or time > -70 : It has become much smaller since then. ?]
+
+The party takes no part in elections, and does not work in the old unions. Its strength lies in the factory organizations of the AAU. **Whoever we convince does not vote for us, but joins them**, and every member counts for the strength of a council republic.
+
+There are three factions: supporters of the party, opponents of any party, and activists who do not want to wait. What is our first task?
+
+- @founding_works
+- @founding_arms
+- @founding_talk
+
+@founding_works
+title: Build the factory organizations.
+subtitle: +20 thousand members. Strengthens our organization in the factories.
+on-arrival: l_pending = ""; l_aau += 20*1.33*l_eff; l_org += 6; l_name = "KAPD"
+
+The first membership books are printed in the colour of the old ones, to save money.
+
+@founding_arms
+title: Arm the workers.
+subtitle: Strengthens the Red Guards. The state will respond with repression.
+on-arrival: l_pending = ""; l_def += 10; workers_militia += 8; l_repress += 4; l_name = "KAPD"
+
+Many of our members have fought before, on one side or on several.
+
+@founding_talk
+title: Explain ourselves to the other workers.
+subtitle: Relations with the KPD improve. Brings the workers of all parties closer together.
+on-arrival: l_pending = ""; l_oth += 8; l_front += 7; l_unity += 3; l_name = "KAPD"
+
+In the factories, the difference between two communist parties has to be explained every day.
+
+@delegates
+title: The Senator Schröder
+new-page: true
+face-image: img/panzerkreuzer.jpg
+
+= The Senator Schröder
+
+We want to present our views to the Communist International, but no government lets our delegates pass. Franz Jung and Jan Appel propose to go to Russia by sea. The seaman Hermann Knüfken knows a trawler that leaves from Cuxhaven.
+
+- @delegates_ship
+- @delegates_letter
+- @delegates_stay
+
+@delegates_ship
+title: Take over the ship.
+subtitle: Our delegates will speak with Lenin. Internal dissent falls. The state will respond with repression.
+on-arrival: l_pending = ""; l_sympathizer = 1; l_unity += 7; l_repress += 4; l_oth += 3
+
+The captain is locked in, and the <em>Senator Schröder</em> sails to Murmansk. In Moscow, Lenin reads to the delegates from his manuscript against the "infantile disorder" of the left. They are allowed to reply.
+
+@delegates_letter
+title: Send Otto Rühle later, with a letter.
+subtitle: Members get more say. Strengthens the opponents of a party.
+on-arrival: l_pending = ""; l_dem += 5; l_f2 += 6; l_unity -= 2
+
+Rühle travels through Russia, and refuses to take part in the congress. He reports that the party has taken the place of the councils there.
+
+@delegates_stay
+title: We need nobody's recognition.
+subtitle: +8 thousand members. Relations with the KPD worsen.
+on-arrival: l_pending = ""; l_aau += 8*1.33*l_eff; l_oth -= 5; l_unity += 2
+
+The delegates remain in Hamburg, and the trawler catches fish.
+
+@hamburg
+title: The Hamburg Tendency
+new-page: true
+face-image: img/kpd_poster.jpg
+
+= The Hamburg Tendency
+
+Heinrich Laufenberg and Fritz Wolffheim lead our members in Hamburg. They demand that the workers form an alliance with German officers for a people's war against the Treaty of Versailles.
+
+- @hamburg_expel
+- @hamburg_debate
+- @hamburg_keep
+
+@hamburg_expel
+title: Expel them.
+subtitle: -6 thousand members. Internal dissent falls. Brings the workers closer together.
+on-arrival: l_pending = ""; l_aau -= 6; l_unity += 8; l_front += 4; nationalism -= 0.5
+
+The branch in Hamburg divides itself. Most of the dockers stay with us.
+
+@hamburg_debate
+title: Refute them in an open debate first.
+subtitle: Members get more say. Internal dissent falls slowly.
+on-arrival: l_pending = ""; l_dem += 6; l_unity += 2
+
+The debate lasts until the end of the year. Then they leave by themselves.
+
+@hamburg_keep
+title: Tolerate them. They have members on the docks.
+subtitle: +8 thousand members. Internal dissent rises. Nationalism grows. Relations with the other parties worsen.
+on-arrival: l_pending = ""; l_aau += 8*1.33*l_eff; l_unity -= 9; nationalism += 2; l_oth -= 8; l_spd -= 3
+
+The <span style="color: #700000;">**KPD**</span> quotes Wolffheim in every article about us.
+
+@party
+title: Party or Factory?
+new-page: true
+face-image: img/workers.jpg
+
+= Party or Factory?
+
+Otto Rühle and the members in Saxony demand that the party dissolve itself into the factory organizations. In their opinion, every party ends as the ruler of the workers. The leadership in Berlin replies that most workers are not communists yet, and that those who are have to work together.
+
+- @party_party
+- @party_unitary
+- @party_both
+
+@party_party
+title: We need both, the party and the factory organizations.
+subtitle: -10 thousand members. Internal dissent falls. Strengthens the Red Guards and the supporters of the party.
+on-arrival: l_pending = ""; l_aau -= 10; l_f2 -= 14; l_f1 += 8; l_unity += 9; l_def += 3; l_ruhle_out = 1
+
+Rühle is expelled. His supporters found a union of their own, the AAUE.
+
+@party_unitary
+title: He is right. One organization is enough.
+subtitle: +25 thousand members now, and more over time. Members get more say. The Red Guards become weaker. The supporters of the party are disappointed.
+on-arrival: l_pending = ""; l_aau += 25*1.33*l_eff; l_unitary = 1; l_dem += 12; l_def -= 8; l_f2 += 16; l_f1 -= 10; l_unity -= 8
+
+The party remains as a small group that writes and prints. All decisions are made by the delegates of the factories.
+
+@party_both
+title: Let every district decide.
+subtitle: Requires members to have a say of 60. Internal dissent rises.
+choose-if: l_dem >= 60
+unavailable-subtitle: The members would have to be used to deciding such questions for themselves.
+on-arrival: l_pending = ""; l_unity -= 5; l_dem += 4; l_org += 3; l_aau += 5*1.33*l_eff
+
+In Saxony, there is one organization, and in Berlin, there are two. The membership books are valid everywhere.
+
+@march_action
+title: The March Action
+new-page: true
+face-image: img/barricades.jpg
+
+= The March Action
+
+Prussian police have occupied the mining district around Halle and Mansfeld. The <span style="color: #700000;">**KPD**</span> is calling for an uprising, and Max Hoelz is leading armed workers through the villages. At the Leuna works, where the AAU has more members than the <span style="color: #700000;">**KPD**</span>, thousands of workers are waiting for a decision.
+
+- @march_action_all
+- @march_action_leuna
+- @march_action_occupy
+- @march_action_refuse
+
+@march_action_all
+title: Join the uprising in the whole country.
+subtitle: Relations with the KPD improve. The state will respond with severe repression, and we will lose many members.
+on-arrival: l_pending = ""; l_oth += 14; l_repress += 18; l_def -= 8; l_aau -= 28; l_org -= 7; l_unity += 4; l_f3 += 6
+
+The strikes remain limited to a few districts. After ten days, more than a hundred workers are dead and thousands are in prison.
+
+@march_action_leuna
+title: Leave the works, and support the armed groups.
+subtitle: Requires Red Guards with training of 35. +14 thousand members. The state will respond with repression.
+choose-if: l_def >= 35
+unavailable-subtitle: Requires Red Guards with training of 35. Now: [+ l_def_disp +].
+on-arrival: l_pending = ""; l_aau += 14*1.33*l_eff; l_repress += 11; l_def += 3; l_oth += 5; l_org += 2; l_unrest += 5
+
+The workers of Leuna do not wait behind their own fence until the artillery comes. They break through at night, and most of them escape. The state does not find the rifles.
+
+@march_action_occupy
+title: Occupy the Leuna works, and wait for others to follow.
+subtitle: +6 thousand members. The state will respond with repression. The Red Guards become weaker.
+on-arrival: l_pending = ""; l_aau += 6*1.33*l_eff; l_repress += 9; l_def -= 5; l_unrest += 3
+
+The factory is held for more than a week. Then the police shell it, and take it.
+
+@march_action_refuse
+title: A strike can be called, but not an uprising.
+subtitle: Internal dissent rises. Relations with the KPD worsen. No losses.
+on-arrival: l_pending = ""; l_unity -= 9; l_oth -= 9; l_front += 3; l_org += 2
+
+The activists do not forgive us. In summer, many of those who took part agree with us.
+
+@ultimatum
+title: Moscow's Ultimatum
+new-page: true
+face-image: img/international.jpg
+
+= Moscow's Ultimatum
+
+[? if l_sympathizer : The Communist International had accepted us as a sympathizing party. ?]At its third congress, it has given us three months to unite with the <span style="color: #700000;">**KPD**</span>.
+
+- @ultimatum_refuse
+- @ultimatum_found
+- @ultimatum_submit
+
+@ultimatum_refuse
+title: Refuse, and leave.
+subtitle: Internal dissent falls. Relations with the KPD worsen. +5 thousand members
+on-arrival: l_pending = ""; l_unity += 8; l_oth -= 10; l_aau += 5*1.33*l_eff; l_sympathizer = 0
+
+Our delegates report that they had stood alone at the congress, and that there is no place for an independent opposition in the International.
+
+@ultimatum_found
+title: Refuse, and found an International of our own.
+subtitle: Members get more say. +8 thousand members. Internal dissent rises. -1 resources
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: l_pending = ""; resources -= 1; l_dem += 6; l_kai = 1; l_unity -= 4; l_org += 3; l_aau += 8*1.33*l_eff; l_oth -= 10; l_sympathizer = 0
+
+The Communist Workers' International has members in the Netherlands, Bulgaria and Britain. At its congress, the delegates fit into one tavern.
+
+@ultimatum_submit
+title: Accept. We will continue our work inside the KPD.
+subtitle: You will lead the KPD from now on. A part of our members will not follow.
+on-arrival: l_pending = ""; p_party = "kpd"; p_party_name = "KPD"; l_from_halle = 1; workers_kpd += 1; unemployed_kpd += 1
+go-to: left_start.from_kapd
+
+@essen
+title: The Question of Wages
+new-page: true
+face-image: img/generalstrike.jpg
+
+= The Question of Wages
+
+Karl Schröder and the members in Essen believe that capitalism is in its final crisis. A strike for higher wages would only keep it alive, and should not be supported by our organization. The members in Berlin want to take part in every strike.
+
+- @essen_strikes
+- @essen_theory
+- @essen_postpone
+
+@essen_strikes
+title: Whoever does not help in a strike will not be asked in a revolution.
+subtitle: +12 thousand members. Internal dissent falls. Karl Schröder leaves the party.
+on-arrival: l_pending = ""; l_aau += 12*1.33*l_eff; l_f1 -= 8; l_unity += 5; l_org += 4; l_schroder_out = 1
+
+The members in Essen found a second KAPD. It has the better theorists, and we have the better printing press.
+
+@essen_theory
+title: Wage struggles are a matter for the individual worker.
+subtitle: -18 thousand members. Internal dissent falls clearly. Strengthens the supporters of the party.
+on-arrival: l_pending = ""; l_aau -= 18; l_org -= 5; l_unity += 13; l_f1 += 9
+
+The resolution is consistent. The factories do not reply to it.
+
+@essen_postpone
+title: The conference decides that both are members of one party.
+subtitle: Internal dissent rises. Members get more say.
+on-arrival: l_pending = ""; l_unity -= 8; l_dem += 5; l_org += 2
+
+Both sides expect to be proved right before the next conference.
+
+@defeat
+title: After the Defeat
+new-page: true
+face-image: img/unemployed.jpg
+
+= After the Defeat
+
+The mark is stable, the eight-hour day has been abolished in many factories, and the unemployed are looking for work and not for a party. Every month, factory organizations dissolve themselves. What is left for a revolutionary organization to do when there is no revolution?
+
+- @defeat_keep
+- @defeat_daily
+- @defeat_deed
+
+@defeat_keep
+title: Keep what we have learned, and wait for the next crisis.
+subtitle: Internal dissent falls. Members get more say. Prepares the planned economy of a council republic.
+on-arrival: l_pending = ""; l_unity += 11; l_dem += 6; l_aau -= 8; l_plan += 1 if l_plan < 3
+
+We become fewer, and know each other better.
+
+@defeat_daily
+title: Fight for every hour and every penny in the factories.
+subtitle: +12 thousand members. Strengthens our organization in the factories. Internal dissent rises.
+on-arrival: l_pending = ""; l_aau += 12*1.33*l_eff; l_org += 6; l_unity -= 7; l_front += 4
+
+Some of our members call this a union like all the others.
+
+@defeat_deed
+title: Continue the struggle with other means.
+subtitle: +2 resources. Strengthens the Red Guards. The state will respond with repression. Divides the workers' movement.
+on-arrival: l_pending = ""; resources += 2; l_def += 8; l_repress += 13; l_f3 += 8; l_front -= 5
+
+The police describe it as a gang, and our newspaper as a detachment.
+
+@grenades
+title: Soviet Grenades
+new-page: true
+face-image: img/Reichswehr.jpg
+
+= Soviet Grenades
+
+An English newspaper has reported that the Reichswehr produces aircraft and grenades in Russia. Philipp Scheidemann has spoken about it in the Reichstag. The <span style="color: #700000;">**KPD**</span> calls it a slander, although dockers in Stettin have unloaded the crates.
+
+- @grenades_print
+- @grenades_ask
+
+@grenades_print
+title: Tell the workers whom these grenades will be used against.
+subtitle: +14 thousand members. Relations with the KPD worsen.
+on-arrival: l_pending = ""; l_aau += 14*1.33*l_eff; l_oth -= 10; workers_kpd -= 1.5; l_repress += 4
+
+The <span style="color: #700000;">**KPD**</span> denies everything. Several of its branches write to us and ask for the text.
+
+@grenades_ask
+title: Put an open question to the members of the <span style="color: #700000;">**KPD**</span>.
+subtitle: +6 thousand members. Members get more say. Relations with the KPD worsen only a little.
+on-arrival: l_pending = ""; l_aau += 6*1.33*l_eff; l_dem += 4; l_oth -= 3; l_front += 2
+
+In many branches, the letter is discussed behind closed doors.
+
+@schwarz
+title: The Resolute Left
+new-page: true
+face-image: img/kpd_march.jpg
+
+= The Resolute Left
+
+The Resolute Left, a group that has been expelled from the <span style="color: #700000;">**KPD**</span>, has decided to join us. One of its leaders, Ernst Schwarz, is a member of the Reichstag. We reject parliaments, but he would like to keep his seat until the next elections.
+
+- @schwarz_accept
+- @schwarz_resign
+- @schwarz_refuse
+
+@schwarz_accept
+title: Welcome them, and overlook the seat.
+subtitle: +16 thousand members. +2 resources. Internal dissent rises.
+on-arrival: l_pending = ""; l_aau += 16*1.33*l_eff; resources += 2; l_unity -= 7; l_org += 3
+
+Schwarz donates his allowance and travels for free. Our newspaper does not mention him.
+
+@schwarz_resign
+title: Welcome them, if he resigns.
+subtitle: +8 thousand members. Internal dissent falls.
+on-arrival: l_pending = ""; l_aau += 8*1.33*l_eff; l_unity += 5; l_dem += 2
+
+He promises to resign, and is slow about it.
+
+@schwarz_refuse
+title: Refuse. They are too close to the <span style="color: #700000;">**KPD**</span>.
+subtitle: Internal dissent falls clearly.
+on-arrival: l_pending = ""; l_unity += 9; l_f1 += 3
+
+They remain a small group, and we as well.
+
+@president_25
+title: The Presidential Election
+new-page: true
+face-image: img/hindenburg_election.jpg
+
+= The Presidential Election
+
+Friedrich Ebert has died. For the second round of the election, the right has nominated Field Marshal Paul von Hindenburg. The <span style="color: #c00000;">**SPD**</span> and the Center support Wilhelm Marx, and the <span style="color: #700000;">**KPD**</span> supports Ernst Thälmann.
+
+- @president_25_boycott
+- @president_25_warn
+
+@president_25_boycott
+title: "Elect no one. Elect your councils."
+subtitle: +8 thousand members. Relations with the other parties worsen.
+on-arrival: l_pending = ""; l_aau += 8*1.33*l_eff; l_spd -= 4; l_oth -= 3
+
+Hindenburg wins with a majority of 900,000 votes. The leadership of the <span style="color: #c00000;">**SPD**</span> accuses the <span style="color: #700000;">**KPD**</span>, and nobody accuses us.
+
+@president_25_warn
+title: Warn of Hindenburg, without recommending anybody.
+subtitle: Brings the workers of all parties closer together. Internal dissent rises.
+on-arrival: l_pending = ""; l_front += 5; l_spd += 3; l_unity -= 4
+
+Hindenburg wins nevertheless.
+
+@president_32
+title: The Presidential Election
+new-page: true
+face-image: img/hindenburg_election.jpg
+
+= The Presidential Election
+
+Hindenburg is running for a second term, with the support of the <span style="color: #c00000;">**SPD**</span>. Adolf Hitler and Ernst Thälmann are running against him.
+
+- @president_32_boycott
+- @president_32_street
+
+@president_32_boycott
+title: "Neither the field marshal nor the corporal."
+subtitle: +10 thousand members. Relations with the SPD worsen.
+on-arrival: l_pending = ""; l_aau += 10*1.33*l_eff; l_spd -= 5; president = "Hindenburg"
+
+Hindenburg wins in the second round, with the votes of those who had voted against him seven years ago.
+
+@president_32_street
+title: Use the months of the campaign against the <span style="color: #7A3C00;">**NSDAP**</span>.
+subtitle: Weakens the NSDAP. Strengthens the Red Guards. Brings the workers closer together.
+on-arrival: l_pending = ""; unemployed_nsdap -= 2.5; workers_nsdap -= 1.5; new_middle_nsdap -= 1; l_def += 4; l_front += 4; president = "Hindenburg"
+
+Hindenburg wins in the second round. On the evening of the election, the streets of our districts belong to us.
+
+@principles
+title: The Fundamental Principles
+new-page: true
+face-image: img/Mann_der_Arbeit.jpg
+
+= The Fundamental Principles
+
+A group of Dutch council communists has worked for years on a text that Jan Appel had begun in prison. It describes an economy in which every enterprise calculates its products in hours of labour, and in which the workers receive certificates for the hours they have worked. The AAU in Berlin is asked to print it.
+
+- @principles_print
+- @principles_discuss
+- @principles_later
+
+@principles_print
+title: Print it as a book.
+subtitle: Prepares the planned economy of a council republic. Internal dissent falls. -1 resources
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: l_pending = ""; resources -= 1; l_plan += 1 if l_plan < 3; l_unity += 5; l_dem += 5
+
+<em>Fundamental Principles of Communist Production and Distribution</em> appears in a small edition. It contains many tables.
+
+@principles_discuss
+title: Discuss it chapter by chapter in the factories.
+subtitle: Prepares the planned economy of a council republic. Strengthens our organization in the factories.
+on-arrival: l_pending = ""; l_plan += 1 if l_plan < 3; l_org += 5; l_dem += 3
+
+A foundry in Berlin finds a mistake in the third chapter.
+
+@principles_later
+title: There are three million unemployed. This can wait.
+subtitle: +9 thousand members. Unrest among the workers grows.
+on-arrival: l_pending = ""; l_aau += 9*1.33*l_eff; l_unrest += 4
+
+The manuscript is sent back with an apology.
+
+@union_31
+title: One Union
+new-page: true
+face-image: img/flags.jpg
+
+= One Union
+
+After ten years of separation, the AAU and the AAUE of Otto Rühle's supporters want to unite as the Communist Workers' Union (KAU). A part of the party is opposed to it, because it would lose its influence.
+
+- @union_31_unite
+- @union_31_front
+- @union_31_no
+
+@union_31_unite
+title: Unite.
+subtitle: +18 thousand members. Strengthens our organization in the factories. Members get more say.
+on-arrival: l_pending = ""; l_aau += 18*1.33*l_eff; l_org += 6; l_dem += 6; l_f2 += 8; l_unity -= 3; l_unitary = 1
+
+The delegates realize that they still know most of each other's arguments by heart.
+
+@union_31_front
+title: Unite, and invite the workers of the other parties as well.
+subtitle: Requires unity of the workers of 40. +24 thousand members. Brings the workers of all parties closer together.
+choose-if: l_front >= 40
+unavailable-subtitle: Requires unity of the workers of 40. Now: [+ l_front_disp +].
+on-arrival: l_pending = ""; l_aau += 24*1.33*l_eff; l_front += 8; l_spd += 3; l_oth += 5; l_unitary = 1; l_unity -= 5
+
+The invitation is discussed in many factories, because of the <span style="color: #7A3C00;">**NSDAP**</span> more than because of us.
+
+@union_31_no
+title: Remain independent.
+subtitle: Internal dissent falls. Strengthens the Red Guards.
+on-arrival: l_pending = ""; l_unity += 9; l_def += 4; l_f1 += 6
+
+The union is founded without us.

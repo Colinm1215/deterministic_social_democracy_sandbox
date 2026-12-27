@@ -1,7 +1,7 @@
 title: Next month
 new-page: true
 
-# The decks of the KPD and the USPD on the main screen (see main).
+# The decks of the KPD, the USPD and the KAPD on the main screen (see main).
 
 - @root: Continue
 
@@ -12,6 +12,7 @@ is-deck: true
 view-if: player_left = 1
 
 - #kpd_party
+- #kapd_party
 - #uspd_party
 - #left_struggle
 
@@ -38,6 +39,7 @@ new-page: true
 Rather than relying on random cards, we can instead choose directly which actions we want to take.
 
 - #kpd_party
+- #kapd_party
 - #uspd_party
 - #left_struggle
 - @root: Return to main

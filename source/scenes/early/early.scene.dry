@@ -98,7 +98,7 @@ if (adv) {
     const t = Q.early_base ? Q.time + 1 : Q.time, b = base(t), old = Q.early_base;
     for (const k in b) {
         // what the player has changed fades slowly, by a few per cent a month
-        const keep = Q.player_left && k.endsWith(Q.player_party == 'kpd' ? '_kpd' : '_sapd') ? 0.975 : CL.some(c => k.startsWith(c + '_')) ? 0.96 : 0.98;
+        const keep = Q.player_left && Q.player_party != 'kapd' && k.endsWith(Q.player_party == 'kpd' ? '_kpd' : '_sapd') ? 0.975 : CL.some(c => k.startsWith(c + '_')) ? 0.96 : 0.98;
         const d = old ? ((Q[k] || 0) - old[k]) * keep : 0;
         Q[k] = Math.max(['inflation', 'economic_growth'].includes(k) ? -20 : 0, b[k] + d);
         if (k == 'reichswehr_loyalty' || k == 'prussian_police_loyalty') Q[k] = Math.min(1, Q[k]);
@@ -220,9 +220,9 @@ if (at >= 1) {
     if (Q.player_left) {
         // the party of 1927 goes on in left/left_turn
         Q.l_pending = ""; Q.l_newgov = 'marx'; Q.l_newpgov = 'weimar'; Q.l_seen_programme = 1; Q.l_last_time = 1; Q.rfb_strength = Math.max(100, Q.rfb_strength);
-        if (Q.player_party == 'kpd') { Q.l_f1_name = "Thälmann's followers"; Q.l_f2_name = 'conciliators'; } else Q.l_f3_name = 'opposition communists';
-        Q.l_def = Math.max(Q.l_def, Q.player_party == 'kpd' ? 30 : 12); for (const k of ["g_w", "g_l", "g_s"]) Q[k] = Math.min(1, Q[k] || 0); if (Q.player_party == "kpd") Q.workers_militia = Math.max(25, Q.workers_militia);
-        Q.sapd_name = Q.player_party == 'kpd' ? 'SAPD' : Q.l_name;
+        if (Q.player_party == 'kpd') { Q.l_f1_name = "Thälmann's followers"; Q.l_f2_name = 'conciliators'; } else if (Q.player_party == 'kapd') Q['l_seen_founding'] = 1; else Q.l_f3_name = 'opposition communists';
+        Q.l_def = Math.max(Q.l_def, Q.player_party == 'kpd' ? 30 : Q.player_party == 'kapd' ? 22 : 12); for (const k of ["g_w", "g_l", "g_s"]) Q[k] = Math.min(1, Q[k] || 0); if (Q.player_party == "kpd") Q.workers_militia = Math.max(25, Q.workers_militia);
+        Q.sapd_name = Q.player_party != 'uspd' ? 'SAPD' : Q.l_name;
     }
 }
 !}

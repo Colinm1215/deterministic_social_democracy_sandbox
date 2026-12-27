@@ -48,7 +48,7 @@ subtitle: Clara Zetkin has led the socialist women's movement for decades, and s
 is-card: true
 card-image: img/workers.jpg
 tags: left_add
-view-if: l_adv_zetkin != 1 and l_n_adv < 3 and (year < 1933 or (year = 1933 and month < 7)) and (early != 1 or l_ok_zetkin = 1)
+view-if: (l_adv_zetkin != 1 and l_n_adv < 3 and (year < 1933 or (year = 1933 and month < 7)) and (early != 1 or l_ok_zetkin = 1)) and player_party != "kapd"
 on-arrival: l_adv_zetkin = 1; l_n_adv += 1; l_changed = 1
 go-to: committee
 
@@ -65,7 +65,7 @@ subtitle: Willi Münzenberg runs the party's publishing houses, films and campai
 is-card: true
 card-image: img/paper.jpg
 tags: left_add
-view-if: l_adv_munzenberg != 1 and l_n_adv < 3 and (player_party = "kpd") and (early != 1 or l_ok_munzenberg = 1)
+view-if: (l_adv_munzenberg != 1 and l_n_adv < 3 and (player_party = "kpd") and (early != 1 or l_ok_munzenberg = 1)) and player_party != "kapd"
 on-arrival: l_adv_munzenberg = 1; l_n_adv += 1; l_changed = 1
 go-to: committee
 
@@ -133,7 +133,7 @@ subtitle: Wilhelm Pieck is a founding member of the <span style="color: #700000;
 is-card: true
 card-image: img/poster_1.png
 tags: left_add
-view-if: l_adv_pieck != 1 and l_n_adv < 3 and (player_party = "kpd")
+view-if: (l_adv_pieck != 1 and l_n_adv < 3 and (player_party = "kpd")) and player_party != "kapd"
 on-arrival: l_adv_pieck = 1; l_n_adv += 1; l_changed = 1
 go-to: committee
 
@@ -269,7 +269,7 @@ subtitle: Paul Levi is a lawyer and former leader of the <span style="color: #70
 is-card: true
 card-image: img/portraits/LeviPaul.jpg
 tags: left_add
-view-if: l_adv_levi != 1 and l_n_adv < 3 and ((early != 1 and (player_party = "uspd" and (year < 1930 or (year = 1930 and month < 2)))) or (early = 1 and l_ok_levi = 1))
+view-if: (l_adv_levi != 1 and l_n_adv < 3 and ((early != 1 and (player_party = "uspd" and (year < 1930 or (year = 1930 and month < 2)))) or (early = 1 and l_ok_levi = 1))) and player_party != "kapd"
 on-arrival: l_adv_levi = 1; l_n_adv += 1; l_changed = 1
 go-to: committee
 
@@ -369,7 +369,7 @@ title: Fill the Sportpalast.
 subtitle: Popular with workers and the unemployed. Internal dissent falls.
 choose-if: advisor_action_timer <= 0
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
-on-arrival: advisor_action_timer = 6; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; l_unity += 3
+on-arrival: advisor_action_timer = 6; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; l_unity += 3; l_aau += 2*(3*l_eff) if player_party = "kapd"; l_aau += 1*(3*l_eff) if player_party = "kapd"
 
 The hall is full, and thousands listen outside.
 
@@ -402,7 +402,7 @@ title: "Not a favour. A right."
 subtitle: Popular with workers, Catholics and the new middle class. Members get more say.
 choose-if: advisor_action_timer <= 0
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
-on-arrival: advisor_action_timer = 6; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; catholics_kpd += 1*l_eff if player_party = "kpd"; catholics_sapd += 1*l_eff if player_party = "uspd"; new_middle_kpd += 1*l_eff if player_party = "kpd"; new_middle_sapd += 1*l_eff if player_party = "uspd"; l_dem += 3
+on-arrival: advisor_action_timer = 6; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; catholics_kpd += 1*l_eff if player_party = "kpd"; catholics_sapd += 1*l_eff if player_party = "uspd"; new_middle_kpd += 1*l_eff if player_party = "kpd"; new_middle_sapd += 1*l_eff if player_party = "uspd"; l_dem += 3; l_aau += 2*(3*l_eff) if player_party = "kapd"
 go-to: root
 
 @zetkin_front
@@ -481,7 +481,7 @@ title: Write a pamphlet.
 subtitle: Popular with the unemployed. Relations with the SPD worsen. Moscow will approve.
 choose-if: advisor_action_timer <= 0
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
-on-arrival: advisor_action_timer = 6; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; l_moscow += 4; l_spd -= 4
+on-arrival: advisor_action_timer = 6; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; l_moscow += 4; l_spd -= 4; l_aau += 1*(3*l_eff) if player_party = "kapd"
 go-to: root
 
 The pamphlet is distributed among the unemployed.
@@ -590,7 +590,7 @@ title: Run the Red Aid.
 subtitle: Popular with the unemployed and workers. State repression declines.
 choose-if: advisor_action_timer <= 0
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
-on-arrival: advisor_action_timer = 6; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_repress -= 3
+on-arrival: advisor_action_timer = 6; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_repress -= 3; l_aau += 1*(2*l_eff) if player_party = "kapd"; l_aau += 2*(2*l_eff) if player_party = "kapd"
 go-to: root
 
 More prisoners and their families receive support.
@@ -627,7 +627,7 @@ title: Win over skilled workers.
 subtitle: Popular with workers. Strengthens our organization in the factories.
 choose-if: advisor_action_timer <= 0
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
-on-arrival: advisor_action_timer = 6; l_org += 7; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"
+on-arrival: advisor_action_timer = 6; l_org += 7; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_aau += 2*(1*l_eff) if player_party = "kapd"
 go-to: root
 
 Experienced works councillors support us.
@@ -653,7 +653,7 @@ title: Accuse the murderers of Karl Liebknecht.
 subtitle: Popular with workers. State repression declines. Takes voters from the SPD. Strengthens the [+ l_f1_name +].
 choose-if: advisor_action_timer <= 0
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
-on-arrival: advisor_action_timer = 6; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; l_repress -= 4; workers_spd -= 1; l_f1 += 4
+on-arrival: advisor_action_timer = 6; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; l_repress -= 4; workers_spd -= 1; l_f1 += 4; l_aau += 2*(3*l_eff) if player_party = "kapd"
 go-to: root
 
 He publishes new evidence about the murders of January 1919.
@@ -689,7 +689,7 @@ title: Speak in the Reichstag.
 subtitle: Popular with workers, the unemployed and the new middle class.
 choose-if: advisor_action_timer <= 0
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
-on-arrival: advisor_action_timer = 6; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; new_middle_kpd += 1*l_eff if player_party = "kpd"; new_middle_sapd += 1*l_eff if player_party = "uspd"
+on-arrival: advisor_action_timer = 6; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; new_middle_kpd += 1*l_eff if player_party = "kpd"; new_middle_sapd += 1*l_eff if player_party = "uspd"; l_aau += 2*(2*l_eff) if player_party = "kapd"; l_aau += 1*(2*l_eff) if player_party = "kapd"
 go-to: root
 
 He attacks the emergency decrees and the army budget.
@@ -761,7 +761,7 @@ title: Win over the <span style="color: #c00000;">**SPD**</span> in Saxony.
 subtitle: Popular with workers. Relations with the SPD worsen. Takes voters from the SPD. Strengthens our organization in the factories.
 choose-if: advisor_action_timer <= 0
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
-on-arrival: advisor_action_timer = 6; workers_kpd += 4*l_eff if player_party = "kpd"; workers_sapd += 4*l_eff if player_party = "uspd"; workers_spd -= 3; l_spd -= 3; l_org += 3
+on-arrival: advisor_action_timer = 6; workers_kpd += 4*l_eff if player_party = "kpd"; workers_sapd += 4*l_eff if player_party = "uspd"; workers_spd -= 3; l_spd -= 3; l_org += 3; l_aau += 2*(4*l_eff) if player_party = "kapd"
 go-to: root
 
 Some branches in Zwickau and Leipzig come over to us.
@@ -797,7 +797,7 @@ title: Campaign in Saxony.
 subtitle: Popular with workers and Catholics. [? if early != 1 or year >= 1923 : Weakens the NSDAP. ?]
 choose-if: advisor_action_timer <= 0
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
-on-arrival: advisor_action_timer = 6; workers_nsdap -= 1.8; unemployed_nsdap -= 3.0; new_middle_nsdap -= 1.8; old_middle_nsdap -= 1.8; rural_nsdap -= 1.8; catholics_nsdap -= 0.6; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; catholics_kpd += 1*l_eff if player_party = "kpd"; catholics_sapd += 1*l_eff if player_party = "uspd"
+on-arrival: advisor_action_timer = 6; workers_nsdap -= 1.8; unemployed_nsdap -= 3.0; new_middle_nsdap -= 1.8; old_middle_nsdap -= 1.8; rural_nsdap -= 1.8; catholics_nsdap -= 0.6; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; catholics_kpd += 1*l_eff if player_party = "kpd"; catholics_sapd += 1*l_eff if player_party = "uspd"; l_aau += 2*(2*l_eff) if player_party = "kapd"
 go-to: root
 
 The hall is full[? if early != 1 : , although the <span style="color: #7A3C00;">**SA**</span> tried to prevent the meeting ?].
@@ -807,7 +807,7 @@ title: Speak to the metalworkers.
 subtitle: Popular with workers. Strengthens our organization in the factories.
 choose-if: advisor_action_timer <= 0
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
-on-arrival: advisor_action_timer = 6; l_org += 6; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"
+on-arrival: advisor_action_timer = 6; l_org += 6; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_aau += 2*(2*l_eff) if player_party = "kapd"
 go-to: root
 
 She speaks about wages and the role of women in the factories.
@@ -869,7 +869,7 @@ title: Take on the Reich prosecutor Jorns.
 subtitle: Popular with the new middle class and workers. State repression declines.
 choose-if: advisor_action_timer <= 0
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
-on-arrival: advisor_action_timer = 6; l_repress -= 7; new_middle_kpd += 3*l_eff if player_party = "kpd"; new_middle_sapd += 3*l_eff if player_party = "uspd"; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"
+on-arrival: advisor_action_timer = 6; l_repress -= 7; new_middle_kpd += 3*l_eff if player_party = "kpd"; new_middle_sapd += 3*l_eff if player_party = "uspd"; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_aau += 2*(2*l_eff) if player_party = "kapd"
 
 Levi shows in court how the prosecutor helped the murderers of Luxemburg and Liebknecht.
 
@@ -940,7 +940,7 @@ title: The mass strike.
 subtitle: Popular with workers and the unemployed. Brings the workers of all parties closer together. Members get more say.
 choose-if: advisor_action_timer <= 0
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
-on-arrival: advisor_action_timer = 6; workers_kpd += 4*l_eff if player_party = "kpd"; workers_sapd += 4*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_front += 6; l_dem += 5
+on-arrival: advisor_action_timer = 6; workers_kpd += 4*l_eff if player_party = "kpd"; workers_sapd += 4*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; l_front += 6; l_dem += 5; l_aau += 2*(4*l_eff) if player_party = "kapd"; l_aau += 1*(2*l_eff) if player_party = "kapd"
 
 She speaks about the crisis, the mass strike and the seizure of power by the councils.
 
@@ -975,7 +975,7 @@ title: Lead the youth league.
 subtitle: Popular with the unemployed. Strengthens the Red Guards. The state will respond with repression.
 choose-if: advisor_action_timer <= 0
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
-on-arrival: advisor_action_timer = 6; l_def += 7; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; l_repress += 3
+on-arrival: advisor_action_timer = 6; l_def += 7; unemployed_kpd += 3*l_eff if player_party = "kpd"; unemployed_sapd += 3*l_eff if player_party = "uspd"; l_repress += 3; l_aau += 1*(3*l_eff) if player_party = "kapd"
 go-to: root
 
 Many young workers join.
@@ -985,7 +985,7 @@ title: Call for demonstrations.
 subtitle: Popular with workers. Unrest among the workers grows. Brings the workers of all parties closer together.
 choose-if: advisor_action_timer <= 0
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
-on-arrival: advisor_action_timer = 6; l_unrest += 7; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; l_front += 3
+on-arrival: advisor_action_timer = 6; l_unrest += 7; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; l_front += 3; l_aau += 2*(3*l_eff) if player_party = "kapd"
 go-to: root
 
 Large demonstrations take place in Berlin, although they have been banned.
@@ -1021,7 +1021,7 @@ title: Set up a secret printing press.
 subtitle: Popular with workers. Internal dissent falls.
 choose-if: advisor_action_timer <= 0
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
-on-arrival: advisor_action_timer = 6; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_unity += 5
+on-arrival: advisor_action_timer = 6; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; l_unity += 5; l_aau += 2*(2*l_eff) if player_party = "kapd"
 go-to: root
 
 

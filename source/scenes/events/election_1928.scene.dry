@@ -1673,7 +1673,7 @@ if (window && d3) {
     }
 }
 !}
-go-to: left_early.after_reich if player_left = 1 and early = 1; left_government.form if player_left = 1 and early != 1; early_gov.form if early = 1 and player_left != 1; achievement_check_e if player_left != 1 and early != 1
+go-to: left_kapd.after_reich if player_left = 1 and player_party = "kapd"; left_early.after_reich if player_left = 1 and player_party != "kapd" and early = 1; left_government.form if player_left = 1 and player_party != "kapd" and early != 1; early_gov.form if early = 1 and player_left != 1; achievement_check_e if player_left != 1 and early != 1
 
 = Election results
 

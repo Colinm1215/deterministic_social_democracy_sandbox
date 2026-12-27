@@ -68,7 +68,7 @@ face-image: img/reichstag_fire.jpg
 
 = Underground
 
-[? if player_party = "kpd" : The leader of the party has been arrested, together with ten thousand members. ?][? if player_party = "uspd" : The **[+ l_name +]** has dissolved itself officially, and continues to work in secret. Some of its leaders have escaped across the border. ?]
+[? if player_party = "kpd" : The leader of the party has been arrested, together with ten thousand members. ?][? if player_party = "kapd" : Our members have worked in secret before. The factory organizations destroy their lists, and become groups of friends who meet for hiking and chess. ?][? if player_party = "uspd" : The **[+ l_name +]** has dissolved itself officially, and continues to work in secret. Some of its leaders have escaped across the border. ?]
 
 [? if l_illegal >= 2 : The secret groups that we had prepared remain undiscovered for years. ?][? if l_illegal < 2 : We had prepared too little for illegal work, and most of our groups are discovered within a few months. ?] [? if l_front >= 50 : In the camps, Social Democrats and Communists help each other. ?][? if l_front < 50 : Even in the camps, Social Democrats and Communists blame each other. ?]
 
