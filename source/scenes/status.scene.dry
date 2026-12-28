@@ -59,34 +59,36 @@ Internal dissent: [+ dissent_percent : dissent +] [+ dissent_percent_disp +]
 
 Prussian Minister-President: [? if prussia_leader = "Hirsch" : <span style="color: #c00000;">Hirsch</span> (<span style="color: #c00000;">**SPD**</span>) ?][? if prussia_leader = "Braun" and (chancellor != nsdap_chancellor or (rubicon_mini and not game_over)): <span style="color: #c00000;">Braun</span> (<span style="color: #c00000;">**SPD**</span>)?][? if prussia_leader = "Rosenfeld" and not left_split and (chancellor != nsdap_chancellor or (rubicon_mini and not game_over)): <span style="color: #c00000;">Rosenfeld</span> (<span style="color: #c00000;">**SPD**</span>)?][? if prussia_leader = "Rosenfeld" and left_split and (chancellor != nsdap_chancellor or (rubicon_mini and not game_over)): <span style="color: #9B0000;">Rosenfeld</span> (<span style="color: #9B0000;">**SAPD**</span>)?][? if prussia_leader = "Stegerwald" and (chancellor != nsdap_chancellor or (rubicon_mini and not game_over)): <span style="color: #000000;">Stegerwald</span> (<span style="color: #000000;">**[+ z_party_name +]**</span>)?][? if prussia_leader = "Brüning" and (chancellor != nsdap_chancellor or (rubicon_mini and not game_over)): <span style="color: #000000;">Brüning</span> (<span style="color: #000000;">**[+ z_party_name +]**</span>)?][? if prussia_leader = "Luther" and (chancellor != nsdap_chancellor or (rubicon_mini and not game_over)) and not lvp_formed and dvp_exist: <span style="color: #C0A054;">Luther</span> (<span style="color: #C0A054;">**DVP**</span>)?][? if prussia_leader = "Luther" and (chancellor != nsdap_chancellor or (rubicon_mini and not game_over)) and not lvp_formed and not dvp_exist: <span style="color: #D3C24D;">Luther</span> (<span style="color: #D3C24D;">**DVP**</span>)?][? if prussia_leader = "Luther" and (chancellor != nsdap_chancellor or (rubicon_mini and not game_over)) and lvp_formed: <span style="color: #FFCC00;">Luther</span> (<span style="color: #FFCC00;">**LVP**</span>)?][? if prussia_leader = "Goring": <span style="color: #7A3C00;">Göring</span> (<span style="color: #7A3C00;">**NSDAP**</span>)?][? if (prussia_leader = "Papen" or (chancellor == nsdap_chancellor and (not rubicon_mini or game_over)) and not prussia_leader == "Goring") and started: <span style="color: #808080;">Papen</span> (<span style="color: #808080;">I</span>)?][? if prussia_leader = "Schleicher" and (chancellor != nsdap_chancellor or (rubicon_mini and not game_over)): [? if not dnef_formed: <span style="color: #808080;">Schleicher</span>?][? if dnef_formed: <span style="color: #BFC8CC;">Schleicher</span>?] ([? if not dnef_formed: <span style="color: #808080;">I</span>?][? if dnef_formed: <span style="color: #BFC8CC;">**DNEF**</span>?])?][? if prussia_leader = "Goerdeler" and (chancellor != nsdap_chancellor or (rubicon_mini and not game_over)): <span style="color: #808080;">Goerdeler</span> (<span style="color: #808080;">I</span>)?][? if prussia_leader = "Strasser" and (chancellor != nsdap_chancellor or (rubicon_mini and not game_over)): <span style="color: #6A1E1E;">Strasser</span> (<span style="color: #6A1E1E;">**DSU**</span>)?][? if prussia_leader = "joavig" and (chancellor != nsdap_chancellor or (rubicon_mini and not game_over)): <span style="color: #700000;">joavig</span> (<span style="color: #7A3C00;">**NSDAP**</span>)?]
 
-Reichstag composition:
+[? if early = 1 and n_elections = 0 : Seats in the old Reichstag, elected in 1912: ?][? if early != 1 or n_elections > 0 : Reichstag composition: ?]
+
+[? if early = 1 and n_elections = 0 : <span class="tooltip-text" title="Social Democratic Party of Germany, before its split" style="color: #c00000;">**SPD**</span>: [+ spd_r +]% <span class="tooltip-text" title="Center Party" style="color: #000000;">**Z**</span>: [+ z_r +]% <span class="tooltip-text" title="Progressive People's Party. Most of it joins the DDP." style="color: #D3C24D;">**Progressives**</span>: [+ ddp_r +]% <span class="tooltip-text" title="National Liberal Party. Most of it joins the DVP." style="color: #C0A054;">**National Liberals**</span>: [+ dvp_r +]% <span class="tooltip-text" title="German Conservatives and Reich Party. They join the DNVP." style="color: #3E88B3;">**Conservatives**</span>: [+ dnvp_r +]% **Others**: [+ other_r +]% ?]
 
 # 1928: 30, 1930: 25, 1932: 22
 
-[? if dnef_formed: <span class="tooltip-text" title="German National Unity Front" style="color: #BFC8CC;">**DNEF**</span>: [+ dnef_r +]% ?]
-<span class="tooltip-text" title="Social Democratic Party of Germany" style="color: #c00000;">**SPD**</span>: [+ spd_r +]%
-[? if sapd_formed and sapd_r > 0: <span class="tooltip-text" title="[+ sapd_name +]" style="color: #9B0000;">**[+ sapd_name +]**</span>: [+ sapd_r +]% ?]
+[? if early != 1 or n_elections > 0 : [? if dnef_formed: <span class="tooltip-text" title="German National Unity Front" style="color: #BFC8CC;">**DNEF**</span>: [+ dnef_r +]% ?] ?]
+[? if early != 1 or n_elections > 0 : <span class="tooltip-text" title="Social Democratic Party of Germany" style="color: #c00000;">**SPD**</span>: [+ spd_r +]% ?]
+[? if early != 1 or n_elections > 0 : [? if sapd_formed and sapd_r > 0: <span class="tooltip-text" title="[+ sapd_name +]" style="color: #9B0000;">**[+ sapd_name +]**</span>: [+ sapd_r +]% ?] ?]
 # 1928: 15, 1930: 15, 1932: 
-[? if started: [? if z_party_name != "CVP": <span class="tooltip-text" title="Center Party + Bavarian People's Party"><span style="color: #000000;">**[+ z_party_name +]**</span> + <span style="color: #A2D8E0;">**BVP**</span></span>?][? if z_party_name == "CVP": <span class="tooltip-text" title="Christian People's Party + Bavarian People's Party"><span style="color: #000000;">**[+ z_party_name +]**</span> + <span style="color: #A2D8E0;">**BVP**</span></span>?]?][? if not started: <span class="tooltip-text" title="Center Party + Bavarian People's Party"><span style="color: #000000;">**Z**</span> + <span style="color: #A2D8E0;">**BVP**</span></span> ?]: [+ z_r +]%
+[? if early != 1 or n_elections > 0 : [? if started: [? if z_party_name != "CVP": <span class="tooltip-text" title="Center Party + Bavarian People's Party"><span style="color: #000000;">**[+ z_party_name +]**</span> + <span style="color: #A2D8E0;">**BVP**</span></span>?][? if z_party_name == "CVP": <span class="tooltip-text" title="Christian People's Party + Bavarian People's Party"><span style="color: #000000;">**[+ z_party_name +]**</span> + <span style="color: #A2D8E0;">**BVP**</span></span>?]?][? if not started: <span class="tooltip-text" title="Center Party + Bavarian People's Party"><span style="color: #000000;">**Z**</span> + <span style="color: #A2D8E0;">**BVP**</span></span> ?]: [+ z_r +]% ?]
 # 1928: 10, 1930: 13
-<span class="tooltip-text" title="Communist Party of Germany" style="color: #700000;">**KPD**</span>: [+ kpd_r +]%
+[? if early != 1 or n_elections > 0 : [? if early = 1 and time < -107 and player_party != "kpd" : <span class="tooltip-text" title="The left wing of the USPD. It founds the KPD at the turn of the year." style="color: #700000;">**Spartacus League**</span>?][? if early != 1 or time >= -107 or player_party = "kpd" : <span class="tooltip-text" title="Communist Party of Germany" style="color: #700000;">**KPD**</span>?]: [+ kpd_r +]% ?]
 # 1928: 5, 1930: 4 (as DStP)
-[? if lvp_formed: <span class="tooltip-text" title="Liberal People's Party" style="color: #FFCC00;">**LVP**</span>: [+ lvp_r +]% ?]
-[? if (not lvp_formed or not ddp_name) : [? if not ddp_name:<span class="tooltip-text" title="German Democratic Party" style="color: #D3C24D;">**DDP**</span>?][? if ddp_name = "DDP":<span class="tooltip-text" title="German Democratic Party" style="color: #D3C24D;">**[+ ddp_name +]**</span>?][? if ddp_name = "DStP":<span class="tooltip-text" title="German State Party" style="color: #D3C24D;">**[+ ddp_name +]**</span>?]: [+ ddp_r +]% ?]
+[? if early != 1 or n_elections > 0 : [? if lvp_formed: <span class="tooltip-text" title="Liberal People's Party" style="color: #FFCC00;">**LVP**</span>: [+ lvp_r +]% ?] ?]
+[? if early != 1 or n_elections > 0 : [? if (not lvp_formed or not ddp_name) : [? if not ddp_name:<span class="tooltip-text" title="German Democratic Party" style="color: #D3C24D;">**DDP**</span>?][? if ddp_name = "DDP":<span class="tooltip-text" title="German Democratic Party" style="color: #D3C24D;">**[+ ddp_name +]**</span>?][? if ddp_name = "DStP":<span class="tooltip-text" title="German State Party" style="color: #D3C24D;">**[+ ddp_name +]**</span>?]: [+ ddp_r +]% ?] ?]
 # 1928: 9, 1930: 5
-[? if not lvp_formed and dvp_exist : <span class="tooltip-text" title="German People's Party" style="color: #C0A054;">**DVP**</span>: [+ dvp_r +]% ?]
-[? if kvp_formed and not dnvp_dvp_formed : <span class="tooltip-text" title="Conservative People's Party" style="color: #0087DC;">**KVP**</span>: [+ kvp_r +]% ?]
-[? if dnvp_dvp_formed: <span class="tooltip-text" title="Free Conserative Party" style="color: #00C0FF;">**FKP**</span>: [+ kvp_r +]% ?]
+[? if early != 1 or n_elections > 0 : [? if not lvp_formed and dvp_exist : <span class="tooltip-text" title="German People's Party" style="color: #C0A054;">**DVP**</span>: [+ dvp_r +]% ?] ?]
+[? if early != 1 or n_elections > 0 : [? if kvp_formed and not dnvp_dvp_formed : <span class="tooltip-text" title="Conservative People's Party" style="color: #0087DC;">**KVP**</span>: [+ kvp_r +]% ?] ?]
+[? if early != 1 or n_elections > 0 : [? if dnvp_dvp_formed: <span class="tooltip-text" title="Free Conserative Party" style="color: #00C0FF;">**FKP**</span>: [+ kvp_r +]% ?] ?]
 # 1928: 14, 1930: 7
-[? if not cvp_formed and not dnvp_defunct: <span class="tooltip-text" title="German National People's Party" style="color: #3E88B3;">**DNVP**</span>: [+ dnvp_r +]%?]
-[? if dnf_formed: <span class="tooltip-text" title="German National Front" style="color: #003755;">**DNF**</span>: [+ dnf_r +]% ?]
+[? if early != 1 or n_elections > 0 : [? if not cvp_formed and not dnvp_defunct: <span class="tooltip-text" title="German National People's Party" style="color: #3E88B3;">**DNVP**</span>: [+ dnvp_r +]%?] ?]
+[? if early != 1 or n_elections > 0 : [? if dnf_formed: <span class="tooltip-text" title="German National Front" style="color: #003755;">**DNF**</span>: [+ dnf_r +]% ?] ?]
 # 1928: 3, 1930: 18
-[? if dsu_exist: <span class="tooltip-text" title="German Social Union" style="color: #6A1E1E;">**DSU**</span>: [+ dsu_r +]%?]
-[? if not nsdap_split: <span class="tooltip-text" title="National-Socialist German Worker's Party (Nazis)" style="color: #7A3C00;">**NSDAP**</span>: [+ nsdap_r +]%?]
-[? if nsdap_split: <span class="tooltip-text" title="National-Socialist German Worker's Party (Nazis)" style="color: #7A3C00;">**NSDAP**</span>: [+ nsdap_hitler_r +]%?]
-[? if nvf_exist: <span class="tooltip-text" title="National People's Front" style="color: #142e20;">**NVF**</span>: [+ nvf_r +]%?]
+[? if early != 1 or n_elections > 0 : [? if dsu_exist: <span class="tooltip-text" title="German Social Union" style="color: #6A1E1E;">**DSU**</span>: [+ dsu_r +]%?] ?]
+[? if early != 1 or n_elections > 0 : [? if not nsdap_split and (early != 1 or time >= -94) : <span class="tooltip-text" title="National-Socialist German Worker's Party (Nazis)" style="color: #7A3C00;">**NSDAP**</span>: [+ nsdap_r +]%?] ?]
+[? if early != 1 or n_elections > 0 : [? if nsdap_split: <span class="tooltip-text" title="National-Socialist German Worker's Party (Nazis)" style="color: #7A3C00;">**NSDAP**</span>: [+ nsdap_hitler_r +]%?] ?]
+[? if early != 1 or n_elections > 0 : [? if nvf_exist: <span class="tooltip-text" title="National People's Front" style="color: #142e20;">**NVF**</span>: [+ nvf_r +]%?] ?]
 # 1928: 9, 1930: 10
-**Others**: [+ other_r +]%
+[? if early != 1 or n_elections > 0 : **Others**: [+ other_r +]% ?]
 
 [? if spd_in_government = 1 : Budget: [+ budget +] ?]
 
@@ -214,7 +216,9 @@ Q.center_dissent_disp = Math.round(Q.center_dissent);
 
 [? if not lvp_formed and dvp_exist: <span class="tooltip-text" title="German People's Party" style="color: #C0A054;">**DVP**</span>: [+ dvp_relation : relationships +] [+ dvp_relation_disp +] ?]
 
-<span class="tooltip-text" title="Communist Party of Germany" style="color: #700000;">**KPD**</span>: [+ kpd_relation : relationships +] [+ kpd_relation_disp +]
+[? if early = 1 and sapd_formed and not uspd_merged : <span class="tooltip-text" title="Independent Social Democratic Party of Germany" style="color: #9B0000;">**USPD**</span>: [+ uspd_relation : relationships +] [+ uspd_relation_disp +] ?]
+
+[? if early = 1 and time < -107 and player_party != "kpd" : <span class="tooltip-text" title="The left wing of the USPD. It founds the KPD at the turn of the year." style="color: #700000;">**Spartacus League**</span>?][? if early != 1 or time >= -107 or player_party = "kpd" : <span class="tooltip-text" title="Communist Party of Germany" style="color: #700000;">**KPD**</span>?]: [+ kpd_relation : relationships +] [+ kpd_relation_disp +]
 
 [? if kvp_formed and not dnvp_dvp_formed : <span class="tooltip-text" title="Conservative People's Party" style="color: #0087DC;">**KVP**</span>: [+ kvp_relation : relationships +] [+ kvp_relation_disp +] ?]
 
@@ -224,7 +228,7 @@ Q.center_dissent_disp = Math.round(Q.center_dissent);
 
 [? if dnf_formed : <span class="tooltip-text" title="German National Front" style="color: #003755;">**DNF**</span>: [+ dnf_relation : relationships +] [+ dnf_relation_disp +]  ?]
 
-<span class="tooltip-text" title="National-Socialist German Worker's Party (Nazis)" style="color: #7A3C00;">**NSDAP**</span>[? if nsdap_split: (and its splinters)?]: [+ nsdap_relation : relationships +]  [+ nsdap_relation_disp +] 
+[? if early != 1 or time >= -94 : <span class="tooltip-text" title="National-Socialist German Worker's Party (Nazis)" style="color: #7A3C00;">**NSDAP**</span>[? if nsdap_split: (and its splinters)?]: [+ nsdap_relation : relationships +]  [+ nsdap_relation_disp +] ?]
 
 = Foreign relations
 
@@ -253,7 +257,9 @@ Soviet relations: [+ soviet_relation +]
 
 [? if not lvp_formed and dvp_exist and ddp_name != 0 and dvp_dnef: <span class="tooltip-text" title="German People's Party" style="color: #C0A054;">**DVP**</span>: National Liberalism ([+ dvp_leader +])?]
 
-[? if not ddp_name: UNINITIALIZED ?][? if ddp_name != 0: <span class="tooltip-text" title="Communist Party of Germany" style="color: #700000;">**KPD**</span>: [? if kpd_leader = "Conciliators" and not p_rosa_kpd: United Front Marxism-Leninism?][? if p_rosa_kpd: Luxemburgism (Luxemburg)?][? if kpd_leader = "Thälmann": Third Period Marxism-Leninism?][? if not p_rosa_kpd: ([+ kpd_leader +])?]?]
+[? if early = 1 and sapd_formed and not uspd_merged : <span class="tooltip-text" title="Independent Social Democratic Party of Germany" style="color: #9B0000;">**USPD**</span>: [? if time < -97 : Centrist Marxism (Haase)?][? if time >= -97 : Council Socialism (Crispien)?] ?]
+
+[? if not ddp_name: UNINITIALIZED ?][? if ddp_name != 0: [? if early = 1 and time < -107 and player_party != "kpd" : <span class="tooltip-text" title="The left wing of the USPD. It founds the KPD at the turn of the year." style="color: #700000;">**Spartacus League**</span>?][? if early != 1 or time >= -107 or player_party = "kpd" : <span class="tooltip-text" title="Communist Party of Germany" style="color: #700000;">**KPD**</span>?]: [? if kpd_leader = "Conciliators" and not p_rosa_kpd: United Front Marxism-Leninism ?][? if p_rosa_kpd or kpd_leader = "Luxemburg" : Luxemburgism (Luxemburg)?][? if kpd_leader = "Levi" or kpd_leader = "Brandler" : United Front Communism ?][? if kpd_leader = "Fischer" : Ultra-left Communism ?][? if kpd_leader = "Thälmann" and early = 1 : Marxism-Leninism ?][? if kpd_leader = "Thälmann" and early != 1 : Third Period Marxism-Leninism ?][? if not p_rosa_kpd and kpd_leader != "Luxemburg" : ([+ kpd_leader +])?]?]
 
 [? if kvp_formed and not dnvp_dvp_formed: <span class="tooltip-text" title="Conservative People's Party" style="color: #0087DC;">**KVP**</span>: [? if not kvp_dnef: Christian Conservatism?][? if kvp_dnef: National Conservatism?] ([+ kvp_leader +])?]
 
@@ -267,7 +273,7 @@ Soviet relations: [+ soviet_relation +]
 
 [? if dsu_exist: <span class="tooltip-text" title="German Social Union" style="color: #6A1E1E;">**DSU**</span>: [? if not dsu_alt: Strasserism?][? if dsu_alt: Center Nazism?] ([+ dsu_leader +])?]
 
-[? if not ddp_name: UNINITIALIZED ?][? if ddp_name != 0: <span class="tooltip-text" title="National-Socialist German Worker's Party (Nazis)" style="color: #7A3C00;">**NSDAP**</span>: National Socialism ([+ nsdap_leader +])?]
+[? if not ddp_name: UNINITIALIZED ?][? if ddp_name != 0 and (early != 1 or time >= -94) : <span class="tooltip-text" title="National-Socialist German Worker's Party (Nazis)" style="color: #7A3C00;">**NSDAP**</span>: National Socialism ([? if early = 1 and time < -77 : Drexler?][? if early != 1 or time >= -77 : [+ nsdap_leader +]?])?]
 
 [? if nvf_exist: <span class="tooltip-text" title="National People's Front" style="color: #142e20;">**NVF**</span>: Revolutionary Volkism (Röhm)?]
 
@@ -293,7 +299,7 @@ Soviet relations: [+ soviet_relation +]
 
 [? if dsu_exist: <span class="tooltip-text" title="German Social Union" style="color: #6A1E1E;">**DSU**</span>: none ?]
 
-<span class="tooltip-text" title="National-Socialist German Worker's Party (Nazis)" style="color: #7A3C00;">**NSDAP**</span>: [? if industrial_nsdap_backing == 0: none?][? if industrial_nsdap_backing == 1: low?][? if industrial_nsdap_backing == 2: medium?]
+[? if early != 1 or time >= -94 : <span class="tooltip-text" title="National-Socialist German Worker's Party (Nazis)" style="color: #7A3C00;">**NSDAP**</span>: [? if industrial_nsdap_backing == 0: none?][? if industrial_nsdap_backing == 1: low?][? if industrial_nsdap_backing == 2: medium?] ?]
 
 [? if nvf_exist: <span class="tooltip-text" title="National People's Front" style="color: #142e20;">**NVF**</span>: none ?]
 
@@ -315,6 +321,7 @@ Q.rb_strength_2 = Q.rb_strength.toFixed(1);
 Q.rfb_strength_2 = Q.rfb_strength.toFixed(1);
 Q.sh_strength_2 = Q.sh_strength.toFixed(1);
 Q.sa_strength_2 = Q.sa_strength.toFixed(1);
+for (const [k, d] of [['reichswehr_strength', 0], ['prussian_police_strength', 0], ['reichswehr_loyalty', 2], ['prussian_police_loyalty', 2], ['interior_police_loyalty', 2], ['rb_militancy', 2], ['rfb_militancy', 2], ['sh_militancy', 2], ['sa_militancy', 2], ['coup_progress', 1], ['capital_strike_progress', 1]]) Q[k + '_show'] = Math.round((Q[k] || 0) * 10 ** d) / 10 ** d;
 !}
 
 [? if g_on = 1 : <h1>Red Guards</h1> ?]
@@ -335,21 +342,21 @@ Q.sa_strength_2 = Q.sa_strength.toFixed(1);
 
 = Paramilitaries
 
-<span class="tooltip-text" title="The Reichsbanner Schwarz-Rot-Gold is a popular organization for defending democracy, mostly affiliated with the SPD." style="color: #c00000;">**Reichsbanner**</span> Strength: [+ rb_strength_2 +] thousand
+[? if early != 1 or time >= -46 : <span class="tooltip-text" title="The Reichsbanner Schwarz-Rot-Gold is a popular organization for defending democracy, mostly affiliated with the SPD." style="color: #c00000;">**Reichsbanner**</span> Strength: [+ rb_strength_2 +] thousand ?]
 
-<span style="color: #c00000;">**Reichsbanner**</span> Militarization: [+ rb_militancy : militancy +] [+ rb_militancy+]
+[? if early != 1 or time >= -46 : <span style="color: #c00000;">**Reichsbanner**</span> Militarization: [+ rb_militancy : militancy +] [+ rb_militancy_show +] ?]
 
-<span class="tooltip-text" title="The RFB (Rotfrontkämpferbund) is a communist group associated with the KPD." style="color: #8B0000;">**RFB**</span> Strength: [+ rfb_strength_2 +] thousand
+[? if early != 1 or rfb_strength > 0 : [? if early = 1 and time < -41 : <span class="tooltip-text" title="Armed workers' groups, mostly led by the KPD." style="color: #8B0000;">**Proletarian Hundreds**</span>?][? if early != 1 or time >= -41 : <span class="tooltip-text" title="The RFB (Rotfrontkämpferbund) is a communist group associated with the KPD." style="color: #8B0000;">**RFB**</span>?] Strength: [+ rfb_strength_2 +] thousand ?]
 
-<span style="color: #8B0000;">**RFB**</span> Militarization: [+ rfb_militancy : militancy +] [+ rfb_militancy+]
+[? if early != 1 or rfb_strength > 0 : [? if early = 1 and time < -41 : <span class="tooltip-text" title="Armed workers' groups, mostly led by the KPD." style="color: #8B0000;">**Proletarian Hundreds**</span>?][? if early != 1 or time >= -41 : <span style="color: #8B0000;">**RFB**</span>?] Militarization: [+ rfb_militancy : militancy +] [+ rfb_militancy_show +] ?]
 
-<span class="tooltip-text" title="The Stahlhelm is a right-wing organization of war veterans associated with the DNVP." style="color:#3E88B3;">**Stahlhelm**</span> Strength: [+ sh_strength_2 +] thousand
+[? if early != 1 or sh_strength > 0 : <span class="tooltip-text" title="The Stahlhelm is a right-wing organization of war veterans associated with the DNVP." style="color:#3E88B3;">**Stahlhelm**</span> Strength: [+ sh_strength_2 +] thousand ?]
 
-<span style="color: #3E88B3;">**Stahlhelm**</span> Militarization: [+ sh_militancy : militancy +] [+ sh_militancy+]
+[? if early != 1 or sh_strength > 0 : <span style="color: #3E88B3;">**Stahlhelm**</span> Militarization: [+ sh_militancy : militancy +] [+ sh_militancy_show +] ?]
 
-<span class="tooltip-text" title="The SA (Sturmabteilung) is the Nazi paramilitary." style="color: #7A3C00;">**SA**</span> Strength: [+ sa_strength_2 +] thousand
+[? if early != 1 or sa_strength > 0 : <span class="tooltip-text" title="The SA (Sturmabteilung) is the Nazi paramilitary." style="color: #7A3C00;">**SA**</span> Strength: [+ sa_strength_2 +] thousand ?]
 
-<span style="color: #7A3C00;">**SA**</span> Militarization: [+ sa_militancy : militancy +] [+ sa_militancy+]
+[? if early != 1 or sa_strength > 0 : <span style="color: #7A3C00;">**SA**</span> Militarization: [+ sa_militancy : militancy +] [+ sa_militancy_show +] ?]
 
 [? if year >= 1930 and not streetfighting_joever: <h1>Distribution of Power</h1> ?]
 
@@ -380,18 +387,18 @@ Q.sa_strength_2 = Q.sa_strength.toFixed(1);
 
 = Official military/paramilitaries
 
-Reichswehr: [+ reichswehr_strength +] thousand troops.
+Reichswehr: [+ reichswehr_strength_show +] thousand troops.
 
-Reichswehr Loyalty: [+ reichswehr_loyalty : loyalty +] [+ reichswehr_loyalty +]
+Reichswehr Loyalty: [+ reichswehr_loyalty : loyalty +] [+ reichswehr_loyalty_show +]
 
-Prussian police: [+ prussian_police_strength +] thousand members.
+Prussian police: [+ prussian_police_strength_show +] thousand members.
 
-Prussian police loyalty: [+ prussian_police_loyalty : loyalty +] [+ prussian_police_loyalty +]
+Prussian police loyalty: [+ prussian_police_loyalty : loyalty +] [+ prussian_police_loyalty_show +]
 
-[? if spd_in_government : Interior police loyalty: [+ interior_police_loyalty : loyalty +] [+ interior_police_loyalty +]?]
+[? if spd_in_government : Interior police loyalty: [+ interior_police_loyalty : loyalty +] [+ interior_police_loyalty_show +]?]
 
-Coup progress: [+ coup_progress +]
-Capital strike progress: [+ capital_strike_progress +]
+Coup progress: [+ coup_progress_show +]
+Capital strike progress: [+ capital_strike_progress_show +]
 
 @polls
 on-arrival: {!
@@ -412,7 +419,7 @@ Q.socialism_disp = Math.round(Q.socialism);
 
 <span style="color: #000000;">**[+ z_party_name +]**</span> + <span style="color: #A2D8E0;">**BVP**</span>: [+ z_votes +]%
 
-<span style="color: #700000;">**KPD**</span>: [+ kpd_votes +]%
+[? if early = 1 and time < -107 and player_party != "kpd" : <span style="color: #700000;">**Spartacus League**</span>?][? if early != 1 or time >= -107 or player_party = "kpd" : <span style="color: #700000;">**KPD**</span>?]: [+ kpd_votes +]%
 
 [? if not lvp_formed: [? if not ddp_name: <span style="color: #D3C24D;">**DDP**</span>?][? if ddp_name != 0: <span style="color: #D3C24D;">**[+ ddp_name +]**</span>?]: [+ ddp_votes +]% ?]
 
@@ -430,7 +437,7 @@ Q.socialism_disp = Math.round(Q.socialism);
 
 [? if dsu_exist: <span style="color: #6A1E1E;">**DSU**</span>: [+ dsu_votes +]% ?]
 
-[? if not nsdap_split: <span style="color: #7A3C00;">**NSDAP**</span>: [+ nsdap_votes +]% ?]
+[? if not nsdap_split and (early != 1 or time >= -94) : <span style="color: #7A3C00;">**NSDAP**</span>: [+ nsdap_votes +]% ?]
 
 [? if nsdap_split: <span style="color: #7A3C00;">**NSDAP**</span>: [+ nsdap_hitler_votes +]% ?]
 
@@ -447,14 +454,14 @@ Support for <span style="color: #9B0000;">**Socialism**</span>: [+ socialism_dis
 
 **Detailed results for each demographic**
 
-Workers: [? if dnef_formed: DNEF: [+ workers_dnef_display +]%, ?]SPD: [+ workers_spd_display +]%, [+ z_party_name +]: [+ workers_z_display +]%, KPD: [+ workers_kpd_display +]%, [? if not lvp_formed: [+ ddp_name +]: [+ workers_ddp_display +]%, [? if dvp_exist: DVP: [+ workers_dvp_display +]%,?]?][? if lvp_formed: LVP: [+ workers_lvp_display +]%,?] [? if not cvp_formed: DNVP: [+ workers_dnvp_display +]%,?] [? if dnf_formed: DNF: [+ workers_dnf_display +]%  ?][? if kvp_formed: KVP: [+ workers_kvp_display +]%  ?]NSDAP: [+ workers_nsdap_display +]%, Others: [+ workers_other_display +]%
+Workers: [? if dnef_formed: DNEF: [+ workers_dnef_display +]%, ?]SPD: [+ workers_spd_display +]%, [? if sapd_formed : [+ sapd_name +]: [+ workers_sapd_display +]%, ?][+ z_party_name +]: [+ workers_z_display +]%, [? if early = 1 and time < -107 and player_party != "kpd" : Spartacus League?][? if early != 1 or time >= -107 or player_party = "kpd" : KPD?]: [+ workers_kpd_display +]%, [? if not lvp_formed: [+ ddp_name +]: [+ workers_ddp_display +]%, [? if dvp_exist: DVP: [+ workers_dvp_display +]%,?]?][? if lvp_formed: LVP: [+ workers_lvp_display +]%,?] [? if not cvp_formed: DNVP: [+ workers_dnvp_display +]%,?] [? if dnf_formed: DNF: [+ workers_dnf_display +]%  ?][? if kvp_formed: KVP: [+ workers_kvp_display +]%  ?][? if early != 1 or time >= -94 : NSDAP: [+ workers_nsdap_display +]%, ?]Others: [+ workers_other_display +]%
 
-New Middle Class: [? if dnef_formed: DNEF: [+ new_middle_dnef_display +]%, ?]SPD: [+ new_middle_spd_display +]%, [+ z_party_name +]: [+ new_middle_z_display +]%, KPD: [+ new_middle_kpd_display +]%, [? if not lvp_formed: [+ ddp_name +]: [+ new_middle_ddp_display +]%, [? if dvp_exist: DVP: [+ new_middle_dvp_display +]%,?]?][? if lvp_formed: LVP: [+ new_middle_lvp_display +]%,?] [? if not cvp_formed: DNVP: [+ new_middle_dnvp_display +]%,?] [? if dnf_formed: DNF: [+ new_middle_dnf_display +]%  ?][? if kvp_formed: KVP: [+ new_middle_kvp_display +]%  ?]NSDAP: [+ new_middle_nsdap_display +]%, Others: [+ new_middle_other_display +]%
+New Middle Class: [? if dnef_formed: DNEF: [+ new_middle_dnef_display +]%, ?]SPD: [+ new_middle_spd_display +]%, [? if sapd_formed : [+ sapd_name +]: [+ new_middle_sapd_display +]%, ?][+ z_party_name +]: [+ new_middle_z_display +]%, [? if early = 1 and time < -107 and player_party != "kpd" : Spartacus League?][? if early != 1 or time >= -107 or player_party = "kpd" : KPD?]: [+ new_middle_kpd_display +]%, [? if not lvp_formed: [+ ddp_name +]: [+ new_middle_ddp_display +]%, [? if dvp_exist: DVP: [+ new_middle_dvp_display +]%,?]?][? if lvp_formed: LVP: [+ new_middle_lvp_display +]%,?] [? if not cvp_formed: DNVP: [+ new_middle_dnvp_display +]%,?] [? if dnf_formed: DNF: [+ new_middle_dnf_display +]%  ?][? if kvp_formed: KVP: [+ new_middle_kvp_display +]%  ?][? if early != 1 or time >= -94 : NSDAP: [+ new_middle_nsdap_display +]%, ?]Others: [+ new_middle_other_display +]%
 
-Old Middle Class: [? if dnef_formed: DNEF: [+ old_middle_dnef_display +]%, ?]SPD: [+ old_middle_spd_display +]%, [+ z_party_name +]: [+ old_middle_z_display +]%, KPD: [+ old_middle_kpd_display +]%, [? if not lvp_formed: [+ ddp_name +]: [+ old_middle_ddp_display +]%, [? if dvp_exist: DVP: [+ old_middle_dvp_display +]%,?]?][? if lvp_formed: LVP: [+ old_middle_lvp_display +]%,?] [? if not cvp_formed: DNVP: [+ old_middle_dnvp_display +]%,?] [? if dnf_formed: DNF: [+ old_middle_dnf_display +]%  ?][? if kvp_formed: KVP: [+ old_middle_kvp_display +]%  ?]NSDAP: [+ old_middle_nsdap_display +]%, Others: [+ old_middle_other_display +]%
+Old Middle Class: [? if dnef_formed: DNEF: [+ old_middle_dnef_display +]%, ?]SPD: [+ old_middle_spd_display +]%, [? if sapd_formed : [+ sapd_name +]: [+ old_middle_sapd_display +]%, ?][+ z_party_name +]: [+ old_middle_z_display +]%, [? if early = 1 and time < -107 and player_party != "kpd" : Spartacus League?][? if early != 1 or time >= -107 or player_party = "kpd" : KPD?]: [+ old_middle_kpd_display +]%, [? if not lvp_formed: [+ ddp_name +]: [+ old_middle_ddp_display +]%, [? if dvp_exist: DVP: [+ old_middle_dvp_display +]%,?]?][? if lvp_formed: LVP: [+ old_middle_lvp_display +]%,?] [? if not cvp_formed: DNVP: [+ old_middle_dnvp_display +]%,?] [? if dnf_formed: DNF: [+ old_middle_dnf_display +]%  ?][? if kvp_formed: KVP: [+ old_middle_kvp_display +]%  ?][? if early != 1 or time >= -94 : NSDAP: [+ old_middle_nsdap_display +]%, ?]Others: [+ old_middle_other_display +]%
 
-Rural: [? if dnef_formed: DNEF: [+ rural_dnef_display +]%, ?]SPD: [+ rural_spd_display +]%, [+ z_party_name +]: [+ rural_z_display +]%, KPD: [+ rural_kpd_display +]%, [? if not lvp_formed: [+ ddp_name +]: [+ rural_ddp_display +]%, [? if dvp_exist: DVP: [+ rural_dvp_display +]%,?]?][? if lvp_formed: LVP: [+ rural_lvp_display +]%,?] [? if not cvp_formed: DNVP: [+ rural_dnvp_display +]%,?] [? if dnf_formed: DNF: [+ rural_dnf_display +]%  ?][? if kvp_formed: KVP: [+ rural_kvp_display +]%  ?]NSDAP: [+ rural_nsdap_display +]%, Others: [+ rural_other_display +]%
+Rural: [? if dnef_formed: DNEF: [+ rural_dnef_display +]%, ?]SPD: [+ rural_spd_display +]%, [? if sapd_formed : [+ sapd_name +]: [+ rural_sapd_display +]%, ?][+ z_party_name +]: [+ rural_z_display +]%, [? if early = 1 and time < -107 and player_party != "kpd" : Spartacus League?][? if early != 1 or time >= -107 or player_party = "kpd" : KPD?]: [+ rural_kpd_display +]%, [? if not lvp_formed: [+ ddp_name +]: [+ rural_ddp_display +]%, [? if dvp_exist: DVP: [+ rural_dvp_display +]%,?]?][? if lvp_formed: LVP: [+ rural_lvp_display +]%,?] [? if not cvp_formed: DNVP: [+ rural_dnvp_display +]%,?] [? if dnf_formed: DNF: [+ rural_dnf_display +]%  ?][? if kvp_formed: KVP: [+ rural_kvp_display +]%  ?][? if early != 1 or time >= -94 : NSDAP: [+ rural_nsdap_display +]%, ?]Others: [+ rural_other_display +]%
 
-Unemployed: [? if dnef_formed: DNEF: [+ unemployed_dnef_display +]%, ?]SPD: [+ unemployed_spd_display +]%, [+ z_party_name +]: [+ unemployed_z_display +]%, KPD: [+ unemployed_kpd_display +]%, [? if not lvp_formed: [+ ddp_name +]: [+ unemployed_ddp_display +]%, [? if dvp_exist: DVP: [+ unemployed_dvp_display +]%,?]?][? if lvp_formed: LVP: [+ unemployed_lvp_display +]%,?] [? if not cvp_formed: DNVP: [+ unemployed_dnvp_display +]%,?] [? if dnf_formed: DNF: [+ unemployed_dnf_display +]%  ?][? if kvp_formed: KVP: [+ unemployed_kvp_display +]%  ?]NSDAP: [+ unemployed_nsdap_display +]%, Others: [+ unemployed_other_display +]%
+Unemployed: [? if dnef_formed: DNEF: [+ unemployed_dnef_display +]%, ?]SPD: [+ unemployed_spd_display +]%, [? if sapd_formed : [+ sapd_name +]: [+ unemployed_sapd_display +]%, ?][+ z_party_name +]: [+ unemployed_z_display +]%, [? if early = 1 and time < -107 and player_party != "kpd" : Spartacus League?][? if early != 1 or time >= -107 or player_party = "kpd" : KPD?]: [+ unemployed_kpd_display +]%, [? if not lvp_formed: [+ ddp_name +]: [+ unemployed_ddp_display +]%, [? if dvp_exist: DVP: [+ unemployed_dvp_display +]%,?]?][? if lvp_formed: LVP: [+ unemployed_lvp_display +]%,?] [? if not cvp_formed: DNVP: [+ unemployed_dnvp_display +]%,?] [? if dnf_formed: DNF: [+ unemployed_dnf_display +]%  ?][? if kvp_formed: KVP: [+ unemployed_kvp_display +]%  ?][? if early != 1 or time >= -94 : NSDAP: [+ unemployed_nsdap_display +]%, ?]Others: [+ unemployed_other_display +]%
 
-Catholics: [? if dnef_formed: DNEF: [+ catholics_dnef_display +]%, ?]SPD: [+ catholics_spd_display +]%, [+ z_party_name +]: [+ catholics_z_display +]%, KPD: [+ catholics_kpd_display +]%, [? if not lvp_formed: [+ ddp_name +]: [+ catholics_ddp_display +]%, [? if dvp_exist: DVP: [+ catholics_dvp_display +]%,?]?][? if lvp_formed: LVP: [+ catholics_lvp_display +]%,?] [? if not cvp_formed: DNVP: [+ catholics_dnvp_display +]%,?] [? if dnf_formed: DNF: [+ catholics_dnf_display +]%  ?][? if kvp_formed: KVP: [+ catholics_kvp_display +]%  ?]NSDAP: [+ catholics_nsdap_display +]%, Others: [+ catholics_other_display +]%
+Catholics: [? if dnef_formed: DNEF: [+ catholics_dnef_display +]%, ?]SPD: [+ catholics_spd_display +]%, [? if sapd_formed : [+ sapd_name +]: [+ catholics_sapd_display +]%, ?][+ z_party_name +]: [+ catholics_z_display +]%, [? if early = 1 and time < -107 and player_party != "kpd" : Spartacus League?][? if early != 1 or time >= -107 or player_party = "kpd" : KPD?]: [+ catholics_kpd_display +]%, [? if not lvp_formed: [+ ddp_name +]: [+ catholics_ddp_display +]%, [? if dvp_exist: DVP: [+ catholics_dvp_display +]%,?]?][? if lvp_formed: LVP: [+ catholics_lvp_display +]%,?] [? if not cvp_formed: DNVP: [+ catholics_dnvp_display +]%,?] [? if dnf_formed: DNF: [+ catholics_dnf_display +]%  ?][? if kvp_formed: KVP: [+ catholics_kvp_display +]%  ?][? if early != 1 or time >= -94 : NSDAP: [+ catholics_nsdap_display +]%, ?]Others: [+ catholics_other_display +]%

@@ -181,7 +181,7 @@ if (at >= -106 && Q.president == "") Q.president = "Ebert";
 Q.ddp_leader = at < -100 ? 'Naumann' : at < -47 ? 'Petersen' : 'Koch-Weser';
 Q.z_leader = at < -87 ? 'Erzberger' : at < -76 ? 'Trimborn' : 'Marx';
 Q.dnvp_leader = at < -46 ? 'Hergt' : 'Westarp';
-const ro = Q.p_rosa;
+const ro = Q.p_rosa && !Q.p_rosa_spd;
 Q.kpd_leader = ro ? 'Luxemburg' : at < -83 ? 'Levi' : at < -47 ? 'Brandler' : at < -28 ? 'Fischer' : 'Thälmann';
 if (Q.prussia_leader == 'Braun' && at < -93) Q.prussia_leader = 'Hirsch';
 if (Q.prussia_leader == 'Hirsch' && at >= -93) Q.prussia_leader = 'Braun';
