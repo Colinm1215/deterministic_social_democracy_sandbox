@@ -95,7 +95,7 @@ for (const k of ['order', 'pay', 'free', 'staff', 'neurath', 'pictures', 'census
 Q.cr_pq = Q.cr_late ? 22 : 15; Q.cr_gap = 15; Q.cr_pe = 0; Q.cr_ev_m = 0; Q.cr_over = 0;
 if (legal) { Q.cr_army += 40; Q.cr_bread += 12; Q.cr_land += 6; Q.cr_white -= 10; }
 Q.g_ev = ''; Q.cr_guards = 0; Q.p_active = 0; Q.player_left = 0; Q.month_actions = 0; Q.l_pending = "";
-Q.chancellor = (Q.cr_party != 'SPD' ? (Q.l_rosa || (Q.early == 1 && Q.p_rosa)) : Q.luxemburg_advisor) ? 'Luxemburg' : Q.cr_party == 'KPD' ? (Q.cr_late && !Q.l_free ? 'Thälmann' : 'Thalheimer') : Q.cr_party == 'USPD' ? 'Däumig' : 'Rosenfeld';
+Q.chancellor = (Q.cr_party != 'SPD' ? (Q.l_rosa || (Q.early == 1 && Q.p_rosa && !Q.player_left)) : Q.luxemburg_advisor) ? 'Luxemburg' : Q.cr_party == 'KPD' ? (Q.cr_late && !Q.l_free ? 'Thälmann' : 'Thalheimer') : Q.cr_party == 'USPD' ? 'Däumig' : 'Rosenfeld';
 if (Q.cr_late && Q.cr_party == 'USPD') Q.chancellor = 'Rosenfeld';
 if (Q.cr_party == 'KAPD') {
     Q.chancellor = Q.l_unitary ? 'Rühle' : Q.time > -46 || Q.l_schroder_out ? 'Scharrer' : 'Schröder';

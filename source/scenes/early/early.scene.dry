@@ -50,7 +50,33 @@ Q.rb_militancy = 0.01; Q.sh_militancy = 0.4;
 Q.next_gov = ""; Q.new_gov = "council"; Q.council_rep = 0;
 Q.election_records = [];
 for (const v of [[1912, 0, 34.8, 0, 0, 16.4, 12.3, 13.6, 12.2, 0, 10.7]]) Q.early_last = v;
+Q.early_side = 0;
 !}
+go-to: side
+
+@side
+title: Which Party?
+new-page: true
+face-image: img/workers_2.jpg
+
+= November 1918
+
+The Kaiser has fled, and workers' and soldiers' councils govern the cities. The labour movement has been divided since 1917: the <span style="color: #c00000;">**SPD**</span> supported the war, and expelled its opponents, who founded the <span style="color: #a0002a;">**USPD**</span>.
+
+Which party do we lead?
+
+- @side_spd
+- @side_uspd
+
+@side_spd
+title: The <span style="color: #c00000;">**SPD**</span>.
+subtitle: The largest party in Germany. Friedrich Ebert leads the government.
+go-to: turn
+
+@side_uspd
+title: The <span style="color: #a0002a;">**USPD**</span>.
+subtitle: Smaller, more radical and divided. The Spartacus League of Rosa Luxemburg and Karl Liebknecht is one of its factions, and will probably leave. You can then go with it. Difficult.
+on-arrival: early_side = 1
 go-to: turn
 
 @turn
@@ -226,7 +252,7 @@ if (at >= 1) {
     }
 }
 !}
-go-to: early_gov.ministries if early_swear = 1; council.turn if council_rep = 1 and early_swear != 1; post_event if council_rep != 1 and early_swear != 1
+go-to: left_start.from_november if early_side = 1; early_gov.ministries if early_swear = 1 and early_side != 1; council.turn if council_rep = 1 and early_swear != 1 and early_side != 1; post_event if council_rep != 1 and early_swear != 1 and early_side != 1
 
 @swear
 on-arrival: early_swear = 1

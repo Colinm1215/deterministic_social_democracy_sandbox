@@ -1,0 +1,689 @@
+title: The left in the revolution
+new-page: true
+
+# November 1918 to 1920 as the USPD (with the Spartacus League as one of its factions), and as the Spartacus League.
+# left/left_early hands out these events. l_spart = 1: the league is part of the USPD, and its voters are counted there.
+# l_sp_chance: how likely (in percent) it is to stay. l_spname = 1: it goes on without founding the KPD.
+
+@november
+title: The USPD in the Revolution
+new-page: true
+face-image: img/workers_2.jpg
+
+= The USPD in the Revolution
+
+The <span style="color: #a0002a;">**USPD**</span> was founded in 1917 by opponents of the war, who had been expelled from the <span style="color: #c00000;">**SPD**</span>. It has a hundred thousand members, and every day hundreds more join. Its leaders range from old reformists to revolutionary shop stewards, and agreed only on ending the war.
+
+There are three factions. The [+ l_f1_name +] trust the factories and the councils. The [+ l_f2_name +] around Hugo Haase want a parliament as well. The **Spartacus League** of Rosa Luxemburg and Karl Liebknecht has its own organization and its own newspaper. **It may leave us and found a party of its own.**
+
+What is our first task?
+
+- @november_works
+- @november_soldiers
+- @november_branches
+
+@november_works
+title: Strengthen our position in the factories.
+subtitle: Popular with workers. Strengthens our organization in the factories and the [+ l_f1_name +].
+on-arrival: l_pending = ""; l_org += 8; workers_sapd += 2*l_eff; l_f1 += 4
+
+Richard Müller and his shop stewards led the strikes against the war. They know somebody in every large factory in Berlin.
+
+@november_soldiers
+title: Win the soldiers' councils.
+subtitle: Strengthens the Red Guards and the councils.
+on-arrival: l_pending = ""; l_def += 8; workers_militia += 6; councils += 5; l_repress += 2
+
+Most soldiers want to go home. Some of them are willing to stay.
+
+@november_branches
+title: Build up branches outside of Berlin.
+subtitle: Popular with the new middle class and the unemployed. Internal dissent falls.
+on-arrival: l_pending = ""; new_middle_sapd += 2*l_eff; unemployed_sapd += 2*l_eff; l_unity += 6; l_f2 += 3
+
+Leipzig and Halle are already ours. In the south and the west, whole branches of the <span style="color: #c00000;">**SPD**</span> are discussing a change of party.
+
+@deputies
+title: The Council of People's Deputies
+new-page: true
+face-image: img/reichstag_1.jpg
+
+= The Council of People's Deputies
+
+The <span style="color: #c00000;">**SPD**</span> has offered us half of the seats in a provisional government. Friedrich Ebert would lead it together with Haase. Liebknecht demands that all power should go to the councils, and refuses to sit at one table with Ebert.
+
+- @deputies_join
+- @deputies_control
+- @deputies_refuse
+
+@deputies_join
+title: Send Haase, Dittmann and Barth.
+subtitle: We will be in government. Relations with the SPD improve. The Spartacus League will object.
+on-arrival: l_pending = ""; l_council = 1; l_spd += 8; workers_sapd += 1*l_eff; l_f2 += 4; freikorps += 12; l_sp_chance -= 4
+
+On 10 November, three thousand delegates of the Berlin councils confirm the six People's Deputies. Ebert has already talked to the generals, and does not mention it.
+
+@deputies_control
+title: Join, if the councils control the government.
+subtitle: We will be in government. Strengthens the councils. Relations with the SPD improve a little.
+on-arrival: l_pending = ""; l_council = 1; councils += 8; l_spd += 3; l_f1 += 4; freikorps += 10; l_unity += 2
+
+The Executive Council of the Berlin councils is to supervise the government. Nobody has written down how.
+
+@deputies_refuse
+title: Stay outside.
+subtitle: Relations with the SPD worsen. The Spartacus League is more likely to stay with us. Internal dissent rises.
+on-arrival: l_pending = ""; l_council = 0; l_spd -= 10; l_f1 += 4; l_f3 += 4; l_unity -= 6; workers_sapd -= 1; councils += 4; freikorps += 20; new_gov = "council_spd"; l_sp_chance += 12
+
+The <span style="color: #c00000;">**SPD**</span> governs alone. The delegates in the Circus Busch, most of whom had called for unity, are not pleased with us.
+
+@congress
+title: The Congress of Councils
+new-page: true
+face-image: img/reichstag_1.jpg
+
+= The Congress of Councils
+
+Delegates of the councils of the whole country have met in Berlin. About ninety of the five hundred belong to us, and about three hundred to the <span style="color: #c00000;">**SPD**</span>. Luxemburg and Liebknecht have not been elected, and were not admitted as guests.
+
+Ernst Däumig moves that the council system should be the foundation of the constitution. The <span style="color: #c00000;">**SPD**</span> wants to elect a National Assembly on 19 January.
+
+- @congress_councils
+- @congress_seats
+- @congress_army
+
+@congress_councils
+title: Support Däumig, and boycott the Central Council.
+subtitle: Strengthens the councils and the [+ l_f1_name +]. The Spartacus League is more likely to stay with us. Relations with the SPD worsen.
+on-arrival: l_pending = ""; assembly_called = 1; councils -= 4; l_f1 += 6; l_spd -= 6; l_dem += 4; l_sp_chance += 6
+
+The motion is defeated by 344 votes to 98. Since we boycott the Central Council, all of its seats go to the <span style="color: #c00000;">**SPD**</span>.
+
+@congress_seats
+title: Accept the elections, and take our seats in the Central Council.
+subtitle: Relations with the SPD improve. Strengthens the [+ l_f2_name +]. The Spartacus League will object.
+on-arrival: l_pending = ""; assembly_called = 1; councils -= 6; l_spd += 6; l_f2 += 6; l_unity -= 3; l_loyal += 1; l_sp_chance -= 5
+
+We now have a voice in the Central Council, and a share of the responsibility.
+
+@congress_army
+title: Concentrate on the army.
+subtitle: Strengthens the Red Guards and the councils. Weakens the Freikorps.
+on-arrival: l_pending = ""; assembly_called = 1; councils += 3; l_def += 5; workers_militia += 6; freikorps -= 10; reichswehr_strength -= 20; l_spd -= 2
+
+The congress demands elected officers and a people's militia. Hindenburg replies that he does not recognize the decision.
+
+@motion
+title: The Demand of the Spartacus League
+new-page: true
+face-image: img/portraits/LuxemburgRosa.jpg
+
+= The Demand of the Spartacus League
+
+At a general meeting of our party in Berlin, Rosa Luxemburg has demanded that we [? if l_council : leave the government, ?] reject the National Assembly, and call a party congress before the end of the year. Rudolf Hilferding wants to concentrate on the elections.
+
+If the congress is not called, her supporters will probably found a party of their own. At present, it is [? if l_sp_chance < 15 : very unlikely ?][? if l_sp_chance >= 15 and l_sp_chance < 30 : unlikely ?][? if l_sp_chance >= 30 : possible ?] that they will stay.
+
+- @motion_congress
+- @motion_press
+- @motion_no
+
+@motion_congress
+title: Call the congress.
+subtitle: The Spartacus League is much more likely to stay with us. Internal dissent rises. We will do worse in the elections.
+on-arrival: l_pending = ""; l_sp_chance += 24; l_unity -= 8; workers_sapd -= 1; new_middle_sapd -= 1; l_f3 += 4; l_dem += 4
+
+The executive agrees, by a narrow majority. The halls are hard to find, because they have been booked for the election campaign.
+
+@motion_press
+title: Offer them seats in the leadership, and a newspaper.
+subtitle: The Spartacus League is more likely to stay with us. Weakens the [+ l_f2_name +]. -1 resources
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: l_pending = ""; resources -= 1; l_sp_chance += 13; l_f3 += 5; l_f2 -= 4; l_unity -= 2
+
+Luxemburg answers that she already has a newspaper. Jogiches asks how many seats.
+
+@motion_no
+title: The elections come first.
+subtitle: Popular with workers. Internal dissent falls. The Spartacus League will probably leave.
+on-arrival: l_pending = ""; l_unity += 4; workers_sapd += 1*l_eff; l_f2 += 4; l_sp_chance -= 4
+
+The motion is rejected by 485 votes to 195.
+
+@christmas
+title: The Sailors in the Palace
+new-page: true
+face-image: img/street.jpg
+
+= The Sailors in the Palace
+
+A thousand revolutionary sailors are living in the Berlin palace. They have not been paid, and arrested the city commandant. On Christmas Eve, troops of the Supreme Command shelled the palace, until a crowd of workers, women and children pushed in between. More than sixty people are dead. [? if l_council : Ebert gave the order without asking our deputies. ?]
+
+- @christmas_leave
+- @christmas_stay
+- @christmas_march
+- @christmas_arm
+
+@christmas_leave
+title: Leave the government.
+subtitle: Relations with the SPD worsen. Popular with workers. The Spartacus League is more likely to stay with us.
+view-if: l_council
+on-arrival: l_pending = ""; l_council = 0; new_gov = "council_spd"; l_spd -= 12; workers_sapd += 3*l_eff; workers_spd -= 2; l_unity += 5; freikorps += 25; l_sp_chance += 8
+
+Haase, Dittmann and Barth resign on 29 December. Gustav Noske takes over military affairs.
+
+@christmas_stay
+title: Stay, and demand control over the army.
+subtitle: We will remain in government. Relations with the SPD improve. Internal dissent rises.
+view-if: l_council
+on-arrival: l_pending = ""; l_spd += 5; l_unity -= 9; workers_sapd -= 2; workers_kpd += 1; freikorps += 12; reichswehr_strength -= 20; l_sp_chance -= 8
+
+Ebert promises that it will not happen again. Our own newspaper asks what else has to happen.
+
+@christmas_march
+title: Bury the dead with a mass demonstration.
+subtitle: Popular with workers. Strengthens our organization in the factories. Relations with the SPD worsen.
+view-if: not l_council
+on-arrival: l_pending = ""; workers_sapd += 2*l_eff; workers_spd -= 2; l_org += 4; l_spd -= 5; freikorps += 25; l_sp_chance += 4
+
+The posters read: "We accuse Ebert, Landsberg and Scheidemann of murdering sailors."
+
+@christmas_arm
+title: Take the sailors into our Red Guards.
+subtitle: Strengthens the Red Guards. The state will respond with repression. -1 resources
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: l_pending = ""; resources -= 1; l_def += 8; workers_militia += 5; l_repress += 6; l_spd -= 6; freikorps += 25; l_sp_chance += 3
+
+They bring their machine guns, and an unpaid bill for wine.
+
+@late
+title: The Spartacus League Leaves
+on-arrival: l_sp_left = 1; l_sp_rolled = 1; l_sp_late = 1
+go-to: decision
+
+@decision
+title: The Decision of the Spartacus League
+new-page: true
+face-image: img/spartakus.jpg
+on-arrival: {!
+if (!Q.l_sp_rolled) { Q.l_sp_rolled = 1; Q.l_sp_chance = Math.max(3, Math.min(60, Q.l_sp_chance)); Q.l_sp_left = Math.random() * 100 >= Q.l_sp_chance ? 1 : 0; }
+!}
+
+= The Decision of the Spartacus League
+
+[? if l_sp_late : Our factions can no longer agree on anything, and the Spartacus League has lost its patience. A conference in Berlin has decided to leave the <span style="color: #a0002a;">**USPD**</span>. ?][? if not l_sp_late : On 29 December, the delegates of the Spartacus League have met in Berlin to decide whether to leave the <span style="color: #a0002a;">**USPD**</span> and found a party of their own. ?]
+
+[? if l_sp_left and not l_sp_late : Only three of them vote against it. Leo Jogiches warns that they will be alone, without the masses who have only just joined us. Luxemburg and Liebknecht are leaving the <span style="color: #a0002a;">**USPD**</span>. ?][? if l_sp_late : Several thousand members will follow them, above all in Berlin. ?][? if not l_sp_left : After a long debate, the majority follows Leo Jogiches: the league stays in the <span style="color: #a0002a;">**USPD**</span>, where the masses are, and will fight for the majority there. The left radicals from Bremen and Hamburg, who had come to found a party with them, leave disappointed. ?]
+
+- @decision_stay
+- @decision_go
+- @decision_on
+- @decision_party
+
+@decision_stay
+title: Stay with the <span style="color: #a0002a;">**USPD**</span>.
+subtitle: You continue to lead the USPD. Internal dissent falls. The Spartacus League will found the KPD.
+view-if: l_sp_left
+on-arrival: l_pending = ""; l_spart = 0; l_unfold = 1; l_f3 = 12; l_unity += 9; l_org -= 2; l_oth = 34
+
+A few thousand members go with them. The others still hope that the split will not last.
+
+@decision_go
+title: Go with the Spartacus League.
+subtitle: You will lead the Spartacus League from now on. It is small, and will have to decide what kind of party it wants to be. Difficult.
+view-if: l_sp_left
+on-arrival: l_pending = ""; p_party = "kpd"; p_party_name = "Spartacus League"
+go-to: left_start.from_spartacus
+
+@decision_on
+title: Welcome their decision.
+subtitle: The Spartacus League remains a faction of the USPD. Members get more say. Internal dissent rises.
+view-if: not l_sp_left
+on-arrival: l_pending = ""; l_f3 += 6; l_dem += 5; l_unity -= 3; workers_sapd += 1*l_eff
+
+There is no <span style="color: #700000;">**KPD**</span> for the time being. If our factions quarrel too much, the league may still change its mind.
+
+@decision_party
+title: Demand that they follow the decisions of the majority.
+subtitle: The Spartacus League remains a faction of the USPD. Internal dissent falls. Members get less say.
+view-if: not l_sp_left
+on-arrival: l_pending = ""; l_unity += 5; l_dem -= 7; l_f3 -= 3
+
+Luxemburg replies that she has heard this sentence before, in 1914.
+
+@party
+title: League or Party?
+new-page: true
+face-image: img/arbeiterbew.jpg
+
+= League or Party?
+
+More than a hundred delegates have met in the banquet hall of the Prussian parliament. Most of them belong to the Spartacus League, and the others to a group of left radicals from Bremen, Hamburg and Dresden. They want to found a party of their own, but do not agree on what kind of party it should be. Many of them are young, have come straight from the war, and expect the revolution within weeks.
+
+What do we propose?
+
+- @party_league
+- @party_mass
+- @party_council
+- @party_cadre
+
+@party_league
+title: Remain the Spartacus League.
+subtitle: No party is founded. Relations with the USPD improve. Brings the workers of all parties closer together. Our own organization stays weaker.
+on-arrival: l_pending = ""; l_orient = 1; l_spname = 1; l_oth += 10; l_front += 6; l_dem += 6; l_unity -= 2; l_org -= 2
+
+Our members keep their membership books of the <span style="color: #a0002a;">**USPD**</span>, and work in its branches. The delegates from Bremen go home and wait for a better opportunity.
+
+@party_mass
+title: Found a party for the majority of the workers.
+subtitle: The programme of Luxemburg: no government against the will of the majority. The KPD takes part in elections. Members get more say. Strengthens the [+ l_f2_name +]. Internal dissent rises.
+on-arrival: l_pending = ""; l_spname = 0; l_name = "KPD"; p_party_name = "KPD"; l_orient = 2; l_boycott = 0; l_dem += 12; l_f2 += 12; l_front += 5; l_unity -= 7; new_middle_kpd += 1; workers_kpd += 1*l_eff
+
+The programme is adopted. The decision to take part in the elections is met with protest, and passes only because Luxemburg, Liebknecht and Levi all speak for it.
+
+@party_council
+title: Found a party of the councils.
+subtitle: No elections, and no work in the old unions. Strengthens our organization in the factories and the [+ l_f3_name +]. Internal dissent falls. Relations with the other parties worsen.
+on-arrival: l_pending = ""; l_spname = 0; l_name = "KPD"; p_party_name = "KPD"; l_orient = 3; l_boycott = 1; l_org += 7; l_f3 += 15; l_dem += 6; l_unity += 5; l_unrest += 4; l_spd -= 6; l_oth -= 8; unemployed_kpd += 2*l_eff; l_moscow -= 6
+
+The delegates from Hamburg, Bremen, Dresden and Berlin have the majority: 62 votes against 23. [? if l_rosa : Luxemburg calls it a somewhat childish radicalism, and accepts the decision. ?]
+
+@party_cadre
+title: Found a party on the model of the Bolsheviks.
+subtitle: A centralized party of cadres. Moscow will approve. Strengthens the Red Guards and the [+ l_f1_name +]. Members get less say.
+on-arrival: l_pending = ""; l_spname = 0; l_name = "KPD"; p_party_name = "KPD"; l_orient = 4; l_boycott = 0; l_moscow += 20; l_f1 += 15; l_dem -= 14; l_def += 8; l_front -= 5; resources += 1; l_unity -= 2
+
+Karl Radek has crossed the border illegally, and brings greetings, money and advice. [? if l_rosa : Luxemburg shakes his hand, and says that one Lenin is enough. ?]
+
+@again
+title: The Question of the Party
+new-page: true
+face-image: img/workers_3.jpg
+
+= The Question of the Party
+
+We are still a league, and not a party. Our supporters are spread over the branches of the <span style="color: #a0002a;">**USPD**</span>. Some of our districts now demand a party with its own membership books, and the left radicals from Bremen are willing to join.
+
+- @again_league
+- @again_mass
+- @again_council
+- @again_cadre
+
+@again_league
+title: Continue as the Spartacus League.
+subtitle: No party is founded. Relations with the USPD improve. Brings the workers of all parties closer together. Our own organization stays weaker.
+on-arrival: l_pending = ""; l_orient = 1; l_oth += 4; l_front += 4; l_dem += 2; l_unity -= 4
+
+In many factories, nobody asks which of the two a speaker belongs to.
+
+@again_mass
+title: Found a party for the majority of the workers.
+subtitle: The programme of Luxemburg: no government against the will of the majority. The KPD takes part in elections. Members get more say. Strengthens the [+ l_f2_name +]. Internal dissent rises.
+on-arrival: l_pending = ""; l_spname = 0; l_name = "KPD"; p_party_name = "KPD"; l_orient = 2; l_boycott = 0; l_dem += 12; l_f2 += 12; l_front += 5; l_unity -= 7; new_middle_kpd += 1; workers_kpd += 1*l_eff
+
+The programme of Luxemburg is adopted without changes. The elections are discussed for much longer.
+
+@again_council
+title: Found a party of the councils.
+subtitle: No elections, and no work in the old unions. Strengthens our organization in the factories and the [+ l_f3_name +]. Internal dissent falls. Relations with the other parties worsen.
+on-arrival: l_pending = ""; l_spname = 0; l_name = "KPD"; p_party_name = "KPD"; l_orient = 3; l_boycott = 1; l_org += 7; l_f3 += 15; l_dem += 6; l_unity += 5; l_unrest += 4; l_spd -= 6; l_oth -= 8; unemployed_kpd += 2*l_eff; l_moscow -= 6
+
+The delegates from Hamburg, Bremen, Dresden and Berlin have the majority: 62 votes against 23. [? if l_rosa : Luxemburg calls it a somewhat childish radicalism, and accepts the decision. ?]
+
+@again_cadre
+title: Found a party on the model of the Bolsheviks.
+subtitle: A centralized party of cadres. Moscow will approve. Strengthens the Red Guards and the [+ l_f1_name +]. Members get less say.
+on-arrival: l_pending = ""; l_spname = 0; l_name = "KPD"; p_party_name = "KPD"; l_orient = 4; l_boycott = 0; l_moscow += 20; l_f1 += 15; l_dem -= 14; l_def += 8; l_front -= 5; resources += 1; l_unity -= 2
+
+Karl Radek has crossed the border illegally, and brings greetings, money and advice. [? if l_rosa : Luxemburg shakes his hand, and says that one Lenin is enough. ?]
+
+@january
+title: The January Uprising
+new-page: true
+face-image: img/barricades.jpg
+
+= The January Uprising
+
+The government has dismissed the police chief of Berlin, Emil Eichhorn, who belongs to the <span style="color: #a0002a;">**USPD**</span>. On 5 January, more than a hundred thousand workers demonstrate against it, and armed men occupy the offices of the <em>Vorwärts</em>. A committee under Georg Ledebour and Karl Liebknecht wants to depose the government. Gustav Noske is gathering the Freikorps outside of the city.
+
+[? if player_party = "kpd" : [? if l_rosa : Luxemburg believes that the uprising comes too early, and that we cannot abandon the workers in the streets. ?] We have only a few hundred reliable members in Berlin. ?][? if player_party = "uspd" : Most of the people in the streets want the workers' parties to stop fighting each other. ?]
+
+- @january_rise
+- @january_demo
+- @january_talk
+- @january_retreat
+- @january_hold
+- @january_bid
+
+@january_rise
+title: Depose the government.
+subtitle: Unrest among the workers grows. The Freikorps will attack, and we are probably too weak to stop them.
+on-arrival: l_pending = ""; l_hunted = 1; early_noske = 1; freikorps += 60; councils -= 12; workers_militia *= 0.6; l_def -= 7; l_org -= 5; l_repress += 15; l_unrest += 8; l_spd -= 10; l_f3 += 6; rev_moment += 6; new_gov = "council_spd" if early_gov = "council"; l_council = 0; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"
+
+The committee meets for two days without giving any orders. The crowds wait in the cold and go home. The Freikorps storm the newspaper district on 11 January.
+
+@january_demo
+title: Defend Eichhorn, but do not attack the government.
+subtitle: Popular with workers. The Freikorps will attack.
+on-arrival: l_pending = ""; l_hunted = 1; early_noske = 1; freikorps += 50; councils -= 8; workers_militia *= 0.8; l_repress += 9; l_org += 3; l_def -= 2; l_spd -= 5; new_gov = "council_spd" if early_gov = "council"; l_council = 0; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; workers_spd -= 2
+
+The occupied buildings cannot be held, and nobody is willing to give the order to leave them. Noske's troops march in on 11 January.
+
+@january_talk
+title: Mediate between the government and the occupiers.
+subtitle: Requires relations with the SPD of 34. The Freikorps are not needed. Internal dissent rises.
+view-if: player_party = "uspd"
+choose-if: l_spd >= 34
+unavailable-subtitle: Requires relations with the SPD of 34. Now: [+ l_spd_disp +].
+on-arrival: l_pending = ""; l_hunted = 0; freikorps += 20; l_spd += 6; l_unity -= 7; councils += 3; l_repress -= 4; workers_sapd += 1*l_eff; coup_progress += 1
+
+Kautsky and Breitscheid go back and forth between the Chancellery and the police headquarters for a week. In the end, the buildings are cleared without a fight.
+
+@january_retreat
+title: Persuade the occupiers to leave.
+subtitle: Requires organization in the factories of 24. Our members and weapons are saved. Internal dissent rises.
+choose-if: l_org >= 24
+unavailable-subtitle: Requires organization in the factories of 24. Now: [+ l_org_disp +].
+on-arrival: l_pending = ""; l_hunted = 1; early_noske = 1; freikorps += 35; councils -= 5; l_unity -= 9; l_front += 4; l_repress += 4; l_def += 2; new_gov = "council_spd" if early_gov = "council"; l_council = 0
+
+Most of them leave during the night, and take their rifles home. The Freikorps march into empty buildings, and begin to search for our leaders.
+
+@january_hold
+title: Hold the workers' districts.
+subtitle: Requires a training of the Red Guards of 30. The Freikorps suffer losses. The state will respond with repression.
+choose-if: l_def >= 30
+unavailable-subtitle: Requires a training of the Red Guards of 30. Now: [+ l_def_disp +].
+on-arrival: l_pending = ""; l_hunted = 0; early_noske = 1; freikorps += 30; workers_militia += 6; l_def -= 4; l_repress += 14; l_front += 4; l_spd -= 8; councils -= 2; new_gov = "council_spd" if early_gov = "council"; l_council = 0; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"
+
+The newspaper district is lost, but the Freikorps do not enter Neukölln and Wedding. Our leaders can move freely there.
+
+@january_bid
+title: Proclaim a council republic!
+subtitle: Strength: [+ l_power +]. Needed: [+ l_need +]. There will be no way back.
+view-if: l_power >= l_need_min
+on-arrival: l_pending = ""; 
+go-to: left_power.bid
+
+@search
+title: The Search for Luxemburg and Liebknecht
+new-page: true
+face-image: img/portraits/LiebknechtKarl.jpg
+
+= The Search for Luxemburg and Liebknecht
+
+Berlin is under martial law. Officers of the Guard Cavalry are searching house after house for Rosa Luxemburg and Karl Liebknecht, and large posters demand their death. They are hiding in a flat in Wilmersdorf, and write for the newspaper every day. [? if player_party = "uspd" and not l_spart : They are no longer members of our party, but many of our members are willing to help. ?]
+
+- @search_leave
+- @search_move
+- @search_stay
+
+@search_leave
+title: Bring them out of Berlin.
+subtitle: They will survive. Internal dissent rises. -1 resources
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: l_pending = ""; resources -= 1; l_hunted = 0; l_unity -= 3; l_repress -= 2
+
+They object, and are put on a train with false papers. The newspaper appears without its editors.
+
+@search_move
+title: Move them to another flat every night.
+subtitle: Requires organization in the factories of 22. They will survive. State repression grows.
+choose-if: l_org >= 22
+unavailable-subtitle: Requires organization in the factories of 22. Now: [+ l_org_disp +].
+on-arrival: l_pending = ""; l_hunted = 0; l_repress += 5; l_org -= 2
+
+In the Wilmersdorf flat, the officers find a cup of tea that is still warm.
+
+@search_stay
+title: They do not want to hide from the workers of Berlin.
+subtitle: They will probably be killed. Workers of all parties will not forget it.
+on-arrival: l_pending = ""; l_hunted = 0; p_rosa = 0; p_karl = 0; l_rosa = 0; l_karl = 0; l_front += 4; l_spd -= 10; workers_spd -= 3; l_unrest += 6; workers_kpd += 1 if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"
+
+On 15 January, both are arrested and murdered on the same night. Luxemburg's body is thrown into the Landwehr canal.
+
+@boycott
+title: Elections without Us
+new-page: true
+face-image: img/Rothe_Wahlen_1903.jpg
+on-arrival: {! for (const c of Q.classes) { Q['l_bk_' + c] = Q[c + '_kpd']; Q[c + '_kpd'] = 0; } Q.l_bk_on = 1; !}
+
+= Elections without Us
+
+We have decided not to take part in [? if l_bk_prussia : the elections to the Prussian Landtag?][? if not l_bk_prussia : the elections to the National Assembly?]. Most workers want to vote, and among them are many women who can do so for the first time.
+
+- @boycott_call
+- @boycott_quiet
+
+@boycott_call
+title: Call for a boycott.
+subtitle: Strengthens the [+ l_f3_name +]. Unrest among the workers grows. Relations with the other parties worsen.
+on-arrival: l_f3 += 4; l_unrest += 4; l_spd -= 3; l_oth -= 4; l_org += 3
+go-to: boycott_vote
+
+@boycott_quiet
+title: Use the time for the factories.
+subtitle: Strengthens our organization in the factories.
+on-arrival: l_org += 6
+go-to: boycott_vote
+
+@boycott_vote
+go-to: left_prussia.vote if l_bk_prussia = 1; left_government.vote if l_bk_prussia != 1
+
+@boycott_prussia
+on-arrival: l_bk_prussia = 1
+go-to: boycott
+
+@add_haase
+title: Hugo Haase
+subtitle: Hugo Haase is a lawyer from Königsberg and the chairman of the <span style="color: #a0002a;">**USPD**</span>. He led the <span style="color: #c00000;">**SPD**</span> together with Ebert until the war.
+is-card: true
+card-image: img/portraits/placeholder.jpg
+tags: left_add
+view-if: l_adv_haase != 1 and l_n_adv < 3 and player_party = "uspd" and l_ok_haase = 1
+on-arrival: l_adv_haase = 1; l_n_adv += 1; l_changed = 1
+go-to: left_advisors.committee
+
+@rm_haase
+title: Remove Hugo Haase
+tags: left_rm
+view-if: l_adv_haase = 1
+on-arrival: l_adv_haase = 0; l_n_adv -= 1; l_changed = 1
+go-to: left_advisors.committee
+
+@haase
+title: Hugo Haase
+new-page: true
+is-pinned-card: true
+tags: lp_advisor
+card-image: img/portraits/placeholder.jpg
+view-if: l_adv_haase = 1 and player_party = "uspd"
+
+= Hugo Haase
+
+Hugo Haase is a lawyer from Königsberg and the chairman of the <span style="color: #a0002a;">**USPD**</span>. He led the <span style="color: #c00000;">**SPD**</span> together with Ebert until the war.
+
+- @haase_unity
+- @haase_speak
+- @root: Return to main
+
+@haase_unity
+title: Keep the party together.
+subtitle: Internal dissent falls. Strengthens the [+ l_f2_name +].
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [+ advisor_action_timer +] months before the next advisor action.
+on-arrival: advisor_action_timer = 6; l_unity += 9; l_f2 += 3
+go-to: root
+
+He has defended all three factions in court.
+
+@haase_speak
+title: Speak against the terror of the Freikorps.
+subtitle: Popular with workers and the new middle class. State repression declines.
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [+ advisor_action_timer +] months before the next advisor action.
+on-arrival: advisor_action_timer = 6; workers_sapd += 2*l_eff; new_middle_sapd += 2*l_eff; l_repress -= 6
+go-to: root
+
+He reads out the names of the dead, one after another.
+
+@add_daeumig
+title: Ernst Däumig
+subtitle: Ernst Däumig, a former soldier and an editor of the <em>Vorwärts</em> until 1916, is the leading theorist of the council system.
+is-card: true
+card-image: img/workers_2.jpg
+tags: left_add
+view-if: l_adv_daeumig != 1 and l_n_adv < 3 and player_party = "uspd" and l_ok_daeumig = 1
+on-arrival: l_adv_daeumig = 1; l_n_adv += 1; l_changed = 1
+go-to: left_advisors.committee
+
+@rm_daeumig
+title: Remove Ernst Däumig
+tags: left_rm
+view-if: l_adv_daeumig = 1
+on-arrival: l_adv_daeumig = 0; l_n_adv -= 1; l_changed = 1
+go-to: left_advisors.committee
+
+@daeumig
+title: Ernst Däumig
+new-page: true
+is-pinned-card: true
+tags: lp_advisor
+card-image: img/workers_2.jpg
+view-if: l_adv_daeumig = 1 and player_party = "uspd"
+
+= Ernst Däumig
+
+Ernst Däumig, a former soldier and an editor of the <em>Vorwärts</em> until 1916, is the leading theorist of the council system.
+
+- @daeumig_system
+- @daeumig_train
+- @root: Return to main
+
+@daeumig_system
+title: Explain the council system.
+subtitle: Strengthens the councils. Members get more say. Strengthens the [+ l_f1_name +].
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [+ advisor_action_timer +] months before the next advisor action.
+on-arrival: advisor_action_timer = 6; councils += 7; l_dem += 5; l_f1 += 3
+go-to: root
+
+He draws a diagram on the blackboard, from the workshop up to the Central Council.
+
+@daeumig_train
+title: Train the Red Guards.
+subtitle: Strengthens the Red Guards. The state will respond with repression.
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [+ advisor_action_timer +] months before the next advisor action.
+on-arrival: advisor_action_timer = 6; l_def += 8; l_repress += 3
+go-to: root
+
+He served in the Foreign Legion, and does not like to be asked about it.
+
+@add_rmuller
+title: Richard Müller
+subtitle: Richard Müller is a lathe operator, and led the strikes of the Revolutionary Shop Stewards during the war.
+is-card: true
+card-image: img/workers_3.jpg
+tags: left_add
+view-if: l_adv_rmuller != 1 and l_n_adv < 3 and player_party = "uspd" and l_ok_rmuller = 1
+on-arrival: l_adv_rmuller = 1; l_n_adv += 1; l_changed = 1
+go-to: left_advisors.committee
+
+@rm_rmuller
+title: Remove Richard Müller
+tags: left_rm
+view-if: l_adv_rmuller = 1
+on-arrival: l_adv_rmuller = 0; l_n_adv -= 1; l_changed = 1
+go-to: left_advisors.committee
+
+@rmuller
+title: Richard Müller
+new-page: true
+is-pinned-card: true
+tags: lp_advisor
+card-image: img/workers_3.jpg
+view-if: l_adv_rmuller = 1 and player_party = "uspd"
+
+= Richard Müller
+
+Richard Müller is a lathe operator, and led the strikes of the Revolutionary Shop Stewards during the war.
+
+- @rmuller_stewards
+- @rmuller_executive
+- @root: Return to main
+
+@rmuller_stewards
+title: Call the shop stewards together.
+subtitle: Strengthens our organization in the factories. Popular with workers.
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [+ advisor_action_timer +] months before the next advisor action.
+on-arrival: advisor_action_timer = 6; l_org += 7; workers_sapd += 2*l_eff
+go-to: root
+
+They meet in the back room of a pub, as they did during the war.
+
+@rmuller_executive
+title: Use the Executive Council of the councils.
+subtitle: Strengthens the councils. Brings the workers of all parties closer together.
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [+ advisor_action_timer +] months before the next advisor action.
+on-arrival: advisor_action_timer = 6; councils += 6; l_front += 5
+go-to: root
+
+He says that the way to the National Assembly leads over his dead body. Since then, his opponents call him "Corpse Müller".
+
+@add_crispien
+title: Arthur Crispien
+subtitle: Arthur Crispien is a painter's apprentice who became an editor, and leads the <span style="color: #a0002a;">**USPD**</span> together with Haase and later Ledebour.
+is-card: true
+card-image: img/portraits/CrispienArthur.jpg
+tags: left_add
+view-if: l_adv_crispien != 1 and l_n_adv < 3 and player_party = "uspd" and l_ok_crispien = 1
+on-arrival: l_adv_crispien = 1; l_n_adv += 1; l_changed = 1
+go-to: left_advisors.committee
+
+@rm_crispien
+title: Remove Arthur Crispien
+tags: left_rm
+view-if: l_adv_crispien = 1
+on-arrival: l_adv_crispien = 0; l_n_adv -= 1; l_changed = 1
+go-to: left_advisors.committee
+
+@crispien
+title: Arthur Crispien
+new-page: true
+is-pinned-card: true
+tags: lp_advisor
+card-image: img/portraits/CrispienArthur.jpg
+view-if: l_adv_crispien = 1 and player_party = "uspd"
+
+= Arthur Crispien
+
+Arthur Crispien is a painter's apprentice who became an editor, and leads the <span style="color: #a0002a;">**USPD**</span> together with Haase and later Ledebour.
+
+- @crispien_programme
+- @crispien_tour
+- @root: Return to main
+
+@crispien_programme
+title: Defend the programme of the party.
+subtitle: Internal dissent falls. Members get more say.
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [+ advisor_action_timer +] months before the next advisor action.
+on-arrival: advisor_action_timer = 6; l_unity += 6; l_dem += 5
+go-to: root
+
+The programme demands both the dictatorship of the proletariat and the use of parliament. He explains why this is no contradiction.
+
+@crispien_tour
+title: Tour the branches in the south.
+subtitle: Popular with workers. Strengthens our organization in the factories.
+choose-if: advisor_action_timer <= 0
+unavailable-subtitle: [+ advisor_action_timer +] months before the next advisor action.
+on-arrival: advisor_action_timer = 6; workers_sapd += 2*l_eff; l_org += 4
+go-to: root
+
+He speaks in Stuttgart, where he used to edit the party newspaper.

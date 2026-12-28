@@ -167,6 +167,7 @@ Several of their deputies agree with us in private. They do not want to break pa
 
 @uc_bridge_kpd
 title: Talk to the critics of the leadership in the <span style="color: #700000;">**KPD**</span>.
+view-if: l_spart != 1
 subtitle: Popular with the unemployed. Relations with the [+ l_oth_name +] improve. Brings the workers of all parties closer together.
 on-arrival: month_actions += 1; l_cd_uc_bridge = 5; l_oth += 9; unemployed_kpd += 1*l_eff if player_party = "kpd"; unemployed_sapd += 1*l_eff if player_party = "uspd"; l_front += 2; l_aau += 1*(1*l_eff) if player_party = "kapd"
 
@@ -174,6 +175,7 @@ They are cautious, because talking to us can lead to their expulsion.
 
 @uc_bridge_both
 title: Bring the two parties to one table.
+view-if: l_spart != 1
 subtitle: Relations with the SPD and the [+ l_oth_name +] improve. Brings the workers of all parties closer together. Relations between the SPD and the KPD improve. -1 resources
 choose-if: resources >= 1 and (l_spd >= 30 and l_oth >= 30)
 unavailable-subtitle: Requires relations of 30 with both parties. Costs 1 resources.
@@ -353,6 +355,7 @@ Albert Einstein, Käthe Kollwitz, Heinrich Mann and other well-known people symp
 
 @uc_minds_unity
 title: Publish an appeal for the unity of the <span style="color: #c00000;">**SPD**</span> and the <span style="color: #700000;">**KPD**</span>.
+view-if: l_spart != 1
 subtitle: Popular with the new middle class and workers. Brings the workers of all parties closer together. Relations between the SPD and the KPD improve.
 on-arrival: month_actions += 1; l_cd_uc_minds = 8; l_front += 9; kpd_relation += 4; new_middle_kpd += 3*l_eff if player_party = "kpd"; new_middle_sapd += 3*l_eff if player_party = "uspd"; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_aau += 2*(1*l_eff) if player_party = "kapd"
 

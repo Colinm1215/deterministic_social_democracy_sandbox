@@ -23,10 +23,18 @@ go-to: begin
 on-arrival: {! Q.l_start = "halle_late"; Q.player_party = "kpd"; Q.l_name = "KPD"; !}
 go-to: begin
 
+@from_november
+on-arrival: {! Q.early_side = 0; Q.l_start = "november"; Q.player_party = "uspd"; Q.l_name = "USPD"; Q.p_party = "uspd"; Q.p_party_name = "USPD"; !}
+go-to: begin
+
+@from_spartacus
+on-arrival: {! Q.l_start = "spartacus"; Q.player_party = "kpd"; Q.l_name = "Spartacus League"; !}
+go-to: begin
+
 @call
 title: Break with the party
 subtitle: Leave the <span style="color: #c00000;">**SPD**</span> with the left wing, and lead the USPD, the SAPD, the KPD or the KAPD. The stronger the left, the more workers follow.
-view-if: left_split = 0 and spd_red < 2 and player_left != 1 and council_rep != 1 and not rubicon and time >= -105 and year < 1933
+view-if: left_split = 0 and spd_red < 2 and player_left != 1 and council_rep != 1 and not rubicon and early != 1 and time >= 1 and year < 1933
 choose-if: advisor_action_timer = 0 and (left_strength >= 25 or left_dissent >= 30)
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?][? if advisor_action_timer <= 0 : Requires a strength of the left of 25, or left dissent of 30. ?]
 go-to: found
@@ -80,12 +88,12 @@ go-to: left_split.stay if left_split = 1 and early != 1; root if left_split != 1
 
 @begin
 on-arrival: {!
-const kpd = Q.player_party == 'kpd', kapd = Q.player_party == 'kapd', plan0 = Q.l_plan || 0, st = Q.l_start, keep = {l_name: Q.l_name, l_start: st};
+const kpd = Q.player_party == 'kpd', kapd = Q.player_party == 'kapd', plan0 = Q.l_plan || 0, st = Q.l_start, f3was = Q.l_f3 || 25, wasG = {def: Q.l_def, unrest: Q.l_unrest, repress: Q.l_repress, front: Q.l_front, chance: Q.l_sp_chance}, keep = {l_name: Q.l_name, l_start: st};
 for (const k of Object.keys(Q)) if (k.startsWith('l_')) Q[k] = 0;
 // everything the party game reads must exist from the start
 for (const k of ["bid", "cab", "cab_disp", "cap_disp", "changed", "council_law", "coup_disp", "crash", "def", "def_disp", "dem", "dem_disp", "eff", "end", "f1", "f1_disp", "f1_name", "f2", "f2_disp", "f2_name", "f3", "f3_disp", "f3_name", "form_due", "free", "front", "front_disp", "gov", "gov_since", "govname", "illegal", "in_gov", "january", "karl", "kpo", "last_time", "leo", "lf", "line", "loyal", "merged", "mid", "moscow", "moscow_disp", "n_adv", "need", "need_min", "neumann_out", "oppgov", "org", "org_disp", "oth", "oth_disp", "oth_name", "own_r", "pf", "p_in", "p_cab", "p_cab_disp", "p_police", "p_reform", "p_hold", "p_rules", "p_snap", "p_since", "p_mid", "p_due", "p_keep", "p_own", "p_lf", "p_pf", "p_wei", "p_wei0", "p_tolsum", "p_far", "p_street", "power", "prep", "prep_guns", "prep_men", "prep_rails", "putsch", "r_disp", "reform", "repress", "repress_disp", "rgo", "rosa", "sapd_due", "saved_prussia", "shuffle", "spd", "spd_disp", "splinter_time", "split_kpd", "street", "tolsum", "unity", "unity_candidate", "unity_disp", "unrest", "unrest_disp", "votes", "wittorf", "z", "z_disp"]) Q['l_' + k] = 0;
 for (const k of ["lg_works", "lg_sa", "lg_army", "lg_own", "lg_land", "lg_councils", "lg_east", "lg_partner", "ls_rally", "ls_strike", "ls_jobless", "ls_antifa", "ls_tribune", "ls_rent", "ls_soldiers", "ls_centre", "ls_novote", "ls_fusion", "ls_prep", "ls_rise", "ls_hq", "uc_press", "uc_shop", "uc_line", "uc_bridge", "uc_guard", "uc_money", "uc_currents", "uc_youth", "uc_minds", "uc_split", "uc_dissidents", "uc_women", "uc_country", "kc_press", "kc_cells", "kc_unions", "kc_line", "kc_moscow", "kc_rfb", "kc_money", "kc_cadres", "kc_culture", "kc_women", "kc_nation", "kc_villages", "kc_spd", "lp_talks", "lp_police", "lp_brown", "lp_houses", "lp_schools", "lp_estates", "lp_mines", "lp_partner", "st_talks", "sd_partner", "sd_police", "sd_money", "sd_saxony", "sd_thuringia", "sd_hamburg", "sd_south", "sd_small"]) Q['l_cd_' + k] = 0;
-for (const k of ["thalmann", "zetkin", "munzenberg", "neumann", "ulbricht", "ewert", "pieck", "thalheimer", "theodor", "ledebour", "rosenfeld", "seydewitz", "sender", "siemsen", "levi", "walcher", "rosa", "karl", "jogiches"]) Q['l_adv_' + k] = 0;
+for (const k of ["thalmann", "zetkin", "munzenberg", "neumann", "ulbricht", "ewert", "pieck", "thalheimer", "theodor", "ledebour", "rosenfeld", "seydewitz", "sender", "siemsen", "levi", "walcher", "rosa", "karl", "jogiches", "haase", "daeumig", "rmuller", "crispien"]) Q['l_adv_' + k] = 0;
 Object.assign(Q, keep);
 if (kapd) for (const k of ['workers', 'unemployed', 'new_middle', 'old_middle', 'rural', 'catholics']) Q[k + '_kapd'] = 0;
 if (kapd) { Q.kapd_votes = 0; Q.kapd_r = 0; Q.kapd_r_prussia = 0; }
@@ -156,6 +164,18 @@ if (Q.early == 1) {
     } else {
         set({f1_name: 'council socialists', f2_name: 'left parliamentarians', f3_name: 'supporters of Moscow', f1: 36, f2: big ? 36 : 46, f3: big ? 28 : 18, org: big ? 34 : 22, def: 16, front: 30, unrest: 40, repress: 32, unity: 50, moscow: 0, dem: 68, spd: 26, oth: 38, line: 1});
         adv = Q.uspd_merged || Q.time > -61 ? ['ledebour', 'theodor'] : ['ledebour', 'rosenfeld', 'sender'];
+    }
+    if (st == 'november') {
+        // the revolution: the Spartacus League is still a part of the USPD
+        set({f1_name: 'council socialists', f2_name: 'moderates', f3_name: 'Spartacus League', f1: 32, f2: 42, f3: 26, org: 24, def: 14, front: 36, unrest: 46, repress: 14, unity: 48, dem: 70, spd: 40, oth: 30, z: 6, line: 1, spart: 1, sp_chance: 6, rosa: 1, karl: 1, leo: 1});
+        adv = ['haase', 'daeumig', 'rmuller']; Q.left_split = 1; Q.l_seen_e_founding = 1;
+    }
+    if (st == 'spartacus') {
+        // whoever leaves the USPD with the Spartacus League
+        const b = Q.early_base || {}, k = 1 + Math.max(0, f3was - 26) * 0.04;
+        for (const c of Q.classes) { const v = Math.min((b[c + '_kpd'] || 0) * k + (c == 'workers' ? 1.5 : c == 'unemployed' ? 2 : 0), Q[c + '_sapd'] * 0.6); Q[c + '_kpd'] = v; Q[c + '_sapd'] -= v; }
+        set({org: 14 + f3was * 0.2, def: 8 + wasG.def * 0.5, unrest: wasG.unrest, repress: Math.max(26, wasG.repress), front: wasG.front * 0.7, unity: 56, moscow: 45, dem: 70, spd: 10, oth: 34, z: 0, line: 0, f1: 22, f2: 42, f3: 36, spname: 1});
+        adv = ['rosa', 'karl', 'jogiches']; Q.l_seen_e_founding = 1;
     }
     Q.l_unity -= 4 * (Q.early_hard || 0); Q.l_org -= 3 * (Q.early_hard || 0);
 }

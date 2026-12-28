@@ -213,7 +213,7 @@ window.disableGrayMode = function() {
   window.updateSidebar = function() {
       $('#qualities').empty();
       var q = dendryUI.dendryEngine.state.qualities, tab = window.statusTab;
-      if (/^root/.test(dendryUI.dendryEngine.state.sceneId || 'root') && !q.early && !q.player_left && !q.month_actions) {
+      if (dendryUI.dendryEngine.state.sceneId == 'early.side' || /^root/.test(dendryUI.dendryEngine.state.sceneId || 'root') && !q.early && !q.player_left && !q.month_actions) {
           $('#qualities').append('<h1>Status</h1><p>November 1918</p><p>The game has not begun yet.</p>');
           return;
       }

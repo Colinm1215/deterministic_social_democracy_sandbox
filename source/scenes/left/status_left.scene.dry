@@ -12,7 +12,7 @@ Q.l_coup_disp = Math.max(0, Math.round(Q.coup_progress)); Q.l_cap_disp = Math.ma
 
 Resources available: [+ resources +]
 
-[? if player_party = "kpd" : <span style="color: #700000;">**KPD**</span> ?][? if player_party = "kapd" : <span style="color: #5A0010;">**[+ l_name +]**</span> ?][? if player_party = "uspd" and l_name = "USPD" : <span style="color: #a0002a;">**USPD**</span> ?][? if player_party = "uspd" and l_name != "USPD" : <span style="color: #9B0000;">**[+ l_name +]**</span> ?] position: [? if l_in_gov : in government - ?][? if l_gov = "left" : Workers' government ?][? if l_gov = "pop" : People's Front ?][? if l_gov = "tol" : toleration ?][? if not l_in_gov and l_gov != "tol" and player_party != "kapd" : opposition ?][? if player_party = "kapd" : outside of parliament ?]
+[? if player_party = "kpd" : <span style="color: #700000;">**[+ l_name +]**</span> ?][? if player_party = "kapd" : <span style="color: #5A0010;">**[+ l_name +]**</span> ?][? if player_party = "uspd" and l_name = "USPD" : <span style="color: #a0002a;">**USPD**</span> ?][? if player_party = "uspd" and l_name != "USPD" : <span style="color: #9B0000;">**[+ l_name +]**</span> ?] position: [? if l_in_gov : in government - ?][? if l_gov = "left" : Workers' government ?][? if l_gov = "pop" : People's Front ?][? if l_gov = "tol" : toleration ?][? if l_council : in government - Council of People's Deputies ?][? if not l_in_gov and l_gov != "tol" and player_party != "kapd" and not l_council : opposition ?][? if player_party = "kapd" : outside of parliament ?]
 
 [? if l_in_gov or l_gov = "tol" : Coalition dissent: [+ l_cabdis : coalition_dissent +] ?]
 
@@ -34,6 +34,8 @@ Position towards the other workers' parties: [? if player_party = "kpd" and l_li
 
 [? if player_party = "kpd" and not l_free : Confidence of Moscow: [+ l_moscow_disp : relationships +] [+ l_moscow_disp +] ?][? if player_party = "kpd" and l_free : Independent of Moscow ?]
 
+[? if l_spart = 1 and time < -107 : The Spartacus League is [? if l_sp_chance < 15 : very unlikely ?][? if l_sp_chance >= 15 and l_sp_chance < 30 : unlikely ?][? if l_sp_chance >= 30 : perhaps willing ?] to stay in the party. ?]
+
 = Government
 
 [? if president == "" : President: none ?][? if president == "Ebert" : President: <span style="color: #c00000;">Ebert</span> ?]
@@ -53,7 +55,7 @@ Prussian Minister-President: [? if prussia_leader = "Hirsch" : <span style="colo
 [? if early != 1 or n_elections > 0 : <span class="tooltip-text" title="Social Democratic Party of Germany" style="color: #c00000;">**SPD**</span>: [+ spd_r +]% ?]
 [? if early != 1 or n_elections > 0 : [? if sapd_formed and sapd_r > 0: <span class="tooltip-text" title="[+ sapd_name +]" style="color: #9B0000;">**[+ sapd_name +]**</span>: [+ sapd_r +]% ?] ?]
 [? if early != 1 or n_elections > 0 : [? if started: [? if z_party_name != "CVP": <span class="tooltip-text" title="Center Party + Bavarian People's Party"><span style="color: #000000;">**[+ z_party_name +]**</span> + <span style="color: #A2D8E0;">**BVP**</span></span>?][? if z_party_name == "CVP": <span class="tooltip-text" title="Christian People's Party + Bavarian People's Party"><span style="color: #000000;">**[+ z_party_name +]**</span> + <span style="color: #A2D8E0;">**BVP**</span></span>?]?][? if not started: <span class="tooltip-text" title="Center Party + Bavarian People's Party"><span style="color: #000000;">**Z**</span> + <span style="color: #A2D8E0;">**BVP**</span></span> ?]: [+ z_r +]% ?]
-[? if early != 1 or n_elections > 0 : [? if early = 1 and time < -107 and player_party != "kpd" : <span class="tooltip-text" title="The left wing of the USPD. It founds the KPD at the turn of the year." style="color: #700000;">**Spartacus League**</span>?][? if early != 1 or time >= -107 or player_party = "kpd" : <span class="tooltip-text" title="Communist Party of Germany" style="color: #700000;">**KPD**</span>?]: [+ kpd_r +]% ?]
+[? if l_spart != 1 : [? if early != 1 or n_elections > 0 : [? if (early = 1 and time < -107 and player_party != "kpd") or l_spname = 1 : <span class="tooltip-text" title="The left wing of the USPD, led by Rosa Luxemburg and Karl Liebknecht." style="color: #700000;">**Spartacus League**</span>?][? if (early != 1 or time >= -107 or player_party = "kpd") and l_spname != 1 : <span class="tooltip-text" title="Communist Party of Germany" style="color: #700000;">**KPD**</span>?]: [+ kpd_r +]% ?] ?]
 [? if early != 1 or n_elections > 0 : [? if lvp_formed: <span class="tooltip-text" title="Liberal People's Party" style="color: #FFCC00;">**LVP**</span>: [+ lvp_r +]% ?] ?]
 [? if early != 1 or n_elections > 0 : [? if (not lvp_formed or not ddp_name) : [? if not ddp_name:<span class="tooltip-text" title="German Democratic Party" style="color: #D3C24D;">**DDP**</span>?][? if ddp_name = "DDP":<span class="tooltip-text" title="German Democratic Party" style="color: #D3C24D;">**[+ ddp_name +]**</span>?][? if ddp_name = "DStP":<span class="tooltip-text" title="German State Party" style="color: #D3C24D;">**[+ ddp_name +]**</span>?]: [+ ddp_r +]% ?] ?]
 [? if early != 1 or n_elections > 0 : [? if not lvp_formed and dvp_exist : <span class="tooltip-text" title="German People's Party" style="color: #C0A054;">**DVP**</span>: [+ dvp_r +]% ?] ?]
@@ -109,7 +111,7 @@ Red Guards: [+ g_men_d +] thousand [? if g_banned : (banned)?]
 
 <span style="color: #c00000;">**SPD**</span>: [+ l_spd : relationships +] [+ l_spd_disp +]
 
-[? if player_party != "kpd" : <span style="color: #700000;">**KPD**</span>: ?][? if player_party = "kpd" : [+ l_oth_name +]: ?] [+ l_oth : relationships +] [+ l_oth_disp +]
+[? if player_party != "kpd" and l_spart != 1 : <span style="color: #700000;">**KPD**</span>: ?][? if player_party = "kpd" : [+ l_oth_name +]: ?][? if l_spart != 1 :  [+ l_oth : relationships +] [+ l_oth_disp +]?]
 
 <span style="color: #000000;">**Center**</span>: [+ l_z : relationships +] [+ l_z_disp +]
 

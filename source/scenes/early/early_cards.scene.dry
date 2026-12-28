@@ -164,15 +164,8 @@ A general strike or a crisis of the state makes the situation more favourable fo
 - @lef_prepare
 - @guards.start
 - @lef_bid
-- @lef_leave
 - @root: Not now.
 - @easy_discard
-
-@lef_leave
-title: Leave the <span style="color: #c00000;">**SPD**</span> together with the left.
-subtitle: We would lead the USPD or the KPD instead of the SPD.
-view-if: time >= -105 and spd_red < 2
-go-to: left_start.found
 
 @lef_school
 title: Win over the branches, the shop stewards and the youth.
