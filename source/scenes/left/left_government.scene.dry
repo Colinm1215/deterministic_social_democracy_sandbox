@@ -10,7 +10,7 @@ face-image: img/Rothe_Wahlen_1903.jpg
 
 = Elections, [+ month : month +] [+ year +]
 
-A new Reichstag will be elected. In the polls, we have [+ l_votes +] percent. The <span style="color: #c00000;">**SPD**</span> has [+ spd_votes +] percent.[? if early != 1 : The <span style="color: #7A3C00;">**NSDAP**</span> has [+ nsdap_votes +] percent. ?]
+[? if early = 1 and n_elections = 0 : The National Assembly will be elected, which will give the country a constitution. For the first time, women may vote. ?][? if early != 1 or n_elections > 0 : A new Reichstag will be elected. ?] In the polls, we have [+ l_votes +] percent. The <span style="color: #c00000;">**SPD**</span> has [+ spd_votes +] percent.[? if early != 1 : The <span style="color: #7A3C00;">**NSDAP**</span> has [+ nsdap_votes +] percent. ?]
 
 What should our campaign focus on?
 

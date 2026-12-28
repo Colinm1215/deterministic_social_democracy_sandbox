@@ -17,7 +17,12 @@ Up to three people can lead the **[+ l_name +]** together. We have chosen [+ l_n
 - #left_add
 - #left_rm
 - @committee_done
-- @root: Don't change advisors.
+- @committee_none
+
+@committee_none
+title: Don't change advisors.
+view-if: not l_changed
+go-to: root
 
 @committee_done
 title: Finish.
@@ -146,11 +151,11 @@ go-to: committee
 
 @add_thalheimer
 title: August Thalheimer
-subtitle: August Thalheimer is a Marxist theorist who was expelled from the <span style="color: #700000;">**KPD**</span>.
+subtitle: August Thalheimer is a Marxist theorist [? if early = 1 : and one of the founders ?][? if early != 1 : who was expelled from ?] [? if early = 1 : of ?] the <span style="color: #700000;">**KPD**</span>.
 is-card: true
 card-image: img/arbeiterbew.jpg
 tags: left_add
-view-if: l_adv_thalheimer != 1 and l_n_adv < 3 and ((early != 1 and (l_free = 1 or l_kpo = 1 or player_party = "uspd" and year >= 1929)) or (early = 1 and l_ok_thalheimer = 1))
+view-if: l_adv_thalheimer != 1 and l_n_adv < 3 and ((early != 1 and (l_free = 1 or l_kpo = 1 or (player_party = "uspd" and year >= 1929))) or (early = 1 and l_ok_thalheimer = 1))
 on-arrival: l_adv_thalheimer = 1; l_n_adv += 1; l_changed = 1
 go-to: committee
 
@@ -265,7 +270,7 @@ go-to: committee
 
 @add_levi
 title: Paul Levi
-subtitle: Paul Levi is a lawyer and former leader of the <span style="color: #700000;">**KPD**</span>.
+subtitle: [? if early = 1 and time < -83 : Paul Levi is a lawyer, and has been a friend of Rosa Luxemburg since he defended her in court. ?][? if early != 1 or time >= -83 : Paul Levi is a lawyer and former leader of the <span style="color: #700000;">**KPD**</span>. ?]
 is-card: true
 card-image: img/portraits/LeviPaul.jpg
 tags: left_add
@@ -601,11 +606,11 @@ new-page: true
 is-pinned-card: true
 tags: lp_advisor
 card-image: img/portraits/ThalheimerAugust.jpg
-view-if: l_adv_thalheimer = 1 and (l_free = 1 or l_kpo = 1 or player_party = "uspd" and year >= 1929)
+view-if: l_adv_thalheimer = 1 and (early = 1 or l_free = 1 or l_kpo = 1 or (player_party = "uspd" and year >= 1929))
 
 = August Thalheimer
 
-August Thalheimer is one of the leading Marxist theorists in Germany, and was among the leaders of the party in 1923.
+August Thalheimer is one of the leading Marxist theorists in Germany[? if early != 1 or time >= -50 :, and was among the leaders of the party in 1923?].
 
 - @thalheimer_theory
 - @thalheimer_brandler
@@ -854,11 +859,11 @@ new-page: true
 is-pinned-card: true
 tags: lp_advisor
 card-image: img/portraits/LeviPaul.jpg
-view-if: l_adv_levi = 1 and (player_party = "uspd" and (year < 1930 or (year = 1930 and month < 2)))
+view-if: l_adv_levi = 1 and (early = 1 or (player_party = "uspd" and (year < 1930 or (year = 1930 and month < 2))))
 
 = Paul Levi
 
-Paul Levi led the <span style="color: #700000;">**KPD**</span> until 1921, and is one of the best speakers in the Reichstag.
+[? if early = 1 and time < -83 : Paul Levi is a lawyer from Frankfurt who defended Rosa Luxemburg in court before the war. He is regarded as clever, cultivated and arrogant. ?][? if early != 1 or time >= -83 : Paul Levi led the <span style="color: #700000;">**KPD**</span> until 1921, and is one of the best speakers in the Reichstag. ?]
 
 - @levi_jorns
 - @levi_open
@@ -866,6 +871,7 @@ Paul Levi led the <span style="color: #700000;">**KPD**</span> until 1921, and i
 
 @levi_jorns
 title: Take on the Reich prosecutor Jorns.
+view-if: early != 1
 subtitle: Popular with the new middle class and workers. State repression declines.
 choose-if: advisor_action_timer <= 0
 unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before the next advisor action. ?]
@@ -889,7 +895,7 @@ new-page: true
 is-pinned-card: true
 tags: lp_advisor
 card-image: img/union_2.jpg
-view-if: l_adv_walcher = 1 and (player_party = "uspd" and (year >= 1932 or l_kpo))
+view-if: l_adv_walcher = 1 and (early = 1 or (player_party = "uspd" and (year >= 1932 or l_kpo)))
 
 = Jacob Walcher
 

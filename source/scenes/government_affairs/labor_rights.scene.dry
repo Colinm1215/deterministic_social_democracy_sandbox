@@ -48,10 +48,10 @@ on-arrival: workers_safety += 1; labor_dissent -= 5; labor_strength += 2; worker
 The Labor Ministry works on developing and enforcing safety regulations, in order to ensure healty working conditions for the proletariat. [? if workers_safety >= 3 : Businesses have begun to argue that our focus on safety is overbearing and unnecessary, interfering with the economy. ?]
 
 @unemployment_insurance
-view-if: unemployed >= unemployment_insurance_threshold + 4
+view-if: unemployed >= unemployment_insurance_threshold + 4 and (early != 1 or year >= 1927)
 subtitle: With increasing unemployment, we must find new ways to fund our signature program.
 
-With the onset of the Depression and its throngs of unemployed, our unemployment insurance program is under strain. The program was never designed for this many claimants; something must be done to balance the budget.
+[? if early = 1 : With the growing number of unemployed, our ?][? if early != 1 : With the onset of the Depression and its throngs of unemployed, our ?] unemployment insurance program is under strain. The program was never designed for this many claimants; something must be done to balance the budget.
 
 - @cut_benefits: Cut benefits.
 - @increase_employers: Increase employer contributions.

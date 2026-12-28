@@ -223,7 +223,17 @@ Q.rev_army = Math.round(18 + Math.min(20, Q.freikorps * 0.12) + (Q.reichswehr_st
 Q.rev_state = Math.round(32 + 4 * (Q.early_hard || 0) + (at > -104 ? 8 : 0) + (at > -46 ? 14 : 0));
 Q.rev_need = Q.rev_against_party + Q.rev_army + Q.rev_state;
 Q.rev_dare = Q.rev_need - 10;
+for (const k of ['z', 'ddp', 'dvp', 'dnvp', 'uspd', 'kpd']) Q[k + '_relation'] = cap(Q[k + '_relation'] || 0, 0, 100);
 Q.early_z_disp = Math.round(Q.z_relation);
+// Gustav Noske had to go after the Kapp Putsch
+if (at >= -92 && Q.noske_advisor) { Q.noske_advisor = 0; Q.n_advisors -= 1; }
+// the deputies follow the splits and mergers of their parties
+const r1 = v => Math.round((v || 0) * 10) / 10;
+for (const s of ['_r', '_r_prussia']) {
+    if (at >= -85 && !Q['early_halle' + s] && !Q.l_spart) { Q['early_halle' + s] = 1; if (at < -43 && Q['sapd' + s] > 0) { const x = r1(Q['sapd' + s] * (Q.l_mass ? 0.1 : 0.27)); Q['sapd' + s] = r1(Q['sapd' + s] - x); Q['kpd' + s] = r1(Q['kpd' + s] + x); } }
+    if (Q.uspd_merged && !(Q.player_left && Q.player_party == 'uspd') && Q['sapd' + s] > 0) { Q['spd' + s] += Q['sapd' + s]; Q['sapd' + s] = 0; }
+    Q['spd' + s] = r1(Q['spd' + s]);
+}
 for (const k of ['councils', 'workers_militia', 'freikorps', 'uspd_relation', 'kpd_relation', 'left_strength']) Q[k + '_disp'] = Math.round(Q[k]);
 if (Q.uspd_merged && Q.sapd_formed && !(Q.player_left && Q.player_party == 'uspd')) {
     for (const c of CL) { Q[c + '_spd'] += Q[c + '_sapd'] * 0.8; Q[c + '_kpd'] += Q[c + '_sapd'] * 0.2; Q[c + '_sapd'] = 0; }

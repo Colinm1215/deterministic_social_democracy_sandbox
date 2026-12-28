@@ -334,7 +334,7 @@ Recruiting offices are closed down, and transports are ambushed.
 
 @tar_sa
 title: Fight the <span style="color: #7A3C00;">**NSDAP**</span> on the streets.
-subtitle: Every month: the NSDAP loses support[? if early != 1 : and the SA loses men?], our training improves. Losses, and revenge attacks. [? if player_left = 1 : The state will respond with repression. ?][? if player_left != 1 : Reformist dissent rises. ?]
+subtitle: Every month: the NSDAP loses support[? if early != 1 :&nbsp;and the SA loses men?], our training improves. Losses, and revenge attacks. [? if player_left = 1 : The state will respond with repression. ?][? if player_left != 1 : Reformist dissent rises. ?]
 view-if: g_target != "sa" and year >= 1923
 on-arrival: month_actions += 1; g_t_target = 3; g_target = "sa"
 

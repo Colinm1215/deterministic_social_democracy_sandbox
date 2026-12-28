@@ -57,7 +57,7 @@ Which party do we want to be?
 
 @found_uspd
 title: Join the <span style="color: #a0002a;">**USPD**</span>.
-subtitle: [? if early = 1 and time < -86 : A mass party that wants a council republic, but is divided on how to achieve it. ?][? if early != 1 or time >= -86 : A small party that is respected by both sides, and independent of Moscow. ?]
+subtitle: [? if early = 1 and time < -85 : A mass party that wants a council republic, but is divided on how to achieve it. ?][? if early != 1 or time >= -85 : A small party that is respected by both sides, and independent of Moscow. ?]
 on-arrival: p_party = "uspd"; p_party_name = "USPD"
 go-to: from_split
 
@@ -70,7 +70,7 @@ go-to: from_split
 
 @found_kpd
 title: Join the <span style="color: #700000;">**KPD**</span>.
-subtitle: [? if early = 1 and time < -86 : A small and persecuted party that wants to continue the revolution. ?][? if early != 1 or time >= -86 : A mass party that is expected to follow the decisions of Moscow. ?]
+subtitle: [? if early = 1 and time < -85 : A small and persecuted party that wants to continue the revolution. ?][? if early != 1 or time >= -85 : A mass party that is expected to follow the decisions of Moscow. ?]
 on-arrival: p_party = "kpd"; p_party_name = "KPD"
 go-to: from_split
 
@@ -146,14 +146,14 @@ if (st == 'split') {
 }
 if (Q.early == 1) {
     // the years before 1928, see left_early
-    const big = Q.time < -86;
+    const big = Q.time < -85;
     if (!kpd) Q.l_oth_name = 'KPD'; else Q.l_oth_name = 'USPD';
     if (kapd) {
-        const strong = Q.time < -86, w0 = Q.l_aau - 14;
+        const strong = Q.time < -85, w0 = Q.l_aau - 14;
         set({org: strong ? 34 : 27, def: strong ? 27 : 20, front: 18, unrest: 40, repress: 46, unity: 54, moscow: 0, dem: 74, spd: 6, oth: 24, z: 2, f1: 42, f2: 34, f3: 24, line: 0, aau: (st == 'opposition' ? (Q.time < -96 ? 48 : 58) : strong ? 36 : 20) + Math.max(0, w0)});
         Q.l_oth_name = 'KPD'; Q.l_plan = plan0;
         if (st == 'opposition') { Q.workers_kpd *= 0.8; Q.unemployed_kpd *= 0.85; }
-        adv = Q.time < -94 ? ['schroder', 'appel', 'ruhle'] : Q.time < -86 ? ['schroder', 'appel', 'gorter'] : Q.time < -49 ? ['schroder', 'appel', 'scharrer'] : ['scharrer', 'pannekoek', 'gorter'];
+        adv = Q.time < -94 ? ['schroder', 'appel', 'ruhle'] : Q.time < -85 ? ['schroder', 'appel', 'gorter'] : Q.time < -49 ? ['schroder', 'appel', 'scharrer'] : ['scharrer', 'pannekoek', 'gorter'];
     } else if (kpd) {
         set({f1_name: 'supporters of Moscow', f2_name: 'supporters of the united front', f3_name: 'ultra-left', f1: big ? 25 : 40, f2: big ? 40 : 30, f3: big ? 35 : 30, org: big ? 20 : 30, def: 20, front: 24, unrest: 40, repress: 44, unity: 54, moscow: 55, dem: 50, spd: 14, oth: 40, line: 1});
         if (st == 'halle_late') { Q.l_f3 += 10; Q.l_org += 8; Q.l_moscow -= 6; }

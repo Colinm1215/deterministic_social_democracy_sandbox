@@ -23,12 +23,13 @@ frequency: 100
 
 @kc_press_aiz
 title: Expand Münzenberg's illustrated weekly.
+view-if: early != 1 or year >= 1921
 subtitle: Popular with workers, the unemployed and the new middle class. -1 resources
 choose-if: resources >= 1
 unavailable-subtitle: Not enough resources.
 on-arrival: month_actions += 1; l_cd_kc_press = 5; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; unemployed_kpd += 1*l_eff if player_party = "kpd"; unemployed_sapd += 1*l_eff if player_party = "uspd"; new_middle_kpd += 1*l_eff if player_party = "kpd"; new_middle_sapd += 1*l_eff if player_party = "uspd"; resources -= 1
 
-The <em>Arbeiter-Illustrierte-Zeitung</em>, with the photomontages of John Heartfield, now sells half a million copies, many of them to people who do not vote for us yet.
+[? if early = 1 and year < 1925 : <em>Sickle and Hammer</em> shows pictures from Soviet Russia and from our own factories. Its circulation has passed a hundred thousand. ?][? if early != 1 or year >= 1925 : The <em>Arbeiter-Illustrierte-Zeitung</em>, with the photomontages of John Heartfield, now sells half a million copies, many of them to people who do not vote for us yet. ?]
 
 @kc_press_fahne
 title: Make the *Rote Fahne* more popular.
@@ -213,7 +214,7 @@ on-arrival: month_actions += 1; l_cd_kc_moscow = 7; l_moscow -= 7; l_dem += 6; l
 Zetkin argues that German conditions have to be judged in Germany. The Executive Committee takes note of her speech and does not publish it.
 
 @kc_moscow_loyal
-title: Praise the Five-Year Plan, and adopt their resolution.
+title: [? if year >= 1928 : Praise the Five-Year Plan, and adopt their resolution. ?][? if year < 1928 : Praise the Russian comrades, and adopt their resolution. ?]
 subtitle: Popular with the unemployed. Moscow will approve. Members get less say. Strengthens the [+ l_f1_name +].
 on-arrival: month_actions += 1; l_cd_kc_moscow = 7; l_moscow += 12; l_f1 += 4; l_dem -= 3; unemployed_kpd += 1*l_eff if player_party = "kpd"; unemployed_sapd += 1*l_eff if player_party = "uspd"
 
@@ -334,11 +335,11 @@ on-arrival: month_actions += 1; l_cd_kc_cadres = 7; l_unity += 10; l_dem -= 10; 
 A control commission expels several hundred members, among them many experienced union members.
 
 @kc_cadres_school
-title: Send them to the Marxist Workers' School.
+title: [? if early = 1 and year < 1926 : Send them to party courses. ?][? if early != 1 or year >= 1926 : Send them to the Marxist Workers' School. ?]
 subtitle: Popular with the new middle class. Internal dissent falls. Members get more say. Strengthens our organization in the factories.
 on-arrival: month_actions += 1; l_cd_kc_cadres = 7; l_unity += 3; l_dem += 4; l_org += 2; new_middle_kpd += 1*l_eff if player_party = "kpd"; new_middle_sapd += 1*l_eff if player_party = "uspd"
 
-The Marxist Workers' School in Berlin offers courses on economics, history and the sciences. Many who attend are not members yet.
+[? if early = 1 and year < 1926 : In evening courses, members read Marx, and argue about what he would say today. ?][? if early != 1 or year >= 1926 : The Marxist Workers' School in Berlin offers courses on economics, history and the sciences. Many who attend are not members yet. ?]
 
 @kc_culture
 title: Party Organizations
@@ -365,7 +366,7 @@ choose-if: resources >= 1
 unavailable-subtitle: Not enough resources.
 on-arrival: month_actions += 1; l_cd_kc_culture = 6; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"; resources -= 1
 
-<em>Kuhle Wampe</em>, written by Bertolt Brecht with music by Hanns Eisler, is first banned by the censors and then seen by hundreds of thousands.
+[? if year >= 1932 : <em>Kuhle Wampe</em>, written by Bertolt Brecht with music by Hanns Eisler, is first banned by the censors and then seen by hundreds of thousands. ?][? if year < 1932 : The projector is carried from hall to hall. In many villages, it is the first film that people have seen about their own lives. ?]
 
 @kc_culture_agit
 title: Support the agitprop theatre.
@@ -403,7 +404,7 @@ title: A mass campaign against Paragraph 218.
 subtitle: Popular with workers, the new middle class and the unemployed. Unpopular with Catholics. Relations with the Center worsen.
 on-arrival: month_actions += 1; l_cd_kc_women = 9; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"; unemployed_kpd += 2*l_eff if player_party = "kpd"; unemployed_sapd += 2*l_eff if player_party = "uspd"; catholics_kpd -= 1 if player_party = "kpd"; catholics_sapd -= 1 if player_party = "uspd"; l_z -= 4; womens_rights += 1
 
-After the arrest of the doctors Friedrich Wolf and Else Kienle, there are demonstrations in many cities. Many women who had never been interested in politics take part.
+[? if year >= 1931 : After the arrest of the doctors Friedrich Wolf and Else Kienle, there are demonstrations in many cities. ?][? if year < 1931 : Doctors and working women speak at meetings in many cities. ?] Many women who had never been interested in politics take part.
 
 @kc_women_delegates
 title: Organize women in the textile mills.
@@ -496,7 +497,7 @@ Millions of workers follow the <span style="color: #c00000;">**SPD**</span>. Wit
 
 @kc_spd_local
 title: Conclude local agreements against evictions and wage cuts[? if early != 1 : , and against the SA ?].
-subtitle: Popular with workers. Relations with the SPD improve. Brings the workers of all parties closer together. -1 resources[? if player_party = "kpd" : Moscow will disapprove. ?]
+subtitle: Popular with workers. Relations with the SPD improve. Brings the workers of all parties closer together. -1 resources [? if player_party = "kpd" : Moscow will disapprove. ?]
 choose-if: resources >= 1
 unavailable-subtitle: Not enough resources.
 on-arrival: month_actions += 1; l_cd_kc_spd = 6; l_front += 7; l_spd += 4; workers_kpd += 1*l_eff if player_party = "kpd"; workers_sapd += 1*l_eff if player_party = "uspd"; l_moscow -= 3 if player_party = "kpd"; resources -= 1

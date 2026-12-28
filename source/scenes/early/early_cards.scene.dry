@@ -308,7 +308,7 @@ on-arrival: socialisation_card_t = 6
 
 = Socialisation
 
-"Socialisation is here!" said our posters in March 1919. [? if socialised = 0 : So far, it exists only on them. ?][? if socialised = 1 : A beginning has been made with coal. ?][? if socialised >= 2 : Coal, electricity and part of the steel industry are now under public control. ?]
+[? if time < -104 : Our members expect that the mines and the heavy industry will now be taken over by the people. ?][? if time >= -104 : "Socialisation is here!" said our posters in March 1919. ?][? if socialised = 0 and time >= -104 : So far, it exists only on them. ?][? if socialised = 1 : A beginning has been made with coal. ?][? if socialised >= 2 : Coal, electricity and part of the steel industry are now under public control. ?]
 
 - @soc_coal
 - @soc_plan

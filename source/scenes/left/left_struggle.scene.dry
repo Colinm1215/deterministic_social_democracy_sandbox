@@ -221,7 +221,7 @@ frequency: 60
 
 = Police and Reichswehr
 
-The Reichswehr consists of a hundred thousand professional soldiers. In the Prussian police, many constables are Social Democrats and union members.
+[? if early = 1 and time < -84 : The old army is breaking up, and the Freikorps are taking its place. ?][? if early != 1 or time >= -84 : The Reichswehr consists of a hundred thousand professional soldiers. ?] In the Prussian police, many constables are Social Democrats and union members.
 
 - @ls_soldiers_police
 - @ls_soldiers_army
@@ -335,7 +335,7 @@ Shop stewards from several parties have asked all leaderships why there cannot b
 
 @ls_fusion_small
 title: Unite with [? if player_party = "kpd" : the **[+ l_oth_name +]** and ?] the KPO.
-subtitle: Popular with workers and the new middle class. Strengthens our organization in the factories. Members get more say. Internal dissent rises. -1 resources[? if player_party = "kpd" : Moscow will disapprove. ?]
+subtitle: Popular with workers and the new middle class. Strengthens our organization in the factories. Members get more say. Internal dissent rises. -1 resources [? if player_party = "kpd" : Moscow will disapprove. ?]
 choose-if: resources >= 1 and (l_oth >= 45 or l_f3 >= 40 or l_f2 >= 45)
 unavailable-subtitle: Requires better relations, or a stronger faction that supports it. Costs 1 resources.
 on-arrival: month_actions += 1; l_cd_ls_fusion = 10; l_org += 8; workers_kpd += 4*l_eff if player_party = "kpd"; workers_sapd += 4*l_eff if player_party = "uspd"; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"; l_dem += 4; resources -= 1; l_unity -= 6; l_moscow -= 12 if player_party = "kpd"; l_merged = 1; l_kpo = 1; l_aau += 2*(4*l_eff) if player_party = "kapd"
@@ -344,7 +344,7 @@ A unity congress of the smaller left-wing parties is held. The new party has mor
 
 @ls_fusion_great
 title: Unite all workers' parties.
-subtitle: Popular with workers, the unemployed and the new middle class. Takes voters from the SPD. Strengthens our organization in the factories. Brings the workers of all parties closer together. Members get more say. Internal dissent rises. -2 resources[? if player_party = "kpd" : Moscow will disapprove. ?]
+subtitle: Popular with workers, the unemployed and the new middle class. Takes voters from the SPD. Strengthens our organization in the factories. Brings the workers of all parties closer together. Members get more say. Internal dissent rises. -2 resources [? if player_party = "kpd" : Moscow will disapprove. ?]
 choose-if: resources >= 2 and (l_front >= 70 and l_spd >= 60 and l_line >= 1)
 unavailable-subtitle: Requires workers' unity 70 and relations with the <span style="color: #c00000;">**SPD**</span> of 60. Costs 2 resources.
 on-arrival: month_actions += 1; l_cd_ls_fusion = 10; resources -= 2; workers_kpd += 12*l_eff if player_party = "kpd"; workers_sapd += 12*l_eff if player_party = "uspd"; unemployed_kpd += 7*l_eff if player_party = "kpd"; unemployed_sapd += 7*l_eff if player_party = "uspd"; new_middle_kpd += 4*l_eff if player_party = "kpd"; new_middle_sapd += 4*l_eff if player_party = "uspd"; workers_spd -= 14; l_org += 12; l_front += 10; l_dem += 6; l_unity -= 10; l_moscow -= 30 if player_party = "kpd"; l_merged = 2; spd_r -= 7; l_split_kpd = 1; l_aau += 2*(12*l_eff) if player_party = "kapd"; l_aau += 1*(7*l_eff) if player_party = "kapd"

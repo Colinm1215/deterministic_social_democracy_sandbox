@@ -11,7 +11,7 @@ face-image: img/prussia.png
 
 = Prussia Votes, [+ month : month +] [+ year +]
 
-Three out of five Germans live in Prussia, and its government controls the largest police force in the country. [? if l_pgov = "weimar" or l_pgov = "grand" : Otto Braun governs it with the <span style="color: #000000;">Center</span>. ?][? if l_pgov = "caretaker" : Otto Braun's cabinet remains in office without a majority. ?][? if l_pgov = "tol" : Otto Braun governs it with our toleration. ?][? if l_p_in : We have been part of its government. ?]
+Three out of five Germans live in Prussia, and its government controls the largest police force in the country. [? if early = 1 and time < -93 : Since the revolution, the <span style="color: #c00000;">**SPD**</span> has governed it under Paul Hirsch. ?][? if (l_pgov = "weimar" or l_pgov = "grand") and (early != 1 or time >= -93) : Otto Braun governs it with the <span style="color: #000000;">Center</span>. ?][? if l_pgov = "caretaker" : Otto Braun's cabinet remains in office without a majority. ?][? if l_pgov = "tol" : Otto Braun governs it with our toleration. ?][? if l_p_in : We have been part of its government. ?]
 
 What should our campaign focus on?
 

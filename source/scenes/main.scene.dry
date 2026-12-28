@@ -624,7 +624,7 @@ max-cards: 3
 
 {!<p class="other">!}[? if year = 1919 and month = 3 : In Moscow, a Third International has been founded. <br><br> In Hungary, Social Democrats and Communists have proclaimed a council republic together. ?]{!</p>!}
 
-{!<p class="other">!}[? if year = 1919 and month = 5 : The conditions of peace have been handed over in Versailles. All parties are appalled. Chancellor Scheidemann: "What hand would not wither?" ?]{!</p>!}
+{!<p class="other">!}[? if year = 1919 and month = 5 : The conditions of peace have been handed over in Versailles. All parties are appalled. Philipp Scheidemann: "What hand would not wither?" ?]{!</p>!}
 
 {!<p class="other">!}[? if year = 1919 and month = 8 : The Hungarian council republic has fallen. Romanian troops are in Budapest. ?]{!</p>!}
 
@@ -632,11 +632,13 @@ max-cards: 3
 
 {!<p class="other">!}[? if year = 1920 and month = 2 : Under the peace treaty, the army has to be reduced to 100,000 men. The Freikorps are asking what is to become of them. In Munich, a tiny German Workers' Party has renamed itself <span style="color: #7A3C00;">**NSDAP**</span>. ?]{!</p>!}
 
+{!<p class="other">!}[? if year = 1920 and month = 4 : After the putsch, nobody wants to govern together with Gustav Noske any more. He is leaving Berlin, and becomes the governor of the province of Hanover. ?]{!</p>!}
+
 {!<p class="other">!}[? if (year = 1920 and month = 5) and player_left != 1 : The election campaign for the first Reichstag has begun. The <span style="color: #a0002a;">**USPD**</span> is holding larger meetings than we are. ?]{!</p>!}
 
 {!<p class="other">!}[? if year = 1920 and month = 8 : The Red Army was beaten in front of Warsaw. In East Prussia, people had already been learning Russian. ?]{!</p>!}
 
-{!<p class="other">!}[? if year = 1920 and month = 12 : Members of the former left wing of the <span style="color: #a0002a;">**USPD**</span> have united with the <span style="color: #700000;">**KPD**</span>. It is a mass party now. ?]{!</p>!}
+{!<p class="other">!}[? if year = 1920 and month = 12 : [? if l_mass != 1 : [? if player_party != "kpd" : Members of the former left wing of the <span style="color: #a0002a;">**USPD**</span> have united with the <span style="color: #700000;">**KPD**</span>. It is a mass party now. ?][? if player_party = "kpd" : The former left wing of the <span style="color: #a0002a;">**USPD**</span> has joined us. In some towns, the new members outnumber the old ones. ?] ?][? if l_mass = 1 : Those who left us in Halle have founded a party that follows Moscow. It is smaller than ours. ?] ?]{!</p>!}
 
 {!<p class="other">!}[? if year = 1921 and month = 3 : In Russia, the sailors of Kronstadt have risen against the government and have been defeated. Lenin has announced a New Economic Policy. ?]{!</p>!}
 
@@ -662,7 +664,7 @@ max-cards: 3
 
 {!<p class="other">!}[? if year = 1925 and month = 7 : The last French soldiers are leaving the Ruhr. ?]{!</p>!}
 
-{!<p class="other">!}[? if year = 1925 and month = 11 : The <span style="color: #700000;">**KPD**</span> has a new leader, the Hamburg dock worker Ernst Thälmann. He was chosen in Moscow. ?]{!</p>!}
+{!<p class="other">!}[? if year = 1925 and month = 11 : [? if player_party != "kpd" or (l_rosa != 1 and l_free != 1) : The <span style="color: #700000;">**KPD**</span> has a new leader, the Hamburg dock worker Ernst Thälmann. He was chosen in Moscow. ?][? if player_party = "kpd" and (l_rosa = 1 or l_free = 1) : Moscow would like to see the Hamburg dock worker Ernst Thälmann at the head of the <span style="color: #700000;">**KPD**</span>. ?] ?]{!</p>!}
 
 {!<p class="other">!}[? if year = 1926 and month = 1 : Two million people are out of work. Industry calls it rationalisation. ?]{!</p>!}
 
@@ -744,7 +746,7 @@ max-cards: 3
 
 {!<p class="other">!}[? if year = 1928 and month = 11 : Herbert Hoover of the <span style="color: #E81B23;">Republican Party</span> has secured a landslide victory over <span style="color: #00AEF3;">Democrat</span> Al Smith in the <span style="color: #B31942;">United</span> <span style="color: #0A3161;">States</span> presidential election. ?]{!</p>!}
 
-{!<p class="other">!}[? if year = 1928 and month = 11 : A cartoon by the name of <i>Steamboat Willie</i>has been released, the first of its kind to feature sound. ?]{!</p>!}
+{!<p class="other">!}[? if year = 1928 and month = 11 : A cartoon by the name of <i>Steamboat Willie</i> has been released, the first of its kind to feature sound. ?]{!</p>!}
 
 {!<p class="other">!}[? if year = 1928 and month = 12 and (in_center_right_coalition or in_right_coalition) and not lvp_formed and lvp_timer_trigger == 0: The entrance of the <span style="color: #D3C24D;">**[+ ddp_name +]**</span> into the governing coalition has increased cooperation between to the two liberal parties, that have undergone a rightwards shift as of late. They've formed a common parliamentary faction with the <span style="color: #C0A054;">**DVP**</span> in the Reichstag and party leaders are in talks about further efforts in cooperation. ?]{!</p>!}
 
@@ -758,7 +760,7 @@ max-cards: 3
 
 {!<p class="other">!}[? if year = 1929 and month = 1: King Alexander I of Yugoslavia has established a <span style="color: #808080;">royal dictatorship</span> under the pretext of domestic political turmoil. ?]{!</p>!}
 
-{!<p class="other">!}[? if year = 1929 and month = 1: The book <i>All Quiet on the Western Front</i>has been released with controversy. The novel describes the experiences of German soldiers in the Great War, and how they gradually became disillusioned with the ideas of patriotism and nationalism. ?]{!</p>!}
+{!<p class="other">!}[? if year = 1929 and month = 1: The book <i>All Quiet on the Western Front</i> has been released with controversy. The novel describes the experiences of German soldiers in the Great War, and how they gradually became disillusioned with the ideas of patriotism and nationalism. ?]{!</p>!}
 
 {!<p class="other">!}[? if year = 1929 and month = 3 and lvp_formed: The <span style="color: #D3C24D;">**[+ ddp_name +]**</span>'s former labor leaders and leftists, and even some <span style="color: #C0A054;">**DVP**</span> leftists such as Otto Thiel, have established the "Social Republican Circle." This faction aims to shift the party's platform from its current middle-class focus to one that also advocates for the interests of workers. ?]{!</p>!}
 
@@ -1024,7 +1026,7 @@ max-cards: 3
 
 # not timer but dnvp split occurs anyway on the historical date of all the bourgeois negotiations so it will still work
 
-{!<p class="other">!}[? if (year = 1930 and month = 8) and player_left != 1: The film adaptation of the controversial anti-war novel <i>All Quiet on the Western Front</i>has released in America, but has yet to arrive on our shores. ?]{!</p>!}
+{!<p class="other">!}[? if (year = 1930 and month = 8) and player_left != 1: The film adaptation of the controversial anti-war novel <i>All Quiet on the Western Front</i> has released in America, but has yet to arrive on our shores. ?]{!</p>!}
 
 {!<p class="other">!}[? if flavour_8_trigger and flavour_8_trigger_time == time: Many youth and bourgeois unity organizations that initially supported the <span style="color: #D3C24D;">**[+ ddp_name +]**</span> have since distanced themselves from the party due to a sharp rebuff from the <span style="color: #C0A054;">**DVP**</span>'s [+ dvp_leader +]. These <span style="color: #C0A054;">**DVP**</span> affiliated organizations, initially frustrated by the lack of progress toward bourgeois concentration, have now shifted their stance. They condemn the founding of the <span style="color: #D3C24D;">**[+ ddp_name +]**</span>, arguing that it is incompatible with bourgeois unity, and called on the founders of the <span style="color: #D3C24D;">**[+ ddp_name +]**</span> to join the <span style="color: #C0A054;">**DVP**</span> in the creation of a truly comprehensive middle party. These events, coupled with the hostility that has arisen towards the party, have significantly dampened the initial enthusiasm surrounding its founding. ?]{!</p>!}
 
@@ -1991,7 +1993,7 @@ max-cards: 4
 
 {!<p class="other">!}[? if year = 1919 and month = 3 : In Moscow, a Third International has been founded. <br><br> In Hungary, Social Democrats and Communists have proclaimed a council republic together. ?]{!</p>!}
 
-{!<p class="other">!}[? if year = 1919 and month = 5 : The conditions of peace have been handed over in Versailles. All parties are appalled. Chancellor Scheidemann: "What hand would not wither?" ?]{!</p>!}
+{!<p class="other">!}[? if year = 1919 and month = 5 : The conditions of peace have been handed over in Versailles. All parties are appalled. Philipp Scheidemann: "What hand would not wither?" ?]{!</p>!}
 
 {!<p class="other">!}[? if year = 1919 and month = 8 : The Hungarian council republic has fallen. Romanian troops are in Budapest. ?]{!</p>!}
 
@@ -1999,11 +2001,13 @@ max-cards: 4
 
 {!<p class="other">!}[? if year = 1920 and month = 2 : Under the peace treaty, the army has to be reduced to 100,000 men. The Freikorps are asking what is to become of them. In Munich, a tiny German Workers' Party has renamed itself <span style="color: #7A3C00;">**NSDAP**</span>. ?]{!</p>!}
 
+{!<p class="other">!}[? if year = 1920 and month = 4 : After the putsch, nobody wants to govern together with Gustav Noske any more. He is leaving Berlin, and becomes the governor of the province of Hanover. ?]{!</p>!}
+
 {!<p class="other">!}[? if (year = 1920 and month = 5) and player_left != 1 : The election campaign for the first Reichstag has begun. The <span style="color: #a0002a;">**USPD**</span> is holding larger meetings than we are. ?]{!</p>!}
 
 {!<p class="other">!}[? if year = 1920 and month = 8 : The Red Army was beaten in front of Warsaw. In East Prussia, people had already been learning Russian. ?]{!</p>!}
 
-{!<p class="other">!}[? if year = 1920 and month = 12 : Members of the former left wing of the <span style="color: #a0002a;">**USPD**</span> have united with the <span style="color: #700000;">**KPD**</span>. It is a mass party now. ?]{!</p>!}
+{!<p class="other">!}[? if year = 1920 and month = 12 : [? if l_mass != 1 : [? if player_party != "kpd" : Members of the former left wing of the <span style="color: #a0002a;">**USPD**</span> have united with the <span style="color: #700000;">**KPD**</span>. It is a mass party now. ?][? if player_party = "kpd" : The former left wing of the <span style="color: #a0002a;">**USPD**</span> has joined us. In some towns, the new members outnumber the old ones. ?] ?][? if l_mass = 1 : Those who left us in Halle have founded a party that follows Moscow. It is smaller than ours. ?] ?]{!</p>!}
 
 {!<p class="other">!}[? if year = 1921 and month = 3 : In Russia, the sailors of Kronstadt have risen against the government and have been defeated. Lenin has announced a New Economic Policy. ?]{!</p>!}
 
@@ -2029,7 +2033,7 @@ max-cards: 4
 
 {!<p class="other">!}[? if year = 1925 and month = 7 : The last French soldiers are leaving the Ruhr. ?]{!</p>!}
 
-{!<p class="other">!}[? if year = 1925 and month = 11 : The <span style="color: #700000;">**KPD**</span> has a new leader, the Hamburg dock worker Ernst Thälmann. He was chosen in Moscow. ?]{!</p>!}
+{!<p class="other">!}[? if year = 1925 and month = 11 : [? if player_party != "kpd" or (l_rosa != 1 and l_free != 1) : The <span style="color: #700000;">**KPD**</span> has a new leader, the Hamburg dock worker Ernst Thälmann. He was chosen in Moscow. ?][? if player_party = "kpd" and (l_rosa = 1 or l_free = 1) : Moscow would like to see the Hamburg dock worker Ernst Thälmann at the head of the <span style="color: #700000;">**KPD**</span>. ?] ?]{!</p>!}
 
 {!<p class="other">!}[? if year = 1926 and month = 1 : Two million people are out of work. Industry calls it rationalisation. ?]{!</p>!}
 
@@ -2111,7 +2115,7 @@ max-cards: 4
 
 {!<p class="other">!}[? if year = 1928 and month = 11 : Herbert Hoover of the <span style="color: #E81B23;">Republican Party</span> has secured a landslide victory over <span style="color: #00AEF3;">Democrat</span> Al Smith in the <span style="color: #B31942;">United</span> <span style="color: #0A3161;">States</span> presidential election. ?]{!</p>!}
 
-{!<p class="other">!}[? if year = 1928 and month = 11 : A cartoon by the name of <i>Steamboat Willie</i>has been released, the first of its kind to feature sound. ?]{!</p>!}
+{!<p class="other">!}[? if year = 1928 and month = 11 : A cartoon by the name of <i>Steamboat Willie</i> has been released, the first of its kind to feature sound. ?]{!</p>!}
 
 {!<p class="other">!}[? if year = 1928 and month = 12 and (in_center_right_coalition or in_right_coalition) and not lvp_formed and lvp_timer_trigger == 0: The entrance of the <span style="color: #D3C24D;">**[+ ddp_name +]**</span> into the governing coalition has increased cooperation between to the two liberal parties, that have undergone a rightwards shift as of late. They've formed a common parliamentary faction with the <span style="color: #C0A054;">**DVP**</span> in the Reichstag and party leaders are in talks about further efforts in cooperation. ?]{!</p>!}
 
@@ -2125,7 +2129,7 @@ max-cards: 4
 
 {!<p class="other">!}[? if year = 1929 and month = 1: King Alexander I of Yugoslavia has established a <span style="color: #808080;">royal dictatorship</span> under the pretext of domestic political turmoil. ?]{!</p>!}
 
-{!<p class="other">!}[? if year = 1929 and month = 1: The book <i>All Quiet on the Western Front</i>has been released with controversy. The novel describes the experiences of German soldiers in the Great War, and how they gradually became disillusioned with the ideas of patriotism and nationalism. ?]{!</p>!}
+{!<p class="other">!}[? if year = 1929 and month = 1: The book <i>All Quiet on the Western Front</i> has been released with controversy. The novel describes the experiences of German soldiers in the Great War, and how they gradually became disillusioned with the ideas of patriotism and nationalism. ?]{!</p>!}
 
 {!<p class="other">!}[? if year = 1929 and month = 3 and lvp_formed: The <span style="color: #D3C24D;">**[+ ddp_name +]**</span>'s former labor leaders and leftists, and even some <span style="color: #C0A054;">**DVP**</span> leftists such as Otto Thiel, have established the "Social Republican Circle." This faction aims to shift the party's platform from its current middle-class focus to one that also advocates for the interests of workers. ?]{!</p>!}
 
@@ -2391,7 +2395,7 @@ max-cards: 4
 
 # not timer but dnvp split occurs anyway on the historical date of all the bourgeois negotiations so it will still work
 
-{!<p class="other">!}[? if (year = 1930 and month = 8) and player_left != 1: The film adaptation of the controversial anti-war novel <i>All Quiet on the Western Front</i>has released in America, but has yet to arrive on our shores. ?]{!</p>!}
+{!<p class="other">!}[? if (year = 1930 and month = 8) and player_left != 1: The film adaptation of the controversial anti-war novel <i>All Quiet on the Western Front</i> has released in America, but has yet to arrive on our shores. ?]{!</p>!}
 
 {!<p class="other">!}[? if flavour_8_trigger and flavour_8_trigger_time == time: Many youth and bourgeois unity organizations that initially supported the <span style="color: #D3C24D;">**[+ ddp_name +]**</span> have since distanced themselves from the party due to a sharp rebuff from the <span style="color: #C0A054;">**DVP**</span>'s [+ dvp_leader +]. These <span style="color: #C0A054;">**DVP**</span> affiliated organizations, initially frustrated by the lack of progress toward bourgeois concentration, have now shifted their stance. They condemn the founding of the <span style="color: #D3C24D;">**[+ ddp_name +]**</span>, arguing that it is incompatible with bourgeois unity, and called on the founders of the <span style="color: #D3C24D;">**[+ ddp_name +]**</span> to join the <span style="color: #C0A054;">**DVP**</span> in the creation of a truly comprehensive middle party. These events, coupled with the hostility that has arisen towards the party, have significantly dampened the initial enthusiasm surrounding its founding. ?]{!</p>!}
 
@@ -2755,7 +2759,7 @@ is-deck: true
 
 @govt
 title: Government Affairs
-view-if: player_left != 1 and (time >= 6 or early = 1 and (spd_in_government or in_weimar_coalition_prussia or in_grand_coalition_prussia))
+view-if: player_left != 1 and (time >= 6 or (early = 1 and (spd_in_government or in_weimar_coalition_prussia or in_grand_coalition_prussia)))
 card-image: img/reichstag_2.jpg
 is-deck: true
 

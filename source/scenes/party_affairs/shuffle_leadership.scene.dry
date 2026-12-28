@@ -19,8 +19,8 @@ go-to: rm_main
 title: Remove advisors.
 tags: center_advisor, left_advisor, reformist_advisor, labor_advisor, neorev_advisor, nonfactional_advisor 
 on-arrival: {!
-Q.last_time_check = Q.time;
-if (Q.time > Q.last_time_check) {
+if (!Q.advisor_1 || Q.time != Q.last_time_check) {
+    Q.last_time_check = Q.time;
     Q.advisor_1 = [];
 
     for (let key in Q) {
@@ -29,7 +29,6 @@ if (Q.time > Q.last_time_check) {
         }
     }
 }
-console.log(Q.advisor_1)
 !}
 frequency: 1
 go-to: rm_main_menu
@@ -62,7 +61,6 @@ for (let key in Q) {
     }
 }
 
-console.log(Q.advisor_2)
 
 function arraysAreEqual(arr1, arr2) {
     if (arr1.length !== arr2.length) return false;
@@ -503,7 +501,7 @@ Rudolf Breitscheid is now an advisor.
 
 @add_severing
 title: Carl Severing
-subtitle: Carl Severing is a one-time Prussian interior minister and police reformer. {!<br><br>!}[? if difficulty < 0 : Actions - Prussian Bulwark, Police Affairs ?]
+subtitle: Carl Severing [? if early = 1 and time < -93 : is a union leader from Bielefeld, and a skilled negotiator.?][? if early != 1 or time >= -93 : is a one-time Prussian interior minister and police reformer.?] {!<br><br>!}[? if difficulty < 0 : Actions - Prussian Bulwark, Police Affairs ?]
 is-card: true
 card-image: img/portraits/SeveringCarl.jpg
 tags: reformist_advisor
@@ -515,7 +513,7 @@ Carl Severing is now an advisor.
 
 @add_braun
 title: Otto Braun
-subtitle: Otto Braun is the Minister-President of Prussia, and one of the most recognizable and well-known <span style="color: #c00000;">Social Democratic</span> leaders. {!<br><br>!}[? if difficulty < 0 : Actions - Prussian Bulwark, Negotiating with the Coalition ?]
+subtitle: Otto Braun [? if early = 1 and time < -93 : is the Prussian Minister of Agriculture, and one of?][? if early != 1 or time >= -93 : is the Minister-President of Prussia, and one of?] the most recognizable and well-known <span style="color: #c00000;">Social Democratic</span> leaders. {!<br><br>!}[? if difficulty < 0 : Actions - Prussian Bulwark, Negotiating with the Coalition ?]
 is-card: true
 card-image: img/portraits/BraunOtto.jpg
 tags: reformist_advisor
@@ -703,7 +701,7 @@ Anna Siemsen is now an advisor.
 
 @add_leipart
 title: Theodor Leipart
-subtitle: Theodor Leipart is the leader of the ADGB, the German Trade Union Federation. {!<br><br>!}[? if difficulty < 0 : Actions - Organizing Workers, Addressing the Economic Crisis[? if red_general_unlock and rubicon:, Negotiating with the Red General?]?]
+subtitle: Theodor Leipart [? if early = 1 and year < 1921 : is the leader of the woodworkers' union.?][? if early != 1 or year >= 1921 : is the leader of the ADGB, the German Trade Union Federation.?] {!<br><br>!}[? if difficulty < 0 : Actions - Organizing Workers, Addressing the Economic Crisis[? if red_general_unlock and rubicon:, Negotiating with the Red General?]?]
 is-card: true
 card-image: img/portraits/LeipartTheodor.jpg
 tags: labor_advisor
@@ -715,7 +713,7 @@ Theodor Leipart is now an advisor.
 
 @add_aufhauser
 title: Siegfried Aufhäuser
-subtitle: Siegfried Aufhäuser is the leader of the AfA-Bund, the white-collar trade union federation. {!<br><br>!}[? if difficulty < 0 : Actions - Organizing White-Collar Workers, Union-Party Coordination, Addressing the Economic Crisis ?]
+subtitle: Siegfried Aufhäuser [? if early = 1 and year < 1921 : is a leader of the white-collar unions.?][? if early != 1 or year >= 1921 : is the leader of the AfA-Bund, the white-collar trade union federation.?] {!<br><br>!}[? if difficulty < 0 : Actions - Organizing White-Collar Workers, Union-Party Coordination, Addressing the Economic Crisis ?]
 is-card: true
 card-image: img/portraits/AufhäuserSiegfried.jpg
 tags: labor_advisor
@@ -727,7 +725,7 @@ Siegfried Aufhäuser is now an advisor.
 
 @add_wissell
 title: Rudolf Wissell
-subtitle: Rudolf Wissell is an economist who has been the Labor Minister, and is an advocate for the interests of labor within the government. {!<br><br>!}[? if difficulty < 0 : Actions - Union-Party Coordination, Labor Rights ?]
+subtitle: Rudolf Wissell [? if early = 1 and time < 1 : is a union official who wants a planned economy, run together by employers and workers.?][? if early != 1 or time >= 1 : is an economist who has been the Labor Minister, and is an advocate for the interests of labor within the government.?] {!<br><br>!}[? if difficulty < 0 : Actions - Union-Party Coordination, Labor Rights ?]
 is-card: true
 card-image: img/portraits/WissellRudolf.jpg
 tags: labor_advisor
@@ -833,7 +831,7 @@ Magnus Hirschfeld is now an advisor.
 
 @add_radbruch
 title: Gustav Radbruch
-subtitle: Gustav Radbruch is a renowned legal scholar and long-time <span style="color: #c00000;">**SPD**</span> justice minister. {!<br><br>!}[? if difficulty < 0 : Actions - Judicial Affairs, Constitutional Reform ?]
+subtitle: Gustav Radbruch is a renowned legal scholar[? if early != 1 or year >= 1922 :&nbsp;and long-time <span style="color: #c00000;">**SPD**</span> justice minister?]. {!<br><br>!}[? if difficulty < 0 : Actions - Judicial Affairs, Constitutional Reform ?]
 is-card: true
 card-image: img/portraits/RadbruchGustav.jpg
 view-if: radbruch_advisor = 0 and n_advisors < 6

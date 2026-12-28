@@ -149,7 +149,7 @@ frequency: 110
 
 = Inter-Party Relationships
 
-Both large workers' parties still talk to us. Relations with the <span style="color: #c00000;">**SPD**</span>: [+ l_spd : relationships +] [+ l_spd_disp +]. Relations with the <span style="color: #700000;">**KPD**</span>: [+ l_oth : relationships +] [+ l_oth_disp +].
+[? if l_spart != 1 : Both of the other workers' parties still talk to us. ?] Relations with the <span style="color: #c00000;">**SPD**</span>: [+ l_spd : relationships +] [+ l_spd_disp +]. [? if l_spart != 1 : Relations with the <span style="color: #700000;">**KPD**</span>: [+ l_oth : relationships +] [+ l_oth_disp +]. ?]
 
 - @uc_bridge_spd
 - @uc_bridge_kpd

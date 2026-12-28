@@ -222,7 +222,7 @@ Two members of the executive are recalled in the first month, and return to thei
 @programme_unite
 title: Invite the <span style="color: #700000;">**KPD**</span> to join us.
 subtitle: Requires relations with the KPD of 40. The KPD dissolves into our party. Popular with workers. Internal dissent rises.
-view-if: early = 1 and time < -88 and l_spart != 1
+view-if: early = 1 and time < -87 and l_spart != 1
 choose-if: l_oth >= 40
 unavailable-subtitle: Requires relations with the KPD of 40. Now: [+ l_oth_disp +].
 on-arrival: month_actions += 1; l_cd_prog = 6; l_spart = 1; l_rosa = p_rosa; l_karl = p_karl; l_leo = p_leo; l_f3_name = "Spartacus League"; l_f3 += 14; l_org += 7; workers_sapd += 2*l_eff; l_unity -= 5; l_dem += 4
