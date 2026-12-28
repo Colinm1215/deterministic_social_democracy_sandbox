@@ -1,0 +1,230 @@
+title: The struggle for the USPD
+new-page: true
+
+# How the USPD becomes a revolutionary Marxist party. l_maj: share of the revolutionary factions (f1 and f3) in the party.
+# l_rev = 1: they lead the executive. l_prog: 1 = Luxemburg, 2 = Lenin, 3 = the councils. l_mass = 1: it stayed out of the
+# Communist International in 1920, and remained a mass party beside the KPD.
+
+@struggle
+title: The Struggle for the Party
+new-page: true
+is-card: true
+tags: uspd_party
+view-if: l_cd_prog <= 0 and player_party = "uspd" and l_prog = 0
+card-image: img/kpd_march.jpg
+frequency: 110
+on-arrival: {! const s = (Q.l_f1 + Q.l_f2 + Q.l_f3) || 1; Q.l_maj = Math.round(100 * (Q.l_f1 + Q.l_f3) / s); Q.l_sh1 = Math.round(100 * Q.l_f1 / s); Q.l_sh3 = Math.round(100 * Q.l_f3 / s); !}
+
+= The Struggle for the Party
+
+[? if l_rev = 0 : Our party has room for revolutionaries and for reformists, and therefore cannot agree on a programme. The [+ l_f1_name +] and the [+ l_f3_name +] could turn it into a revolutionary Marxist party, if they have the majority. ?][? if l_rev : Revolutionaries now lead the executive. A party congress can adopt a new programme. The [+ l_f2_name +] will probably leave. ?]
+
+Support for a revolutionary programme in the party: [+ l_maj +] percent ([+ l_f1_name +] [+ l_sh1 +], [+ l_f3_name +] [+ l_sh3 +]). [? if l_rev = 0 : 64 are needed to elect a new executive. ?][? if l_rev : 72 are needed for a new programme. ?]
+
+- @struggle_branches
+- @struggle_school
+- @struggle_executive
+- @struggle_congress
+- @root: Not now.
+- @easy_discard
+
+@struggle_branches
+title: Win over the branches.
+subtitle: Strengthens the [+ l_f1_name +] and the [+ l_f3_name +]. Weakens the [+ l_f2_name +]. Internal dissent rises.
+on-arrival: month_actions += 1; l_cd_prog = 2; l_f1 += 5; l_f3 += 4; l_f2 -= 6; l_unity -= 4; l_sp_chance += 4
+
+Resolutions are passed in Leipzig, Halle and Berlin. The executive finds them premature.
+
+@struggle_school
+title: Discuss Marx, Luxemburg and Lenin with the shop stewards.
+subtitle: Strengthens the [+ l_f1_name +] and the [+ l_f3_name +]. Members get more say. -1 resources
+choose-if: resources >= 1
+unavailable-subtitle: Not enough resources.
+on-arrival: month_actions += 1; l_cd_prog = 2; resources -= 1; l_f1 += 5; l_f3 += 5; l_dem += 4; l_org += 2
+
+The pamphlets are read during the night shift, and come back with notes in the margins.
+
+@struggle_executive
+title: Elect a revolutionary executive.
+subtitle: Requires 64 percent support. The revolutionaries lead the party. Relations with the SPD worsen. Internal dissent rises.
+view-if: l_rev = 0
+choose-if: l_maj >= 64
+unavailable-subtitle: Requires 64 percent support for a revolutionary programme. Now: [+ l_maj +].
+on-arrival: month_actions += 1; l_cd_prog = 2; l_rev = 1; l_f1 += 4; l_f3 += 3; l_f2 -= 5; l_unity -= 9; l_spd -= 6; l_sp_chance += 15; l_adv_haase = 0; l_council = 0
+
+[? if early = 1 and year < 1922 : Ernst Däumig and Richard Müller are elected. ?][? if early != 1 or year >= 1922 : Most of the new members were shop stewards in 1918. ?] [? if early = 1 and year < 1920 : Hugo Haase resigns, and wishes them luck. ?] The parliamentary group announces that it will study the decision.
+
+@struggle_congress
+title: Call a party congress to adopt a revolutionary programme.
+subtitle: Requires 72 percent support. The [+ l_f2_name +] will leave the party.
+view-if: l_rev = 1
+choose-if: l_maj >= 72
+unavailable-subtitle: Requires 72 percent support for a revolutionary programme. Now: [+ l_maj +].
+on-arrival: l_cd_prog = 2
+go-to: congress
+
+@congress
+title: The Programme of the Party
+new-page: true
+face-image: img/international.jpg
+on-arrival: {! const s = (Q.l_f1 + Q.l_f2 + Q.l_f3) || 1; Q.l_maj = Math.round(100 * (Q.l_f1 + Q.l_f3) / s); Q.l_sh1 = Math.round(100 * Q.l_f1 / s); Q.l_sh3 = Math.round(100 * Q.l_f3 / s); !}
+
+= The Programme of the Party
+
+The delegates agree on what they reject: a coalition with the parties of property, and a socialism by decree of parliament. They do not agree on what a revolutionary party should be.
+
+The first motion follows **Rosa Luxemburg**: the working class liberates itself through mass action, and a party without democracy becomes a clique. The second follows **Lenin**: without a disciplined party of cadres, every rising will be defeated. The third wants to give all power to the **councils**, and only an advisory role to parties.
+
+- @congress_lux
+- @congress_lenin
+- @congress_councils
+- @root: Postpone the decision.
+
+@congress_lux
+title: "Mass strike, councils, party democracy."
+subtitle: The programme of Luxemburg. Popular with workers. Members get more say, and the workers of all parties come closer together. We remain independent of Moscow, and receive no help.
+on-arrival: month_actions += 1; l_prog = 1; l_dem += 14; l_front += 8; l_org += 4; workers_sapd += 3*l_eff; new_middle_sapd += 1*l_eff; l_f3 += 6
+
+The programme declares that the party will take power only by the clear will of the majority of the workers, and that freedom is always the freedom of those who think differently. [? if l_rosa and (l_spart or l_own_rosa) : Luxemburg has written most of it herself. ?][? if p_rosa = 0 and early = 1 : It is dedicated to her memory. ?]
+
+- @exit
+
+@congress_lenin
+title: "A party of professional revolutionaries."
+subtitle: The programme of Lenin. Requires that the [+ l_f3_name +] have 25 percent. Strengthens the Red Guards and our organization. +2 resources from Moscow. Members get less say. Relations with the SPD worsen.
+choose-if: l_sh3 >= 25
+unavailable-subtitle: Requires that the [+ l_f3_name +] have 25 percent. Now: [+ l_sh3 +].
+on-arrival: month_actions += 1; l_prog = 2; l_dem -= 18; l_def += 12; l_org += 8; l_front -= 4; l_spd -= 8; l_oth += 10; resources += 2; l_f3 += 10; l_repress += 4
+
+The branches become cells, and the executive becomes a central committee. Moscow sends a telegram of congratulations, and two suitcases. [? if l_rosa and (l_spart or l_own_rosa) : Luxemburg votes against it, and remains in the party to say so. ?]
+
+- @exit
+
+@congress_councils
+title: "All power to the councils, and none to the parties."
+subtitle: The programme of the councils. Requires that the [+ l_f1_name +] have 40 percent. Strengthens the councils and our organization in the factories. Members get more say. Unpopular with the new middle class.
+choose-if: l_sh1 >= 40
+unavailable-subtitle: Requires that the [+ l_f1_name +] have 40 percent. Now: [+ l_sh1 +].
+on-arrival: month_actions += 1; l_prog = 3; l_line = 0; councils += 10; l_org += 14; l_dem += 10; new_middle_sapd -= 2; unemployed_sapd += 2*l_eff; l_f1 += 10; l_spd -= 5; l_z -= 4
+
+Elections will be used only to say that elections are not enough. The shop stewards receive half of the seats in the leadership.
+
+- @exit
+
+@exit
+title: What will become of the [+ l_f2_name +]?
+subtitle: They have lost the vote.
+new-page: true
+face-image: img/reichstag_3.jpg
+
+= The Defeated Minority
+
+The [+ l_f2_name +] have lost the vote. Most of the deputies, several editors and the treasurer belong to them. The <span style="color: #c00000;">**SPD**</span> has offered to take them back.
+
+- @exit_go
+- @exit_rights
+- @exit_expel
+
+@exit_go
+title: Let them go.
+subtitle: Many deputies and some voters return to the SPD. Internal dissent falls.
+on-arrival: workers_sapd -= 3; workers_spd += 3; new_middle_sapd -= 2; new_middle_spd += 1; l_org -= 3; l_unity += 14; l_f2 *= 0.25; resources -= 1
+
+They take two newspapers and the printing press in Stuttgart with them.
+
+@exit_rights
+title: Guarantee the rights of the minority.
+subtitle: Requires that members have enough say. Fewer of them will leave. Internal dissent falls a little.
+choose-if: l_dem >= 70
+unavailable-subtitle: Requires inner-party democracy of 70. Now: [+ l_dem_disp +].
+on-arrival: workers_sapd -= 1; workers_spd += 1; new_middle_sapd -= 0.5; l_unity += 5; l_f2 *= 0.55; l_dem += 4
+
+About half of them stay. They vote against us in every meeting, and pay their dues.
+
+@exit_expel
+title: Expel them before they can organize.
+subtitle: We keep the newspapers and the treasury. Internal dissent falls. Members get less say. More voters will leave.
+on-arrival: workers_sapd -= 4; workers_spd += 3; new_middle_sapd -= 3; l_unity += 17; l_f2 *= 0.12; l_dem -= 9; resources += 1; l_front -= 4
+
+The locks of the party offices are changed over the weekend.
+
+@programme
+title: The Revolutionary Party
+new-page: true
+is-card: true
+tags: uspd_party
+view-if: l_cd_prog <= 0 and player_party = "uspd" and l_prog > 0
+card-image: img/kpd_march.jpg
+frequency: 110
+
+= The Revolutionary Party
+
+[? if l_prog = 1 : Our programme follows Rosa Luxemburg. We want to win the majority of the workers through their own struggles. ?][? if l_prog = 2 : Our programme follows Lenin. We are building a party that is able to take power. ?][? if l_prog = 3 : Our programme demands all power for the councils. The party is only their instrument. ?]
+
+- @programme_strike
+- @programme_debate
+- @programme_cadres
+- @programme_moscow
+- @programme_schools
+- @programme_delegates
+- @programme_unite
+- @root: Not now.
+- @easy_discard
+
+@programme_strike
+title: Turn the wage disputes into a mass strike.
+subtitle: Popular with workers. Brings the workers of all parties closer together. Unrest among the workers grows.
+view-if: l_prog = 1
+on-arrival: month_actions += 1; l_cd_prog = 6; workers_sapd += 3*l_eff; l_front += 7; l_unrest += 6; councils += 4 if early = 1; l_repress += 3
+
+The strike begins with a demand about wages. After three days, the strikers discuss who should run the factory.
+
+@programme_debate
+title: Open the party newspaper to our critics.
+subtitle: Internal dissent falls. Members get more say. Popular with the new middle class.
+view-if: l_prog = 1
+on-arrival: month_actions += 1; l_cd_prog = 6; l_unity += 7; l_dem += 6; new_middle_sapd += 2*l_eff
+
+The replies fill four pages. The circulation rises.
+
+@programme_cadres
+title: Train cadres.
+subtitle: Strengthens the Red Guards and our organization in the factories. Members get less say.
+view-if: l_prog = 2
+on-arrival: month_actions += 1; l_cd_prog = 6; l_def += 8; l_org += 6; l_dem -= 4
+
+The course lasts six weeks. Whoever fails has to sell the newspaper.
+
+@programme_moscow
+title: Ask Moscow for support.
+subtitle: +3 resources. Relations with the KPD improve. The state will respond with repression. Members get less say.
+view-if: l_prog = 2
+on-arrival: month_actions += 1; l_cd_prog = 6; resources += 3; l_oth += 5; l_repress += 6; l_dem -= 5
+
+The courier has a diplomatic passport and very heavy luggage.
+
+@programme_schools
+title: Teach the works councils to run their factories.
+subtitle: Strengthens our organization in the factories. Prepares the planned economy of a council republic, up to 3 steps.
+view-if: l_prog = 3
+on-arrival: month_actions += 1; l_cd_prog = 6; l_org += 7; l_plan += 1 if l_plan < 3; councils += 4 if early = 1
+
+Accountants and lathe operators calculate the costs of a locomotive together.
+
+@programme_delegates
+title: Hand party offices over to recallable delegates.
+subtitle: Members get more say. Internal dissent falls. Popular with workers.
+view-if: l_prog = 3
+on-arrival: month_actions += 1; l_cd_prog = 6; l_dem += 8; l_unity += 5; workers_sapd += 2*l_eff
+
+Two members of the executive are recalled in the first month, and return to their workbenches.
+
+@programme_unite
+title: Invite the <span style="color: #700000;">**KPD**</span> to join us.
+subtitle: Requires relations with the KPD of 40. The KPD dissolves into our party. Popular with workers. Internal dissent rises.
+view-if: early = 1 and time < -88 and l_spart != 1
+choose-if: l_oth >= 40
+unavailable-subtitle: Requires relations with the KPD of 40. Now: [+ l_oth_disp +].
+on-arrival: month_actions += 1; l_cd_prog = 6; l_spart = 1; l_rosa = p_rosa; l_karl = p_karl; l_leo = p_leo; l_f3_name = "Spartacus League"; l_f3 += 14; l_org += 7; workers_sapd += 2*l_eff; l_unity -= 5; l_dem += 4
+
+The reason for their split has disappeared. Their delegates agree, on the condition that they may keep their newspaper.

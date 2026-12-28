@@ -95,8 +95,14 @@ for (const k of ['order', 'pay', 'free', 'staff', 'neurath', 'pictures', 'census
 Q.cr_pq = Q.cr_late ? 22 : 15; Q.cr_gap = 15; Q.cr_pe = 0; Q.cr_ev_m = 0; Q.cr_over = 0;
 if (legal) { Q.cr_army += 40; Q.cr_bread += 12; Q.cr_land += 6; Q.cr_white -= 10; }
 Q.g_ev = ''; Q.cr_guards = 0; Q.p_active = 0; Q.player_left = 0; Q.month_actions = 0; Q.l_pending = "";
-Q.chancellor = (Q.cr_party != 'SPD' ? (Q.l_rosa || (Q.early == 1 && Q.p_rosa && !Q.player_left)) : Q.luxemburg_advisor) ? 'Luxemburg' : Q.cr_party == 'KPD' ? (Q.cr_late && !Q.l_free ? 'Thälmann' : 'Thalheimer') : Q.cr_party == 'USPD' ? 'Däumig' : 'Rosenfeld';
-if (Q.cr_late && Q.cr_party == 'USPD') Q.chancellor = 'Rosenfeld';
+Q.chancellor = (Q.cr_party != 'SPD' ? Q.l_rosa : Q.luxemburg_advisor) ? 'Luxemburg' : Q.cr_party == 'KPD' ? (Q.cr_late && !Q.l_free ? 'Thälmann' : 'Thalheimer') : Q.cr_party == 'USPD' ? 'Däumig' : 'Rosenfeld';
+if (Q.cr_late && Q.cr_party == 'USPD' && !Q.l_rosa) Q.chancellor = 'Rosenfeld';
+if (Q.cr_party == 'USPD' && Q.l_prog) {
+    // the programme of the party shapes the republic
+    if (Q.l_prog == 1) { Q.cr_dem = c(Q.cr_dem + 9, 45, 86); Q.cr_support = Math.min(90, n(Q.cr_support) + 4); }
+    if (Q.l_prog == 2) { Q.cr_dem = c(Q.cr_dem - 12, 35, 84); Q.cr_army = Math.round(Q.cr_army * 1.12 + 6); }
+    if (Q.l_prog == 3) { Q.cr_dem = c(Q.cr_dem + 6, 45, 86); Q.cr_pq += 6 + 4 * n(Q.l_plan); Q.cr_gap -= 3 * n(Q.l_plan); }
+}
 if (Q.cr_party == 'KAPD') {
     Q.chancellor = Q.l_unitary ? 'Rühle' : Q.time > -46 || Q.l_schroder_out ? 'Scharrer' : 'Schröder';
     // what the study groups have worked out, and the lists of the factory organizations

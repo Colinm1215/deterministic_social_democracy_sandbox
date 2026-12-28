@@ -177,6 +177,7 @@ if (Q.time != Q.l_last_time) {
     if (Q.spd_toleration || Q.l_gov == 'muller') { Q['workers_' + own] += 0.10 * eff; Q.workers_spd -= 0.08; }
     if (Q.l_front > 45) for (const c of ['workers', 'unemployed', 'new_middle', 'rural']) Q[c + '_nsdap'] -= (Q.l_front - 45) * 0.008;
     if (Q.l_unity < 25) Q['workers_' + own] -= 0.4;
+    if (own == 'sapd' && Q.l_prog) { const [o, d, f, m] = [[0, 0, 0, 0], [0.1, 0, 0.35, 0.3], [0.25, 0.35, -0.1, -0.3], [0.4, 0, 0.1, 0.2]][Q.l_prog]; Q.l_org += o; Q.l_def += d; Q.l_front += f; Q.l_dem += m; Q.l_unity += 0.15; }
     if (kapd) {
         // the factory organizations follow the organization, the mood and the times
         const goal = ((early ? 14 : 4) + 1.1 * Q.l_org + 0.9 * Q.l_unrest + (Q.l_unitary ? 16 : 0)) * (!early || t >= -47 ? 0.42 : 1);
@@ -194,11 +195,12 @@ if (Q.time != Q.l_last_time) {
     } else if (kapd) {
         pull('workers_kpd', 22 + crisisVote * 0.4, 0.03); pull('unemployed_kpd', 46 + crisisVote * 0.5, 0.03);
     } else {
-        pull('workers_sapd', 4 + Q.l_org * 0.07 + Q.l_front * 0.07 + crisisVote * 0.15 + (Q.l_sapd_due ? 2 : 0) + gov + joined, 0.055);
-        pull('unemployed_sapd', 4 + Q.l_front * 0.05 + crisisVote * 0.2 + gov + joined, 0.055);
+        const mass = Q.l_mass ? 1 : 0, prog = Q.l_prog ? 1.5 : 0;
+        pull('workers_sapd', 4 + mass * 7 + prog + Q.l_org * 0.07 + Q.l_front * 0.07 + crisisVote * 0.15 + (Q.l_sapd_due ? 2 : 0) + gov + joined, 0.055);
+        pull('unemployed_sapd', 4 + mass * 11 + prog + Q.l_front * 0.05 + crisisVote * 0.2 + gov + joined, 0.055);
         pull('new_middle_sapd', 2 + Q.l_dem * 0.05 + joined * 0.5, 0.04);
         for (const c of ['old_middle', 'rural', 'catholics']) pull(c + '_sapd', 1 + gov * 0.5, 0.04);
-        pull('workers_kpd', 22 + crisisVote * 0.4, 0.03); pull('unemployed_kpd', 46 + crisisVote * 0.5, 0.03);
+        pull('workers_kpd', 22 - mass * 8 + crisisVote * 0.4, 0.03); pull('unemployed_kpd', 46 - mass * 14 + crisisVote * 0.5, 0.03);
     }
     // the SPD looks after itself
     const late = Q.year >= 1931 ? 1 : 0;
@@ -227,6 +229,7 @@ if (Q.time != Q.l_last_time) {
 if (Q.l_free) { Q.l_moscow = 0; Q.kpd_leader = "Conciliators"; }
 if (kpd) Q.kpd_relation = Q.l_spd;
 for (const s of meters) Q['l_' + s] = Math.max(0, Math.min(100, Q['l_' + s] || 0));
+{ const s = (Q.l_f1 + Q.l_f2 + Q.l_f3) || 1; Q.l_maj = Math.round(100 * (Q.l_f1 + Q.l_f3) / s); }
 const fs = Q.l_f1 + Q.l_f2 + Q.l_f3 || 1;
 for (const s of ['f1', 'f2', 'f3']) Q['l_' + s] = 100 * Q['l_' + s] / fs;
 for (const s of meters) { Q['l_was_' + s] = Q['l_' + s]; Q['l_' + s + '_disp'] = Math.round(Q['l_' + s]); }

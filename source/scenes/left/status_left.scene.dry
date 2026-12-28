@@ -34,6 +34,10 @@ Position towards the other workers' parties: [? if player_party = "kpd" and l_li
 
 [? if player_party = "kpd" and not l_free : Confidence of Moscow: [+ l_moscow_disp : relationships +] [+ l_moscow_disp +] ?][? if player_party = "kpd" and l_free : Independent of Moscow ?]
 
+[? if player_party = "uspd" and l_prog > 0 : Programme: [? if l_prog = 1 : <span class="tooltip-text" title="Mass action and party democracy. Unity of the workers and the say of the members grow every month.">Luxemburg</span>?][? if l_prog = 2 : <span class="tooltip-text" title="A disciplined party of cadres. The Red Guards and our organization grow every month, and members get less say.">Lenin</span>?][? if l_prog = 3 : <span class="tooltip-text" title="All power to the councils. Our organization in the factories grows every month.">the councils</span>?] ?]
+
+[? if player_party = "uspd" and l_prog = 0 : <span class="tooltip-text" title="Share of the revolutionary factions in the party. See the card 'The Struggle for the Party'.">Support for a revolutionary programme</span>: [+ l_maj +]% ?]
+
 [? if l_spart = 1 and time < -107 : The Spartacus League is [? if l_sp_chance < 15 : very unlikely ?][? if l_sp_chance >= 15 and l_sp_chance < 30 : unlikely ?][? if l_sp_chance >= 30 : perhaps willing ?] to stay in the party. ?]
 
 = Government
