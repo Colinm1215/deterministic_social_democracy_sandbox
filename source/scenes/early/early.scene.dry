@@ -250,15 +250,15 @@ if (at >= 1) {
     Q.n_elections = 0; Q.n_elections_prussia = 0; Q.in_election = 1; Q.in_election_prussia = 1;
     Q.next_election_year = 1928; Q.next_election_month = 12; Q.next_election_time = 12;
     Q.next_election_year_prussia = 1928; Q.next_election_month_prussia = 5; Q.next_election_time_prussia = 5;
-    Q.kpd_relation = cap(Q.kpd_relation, 5, 70); Q.coup_progress = 0; Q.capital_strike_progress = 0; Q.coalition_dissent = 0;
+    Q.kpd_relation = cap(Q.kpd_relation, 5, 70); Q.coup_progress = 0; Q.capital_strike_progress = 0; Q.coalition_dissent = 0; Q.emergency_used = 0; Q.economic_expansion = 0; Q.eu_progress = Math.max(0, Q.eu_progress || 0);
     Q.neorevisionist_strength = Math.max(5, Q.neorevisionist_strength); Q.in_election = 1; Q.noske_advisor = 0;
     Q.enemies = 0;
     if (Q.player_left) {
         // the party of 1927 goes on in left/left_turn
         Q.l_pending = ""; Q.l_newgov = 'marx'; Q.l_newpgov = 'weimar'; Q.l_seen_programme = 1; Q.l_last_time = 1; Q.rfb_strength = Math.max(100, Q.rfb_strength);
-        if (Q.player_party == 'kpd') { Q.l_f1_name = "Thälmann's followers"; Q.l_f2_name = 'conciliators'; } else if (Q.player_party == 'kapd') Q['l_seen_founding'] = 1; else Q.l_f3_name = 'opposition communists';
+        if (Q.player_party == 'kpd') { Q.l_f1_name = 'followers of Thälmann'; Q.l_oth_name = Q.sapd_formed ? 'USPD' : 'small left parties'; Q.l_f2_name = 'conciliators'; } else if (Q.player_party == 'kapd') Q['l_seen_founding'] = 1; else Q.l_f3_name = 'opposition communists';
         Q.l_def = Math.max(Q.l_def, Q.player_party == 'kpd' ? 30 : Q.player_party == 'kapd' ? 22 : 12); for (const k of ["g_w", "g_l", "g_s"]) Q[k] = Math.min(1, Q[k] || 0); if (Q.player_party == "kpd") Q.workers_militia = Math.max(25, Q.workers_militia);
-        Q.sapd_name = Q.player_party != 'uspd' ? 'SAPD' : Q.l_name;
+        Q.sapd_name = Q.player_party != 'uspd' ? (Q.sapd_formed ? 'USPD' : 'SAPD') : Q.l_name;
     }
 }
 !}

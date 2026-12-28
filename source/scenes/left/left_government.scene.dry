@@ -10,7 +10,7 @@ face-image: img/Rothe_Wahlen_1903.jpg
 
 = Elections, [+ month : month +] [+ year +]
 
-[? if early = 1 and n_elections = 0 : The National Assembly will be elected, which will give the country a constitution. For the first time, women may vote. ?][? if early != 1 or n_elections > 0 : A new Reichstag will be elected. ?] In the polls, we have [+ l_votes +] percent. The <span style="color: #c00000;">**SPD**</span> has [+ spd_votes +] percent.[? if early != 1 : The <span style="color: #7A3C00;">**NSDAP**</span> has [+ nsdap_votes +] percent. ?]
+[? if early = 1 and n_elections = 0 : The National Assembly will be elected, which will give the country a constitution. For the first time, women may vote. ?][? if early != 1 or n_elections > 0 : A new Reichstag will be elected. ?] In the polls, we have [+ l_votes +] percent. The <span style="color: #c00000;">**SPD**</span> has [+ spd_votes +] percent. [? if early != 1 : The <span style="color: #7A3C00;">**NSDAP**</span> has [+ nsdap_votes +] percent. ?]
 
 What should our campaign focus on?
 
@@ -71,7 +71,7 @@ if (!Q.l_mid) { Q['l_seen_election_' + Q.n_elections] = 1; }
 
 [? if l_mid : The government could be brought down today, if there is a majority for another one. ?][? if not l_mid : The **[+ l_name +]** has [+ l_own_r +] percent of the seats. [? if l_own_r >= 10 : The other parties can no longer ignore us. ?][? if l_own_r < 4 : We fit into two rows, and make ourselves heard. ?] ?]
 
-<span style="color: #c00000;">**SPD**</span>, <span style="color: #700000;">**KPD**</span>[? if sapd_formed : and <span style="color: #9B0000;">**SAPD**</span>/USPD ?] together have **[+ l_lf +]** percent of the seats. With the <span style="color: #000000;">**Center**</span> and the democrats added, it is **[+ l_pf +]**.
+<span style="color: #c00000;">**SPD**</span>[? if sapd_formed : ,?] [? if not sapd_formed : and ?]<span style="color: #700000;">**KPD**</span> [? if sapd_formed : and <span style="color: #9B0000;">**[+ sapd_name +]**</span> ?]together have **[+ l_lf +]** percent of the seats. With the <span style="color: #000000;">**Center**</span> and the democrats added, it is **[+ l_pf +]**.
 
 - @take_left
 - @take_pop

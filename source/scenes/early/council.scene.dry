@@ -95,7 +95,7 @@ for (const k of ['order', 'pay', 'free', 'staff', 'neurath', 'pictures', 'census
 Q.cr_pq = Q.cr_late ? 22 : 15; Q.cr_gap = 15; Q.cr_pe = 0; Q.cr_ev_m = 0; Q.cr_over = 0;
 if (legal) { Q.cr_army += 40; Q.cr_bread += 12; Q.cr_land += 6; Q.cr_white -= 10; }
 Q.g_ev = ''; Q.cr_guards = 0; Q.p_active = 0; Q.player_left = 0; Q.month_actions = 0; Q.l_pending = "";
-Q.chancellor = (Q.cr_party != 'SPD' ? Q.l_rosa : Q.luxemburg_advisor) ? 'Luxemburg' : Q.cr_party == 'KPD' ? (Q.cr_late && !Q.l_free ? 'Thälmann' : 'Thalheimer') : Q.cr_party == 'USPD' ? 'Däumig' : 'Rosenfeld';
+Q.chancellor = (Q.cr_party != 'SPD' ? Q.l_rosa : Q.luxemburg_advisor) ? 'Luxemburg' : Q.cr_party == 'KPD' ? (Q.cr_late && !Q.l_free ? 'Thälmann' : 'Thalheimer') : Q.cr_party == 'USPD' ? (Q.time < -66 ? 'Däumig' : 'Ledebour') : (Q.time < -66 && !Q.uspd_merged ? 'Däumig' : 'Rosenfeld');
 if (Q.cr_late && Q.cr_party == 'USPD' && !Q.l_rosa) Q.chancellor = 'Rosenfeld';
 if (Q.cr_party == 'USPD' && Q.l_prog) {
     // the programme of the party shapes the republic
@@ -118,7 +118,7 @@ set-bg: img/street.jpg
 
 By noon, the railwaymen, the power stations and most of the Berlin garrison are on our side. A Central Council has been elected in the works. In the evening it proclaims the German Council Republic. [+ chancellor +] is to chair the Council of People's Commissars.
 
-[? if not cr_late : The Supreme Command has gone to Kolberg and is collecting volunteers. ?][? if cr_late : The leaders of the Reichswehr have left for East Prussia and are collecting volunteers. ?] Bavaria and Pomerania do not recognise us. The Allies are stopping the trade in food until further notice. About [+ cr_land +] percent of the country is under the control of the councils.
+[? if not cr_late and time < -101 : The Supreme Command has gone to Kolberg and is collecting volunteers. ?][? if not cr_late and time >= -101 : The generals have left for Pomerania and are collecting volunteers. ?][? if cr_late : The leaders of the Reichswehr have left for East Prussia and are collecting volunteers. ?] Bavaria and Pomerania do not recognise us. The Allies are stopping the trade in food until further notice. About [+ cr_land +] percent of the country is under the control of the councils.
 
 The council republic has to win the civil war, feed the cities, and remain a republic of the councils. The next congress of the councils will meet in two years at the latest.
 
@@ -488,7 +488,7 @@ on-arrival: month_actions += 1; cr_t_foreign = 6
 
 = Foreign Policy
 
-[? if not cr_late : The Entente is maintaining the blockade. ?][? if cr_late : Paris and London have closed the border for trade. ?] The dockers of London and the railwaymen of Paris are holding meetings in our support.
+[? if not cr_late and time < -101 : The Entente is maintaining the blockade. ?][? if not cr_late and time >= -101 : The Entente has imposed a new blockade. ?][? if cr_late : Paris and London have closed the border for trade. ?] The dockers of London and the railwaymen of Paris are holding meetings in our support.
 
 - @for_workers
 - @for_russia
@@ -564,7 +564,7 @@ face-image: img/SPD_logo.jpg
 
 = The Other Socialists
 
-Otto Wels and Carl Legien have not joined the generals. They demand elections to a National Assembly and have a third of the unions behind them.
+Otto Wels and [? if time < -84 : Carl Legien?][? if time >= -84 : Theodor Leipart?] have not joined the generals. They demand elections to a [? if time < -106 : National Assembly?][? if time >= -106 : new parliament?], and have a third of the unions behind them.
 
 - @eva_seats
 - @eva_vote
@@ -698,7 +698,7 @@ on-arrival: cr_white -= 17; cr_dem -= 13; cr_support -= 3; cr_commission = 1
 The commission grows quickly, and soon decides for itself whom to arrest.
 
 @ev_villages
-title: The Second Winter
+title: [? if month >= 10 or month <= 3 : The Second Winter?][? if month > 3 and month < 10 : The Grain Deliveries?]
 subtitle: The villages are asked for more.
 tags: cr_event
 view-if: cr_month = 12
@@ -706,7 +706,7 @@ max-visits: 1
 new-page: true
 face-image: img/tractors.jpg
 
-= The Second Winter
+= [? if month >= 10 or month <= 3 : The Second Winter?][? if month > 3 and month < 10 : The Grain Deliveries?]
 
 [? if cr_villages >= 0.8 : The new settlers and the farm workers' councils have delivered more than in the previous year. ?][? if cr_villages < 0.8 and cr_villages >= 0 : The farmers are waiting for better offers. ?][? if cr_villages < 0 : Many villages have hidden their grain, or sown less. ?] There is a proposal to replace all deliveries by a fixed tax, and to let the farmers sell the rest.
 
@@ -1050,7 +1050,7 @@ face-image: img/generalstrike.jpg
 
 = A Strike Against Ourselves
 
-The dockers demand higher wages, and the recall of the port director, whom their own council elected last year. The unions have not decided which side they are on.
+The dockers demand higher wages, and the recall of the port director, whom their own council elected a few months ago. The unions have not decided which side they are on.
 
 - @evk_recall
 - @evk_wages
@@ -1078,7 +1078,7 @@ The army unloads the ships. Photographs of it are sold in all countries.
 title: The Neighbours
 subtitle: Vienna has a question.
 tags: cr_event
-view-if: cr_reform = 1 and cr_month = 16
+view-if: cr_reform = 1 and cr_month = 16 and time < 63
 max-visits: 1
 new-page: true
 face-image: img/france_map.jpg
@@ -1193,7 +1193,7 @@ face-image: img/workers.jpg
 
 = A Republic in Need
 
-Two years after the [? if cr_reform : vote?][? if cr_reform != 1 : rising?], the Second Congress of Councils meets in Berlin. The government has a safe majority, because the opposition was not allowed to stand everywhere. [? if cr_bread < 40 : The delegates ask about bread, and receive evasive answers. ?][? if cr_bread >= 40 : There is enough to eat, and not much more. ?]
+Two years after the [? if cr_reform : vote?][? if cr_reform != 1 : rising?], the Second Congress of Councils meets in Berlin. The government has a safe majority[? if cr_banned : , because the opposition was not allowed to stand everywhere?][? if not cr_banned : , but far fewer workers have voted than last time?]. [? if cr_bread < 40 : The delegates ask about bread, and receive evasive answers. ?][? if cr_bread >= 40 : There is enough to eat, and not much more. ?]
 
 The factories belong to the people, and are managed by an office. The councils still exist. They mostly confirm what the government has already decided.
 
@@ -1207,9 +1207,9 @@ face-image: img/kpd_march.jpg
 
 = The Party Governs
 
-Two years after the [? if cr_reform : vote?][? if cr_reform != 1 : rising?], the Second Congress of Councils lasts for one day. All decisions are unanimous. The security commission has a larger staff than the Ministry of Food.
+Two years after the [? if cr_reform : vote?][? if cr_reform != 1 : rising?], the Second Congress of Councils lasts for one day. All decisions are unanimous. [? if cr_commission : The security commission has a larger staff than the Ministry of Food. ?][? if not cr_commission : The delegates had been chosen beforehand by the government. ?]
 
-The generals and the landowners have been defeated, and will not return. Nor will the councils that defeated them. Some of the old shop stewards have been arrested, and others have been given offices.
+[? if cr_land >= 100 : The generals and the landowners have been defeated, and will not return. ?][? if cr_land < 100 : The generals and the landowners hold only the edges of the country, and will not return. ?] Nor will the councils that defeated them. Some of the old shop stewards have been arrested, and others have been given offices.
 
 [? if cr_order = 1 : The plan has been fulfilled by 104 percent, according to the planning office. ?] [? if cr_mil = 2 : The army marches past the congress for three hours. ?][? if cr_mil = 1 : The rifles of the militia have been collected for repair, and not returned. ?]
 
@@ -2088,7 +2088,7 @@ title: Not while the enemy still has an army.
 subtitle: The workers' army grows. The councils lose influence.
 on-arrival: cr_army += 10; cr_dem -= 6; cr_pq += 3
 
-Otto Rühle writes that he had expected nothing else.
+[? if l_unitary : Otto Rühle remains in office, and publishes an article against himself. ?][? if not l_unitary : Otto Rühle writes that he had expected nothing else. ?]
 
 @evk2_later
 title: Members of the party may no longer hold more than half of the offices.

@@ -155,7 +155,7 @@ const stOpt = s => {
     const f = v => Math.round(v * 10) / 10;
     Q['l_st_opt_' + s] = o; Q['l_st_ok_' + s] = o ? 1 : 0;
     Q['l_st_txt_' + s] = {left: "a workers' government", pop: "a people's front", tol: 'tolerate an SPD cabinet', '': 'no majority for us'}[o];
-    Q['l_st_sub_' + s] = 'The left has ' + f(lf) + ' percent, with Center and democrats ' + f(lf + r('z') + r('ddp')) + '.' + (o ? '' : ' Relations with the SPD of ' + (32 + d) + ' are needed to tolerate it, of ' + (40 + d) + ' (and ' + (26 + zd) + ' with the Center) for a people\'s front, or of ' + (44 + d) + " and unity plus organization of 70 for a workers' government.");
+    Q['l_st_sub_' + s] = 'The left has ' + f(lf) + ' percent, with Center and democrats ' + f(lf + r('z') + r('ddp')) + (o ? '' : '. Relations with the SPD of ' + (32 + d) + ' are needed to tolerate it, of ' + (40 + d) + ' (and ' + (26 + zd) + ' with the Center) for a people\'s front, or of ' + (44 + d) + " and unity plus organization of 70 for a workers' government.");
     return o;
 };
 const stSet = (s, g) => {
@@ -240,7 +240,7 @@ const stOpt = s => {
     const f = v => Math.round(v * 10) / 10;
     Q['l_st_opt_' + s] = o; Q['l_st_ok_' + s] = o ? 1 : 0;
     Q['l_st_txt_' + s] = {left: "a workers' government", pop: "a people's front", tol: 'tolerate an SPD cabinet', '': 'no majority for us'}[o];
-    Q['l_st_sub_' + s] = 'The left has ' + f(lf) + ' percent, with Center and democrats ' + f(lf + r('z') + r('ddp')) + '.' + (o ? '' : ' Relations with the SPD of ' + (32 + d) + ' are needed to tolerate it, of ' + (40 + d) + ' (and ' + (26 + zd) + ' with the Center) for a people\'s front, or of ' + (44 + d) + " and unity plus organization of 70 for a workers' government.");
+    Q['l_st_sub_' + s] = 'The left has ' + f(lf) + ' percent, with Center and democrats ' + f(lf + r('z') + r('ddp')) + (o ? '' : '. Relations with the SPD of ' + (32 + d) + ' are needed to tolerate it, of ' + (40 + d) + ' (and ' + (26 + zd) + ' with the Center) for a people\'s front, or of ' + (44 + d) + " and unity plus organization of 70 for a workers' government.");
     return o;
 };
 const stSet = (s, g) => {
@@ -478,7 +478,7 @@ const stOpt = s => {
     const f = v => Math.round(v * 10) / 10;
     Q['l_st_opt_' + s] = o; Q['l_st_ok_' + s] = o ? 1 : 0;
     Q['l_st_txt_' + s] = {left: "a workers' government", pop: "a people's front", tol: 'tolerate an SPD cabinet', '': 'no majority for us'}[o];
-    Q['l_st_sub_' + s] = 'The left has ' + f(lf) + ' percent, with Center and democrats ' + f(lf + r('z') + r('ddp')) + '.' + (o ? '' : ' Relations with the SPD of ' + (32 + d) + ' are needed to tolerate it, of ' + (40 + d) + ' (and ' + (26 + zd) + ' with the Center) for a people\'s front, or of ' + (44 + d) + " and unity plus organization of 70 for a workers' government.");
+    Q['l_st_sub_' + s] = 'The left has ' + f(lf) + ' percent, with Center and democrats ' + f(lf + r('z') + r('ddp')) + (o ? '' : '. Relations with the SPD of ' + (32 + d) + ' are needed to tolerate it, of ' + (40 + d) + ' (and ' + (26 + zd) + ' with the Center) for a people\'s front, or of ' + (44 + d) + " and unity plus organization of 70 for a workers' government.");
     return o;
 };
 const stSet = (s, g) => {
@@ -544,7 +544,7 @@ face-image: img/article48.jpg
 
 = Reichsexekution
 
-The Reich government wants to remove the government of [+ l_st_marchname +], as it did in Saxony in 1923. The Reichswehr has been ordered to prepare.
+The Reich government wants to remove the government of [+ l_st_marchname +][? if early_saxony != 2 and l_st_march != "saxony" : , as it did in Saxony in 1923?][? if early_saxony != 2 and l_st_march = "saxony" : , as it did in 1923?]. The Reichswehr has been ordered to prepare.
 
 Our strength to resist: [+ l_st_hold +].
 

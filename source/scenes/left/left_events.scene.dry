@@ -199,7 +199,7 @@ face-image: img/left_wing.jpg
 @brandler_out
 title: [? if player_party = "kpd" : Expel them. ?][? if player_party = "uspd" : Keep our distance. ?]
 subtitle: [? if player_party = "kpd" : Unpopular with workers. Moscow will approve. Internal dissent falls. Weakens our organization in the factories. Weakens the [+ l_f2_name +]. ?][? if player_party = "uspd" : Relations with the [+ l_oth_name +] improve. ?]
-on-arrival: l_pending = ""; l_moscow += 9 if player_party = "kpd"; l_unity += 3 if player_party = "kpd"; l_f2 -= 9 if player_party = "kpd"; l_org -= 5 if player_party = "kpd"; workers_kpd -= 2 if player_party = "kpd"; l_oth += 4 if player_party = "uspd"; l_aau -= 2*(2) if player_party = "kapd"
+on-arrival: l_pending = ""; l_moscow += 9 if player_party = "kpd"; l_unity += 3 if player_party = "kpd"; l_f2 -= 9 if player_party = "kpd"; l_org -= 5 if player_party = "kpd"; workers_kpd -= 2 if player_party = "kpd"; l_oth += 4 if player_party = "uspd"; l_aau -= 2*(2) if player_party = "kapd"; l_n_adv -= 1 if (player_party = "kpd" and l_adv_walcher = 1); l_n_adv -= 1 if (player_party = "kpd" and l_adv_thalheimer = 1); l_adv_walcher = 0 if player_party = "kpd"; l_adv_thalheimer = 0 if player_party = "kpd"; l_rights_out = 1 if player_party = "kpd"
 
 [? if player_party = "kpd" : Several thousand members leave the party with them, among them many works councillors. ?][? if player_party = "uspd" : The KPO founds its own organization without our help. ?]
 
@@ -596,7 +596,7 @@ face-image: img/SAPD_logo.png
 
 = The Expelled
 
-The <span style="color: #c00000;">**SPD**</span> has expelled Max Seydewitz and Kurt Rosenfeld, who refused to go on tolerating Brüning. [? if player_party = "uspd" : They want to unite with us, together with several deputies and many young Social Democrats. ?][? if player_party = "kpd" and not sapd_formed : They have founded the <span style="color: #9B0000;">**SAPD**</span>, which calls for a united front of all workers' parties. ?][? if player_party = "kpd" and sapd_formed : They are joining the small party between the <span style="color: #c00000;">**SPD**</span> and us. ?]
+The <span style="color: #c00000;">**SPD**</span> has expelled [? if player_party != "uspd" : Max Seydewitz and Kurt Rosenfeld?][? if player_party = "uspd" : Heinrich Ströbel and other members of its left wing?], who refused to [? if l_gov = "bruning" : go on tolerating Brüning?][? if l_gov != "bruning" : follow the policies of the leadership?]. [? if player_party = "uspd" : They want to unite with us, together with several deputies and many young Social Democrats. ?][? if player_party = "kpd" and not sapd_formed : They have founded the <span style="color: #9B0000;">**SAPD**</span>, which calls for a united front of all workers' parties. ?][? if player_party = "kpd" and sapd_formed : They are joining the small party between the <span style="color: #c00000;">**SPD**</span> and us. ?]
 
 - @sapd_welcome
 - @sapd_attack
@@ -622,7 +622,7 @@ face-image: img/hindenburg_election.jpg
 
 = The Presidential Election
 
-Paul von Hindenburg is standing for re-election at the age of 84. The <span style="color: #c00000;">**SPD**</span> supports him, in order to prevent the victory of [? if not l_st_nohitler : Hitler ?][? if l_st_nohitler : Hitler's candidate, General von Epp ?]. [? if player_party = "kpd" : Many members expect us to nominate Ernst Thälmann. ?]
+Paul von Hindenburg is standing for re-election at the age of 84. The <span style="color: #c00000;">**SPD**</span> supports him, in order to prevent the victory of [? if not l_st_nohitler : Hitler?][? if l_st_nohitler : Hitler's candidate, General von Epp?]. [? if player_party = "kpd" : Many members expect us to nominate Ernst Thälmann. ?]
 
 - @president_own
 - @president_unity
@@ -636,7 +636,7 @@ on-arrival: l_pending = ""; workers_kpd += 2*l_eff if player_party = "kpd"; work
 Hindenburg wins in the second round with [? if not l_st_nohitler : 53 percent. Hitler receives 37 percent. ?][? if l_st_nohitler : 61 percent. Epp receives 26 percent. ?]
 
 @president_unity
-title: Propose a joint candidate of all workers' parties[? if l_rosa : : Rosa Luxemburg ?].
+title: Propose a joint candidate of all workers' parties[? if l_rosa : : Rosa Luxemburg?].
 subtitle: Popular with workers and the new middle class. Relations with the SPD improve. Brings the workers of all parties closer together. Members get more say. Weakens the NSDAP. [? if player_party = "kpd" : Moscow will disapprove. ?]
 choose-if: (l_front >= 45 and l_spd >= 35)
 unavailable-subtitle: Requires workers' unity 45 and relations with the <span style="color: #c00000;">**SPD**</span> of 35.
@@ -827,7 +827,7 @@ title: Appeal for a united front.
 subtitle: Popular with workers and the new middle class. Relations with the SPD improve. Brings the workers of all parties closer together. Weakens the NSDAP. [? if player_party = "kpd" : Moscow will disapprove. ?]
 on-arrival: l_pending = ""; l_front += 10; workers_kpd += 3*l_eff if player_party = "kpd"; workers_sapd += 3*l_eff if player_party = "uspd"; new_middle_kpd += 2*l_eff if player_party = "kpd"; new_middle_sapd += 2*l_eff if player_party = "uspd"; l_spd += 4; workers_nsdap -= 1.8; unemployed_nsdap -= 3.0; new_middle_nsdap -= 1.8; old_middle_nsdap -= 1.8; rural_nsdap -= 1.8; catholics_nsdap -= 0.6; l_moscow -= 2 if player_party = "kpd"; next_election_month = 11 if l_gov = "papen"; next_election_year = 1932 if l_gov = "papen"; next_election_time = 59 if l_gov = "papen"; l_aau += 2*(3*l_eff) if player_party = "kapd"
 
-She calls for a united front of all workers against fascism. Then she hands over the chair to Hermann Göring, whom the majority has elected as president of the Reichstag.[? if l_gov = "papen" : Papen dissolves this Reichstag as well. There will be new elections in November. ?]
+She calls for a united front of all workers against fascism. Then she hands over the chair to [? if nsdap_r > spd_r and nsdap_r > kpd_r : Hermann Göring?][? if nsdap_r <= spd_r or nsdap_r <= kpd_r : Paul Löbe?], whom the majority has elected as president of the Reichstag. [? if l_gov = "papen" : Papen dissolves this Reichstag as well. There will be new elections in November. ?]
 
 @zetkin_speech_fight
 title: Call for resistance.

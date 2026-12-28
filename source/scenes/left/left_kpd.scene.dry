@@ -496,7 +496,7 @@ Millions of workers follow the <span style="color: #c00000;">**SPD**</span>. Wit
 - @root: Not now.
 
 @kc_spd_local
-title: Conclude local agreements against evictions and wage cuts[? if early != 1 : , and against the SA ?].
+title: Conclude local agreements against evictions and wage cuts[? if early != 1 : , and against the SA?].
 subtitle: Popular with workers. Relations with the SPD improve. Brings the workers of all parties closer together. -1 resources [? if player_party = "kpd" : Moscow will disapprove. ?]
 choose-if: resources >= 1
 unavailable-subtitle: Not enough resources.

@@ -28,7 +28,7 @@ Q.eg_first = Q.year == 1919 ? 1 : 0; Q.leverage = 0;
 @weimar
 title: Form a Weimar Coalition.
 subtitle: <span style="color: #c00000;">**SPD**</span> + <span style="color: #000000;">Center</span> + <span style="color: #D3C24D;">**DDP**</span> ([+ eg_weimar +]%)
-choose-if: eg_weimar >= 50 and z_relation >= 30 and ddp_relation >= 30 and spd_red < 2
+choose-if: eg_weimar >= 50 and ((z_relation >= 30 and ddp_relation >= 30) or year <= 1919) and spd_red < 2
 unavailable-subtitle: SPD + Center + DDP ([+ eg_weimar +]%). [? if eg_weimar < 50 : There is no majority. ?][? if eg_weimar >= 50 and spd_red < 2 : Our relations with them are too poor. ?][? if spd_red >= 2 : The left now leads our party, and will not govern with bourgeois parties. ?]
 on-arrival: new_gov = "scheidemann" if year = 1919; new_gov = "muller" if year > 1919; z_relation += 4; ddp_relation += 4; uspd_relation -= 4; kpd_relation -= 3; left_dissent += 5; reformist_dissent -= 5; leverage = 25; pro_republic += 1
 go-to: ministries_start
@@ -60,7 +60,7 @@ For the first time, a majority of the people has voted for socialism. The office
 @opposition
 title: We will go into opposition.
 subtitle: The bourgeois parties will form a government without us.
-choose-if: year > 1919 or eg_bourgeois >= 50 or eg_weimar < 50 or z_relation < 30 or ddp_relation < 30 or spd_red >= 2
+choose-if: year > 1919 or eg_bourgeois >= 50 or eg_weimar < 50 or spd_red >= 2
 unavailable-subtitle: Nobody can form a government without us at present.
 on-arrival: new_gov = "fehrenbach" if year <= 1920; new_gov = "marx" if year = 1924; new_gov = "luther" if year = 1924 and month >= 8; left_dissent -= 8; reformist_dissent += 5; labor_dissent += 2; workers_spd += 3*(1-dissent); uspd_relation += 5; pro_republic -= 2
 go-to: root

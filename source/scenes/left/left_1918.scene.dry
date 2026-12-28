@@ -637,7 +637,7 @@ He says that the way to the National Assembly leads over his dead body. Since th
 
 @add_crispien
 title: Arthur Crispien
-subtitle: Arthur Crispien is a painter's apprentice who became an editor, and leads the <span style="color: #a0002a;">**USPD**</span> together with Haase and later Ledebour.
+subtitle: Arthur Crispien is a painter's apprentice who became an editor, and is one of the leaders of the <span style="color: #a0002a;">**USPD**</span>.
 is-card: true
 card-image: img/portraits/CrispienArthur.jpg
 tags: left_add
@@ -662,7 +662,7 @@ view-if: l_adv_crispien = 1 and player_party = "uspd"
 
 = Arthur Crispien
 
-Arthur Crispien is a painter's apprentice who became an editor, and leads the <span style="color: #a0002a;">**USPD**</span> together with Haase and later Ledebour.
+Arthur Crispien is a painter's apprentice who became an editor, and is one of the leaders of the <span style="color: #a0002a;">**USPD**</span>.
 
 - @crispien_programme
 - @crispien_tour

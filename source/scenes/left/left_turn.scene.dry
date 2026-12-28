@@ -7,6 +7,11 @@ on-arrival: {!
 // forms and topples cabinets, applies monthly drift, and hands out due events. Events wait in l_pending.
 const D = (y, m) => y * 12 + m, now = D(Q.year, Q.month);
 const own = Q.player_party == 'uspd' ? 'sapd' : Q.player_party, kpd = own == 'kpd';
+if (kpd && Q.early != 1) {
+    if (Q.l_f1_name == "Thälmann's followers") Q.l_f1_name = 'followers of Thälmann';
+    if (Q.l_oth_name == 'USPD' && !Q.sapd_formed) Q.l_oth_name = 'small left parties';
+    if (Q.time >= 47 && Q.l_oth_name == 'small left parties') Q.l_oth_name = 'SAPD';
+}
 const early = false, t = Q.time;
 const kapd = Q.player_party == 'kapd';
 const kg = {schroder: Q.time > -46 || Q.l_schroder_out, appel: Q.time > -21 || (Q.time >= -49 && Q.time < -24), ruhle: Q.time > 48 || (Q.time > -86 && !Q.l_unitary), jung: Q.time > -81, gorter: Q.time > -5 || Q.time < -94, scharrer: Q.time < -80 || Q.time > 62, pannekoek: Q.time < -90, weiland: Q.time < 1};
@@ -365,7 +370,7 @@ const list = kapd ? listK : [
     [P + 'presidium', D(1932, 6), D(1932, 9), Q.l_pgov == 'caretaker' && Q.n_elections_prussia >= 2],
     [E + 'prussia', D(1932, 7), D(1934, 11), Q.l_gov == 'papen' && ownP && !Q.l_p_in && !Q.l_seen_coup],
     [P + 'coup', D(1932, 7), D(1934, 11), Q.l_gov == 'papen' && Q.l_p_in && !Q.l_seen_prussia],
-    [E + 'zetkin_speech', D(1932, 8), D(1932, 11), Q.next_election_year > 1932],
+    [E + 'zetkin_speech', D(1932, 8), D(1932, 11), Q.next_election_year > 1932 && Q.time - (Q.last_election_time || 0) <= 3],
     [E + 'transport', D(1932, 11), D(1933, 1), Q.l_gov == 'papen'],
     [E + 'schleicher', D(1932, 12), D(1933, 1), Q.l_gov == 'papen'],
     [E + 'january', D(1933, 1), D(1934, 9), crisis && Q.nsdap_r >= 22],

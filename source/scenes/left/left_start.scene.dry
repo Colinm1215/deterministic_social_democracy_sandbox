@@ -45,7 +45,7 @@ face-image: img/left_wing.jpg
 
 = The Left Walks Out
 
-Delegates of the party left from Saxony, Thuringia, Breslau and Berlin have met in Berlin, and are about to leave the <span style="color: #c00000;">**SPD**</span>. From now on, we lead them. We give up the leadership of the <span style="color: #c00000;">**SPD**</span>[? if early != 1 or uspd_merged : , and cannot return to it ?].
+Delegates of the party left from Saxony, Thuringia, Breslau and Berlin have met in Berlin, and are about to leave the <span style="color: #c00000;">**SPD**</span>. From now on, we lead them. We give up the leadership of the <span style="color: #c00000;">**SPD**</span>[? if early != 1 or uspd_merged : , and cannot return to it?].
 
 Which party do we want to be?
 
@@ -108,7 +108,7 @@ if (kapd) set({org: 24, def: 18, front: 15, unrest: 20, repress: 34, unity: 54, 
 else if (kpd) set({org: 30, def: 34, front: 15, unrest: 20, repress: 34, unity: 56, moscow: 62, dem: 30, spd: 22, oth: 20, z: 8, f1: 55, f2: 25, f3: 20, line: 1});
 else set({org: 24, def: 12, front: 28, unrest: 20, repress: 26, unity: 54, moscow: 0, dem: 68, spd: 38, oth: 34, z: 16, f1: 42, f2: 40, f3: 18, line: 1});
 set(kapd ? {f1_name: 'supporters of the party', f2_name: 'opponents of a party', f3_name: 'activists', oth_name: 'KPD'}
-        : kpd ? {f1_name: "Thälmann's followers", f2_name: 'conciliators', f3_name: 'ultra-left', oth_name: 'SAPD and the small left'}
+        : kpd ? {f1_name: 'followers of Thälmann', f2_name: 'conciliators', f3_name: 'ultra-left', oth_name: 'SAPD and the small left'}
         : {f1_name: 'council socialists', f2_name: 'left parliamentarians', f3_name: 'opposition communists', oth_name: 'KPD'});
 Q.advisor_action_timer = 0; Q.dues = kpd ? 3 : 2; Q.base_dues = Q.dues;
 

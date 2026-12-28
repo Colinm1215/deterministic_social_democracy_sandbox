@@ -263,7 +263,7 @@ frequency: 110
 
 = Coalition Affairs
 
-Coalition dissent: [+ l_cabdis : coalition_dissent +]. Our partners demand concessions.
+Coalition dissent: [+ l_cabdis : coalition_dissent +]. [? if l_in_gov : Our partners demand concessions. ?][? if not l_in_gov : The <span style="color: #c00000;">**SPD**</span> governs with our votes, and demands concessions. ?]
 
 - @lg_partner_give
 - @lg_partner_street
@@ -286,6 +286,7 @@ Two hundred thousand people demonstrate in Berlin for our demands.
 
 @lg_partner_deal
 title: Trade a ministry for a reform.
+view-if: l_in_gov
 subtitle: Coalition dissent falls. -1 resources
 choose-if: resources >= 1
 unavailable-subtitle: Not enough resources.

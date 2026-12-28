@@ -73,7 +73,7 @@ Q.l_p_street = Math.round(Q.l_front + Q.l_org);
 
 [? if l_p_mid : The seats in the Landtag have not changed, but the parties are negotiating again. ?][? if not l_p_mid : In the Prussian Landtag, the **[+ l_name +]** has [+ l_p_own +] percent of the seats. ?]
 
-<span style="color: #c00000;">**SPD**</span>, <span style="color: #700000;">**KPD**</span>[? if sapd_formed : and <span style="color: #9B0000;">**[+ sapd_name +]**</span> ?] together have **[+ l_p_lf +]** percent. <span style="color: #c00000;">**SPD**</span>, <span style="color: #000000;">**Center**</span> and democrats, the old coalition, have **[+ l_p_wei +]**. <span style="color: #7A3C00;">**NSDAP**</span> and German Nationals have **[+ l_p_far +]**.
+<span style="color: #c00000;">**SPD**</span>[? if sapd_formed : ,?] [? if not sapd_formed : and ?]<span style="color: #700000;">**KPD**</span> [? if sapd_formed : and <span style="color: #9B0000;">**[+ sapd_name +]**</span> ?]together have **[+ l_p_lf +]** percent. <span style="color: #c00000;">**SPD**</span>, <span style="color: #000000;">**Center**</span> and democrats, the old coalition, have **[+ l_p_wei +]**. <span style="color: #7A3C00;">**NSDAP**</span> and German Nationals have **[+ l_p_far +]**.
 
 The Minister-President is elected by the Landtag, and does not need the approval of the President.
 

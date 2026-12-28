@@ -155,7 +155,7 @@ subtitle: August Thalheimer is a Marxist theorist [? if early = 1 : and one of t
 is-card: true
 card-image: img/arbeiterbew.jpg
 tags: left_add
-view-if: l_adv_thalheimer != 1 and l_n_adv < 3 and ((early != 1 and (l_free = 1 or l_kpo = 1 or (player_party = "uspd" and year >= 1929))) or (early = 1 and l_ok_thalheimer = 1))
+view-if: l_adv_thalheimer != 1 and l_n_adv < 3 and ((early != 1 and (l_free = 1 or l_kpo = 1 or (player_party = "uspd" and year >= 1929) or (player_party = "kpd" and l_rights_out != 1))) or (early = 1 and l_ok_thalheimer = 1))
 on-arrival: l_adv_thalheimer = 1; l_n_adv += 1; l_changed = 1
 go-to: committee
 
@@ -291,7 +291,7 @@ subtitle: Jacob Walcher is a metalworker and an expert on the unions.
 is-card: true
 card-image: img/union_2.jpg
 tags: left_add
-view-if: l_adv_walcher != 1 and l_n_adv < 3 and ((early != 1 and (player_party = "uspd" and (year >= 1932 or l_kpo))) or (early = 1 and l_ok_walcher = 1))
+view-if: l_adv_walcher != 1 and l_n_adv < 3 and ((early != 1 and ((player_party = "uspd" and (year >= 1932 or l_kpo)) or (player_party = "kpd" and l_rights_out != 1))) or (early = 1 and l_ok_walcher = 1))
 on-arrival: l_adv_walcher = 1; l_n_adv += 1; l_changed = 1
 go-to: committee
 
@@ -606,7 +606,7 @@ new-page: true
 is-pinned-card: true
 tags: lp_advisor
 card-image: img/portraits/ThalheimerAugust.jpg
-view-if: l_adv_thalheimer = 1 and (early = 1 or l_free = 1 or l_kpo = 1 or (player_party = "uspd" and year >= 1929))
+view-if: l_adv_thalheimer = 1 and (early = 1 or l_free = 1 or l_kpo = 1 or (player_party = "uspd" and year >= 1929) or (player_party = "kpd" and l_rights_out != 1))
 
 = August Thalheimer
 
@@ -805,7 +805,7 @@ unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +
 on-arrival: advisor_action_timer = 6; workers_nsdap -= 1.8; unemployed_nsdap -= 3.0; new_middle_nsdap -= 1.8; old_middle_nsdap -= 1.8; rural_nsdap -= 1.8; catholics_nsdap -= 0.6; workers_kpd += 2*l_eff if player_party = "kpd"; workers_sapd += 2*l_eff if player_party = "uspd"; catholics_kpd += 1*l_eff if player_party = "kpd"; catholics_sapd += 1*l_eff if player_party = "uspd"; l_aau += 2*(2*l_eff) if player_party = "kapd"
 go-to: root
 
-The hall is full[? if early != 1 : , although the <span style="color: #7A3C00;">**SA**</span> tried to prevent the meeting ?].
+The hall is full[? if early != 1 : , although the <span style="color: #7A3C00;">**SA**</span> tried to prevent the meeting?].
 
 @sender_metal
 title: Speak to the metalworkers.
@@ -895,7 +895,7 @@ new-page: true
 is-pinned-card: true
 tags: lp_advisor
 card-image: img/union_2.jpg
-view-if: l_adv_walcher = 1 and (early = 1 or (player_party = "uspd" and (year >= 1932 or l_kpo)))
+view-if: l_adv_walcher = 1 and (early = 1 or (player_party = "uspd" and (year >= 1932 or l_kpo)) or (player_party = "kpd" and l_rights_out != 1))
 
 = Jacob Walcher
 

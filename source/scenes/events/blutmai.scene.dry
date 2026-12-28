@@ -8,7 +8,7 @@ face-image: img/redfront.jpg
 
 = May Day, 1929
 
-Tensions run high in Berlin. The <span style="color: #700000;">**Communists**</span> are planning a demonstration to commemorate the 10th anniversary of the <span style="color: #d00000;">Spartacist</span> Uprising. No one has forgotten that it was our party members who ordered the uprising's suppression, and the <span style="color: #700000;">**Communists**</span> still blame us for the deaths of Rosa Luxemburg and Karl Liebknecht.
+Tensions run high in Berlin. The <span style="color: #700000;">**Communists**</span> are planning a demonstration to commemorate the 10th anniversary of the <span style="color: #d00000;">Spartacist</span> Uprising. [? if not p_done or not p_rosa or not p_karl : No one has forgotten that it was our party members who ordered the uprising's suppression, and the <span style="color: #700000;">**Communists**</span> still blame us for the [? if not p_done or (not p_rosa and not p_karl) : deaths of Rosa Luxemburg and Karl Liebknecht?][? if p_done and p_rosa : death of Karl Liebknecht?][? if p_done and p_karl : death of Rosa Luxemburg?]. ?][? if p_done and p_rosa and p_karl : Rosa Luxemburg and Karl Liebknecht, who survived it, are both expected to speak. ?]
 
 Many <span style="color: #000000;">non</span>-<span style="color: #700000;">communists</span> are afraid of the possibility of another violent uprising, and our allies in the Prussian coalition are asking the Prussian Interior Ministry to ban the demonstrations.
 
