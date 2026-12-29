@@ -506,7 +506,7 @@ Weavers, toy makers and small farmers join our party in greater numbers.
 
 @uc_country_mayors
 title: Govern some towns together with the other workers' parties.
-subtitle: Relations with the SPD and the [+ l_oth_name +] improve. Brings the workers of all parties closer together. Support for the Republic grows.
+subtitle: Relations with the SPD [? if l_spart != 1 : and the [+ l_oth_name +] ?]improve. Brings the workers of all parties closer together. Support for the Republic grows.
 on-arrival: month_actions += 1; l_cd_uc_country = 6; l_spd += 4; l_oth += 4; l_front += 5; pro_republic += 1
 
 In several towns, a joint majority of the left cancels rent arrears and builds housing.
