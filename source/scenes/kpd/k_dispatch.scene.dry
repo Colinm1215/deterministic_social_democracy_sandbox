@@ -204,7 +204,7 @@ if (month_passed || week_passed) {
         }
         // the Nazis too live off the crisis, and not off the mistakes of others alone
         Q.k_nazi_natural = 5 + Math.max(0, Q.unemployed - 8) * 1.15 + (Q.year >= 1933 ? -4 : 0);
-        if (Q.nsdap_votes > Q.k_nazi_natural) {
+        if (Q.nsdap_votes > Q.k_nazi_natural && !Q.hitler_mode) {
             var ebb = Math.min(3, (Q.nsdap_votes - Q.k_nazi_natural) * 0.15);
             Q.classes.forEach(function(c) { Q[c + '_nsdap'] -= ebb; });
         }

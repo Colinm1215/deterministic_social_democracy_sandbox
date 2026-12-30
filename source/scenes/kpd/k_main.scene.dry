@@ -3,6 +3,8 @@ new-page: true
 is-hand: true
 max-cards: 4
 on-arrival: {!
+// as in the main game: 4 cards in easy and dynamic games, otherwise 3
+this.game.scenes['k_main'].maxCards = Q.difficulty < 0 ? 4 : 3;
 var unit = Q.rubicon ? 'week' : 'month';
 var say = function(t, ready, wait) { return t <= 0 ? ready : wait + Math.ceil(t) + ' ' + unit + (Math.ceil(t) == 1 ? '' : 's'); };
 Q.pinnedCardsDescription = 'Party leaders - ' + say(Q.advisor_action_timer, 'an action is available', 'next action available in ')

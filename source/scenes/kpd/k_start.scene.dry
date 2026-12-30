@@ -12,6 +12,9 @@ Q.dynamic_mode = 1;
 Q.difficulty = -1;
 Q.kpd_relation = 25;
 Q.k_level = 0;
+Q.k_mode = 'Dynamic';
+Q.historical_mode = 0; Q.hitler_mode = 0; Q.jobless_mode = 0; Q.wacky_weimar = 0;
+this.state.disableSaves = false;
 Q.spd_position = 'in opposition';
 
 // everything the KPD scenes refer to starts at zero
@@ -101,8 +104,8 @@ for (var id in this.game.scenes) {
     var sc = this.game.scenes[id];
     if (sc.isCard) {
         Q[id + '_timer'] = 0;
-        Q.timers.push(id);
-        Q.rubicon_timers.push(id);
+        if (Q.timers.indexOf(id) < 0) Q.timers.push(id);
+        if (Q.rubicon_timers.indexOf(id) < 0) Q.rubicon_timers.push(id);
     }
     if (id.indexOf('k_adv_') === 0 && sc.isPinnedCard) Q[id + '_on'] = 0;
 }
@@ -111,7 +114,7 @@ Q.k_adv_pieck_on = 1;
 Q.k_adv_munzenberg_on = 1;
 Q.k_advisors_n = 3;
 Q.k_leadership_timer = 0;
-Q.timers.push('k_leadership'); Q.rubicon_timers.push('k_leadership');
+if (Q.timers.indexOf('k_leadership') < 0) { Q.timers.push('k_leadership'); Q.rubicon_timers.push('k_leadership'); }
 !}
 
 = The Vanguard of the Proletariat
@@ -124,28 +127,90 @@ You will face the choices that the party faced. Do you follow the line from Mosc
 
 The <span style="color: #c00000;">**SPD**</span>, the bourgeois parties, the Reichswehr and the <span style="color: #7A3C00;">Nazis</span> will all act on their own. You will read of much of it through the pages of *Vorwärts*, the social democratic newspaper, which speaks for the <span style="color: #c00000;">**SPD**</span> and not for us.
 
-- @begin_normal
+- @begin_dynamic
 - @begin_easy
+- @begin_normal
 - @begin_hard
+- @begin_historical
+- @begin_custom
 - @k_library
 - @k_achievements
 - @back
 
-@begin_normal
-title: Begin (<span style="color: #C4B156;">normal</span> difficulty)
-subtitle: The party as it was in January 1928.
+@begin_dynamic
+title: Begin (<span style="color: #0077FF;">dynamic</span> mode)
+subtitle: The intended way of playing. The party as it was in January 1928, 4 cards in hand.
+on-arrival: k_mode = "Dynamic"
 go-to: begin
 
 @begin_easy
 title: Begin (<span style="color: #5B9A8D;">easy</span> difficulty)
-subtitle: More funds, more fighters, and a more united party.
-on-arrival: k_level = -1; k_resources = 6; k_dues = 4; k_para = 3; k_fervour = 45; rfb_strength += 40; k_ultra_dissent = 5; k_conc_dissent = 10; k_union_dissent = 5; kpd_relation = 32
+subtitle: More funds, more fighters, and a more united party. 4 cards in hand.
+on-arrival: k_mode = "Easy"; dynamic_mode = 0; k_level = -1; k_resources = 6; k_dues = 4; k_para = 3; k_fervour = 45; rfb_strength += 40; k_ultra_dissent = 5; k_conc_dissent = 10; k_union_dissent = 5; kpd_relation = 32
+go-to: begin
+
+@begin_normal
+title: Begin (<span style="color: #C4B156;">normal</span> difficulty)
+subtitle: As in dynamic mode, but with only 3 cards in hand.
+on-arrival: k_mode = "Normal"; dynamic_mode = 0; difficulty = 0
 go-to: begin
 
 @begin_hard
 title: Begin (<span style="color: #A05252;">hard</span> difficulty)
-subtitle: Empty coffers, a watchful police, and a faction war.
-on-arrival: k_level = 1; k_resources = 1; k_dues = 2; k_para = 0; k_fervour = 28; rfb_strength -= 30; k_ultra_dissent = 28; k_conc_dissent = 45; k_union_dissent = 28; kpd_relation = 20; k_heat = 5
+subtitle: Empty coffers, a watchful police and a faction war. 3 cards in hand, and no card can be returned.
+on-arrival: k_mode = "Hard"; dynamic_mode = 0; difficulty = 1; k_level = 1; k_resources = 1; k_dues = 2; k_para = 0; k_fervour = 28; rfb_strength -= 30; k_ultra_dissent = 28; k_conc_dissent = 45; k_union_dissent = 28; kpd_relation = 20; k_heat = 5
+go-to: begin
+
+@begin_historical
+title: Begin (<span style="color: #611813;">historical</span> mode)
+subtitle: As hard as it was. Saving, loading and polls are disabled. 3 cards in hand, and no card can be returned.
+on-arrival: {!
+Q.k_mode = 'Historical'; Q.dynamic_mode = 0; Q.historical_mode = 1; Q.difficulty = 2; Q.k_level = 1;
+Q.k_resources = 1; Q.k_dues = 2; Q.k_para = 0; Q.k_fervour = 30; Q.k_heat = 5; Q.k_moscow = 70;
+Q.k_ultra_dissent = 28; Q.k_conc_dissent = 45; Q.k_union_dissent = 28; Q.kpd_relation = 16;
+this.state.disableSaves = true;
+!}
+go-to: begin
+
+@begin_custom
+title: Custom modes
+
+Here, you can test your skills. The rest is as in dynamic mode.
+
+- @custom_zero
+- @custom_siege
+- @custom_jobless
+- @custom_wacky
+- @k_start: Go back.
+
+@custom_zero
+title: From Nothing
+subtitle: The <span style="color: #700000;">**KPD**</span> starts with 0% support.
+on-arrival: {!
+Q.k_mode = 'From Nothing';
+Q.classes.forEach(function(c) { Q[c + '_kpd'] = 0; });
+Q.kpd_votes = 0;
+!}
+go-to: begin
+
+@custom_siege
+title: Democracy Under Siege
+subtitle: The <span style="color: #7A3C00;">**NSDAP**</span> starts with 40% support, and cannot peak.
+on-arrival: k_mode = "Democracy Under Siege"; hitler_mode = 1; workers_nsdap = 30; new_middle_nsdap = 200; old_middle_nsdap = 200; rural_nsdap = 135; catholics_nsdap = 30; unemployed_nsdap = 80
+go-to: begin
+
+@custom_jobless
+title: Jobless Mode
+subtitle: Unemployment starts at 100%.
+on-arrival: k_mode = "Jobless"; jobless_mode = 1; unemployed = 100
+go-to: begin
+
+@custom_wacky
+title: Wacky Weimar Mode
+subtitle: Unrealistic features of the main game are unlocked. Bugs are part of the experience.
+unavailable-subtitle: 66% or higher achievement completion is required.
+choose-if: achievement_moly
+on-arrival: k_mode = "Wacky Weimar"; wacky_weimar = 1
 go-to: begin
 
 @back
