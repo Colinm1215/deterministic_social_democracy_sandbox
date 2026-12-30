@@ -1,0 +1,34 @@
+title: Next month
+new-page: true
+is-hand: true
+max-cards: 4
+on-arrival: {!
+var unit = Q.rubicon ? 'week' : 'month';
+var say = function(t, ready, wait) { return t <= 0 ? ready : wait + Math.ceil(t) + ' ' + unit + (Math.ceil(t) == 1 ? '' : 's'); };
+Q.pinnedCardsDescription = 'Party leaders - ' + say(Q.advisor_action_timer, 'an action is available', 'next action available in ')
+  + '\n- ' + say(Q.k_leadership_timer, 'a reshuffle is available', 'next reshuffle in ');
+!}
+on-display: {!
+if (typeof window !== 'undefined') window.pinnedCardsDescription = Q.pinnedCardsDescription;
+!}
+
+= [+ month : month +] [+ year +][? if rubicon:, Week [+ week +]?]
+
+[? if not k_soviet and k_line = "Third Period": <em>The Third Period. Class against class.</em> ?][? if not k_soviet and k_line = "United Front": <em>The United Front. Strike together!</em> ?][? if not k_soviet and k_line = "National Communism": <em>For national and social liberation.</em> ?][? if k_soviet: <em>All power to the councils!</em> ?]
+
+[? if rfb_banned and not k_soviet: The <span style="color: #8B0000;">**RFB**</span> is banned. Its members meet in secret, as choirs, hiking clubs and sports associations. ?]
+
+[? if k_fervour >= 65 and not k_soviet: **The masses are in motion. The question of power is on the agenda.** ?]
+
+[? if k_heat >= 10 and not k_soviet: The political police watch our offices day and night. One more incident may bring a ban on the whole party. ?]
+
+[? if k_soviet and k_invasion_time - time <= 4: **Foreign armies are massing on our borders.** ?]
+
+- @k_deck_party
+- @k_deck_para
+- @k_deck_govt
+- @k_deck_soviet
+- @k_deck_defence
+- #k_advisor
+- @k_leadership_pinned
+- @k_press

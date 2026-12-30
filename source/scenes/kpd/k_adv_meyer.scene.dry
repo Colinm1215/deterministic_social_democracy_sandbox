@@ -1,0 +1,44 @@
+title: Ernst Meyer
+is-pinned-card: true
+tags: k_advisor, k_conciliator
+card-image: img/portraits/kpd/k_adv_meyer.svg
+view-if: k_adv_meyer_on = 1
+new-page: true
+
+= Ernst Meyer
+A Spartacist of the first hour and a friend of Rosa Luxemburg, Meyer has led the party before. He is gravely ill with tuberculosis, and has stopped caring whom he offends.
+
+- @luxemburg
+- @front
+- @school
+- @root: Return to main
+
+
+@luxemburg
+title: The legacy of Luxemburg
+subtitle: Assert the independence of the German party.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; k_autonomy += 1; k_moscow -= 4; k_conc_strength += 4; k_conc_dissent -= 6; new_middle_kpd += 1
+
+Meyer reads from the manuscript she wrote in prison: freedom is always the freedom of those who think differently. In the third row a man from the Control Commission is writing something down.
+
+
+@front
+title: An open letter to the ADGB
+subtitle: Speak to the trade unionists.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; k_union_dissent -= 10; workers_kpd += 2*(1-k_dissent); kpd_relation += 3; labor_dissent += 3
+
+In 1921 it was Meyer who carried the first Open Letter to the trade unions. The new one is refused by the same men, in the same words. But it is read in the factories.
+
+
+@school
+title: Party school
+subtitle: Train cadres. Reduces dissent in every faction.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; k_center_dissent -= 5; k_ultra_dissent -= 5; k_conc_dissent -= 5; k_union_dissent -= 5
+
+He teaches the course from a deckchair in the sanatorium garden. The students take turns to hold his papers against the wind.

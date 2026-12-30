@@ -1,0 +1,27 @@
+title: Lieutenant Scheringer Changes Sides
+subtitle: A letter from the fortress of Gollnow.
+new-page: true
+tags: kevent
+view-if: year = 1931 and month >= 3
+max-visits: 1
+face-image: img/reichswehr_nazi.jpg
+
+= Lieutenant Scheringer Changes Sides
+Richard Scheringer was sentenced for <span style="color: #7A3C00;">Nazi</span> propaganda in the Reichswehr, and in prison he shared a corridor with our comrades. Kippenberger reads out his declaration in the Reichstag: he is joining the front of the "defence-minded proletariat".
+
+- @embrace
+- @careful
+
+
+@embrace
+title: Build a "Scheringer circle" among officers and nationalists.
+on-arrival: reichswehr_loyalty += 0.06; unemployed_nsdap -= 4; new_middle_nsdap -= 2; k_apparat += 1; k_conc_dissent += 8; k_moscow += 4; k_loyalty += 1 if k_loyalty < 3
+
+The magazine *Aufbruch* is read in officers' messes, folded into the *Völkischer Beobachter*. A captain asks if he would be able to keep his horse.
+
+
+@careful
+title: Welcome the man, not his ideas.
+on-arrival: unemployed_nsdap -= 2; reichswehr_loyalty += 0.03; k_union_dissent -= 3; k_conc_dissent -= 3
+
+He is sent a parcel: *The State and Revolution*, tobacco, and warm socks.

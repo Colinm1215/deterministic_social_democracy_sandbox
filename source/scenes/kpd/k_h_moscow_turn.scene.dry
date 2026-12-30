@@ -1,0 +1,38 @@
+title: A Turn in Moscow
+subtitle: What was treason yesterday is the line today.
+new-page: true
+tags: kevent
+view-if: year = 1934 and month >= 5 and k_soviet = 0
+max-visits: 1
+face-image: img/international.jpg
+on-arrival: k_turn = 1
+
+= A Turn in Moscow
+In Paris, workers of both parties have stopped a fascist riot, without asking their leaders. Dimitrov, the hero of the Leipzig trial or of what would have been one, is telling <span style="color: #8B0000;">Stalin</span> that Social Democracy can no longer be treated as fascism. The <span style="color: #D50000;">Comintern</span> is preparing the policy of the **People's Front**.
+
+- @welcome
+- @already
+- @stubborn
+
+
+@welcome
+title: Welcome the turn.
+on-arrival: k_line = "United Front"; k_moscow += 15; k_conc_dissent -= 20; k_ultra_dissent += 15; kpd_relation += 12
+
+The resolution explains that the line was always correct, and is therefore being changed.
+
+
+@already
+title: "We have been saying this for years."
+on-arrival: k_moscow += 5; k_autonomy += 1; k_conc_dissent -= 15; kpd_relation += 8; workers_kpd += 3
+choose-if: k_line = "United Front"
+unavailable-subtitle: We have not.
+
+The representative of the Executive Committee congratulates the German party on the punctual implementation of a decision that had not been taken.
+
+
+@stubborn
+title: Hold on to class against class.
+on-arrival: k_moscow -= 15; k_ultra_dissent -= 15; k_autonomy += 0.5; k_conc_dissent += 10; kpd_relation -= 5
+
+Even Moscow now stands to the right of us. It is lonely here, but one has a clear view.

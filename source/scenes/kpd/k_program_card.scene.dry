@@ -1,0 +1,54 @@
+title: The Economic Programme
+new-page: true
+is-card: true
+tags: k_party
+view-if: k_program_card_timer <= 0 and (black_thursday_seen = 1 and k_program < 4)
+on-arrival: month_actions += 1; k_program_card_timer = 10
+card-image: img/poster_2.jpg
+
+= The Economic Programme
+[? if return_to_normalcy = 0: Six years after the last inflation, the machinery stops. Capitalism has no answer. What is ours? ?][? if return_to_normalcy = 1: The crisis eases. But the workers have not forgotten it. ?]
+
+- @national
+- @aid
+- @soviet
+- @plan
+- @k_discard
+
+
+@national
+title: Programme for National and Social Liberation.
+subtitle: Against the Young Plan, and against the capitalists.
+on-arrival: k_program = 1; unemployed_kpd += 5*(1-k_dissent); unemployed_nsdap -= 4*(1-k_dissent); old_middle_kpd += 2; rural_kpd += 2; k_moscow += 4; k_conc_dissent += 8; nationalism += 1
+view-if: k_program = 0
+
+"We shall tear up the robber treaty of Versailles." Ernst Niekisch congratulates us, which gives some comrades a sleepless night.
+
+
+@aid
+title: The Workers' and Peasants' Aid Programme.
+subtitle: The seven-hour day, the taxation of millionaires, public works.
+on-arrival: k_program = 2; workers_kpd += 6*(1-k_dissent); unemployed_kpd += 5*(1-k_dissent); rural_kpd += 2*(1-k_dissent); new_middle_kpd += 1; k_conc_dissent -= 8; k_union_dissent -= 10; kpd_relation += 3; k_ultra_dissent += 4
+view-if: k_program < 2
+
+It has eleven points, and each could be printed on a matchbox. For the first time, Social Democratic workers cut out one of our articles and keep it.
+
+
+@soviet
+title: The programme of Soviet Germany.
+subtitle: Socialise everything.
+on-arrival: k_program = 3; k_fervour += 8; workers_kpd += 3*(1-k_dissent); k_ultra_dissent -= 10; k_moscow += 6; new_middle_kpd -= 2; old_middle_kpd -= 2; k_heat += 1; capital_strike_progress += 0.5
+choose-if: k_fervour >= 45
+unavailable-subtitle: The workers are not ready for it.
+view-if: k_program < 3
+
+On one page it says what shall be taken, and on the next, who shall have it. The printer sets it in red without being asked.
+
+
+@plan
+title: Campaign for our programme.
+on-arrival: workers_kpd += 3*(1-k_dissent) if k_program >= 2; unemployed_kpd += 4*(1-k_dissent); workers_kpd += 1; unemployed_nsdap -= 2; k_fervour += 2
+choose-if: k_program >= 1
+unavailable-subtitle: We have no programme.
+
+Two million copies. One wraps a herring at the Wedding market, and is read by everybody who queues for the herring.

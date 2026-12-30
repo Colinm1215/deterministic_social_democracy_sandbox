@@ -1,0 +1,44 @@
+title: Willi Münzenberg
+is-pinned-card: true
+tags: k_advisor, k_nonfactional
+card-image: img/portraits/kpd/k_adv_munzenberg.svg
+view-if: k_adv_munzenberg_on = 1
+new-page: true
+
+= Willi Münzenberg
+The "red millionaire". Out of a famine relief committee he built a trust with newspapers, a film company and a publishing house. The *Arbeiter-Illustrierte-Zeitung* sells close to half a million copies. The apparatus distrusts anyone who makes money, and so does he.
+
+- @aiz
+- @trust
+- @intellectuals
+- @root: Return to main
+
+
+@aiz
+title: A special issue of the AIZ
+subtitle: Reach readers beyond the party.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; workers_kpd += 2*(1-k_dissent); new_middle_kpd += 3*(1-k_dissent); unemployed_kpd += 1; k_media += 0.5
+
+The cover is a photomontage by John Heartfield. By evening it hangs in every second tobacconist's shop in Wedding, and by the next morning the police have confiscated it, which doubles the sales.
+
+
+@trust
+title: Profits of the trust
+subtitle: +2 resources. The apparatus will ask questions.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; k_resources += 2; k_center_dissent += 3
+
+Münzenberg signs a cheque with a flourish. When the treasurer asks about the balance sheet, he replies that the balance sheet is on its way to a safe place.
+
+
+@intellectuals
+title: A committee of famous names
+subtitle: Win over intellectuals and reduce police attention.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; k_heat -= 2; new_middle_kpd += 2*(1-k_dissent); kpd_relation += 2; k_culture += 1
+
+An appeal appears, signed by Einstein, Heinrich Mann, Käthe Kollwitz and forty others. None of them are members. That is the point.

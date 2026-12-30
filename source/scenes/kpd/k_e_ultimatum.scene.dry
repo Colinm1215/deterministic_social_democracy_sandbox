@@ -1,0 +1,43 @@
+title: The Ultimatum
+subtitle: France, Poland and Britain present their demands.
+new-page: true
+tags: kevent
+view-if: k_soviet and time >= k_invasion_time - 2 and not k_invasion_over
+max-visits: 1
+face-image: img/france_map.jpg
+
+= The Ultimatum
+A joint note is handed over at noon. Germany is to recognise all debts, admit inspectors, dissolve the <span style="color: #8B0000;">Red Army</span>, and hold "free elections under international supervision". We have fourteen days.
+
+- @reject
+- @negotiate
+- @submit
+
+
+@reject
+title: Reject it. Mobilise!
+on-arrival: k_army += 40; k_legit += 6; k_ultra_dissent -= 8; k_budget -= 1
+
+"We have read the note," the reply says. "We regret that the workers of your countries have not." It is printed in four languages, and scattered over Lille, Łódź and Leeds.
+
+
+@negotiate
+title: Offer payments and guarantees.
+subtitle: -3 state funds. May avert the war.
+on-arrival: k_budget -= 3; k_invasion_time += 10; west_relation += 1; k_ultra_dissent += 12
+choose-if: k_budget >= 3
+unavailable-subtitle: We have nothing to offer.
+
+The bankers overrule the generals. The first instalment is paid in gold, the second in promises, and by the time of the third they have new governments.
+
+
+@submit
+title: Accept free elections under supervision.
+subtitle: This means the end of the council republic, but perhaps not of everything.
+on-arrival: k_end = "supervised"
+choose-if: k_multi = 2 or k_shared
+unavailable-subtitle: A party that will not share power at home will hardly do so at the request of Paris.
+
+The councils vote for it by a narrow majority. "We have nothing to fear from the workers," says the Chairman. He says it twice.
+
+- @k_epilogue: The elections.

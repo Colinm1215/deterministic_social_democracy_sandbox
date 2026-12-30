@@ -1,0 +1,37 @@
+title: The Coup in Prussia
+subtitle: Papen has deposed the government of Prussia.
+new-page: true
+tags: kevent
+view-if: prussian_coup_seen = 1 and k_republic_war = 0
+max-visits: 1
+face-image: img/reichstag_1.jpg
+
+= The Coup in Prussia
+A lieutenant and ten men were enough. Braun and Severing yielded "to force", which came up in a lift. The <span style="color: #c00000;">Reichsbanner</span> had been waiting for orders since the morning, with rifles in the union halls. No orders came.
+
+That same afternoon, we call for a general strike.
+
+- @strike
+- @contact
+- @toldyou
+
+
+@strike
+title: General strike! Even if we are alone.
+on-arrival: k_fervour += 6; workers_kpd += 3*(1-k_dissent); k_heat += 2; workers_spd -= 4; k_exhaustion -= 0.05; k_councils += 0.5
+
+Handbills flutter over Neukölln. A few factories stop for an hour. In front of the others, the unemployed ask those in work to strike, and are asked in return who will have the job tomorrow.
+
+
+@contact
+title: Go to the <span style="color: #c00000;">Reichsbanner</span> units that are still waiting.
+on-arrival: kpd_relation += 8; rfb_strength += 25; rb_strength -= 40; k_below += 1.5; workers_kpd += 4*(1-k_dissent); k_antifa += 1; workers_spd -= 4
+
+In a gym in Magdeburg, two hundred men sit on the bars and the vaulting horse. They have waited eleven hours. When our comrades come in, nobody gets up, but someone moves over.
+
+
+@toldyou
+title: "Social fascism has done its duty. It can go."
+on-arrival: workers_kpd += 1; workers_spd -= 2; kpd_relation -= 12; k_ultra_dissent -= 8; k_moscow += 3
+
+We were right. We have it in writing. It is a cold sort of comfort, and burns badly.

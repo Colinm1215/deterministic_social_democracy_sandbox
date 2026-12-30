@@ -1,0 +1,6 @@
+title: Party Affairs
+view-if: not k_soviet
+card-image: img/kpd_poster.jpg
+is-deck: true
+
+- #k_party

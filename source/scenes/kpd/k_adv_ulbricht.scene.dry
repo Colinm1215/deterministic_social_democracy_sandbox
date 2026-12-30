@@ -1,0 +1,44 @@
+title: Walter Ulbricht
+is-pinned-card: true
+tags: k_advisor, k_centrist
+card-image: img/portraits/kpd/k_adv_ulbricht.svg
+view-if: k_adv_ulbricht_on = 1
+new-page: true
+
+= Walter Ulbricht
+A carpenter from Leipzig with a high voice and no small talk. "Comrade Cell" reorganised the whole party on the basis of factory cells. Nobody likes him. Everything he touches is filed correctly.
+
+- @cells
+- @files
+- @budget
+- @root: Return to main
+
+
+@cells
+title: Factory cells
+subtitle: Strengthen the party in the factories.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; k_councils += 1; workers_kpd += 2*(1-k_dissent); k_union_dissent += 3; k_rgo += 0.5
+
+There are four hundred new factory cells this quarter, according to Ulbricht's table. There are perhaps two hundred and fifty, according to the factories. It is still more than any other district secretary would have managed.
+
+
+@files
+title: The cadre files
+subtitle: Reduce dissent sharply; Conciliators will resent it.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; k_ultra_dissent -= 12; k_center_dissent -= 10; k_conc_dissent += 6; k_center_strength += 3
+
+Everyone fills in a questionnaire. Question eleven asks whether one has ever deviated. It provides three lines for the answer.
+
+
+@budget
+title: Balance the books
+subtitle: +1 resource.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; k_resources += 1; k_union_dissent += 2
+
+Telephone calls are to be limited to three minutes. Pencils are to be used to the end.

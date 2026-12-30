@@ -1,0 +1,35 @@
+title: Hitler in Power
+subtitle: The hour we warned of.
+new-page: true
+tags: kevent
+priority: 5
+view-if: (chancellor == nsdap_chancellor or chancellor_party == "NSDAP" or president == "Hitler" or president == "Göring" or president == "Frick") and not k_soviet and k_war = 0 and k_hitler_seen = 0
+max-visits: 1
+face-image: img/hindenburg_with_hitler.jpg
+on-arrival: k_hitler_seen = 1; k_fervour += 10; k_heat += 6
+
+= Hitler in Power
+
+A torchlight procession moves through the Brandenburg Gate for five hours. In the old Chancellery, a very old man taps the beat on the window pane with his stick.
+
+Tonight the lists are being taken out of the drawers, and our names are at the top. [? if k_line = "Third Period": Our resolutions called Brüning a fascist, and Papen, and Schleicher, and Müller. The word has been used up. ?][? if kpd_truce: The <span style="color: #c00000;">Reichsbanner</span> has been on alert since the afternoon, and has asked for our liaison officer. ?]
+
+- @joint
+- @alone
+- @underground
+
+@joint
+title: A joint general strike with the <span style="color: #c00000;">**SPD**</span> and the unions!
+choose-if: kpd_relation >= 45
+unavailable-subtitle: The <span style="color: #c00000;">**SPD**</span> executive does not reply. It has ten years of reasons.
+on-arrival: k_war_republic = 1; k_fervour += 10; kpd_relation += 15; kpd_truce = 1
+go-to: k_revolution
+
+@alone
+title: We rise tonight, alone if necessary.
+on-arrival: k_fervour += 5
+go-to: k_revolution
+
+@underground
+title: Into illegality. We must preserve our cadres.
+go-to: k_illegal

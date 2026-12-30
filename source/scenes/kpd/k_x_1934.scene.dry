@@ -1,0 +1,26 @@
+title: The Old Man is Dead
+subtitle: An era ends.
+new-page: true
+tags: kevent
+view-if: year = 1934 and month >= 9 and k_soviet = 0 and k_war = 0 and not end_disabled and chancellor_party != "NSDAP"
+max-visits: 1
+face-image: img/portraits/hindenburg_dead.jpg
+
+= The Old Man is Dead
+[? if hindenburg_dead: Hindenburg has died at Neudeck. The Field Marshal, the Kaiser, the inflation, the crisis: so much that seemed eternal has gone. ?][? if not hindenburg_dead: The worst years are over. The crisis, the emergency decrees, the brown columns: so much that seemed eternal has passed. ?] Capitalism still stands, contrary to our predictions. So do we, contrary to theirs.
+
+[? if k_gov: In the ministries our comrades sit at the desks of the old Reich, and have learned to find the files. ?]
+
+- @finish
+- @go_on
+
+@finish
+title: Draw up the balance. (End the game)
+on-arrival: k_end = "survive"
+go-to: k_epilogue
+
+@go_on
+title: The struggle goes on. (Continue playing)
+on-arrival: k_1934_on = 1
+
+"The revolution," says the old comrade from the archive, "is a mole. It digs."

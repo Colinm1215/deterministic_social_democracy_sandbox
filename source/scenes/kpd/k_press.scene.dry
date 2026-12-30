@@ -1,0 +1,16 @@
+title: Press Archive
+is-pinned-card: true
+card-image: img/paper.jpg
+view-if: k_log_n > 0
+new-page: true
+on-arrival: {!
+Q.k_log_html = (Q.k_log || []).slice().reverse().map(function(e) { return '<p><b>' + e.d + '</b>: ' + e.t + '</p>'; }).join('');
+!}
+
+= Press Archive
+
+The headlines of the last months, cut out and pasted by the party's press office.
+
+[+ k_log_html +]
+
+- @root: Return to the desk.

@@ -1,0 +1,44 @@
+title: John Schehr
+is-pinned-card: true
+tags: k_advisor, k_centrist
+card-image: img/portraits/kpd/k_adv_schehr.svg
+view-if: k_adv_schehr_on = 1
+new-page: true
+
+= John Schehr
+A locksmith from Altona and Thälmann's closest confidant. If Teddy were ever arrested, it would be Schehr who took his place. He prepares for that day more than he talks about it.
+
+- @illegal
+- @antifa
+- @steady
+- @root: Return to main
+
+
+@illegal
+title: Prepare for illegality
+subtitle: Strengthen the underground.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; k_apparat += 1; k_heat -= 1; k_center_dissent -= 3
+
+Groups of five, each knowing only one name above and none beside it. Printing presses move into cellars, under the coal.
+
+
+@antifa
+title: Self-defence of the tenements
+subtitle: Protect workers' districts, together with Social Democrats.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; k_antifa += 0.5; kpd_relation += 3; sa_militancy -= 0.02; workers_kpd += 2*(1-k_dissent)
+
+Whistles hang behind every door. When the <span style="color: #7A3C00;">**SA**</span> comes to Altona's old town, the whole street is already awake, and nobody asks which party the man with the coal shovel belongs to.
+
+
+@steady
+title: Steady the party
+subtitle: Reduce dissent among all factions a little.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; k_center_dissent -= 6; k_ultra_dissent -= 6; k_union_dissent -= 6; k_conc_dissent -= 6
+
+He does not make speeches. He goes from district to district by train, third class, and listens.

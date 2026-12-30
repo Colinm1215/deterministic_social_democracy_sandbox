@@ -1,0 +1,39 @@
+title: After the Battle
+go-to: k_congress if k_war_republic = 0; choice if k_war_republic = 1
+
+@choice
+
+The coup has been beaten by the workers of both parties, with weapons in their hands. The generals are under arrest, and the President has resigned. In the Reichstag building, the leaders of the <span style="color: #c00000;">**SPD**</span> are already speaking of new elections. In the factories, the councils are already speaking of something else.
+
+- @councils
+- @republic
+
+@councils
+title: All power to the councils!
+subtitle: The <span style="color: #c00000;">**SPD**</span> may split over it.
+on-arrival: kpd_relation -= 15; k_fervour += 10
+
+"We did not fight in order to hand back the keys," says a turner from Borsig. The hall rises.
+
+- @k_congress: The Congress of Councils meets.
+
+@republic
+title: A workers' government in a new republic.
+subtitle: The two parties govern together.
+achievement: kpd_einheit
+on-arrival: {!
+var run = function(id, self) { try { self._runActions(self.game.scenes[id].onArrival); } catch (e) { console.log(e); } };
+Q.coup_progress = 0; Q.sa_banned = 1; Q.sh_banned = 1; Q.sa_strength *= 0.2; Q.sh_strength *= 0.2;
+run('election_1928.left_coalition_success', this);
+run('election_1928.left_coalition_no_civil_war', this);
+Q.coup_progress = 0; Q.hindenburg_angry = 0; Q.k_republic_war = 0; Q.k_war_republic = 0; Q.k_revolution_done = 0;
+Q.rubicon = 0; Q.chancellor_was = Q.chancellor;
+Q.president = 'Braun'; Q.president_ideology = 'Left'; Q.prussia_leader = 'Braun'; Q.spd_prussia = 1; Q.right_prussia = 0;
+Q.spd_toleration = 0; Q.reichswehr_loyalty = 0.6; Q.reichswehr_strength *= 0.7; Q.k_gov = 1; Q.k_gov_lead = 0; Q.k_gov_dissent = 0; Q.kpd_relation = Math.max(70, Q.kpd_relation); Q.kpd_truce = 1;
+Q.workers_nsdap *= 0.4; Q.unemployed_nsdap *= 0.4; Q.new_middle_nsdap *= 0.5; Q.old_middle_nsdap *= 0.6; Q.rural_nsdap *= 0.6;
+Q.k_heat = 0; Q.k_moscow -= 10; Q.pro_republic += 10;
+!}
+
+Otto Braun becomes provisional President, and Rudolf Breitscheid becomes Chancellor. Five Communists sit in the cabinet. The first joint decree dissolves the <span style="color: #7A3C00;">**SA**</span> and the <span style="color: #3E88B3;">**Stahlhelm**</span>. The second one abolishes the title "Excellency".
+
+- @root: There is much to be done.

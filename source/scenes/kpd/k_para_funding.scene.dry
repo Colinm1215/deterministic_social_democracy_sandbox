@@ -1,0 +1,56 @@
+title: Paramilitary Funding
+new-page: true
+is-card: true
+tags: k_para
+view-if: k_para_funding_timer <= 0 and (k_resources > 1 or k_para > 1)
+on-arrival: month_actions += 1; k_para_funding_timer = 4
+card-image: img/no_money.jpg
+
+= Paramilitary Funding
+A revolver costs forty marks and a leaflet a third of a pfennig. How should the party's money be divided?
+
+- @big
+- @small
+- @back
+- @cars
+- @k_discard
+
+
+@big
+title: Move large sums underground.
+subtitle: -3 resources, +4 paramilitary funds
+on-arrival: k_resources -= 3; k_para += 4; k_union_dissent += 5; k_conc_dissent += 5
+choose-if: k_resources >= 3
+unavailable-subtitle: Not enough resources.
+
+The treasurer signs for "printing costs, special edition". He hopes never to see it.
+
+
+@small
+title: Move a small sum.
+subtitle: -1 resource, +1 paramilitary fund
+on-arrival: k_resources -= 1; k_para += 1
+choose-if: k_resources >= 1
+unavailable-subtitle: Not enough resources.
+
+A little here, a little there. Nobody in the district leadership asks. This is a sign of tact.
+
+
+@back
+title: Return funds to the party.
+subtitle: -2 paramilitary funds, +2 resources
+on-arrival: k_para -= 2; k_resources += 2; k_ultra_dissent += 5
+choose-if: k_para >= 2
+unavailable-subtitle: Not enough paramilitary funds.
+
+The pistols can wait. The printers' union cannot.
+
+
+@cars
+title: "Expropriate the expropriators."
+subtitle: +3 paramilitary funds from bank raids. Very risky.
+on-arrival: k_para += 3; k_heat += 5; new_middle_kpd -= 2; workers_kpd -= 2; k_center_dissent += 5; k_ultra_dissent -= 5
+choose-if: k_ultra_strength >= 25 or k_adv_neumann_on
+unavailable-subtitle: The leadership rejects individual terror.
+
+Three men in a stolen Opel. The savings bank in Steglitz loses nineteen thousand marks, most of which belonged to tram drivers.

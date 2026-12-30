@@ -1,0 +1,57 @@
+title: The General Line
+new-page: true
+is-card: true
+tags: k_party
+view-if: k_line_card_timer <= 0 and (year > 1928 or month >= 3)
+on-arrival: month_actions += 1; k_line_card_timer = 12
+card-image: img/international.jpg
+
+= The General Line
+Our present line: **[+ k_line +]**.
+
+The Sixth World Congress of the <span style="color: #D50000;">Comintern</span> speaks of the Third Period. The Social Democrats are to be regarded as "social fascists", and the main blow is to be struck against them. Not everyone in our own ranks is convinced, and the line decides how the workers of the <span style="color: #c00000;">**SPD**</span> will look at us.
+
+- @third
+- @united
+- @national
+- @debate
+- @k_discard
+
+
+@third
+title: The Third Period: class against class.
+subtitle: Moscow and the ultra-left approve. Relations with the SPD decay.
+on-arrival: k_line = "Third Period"; k_moscow += 15; k_ultra_dissent -= 15; k_center_dissent -= 5; k_conc_dissent += 20; kpd_relation -= 12; kpd_truce = 0; k_autonomy -= 0.5; k_fervour += 4
+view-if: k_line != "Third Period"
+
+"Without defeating social democracy we cannot defeat fascism." The resolution is carried unanimously, after those who would have voted against it have been invited to a different meeting.
+
+
+@united
+title: The United Front against fascism.
+subtitle: Moscow will be furious before 1934. The Conciliators approve. Relations with the SPD improve.
+on-arrival: k_line = "United Front"; k_moscow -= 25 if year < 1934; k_moscow += 10 if year >= 1934; k_ultra_dissent += 25; k_center_dissent += 8; k_conc_dissent -= 25; k_union_dissent -= 10; k_conc_strength += 6; kpd_relation += 12; k_autonomy += 1.5; workers_kpd += 3; k_heat -= 1
+choose-if: k_conc_strength + k_union_strength >= 35 or nsdap_votes >= 18 or k_moscow < 45 or year >= 1934
+unavailable-subtitle: The Conciliators and unionists are too weak, and the danger from the right does not yet seem great enough.
+view-if: k_line != "United Front"
+
+"We offer the Social Democratic workers, their organisations, and also their leaders a common struggle." The words "and also their leaders" were argued over until four in the morning.
+
+
+@national
+title: National and social liberation.
+subtitle: Compete with the Nazis on their own ground.
+on-arrival: k_line = "National Communism"; k_moscow += 3; unemployed_kpd += 5; unemployed_nsdap -= 5; old_middle_kpd += 2; rural_kpd += 2; workers_kpd -= 3; k_conc_dissent += 20; k_union_dissent += 6; kpd_relation -= 8; kpd_truce = 0; nationalism += 2; west_relation -= 0.5; k_program = 1 if k_program = 0
+choose-if: year >= 1930 and nsdap_votes >= 8
+unavailable-subtitle: This idea will not occur to anyone until the Nazis are a mass party.
+view-if: k_line != "National Communism"
+
+"Only we Communists fight against the Young Plan as well as against the German capitalists." It is a sentence with two halves. Everyone hears the half they like.
+
+
+@debate
+title: Open a debate in the party.
+subtitle: Reduces dissent; delays the next decision.
+on-arrival: k_conc_dissent -= 12; k_union_dissent -= 8; k_ultra_dissent -= 5; k_moscow -= 4; k_autonomy += 0.4
+
+For six weeks the discussion supplement prints everything, even letters. In Moscow, someone is translating it.

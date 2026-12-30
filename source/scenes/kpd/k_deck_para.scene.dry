@@ -1,0 +1,6 @@
+title: Red Guards
+view-if: not k_soviet
+card-image: img/redfront.jpg
+is-deck: true
+
+- #k_para

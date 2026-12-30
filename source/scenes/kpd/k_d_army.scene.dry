@@ -1,0 +1,56 @@
+title: The Red Army
+new-page: true
+is-card: true
+tags: k_def
+view-if: k_d_army_timer <= 0
+on-arrival: month_actions += 1; k_d_army_timer = 4
+card-image: img/Reichswehr.jpg
+
+= The Red Army
+[+ k_army +] thousand under arms. Training: [+ k_army_quality +] / 10.
+
+- @recruit
+- @train
+- @fortify
+- @demobilise
+- @k_discard
+
+
+@recruit
+title: Conscription by class.
+subtitle: -1 state funds
+on-arrival: k_budget -= 1; k_army += 60; k_legit -= 1; k_industry -= 0.3; unemployed -= 1
+choose-if: k_budget >= 1
+unavailable-subtitle: Not enough state funds.
+
+Former <span style="color: #c00000;">Reichsbanner</span> men and former <span style="color: #8B0000;">**RFB**</span> men get the same cap. Each side claims that it suits the other less.
+
+
+@train
+title: Officers, manoeuvres and tanks.
+subtitle: -1 state funds
+on-arrival: k_budget -= 1; k_army_quality += 1.5; k_ultra_dissent += 2
+choose-if: k_budget >= 1 and k_army_quality < 10
+unavailable-subtitle: Not enough state funds, or the army is already superbly trained.
+
+On the Lüneburg Heath, the tanks are no longer made of cardboard. The instructor from Kazan is moved.
+
+
+@fortify
+title: Fortify the Rhine and the Oder.
+subtitle: -1 state funds
+on-arrival: k_budget -= 1; k_fort += 1; k_invasion_time += 2; unemployed -= 1
+choose-if: k_budget >= 1
+unavailable-subtitle: Not enough state funds.
+
+A hundred thousand people dig. The poet who has to report about it digs, too, and writes the better for it.
+
+
+@demobilise
+title: Send the soldiers home.
+subtitle: +2 state funds
+on-arrival: k_budget += 2; k_army -= 60; k_industry += 0.5; k_legit += 2; k_invasion_time -= 2; k_supply += 2
+choose-if: k_army >= 100
+unavailable-subtitle: There is nobody to send home.
+
+They hand in the rifles and get a suit, a railway ticket, and a handshake. Some give a wrong number of rifles.

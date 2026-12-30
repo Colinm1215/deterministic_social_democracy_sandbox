@@ -1,0 +1,60 @@
+title: The M-Apparat
+new-page: true
+is-card: true
+tags: k_para
+view-if: k_apparat_card_timer <= 0
+on-arrival: month_actions += 1; k_apparat_card_timer = 5
+card-image: img/spartakus.jpg
+
+= The M-Apparat
+The secret apparatus: couriers, forgers, radio operators, safe houses. When the ban comes, it will be the party.
+
+Strength: [+ k_apparat_d +] / 10. Police attention: [+ k_heat_d +] / 20.
+
+- @build
+- @informers
+- @barracks
+- @police
+- @lie_low
+- @k_discard
+
+
+@build
+title: Build up the underground.
+subtitle: -1 paramilitary fund
+on-arrival: k_para -= 1; k_apparat += 1.5; k_heat -= 0.5
+choose-if: k_para >= 1
+unavailable-subtitle: Not enough paramilitary funds.
+
+A passport workshop in Kaiserallee, behind a dental practice. The dentist is genuine, and rather good.
+
+
+@informers
+title: Hunt for informers.
+on-arrival: k_heat -= 3; k_center_dissent += 2; k_apparat += 0.5
+
+Of the eleven members of the district committee, three were in the pay of Department IA. One was in the pay of two departments.
+
+
+@barracks
+title: Subversion in the barracks.
+subtitle: -1 paramilitary fund
+on-arrival: k_para -= 1; reichswehr_loyalty += 0.04*(1-k_dissent); k_heat += 1; k_fervour += 1
+choose-if: k_para >= 1
+unavailable-subtitle: Not enough paramilitary funds.
+
+The *Reichswehrsoldat* is printed on cigarette paper. In an emergency, one can smoke the leading article.
+
+
+@police
+title: Contacts in the Prussian police.
+on-arrival: prussian_police_loyalty += 0.02; k_heat -= 1; k_apparat += 0.3; kpd_relation += 1
+
+Constable Schulz's brother-in-law was shot in May 1929, on his own balcony. The constable does not want money. He only wants to be asked.
+
+
+@lie_low
+title: Lie low for a time.
+on-arrival: k_heat -= 5; k_fervour -= 2; k_ultra_dissent += 4
+
+All meetings are cancelled. The detective in the doorway opposite Karl-Liebknecht-Haus reads the same newspaper for a week.

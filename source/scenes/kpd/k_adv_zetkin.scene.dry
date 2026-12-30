@@ -1,0 +1,44 @@
+title: Clara Zetkin
+is-pinned-card: true
+tags: k_advisor, k_nonfactional
+card-image: img/portraits/kpd/k_adv_zetkin.svg
+view-if: k_adv_zetkin_on = 1
+new-page: true
+
+= Clara Zetkin
+The grand old woman of the International. She turned the women's movement of the old <span style="color: #c00000;">**SPD**</span> into the largest in the world. Half blind and past seventy, she still frightens the Politburo, and she has told Stalin to his face what she thinks of his German policy.
+
+- @women
+- @authority
+- @unity
+- @root: Return to main
+
+
+@women
+title: A call to the working women
+subtitle: Win women workers.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; workers_kpd += 2*(1-k_dissent); catholics_kpd += 2*(1-k_dissent); unemployed_kpd += 2*(1-k_dissent); k_women += 1
+
+Zetkin speaks about bread, rents, and Paragraph 218. Two women in the front row wear the badge of the Catholic workers' association. At the end they are the first to stand.
+
+
+@authority
+title: Speak with the authority of 1889
+subtitle: Defend the party opposition.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; k_conc_dissent -= 12; k_center_dissent += 3; k_moscow -= 3; k_autonomy += 0.4
+
+"You call yourselves Bolsheviks," she writes to the Secretariat, "but you behave like corporals." The letter circulates in handwritten copies.
+
+
+@unity
+title: Appeal for unity against fascism
+subtitle: Improve relations with the SPD.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; kpd_relation += 6; k_antifa += 0.5; workers_kpd += 1
+
+She knew Bebel and Engels. When she calls for all toilers to stand together against fascism, even *Vorwärts* prints her words, though on page three.

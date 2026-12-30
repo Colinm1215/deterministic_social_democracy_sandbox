@@ -1,0 +1,39 @@
+title: Night of the Black Limousines
+subtitle: Moscow has lost patience.
+new-page: true
+tags: kevent
+view-if: k_soviet and (k_soviet_influence >= 5 or k_soviet_influence >= 3 and k_moscow <= 25) and k_sov_months >= 10
+max-visits: 1
+face-image: img/jail.jpg
+
+= Night of the Black Limousines
+Between two and four in the morning, members of the government are being arrested by their own Commission. On the desk of the Chairman lies a declaration for signature. It thanks Comrade <span style="color: #8B0000;">Stalin</span> for his timely help against a conspiracy, of which the signatory is the head.
+
+- @resist
+- @sign
+
+
+@resist
+title: Wake the workers of Berlin!
+on-arrival: k_soviet_influence = 0; k_moscow = 0; k_autonomy += 3
+choose-if: k_legit >= 50 and k_autonomy >= 1.5 or k_legit >= 65
+unavailable-subtitle: [? if k_legit < 50: Who would get up for us? ?][? if k_legit >= 50: The apparatus is no longer ours to command. ?]
+go-to: resisted
+
+
+@resisted
+on-arrival: k_legit += 10; k_cheka = 1; k_democracy += 1; k_moscow_break = 1; k_soviet_base = 0
+achievement: kpd_eigener_weg
+
+The night porter telephones the AEG. By five o'clock forty thousand people stand around the building. Nobody shoots. In the grey light, the specialists walk to the station between two rows of silent workers, and there is a train at six.
+
+- @root: From now on, we are alone. But we are ourselves.
+
+
+@sign
+title: Sign.
+on-arrival: k_end = "satellite"
+
+The pen is a good one. It was a present from the delegation.
+
+- @k_epilogue: The next morning.

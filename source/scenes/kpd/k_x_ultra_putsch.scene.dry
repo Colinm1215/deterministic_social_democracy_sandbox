@@ -1,0 +1,28 @@
+title: The Uprising of Wasserkante
+subtitle: A district no longer wants to wait.
+new-page: true
+tags: kevent
+view-if: k_ultra_dissent >= 60 and k_ultra_strength >= 12 and k_soviet = 0 and k_war = 0
+max-visits: 1
+face-image: img/barricades.jpg
+
+= The Uprising of Wasserkante
+
+Without orders, or with false ones, three hundred fighters have stormed police stations in Hamburg-Barmbek and Altona, as in October 1923. Behind the barricades, they are waiting for the rest of Germany.
+
+- @call_off
+- @support
+
+
+@call_off
+title: Order them to withdraw.
+on-arrival: rfb_strength -= 30; k_heat += 5; k_ultra_dissent -= 20; k_ultra_strength -= 6; k_fervour -= 5; k_center_dissent += 3; k_exhaustion -= 0.05
+
+The courier arrives after two days. They vanish over the roofs with their rifles, as they did then. The women who had brought them coffee are arrested.
+
+
+@support
+title: Send help, and spread the strike.
+on-arrival: rfb_strength -= 60; k_heat += 8; k_fervour += 8; k_ultra_dissent -= 35; rfb_militancy += 0.08; workers_kpd -= 2; kpd_relation -= 8; k_exhaustion -= 0.12; strife += 3
+
+The port stands still for four days. Then the marines land.

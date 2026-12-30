@@ -1,0 +1,18 @@
+title: Events
+on-display: {!
+(Q.k_display || []).forEach(function(id) {
+    try { this._runActions(this.game.scenes[id].onDisplay); } catch (e) { console.log(e); }
+}, this);
+!}
+
+[? if k_news_n > 0: {!<h1 class="k_masthead">Vorwärts</h1><p class="k_mast_sub">Central organ of the Social Democratic Party of Germany &mdash; as read, with a red pencil, at Karl-Liebknecht-Haus</p>!} ?]
+
+[+ k_news +]
+
+- #kevent
+- @to_desk
+
+@to_desk
+title: To work, comrades.
+view-if: k_has_event = 0
+go-to: k_main

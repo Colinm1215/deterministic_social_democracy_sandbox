@@ -1,0 +1,55 @@
+title: Agitation in the Districts
+new-page: true
+is-card: true
+tags: k_party
+view-if: k_campaign_timer <= 0
+on-arrival: month_actions += 1; k_campaign_timer = 4
+card-image: img/campaign.jpg
+
+= Agitation in the Districts
+Our agitators go from door to door, up the back stairs and into the courtyards. Whom should they seek out?
+
+- @workers
+- @unemployed
+- @rural
+- @middle
+- @catholics
+- @k_discard
+
+
+@workers
+title: The industrial workers.
+on-arrival: workers_kpd += 4*(1-k_dissent); workers_spd -= 1.5*(1-k_dissent)
+
+The women in the yard take the leaflet, fold it, and ask whether the comrade could also look at the broken pump. He can. It is the best agitation of the day.
+
+
+@unemployed
+title: The unemployed.
+on-arrival: unemployed_kpd += 5*(1-k_dissent); unemployed_nsdap -= 1
+
+At the stamping offices, in the warming halls, on the benches of the Tiergarten: there is no shortage of listeners.
+
+
+@rural
+title: Farm labourers and smallholders.
+subtitle: A long row to hoe.
+on-arrival: rural_kpd += 1.5*(1-k_dissent); rural_kpd += 2*(1-k_dissent) if k_peasants >= 1; rural_kpd += 2*(1-k_dissent) if k_peasants >= 3; rural_nsdap -= 1
+
+"Country Sunday": two hundred cyclists with leaflets ride into the villages of Mecklenburg. The estate steward sets the dogs on them, which the farm labourers find instructive.
+
+
+@middle
+title: White-collar workers.
+subtitle: Clerks, typists, teachers and engineers.
+on-arrival: new_middle_kpd += 2*(1-k_dissent); new_middle_kpd += 2*(1-k_dissent) if k_culture >= 2; new_middle_nsdap -= 1
+
+A typist earns less than a turner and has to buy her own stockings. We point this out. Some of them had noticed.
+
+
+@catholics
+title: Catholic workers.
+subtitle: In the Rhineland, Silesia and the Saar.
+on-arrival: catholics_kpd += 2.5*(1-k_dissent); catholics_kpd += 2*(1-k_dissent) if k_women >= 2 or k_adv_dahlem_on; z_relation -= 1
+
+The Church teaches that the poor shall inherit the earth. Our comrades ask what is holding up the paperwork.

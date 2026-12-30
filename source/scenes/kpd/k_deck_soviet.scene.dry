@@ -1,0 +1,6 @@
+title: The Council of People's Commissars
+view-if: k_soviet = 1
+card-image: img/spartakus.jpg
+is-deck: true
+
+- #k_sov

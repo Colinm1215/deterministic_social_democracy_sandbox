@@ -1,0 +1,12 @@
+title: The Wild Red Guards
+subtitle: Occupations without orders.
+new-page: true
+tags: kevent
+view-if: k_soviet and k_terror_left = 1 and time >= k_bomb_l
+on-arrival: k_bomb_l = time + 8; k_plot_left += 1; k_legit -= 3; k_industry -= 0.5
+
+= The Wild Red Guards
+
+They have occupied the villa of a People's Commissar, turned it into a kindergarten, and shot at the police who came to clear it. It is a very good kindergarten.
+
+- @root: What are we to do with them?

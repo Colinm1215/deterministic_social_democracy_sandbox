@@ -1,0 +1,103 @@
+title: The German October
+new-page: true
+set-bg: img/spartakus.jpg
+audio: shuffle music/1930_1933/Warszawianka.mp3 music/communist/A_las_barricadas.ogg music/communist/workers_of_vienna_normalized.mp3
+on-arrival: {!
+Q.k_war = 1;
+Q.k_war_calls = 0;
+Q.k_war_bonus = 1;
+Q.k_war_republic = Q.k_war_republic || 0;
+Q.k_war_strike = 0; Q.k_war_spd = 0; Q.k_war_army = 0; Q.k_war_moscow = 0; Q.k_war_surprise = 0;
+Q.rfb_banned = 0;
+Q.k_sa_s = Math.round(Q.sa_strength); Q.k_sh_s = Math.round(Q.sh_strength); Q.k_rw_s = Math.round(Q.reichswehr_strength); Q.k_rb_s = Math.round(Q.rb_strength);
+Q.normalized_kpd_workers = Math.round(Q.workers_kpd_normalized);
+!}
+
+= The Array of Forces
+
+[? if k_war_republic = 0: In eleven newspapers a used piano is offered for sale. Couriers leave Berlin on motorcycles. At midnight the lights go out in the government quarter. ?][? if k_war_republic = 1: The republic's leaders have called on all workers to resist. After fourteen years, Social Democrats and Communists carry paving stones to the same barricade. ?]
+
+On our side stand [+ k_rfb_s +] thousand fighters of the <span style="color: #8B0000;">Red Guards</span>, and the [+ normalized_kpd_workers +]% of the working class that follow us. [? if kpd_truce: The <span style="color: #c00000;">Reichsbanner</span> has [+ k_rb_s +] thousand men, and many of them are asking where to go. ?] [? if k_prepared: Every group knows its objective, and has walked the route by night. ?][? if not k_prepared: Our plans are incomplete. In many districts nobody knows where the weapons are. ?]
+
+[? if k_dissent > 0.3: The party goes into battle divided. Some districts are waiting for confirmation. ?]
+
+Against us stand the Reichswehr with [+ k_rw_s +] thousand men, the <span style="color: #7A3C00;">**SA**</span> with [+ k_sa_s +] thousand, the <span style="color: #3E88B3;">**Stahlhelm**</span> with [+ k_sh_s +] thousand, and the police.
+
+By our staff's estimate, we have **[+ k_odds +]%** of the enemy's strength.
+
+There is time for at most three calls before the shooting starts.
+
+- @calls
+
+@calls
+title: Make the calls.
+
+- @strike
+- @spd
+- @soldiers
+- @moscow
+- @surprise
+- @outbreak
+
+@strike
+title: Call a general strike!
+view-if: k_war_strike = 0 and k_war_calls < 3
+go-to: calls
+on-arrival: {!
+Q.k_war_calls += 1; Q.k_war_strike = 1;
+Q.k_strike_force = Q.workers_kpd_normalized + (Q.kpd_relation >= 50 ? Q.workers_spd_normalized : Q.workers_spd_normalized * 0.2) - Q.unemployed / 3 + Q.k_rgo;
+Q.k_war_bonus += Math.max(0.02, Q.k_strike_force / 350);
+!}
+
+[? if k_strike_force >= 60: The trains stop. The power stations stop. In the whole Reich there is no gas, no water and no newspaper, except ours. ?][? if k_strike_force < 60 and k_strike_force >= 35: The great factories follow the call. The railways follow it in part. The post office delivers the government's telegrams, with some delay. ?][? if k_strike_force < 35: Outside our strongholds, few follow. With so many unemployed at the gate, those in work are afraid to leave it. ?]
+
+@spd
+title: Appeal to the <span style="color: #c00000;">**SPD**</span>, the unions and the <span style="color: #c00000;">Reichsbanner</span>.
+view-if: k_war_spd = 0 and k_war_calls < 3 and k_war_republic = 0
+go-to: calls
+on-arrival: {!
+Q.k_war_calls += 1; Q.k_war_spd = 1;
+if (Q.kpd_relation >= 60) { Q.k_war_bonus += 0.16; Q.k_war_spd = 2; } else if (Q.kpd_relation >= 40) Q.k_war_bonus += 0.06;
+!}
+
+[? if kpd_relation >= 60: After four hours of debate, the <span style="color: #c00000;">**SPD**</span> executive votes by a majority of three to join the general strike. The <span style="color: #c00000;">Reichsbanner</span> has not waited for the result. ?][? if kpd_relation < 60 and kpd_relation >= 40: The executive warns against adventures. Several <span style="color: #c00000;">Reichsbanner</span> units, however, have "lost contact" with it. ?][? if kpd_relation < 40: <em>Vorwärts</em> calls the rising a crime against the working class. Too much has been said in the past years, by both sides. ?]
+
+@soldiers
+title: Appeal to the soldiers and policemen.
+view-if: k_war_army = 0 and k_war_calls < 3
+go-to: calls
+on-arrival: {!
+Q.k_war_calls += 1; Q.k_war_army = 1;
+Q.k_war_bonus += Math.min(0.25, 0.02 + Q.reichswehr_loyalty * 0.2 + Q.k_loyalty * 0.04);
+!}
+
+[? if k_loyalty >= 3: In Ulm, Stettin and Spandau, regiments elect soldiers' councils. The years of leaflets on cigarette paper were not wasted. ?][? if k_loyalty < 3 and reichswehr_loyalty >= 0.3: Several garrisons remain in their barracks and ask for orders in writing. ?][? if k_loyalty < 3 and reichswehr_loyalty < 0.3: The soldiers obey their officers. It is an army of volunteers, chosen for precisely this. ?]
+
+@moscow
+title: Ask Moscow for help.
+view-if: k_war_moscow = 0 and k_war_calls < 3
+go-to: calls
+on-arrival: {!
+Q.k_war_calls += 1; Q.k_war_moscow = 1;
+if (Q.k_moscow >= 70) { Q.k_war_bonus += 0.15; Q.k_aid_debt = 1; } else if (Q.k_moscow >= 45) { Q.k_war_bonus += 0.07; Q.k_aid_debt = 1; }
+!}
+
+[? if k_moscow >= 70: Two freighters leave Leningrad for Hamburg and Stettin, with agricultural machinery for which there are ammunition belts. ?][? if k_moscow < 70 and k_moscow >= 45: Moscow sends money, seven advisers, and warm greetings. ?][? if k_moscow < 45: Moscow regrets. An undertaking of this kind should have been discussed beforehand. ?]
+
+@surprise
+title: Strike the arsenals and command posts first.
+view-if: k_war_surprise = 0 and k_war_calls < 3
+choose-if: k_apparat >= 3
+unavailable-subtitle: The underground apparatus is too weak.
+go-to: calls
+on-arrival: {!
+Q.k_war_calls += 1; Q.k_war_surprise = 1;
+Q.k_war_bonus += 0.03 + Q.k_apparat * 0.012 + Q.k_sabotage * 0.025;
+!}
+
+Eleven generals are arrested in their beds, and one in someone else's. The switchboard of the Bendlerblock answers: "Revolutionary Military Committee, good evening."
+
+@outbreak
+title: To the barricades!
+view-if: k_war_calls >= 2
+go-to: k_civil_war

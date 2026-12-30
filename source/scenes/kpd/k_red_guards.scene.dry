@@ -1,0 +1,68 @@
+title: The Red Guards
+new-page: true
+is-card: true
+tags: k_para
+view-if: k_red_guards_timer <= 0
+on-arrival: month_actions += 1; k_red_guards_timer = 4
+card-image: img/redfront.jpg
+
+= The Red Guards
+The <span style="color: #8B0000;">**RFB**</span> was founded in 1924 as a veterans' league. It has [+ k_rfb_s +] thousand members and a militancy of [+ rfb_militancy : militancy +]. [? if rfb_banned: It has been illegal since the ban, and is known as the <span style="color: #8B0000;">Red Guards</span> by its own members. ?][? if not rfb_banned: In the workers' districts people already call them the <span style="color: #8B0000;">Red Guards</span>. ?]
+
+- @militant
+- @recruit
+- @women_guards
+- @discipline
+- @cut
+- @k_discard
+
+
+@militant
+title: Military training and equipment.
+subtitle: -1 paramilitary fund
+on-arrival: k_para -= 1; rfb_militancy += 0.08; rfb_strength += 10*k_exhaustion; k_heat += 1; k_ultra_dissent -= 3
+choose-if: k_para >= 1
+unavailable-subtitle: Not enough paramilitary funds.
+
+Sand tables, field telephones, and forty pistols from Belgium. The instructor was a sergeant at Verdun. He begins the course by teaching them how to be afraid properly.
+
+
+@recruit
+title: A recruiting drive.
+subtitle: -1 paramilitary fund
+on-arrival: k_para -= 1; rfb_strength += 40*(1-k_dissent)*k_exhaustion; k_heat += 0.5; unemployed_kpd += 1
+choose-if: k_para >= 1
+unavailable-subtitle: Not enough paramilitary funds.
+
+They come for the boots, for the soup, for the music, and for the cause. After six weeks it is difficult to say which it was.
+
+
+@women_guards
+title: Admit women to the fighting groups.
+on-arrival: rfb_strength += 20*(1-k_dissent); k_women += 0.5; k_center_dissent += 2; rfb_militancy += 0.01
+choose-if: k_women >= 2
+unavailable-subtitle: The women's movement in the party is too weak.
+view-if: k_women_rg = 0
+go-to: women_done
+
+
+@women_done
+on-arrival: k_women_rg = 1
+
+They already carried the pistols to the demonstrations, in prams. Now they are allowed to use them.
+
+
+@discipline
+title: Political education and discipline.
+subtitle: Less noise, better cadres.
+on-arrival: rfb_militancy += 0.03; k_heat -= 2; k_apparat += 0.3; k_fervour -= 1
+
+Alcohol is forbidden on duty. So is singing on the way to an action, which costs us the bass section.
+
+
+@cut
+title: Cut back the fighting groups.
+subtitle: +1 paramilitary fund, fewer fighters.
+on-arrival: k_para += 1; rfb_strength -= 20; rfb_militancy -= 0.03; k_heat -= 3; k_ultra_dissent += 6; k_conc_dissent -= 4; kpd_relation += 2
+
+Two companies are dissolved. The brass band is divided between them.

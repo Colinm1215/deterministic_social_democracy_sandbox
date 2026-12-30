@@ -1,0 +1,49 @@
+title: The Unemployed Movement
+new-page: true
+is-card: true
+tags: k_party
+view-if: k_unemployed_card_timer <= 0 and (unemployed >= 11)
+on-arrival: month_actions += 1; k_unemployed_card_timer = 6
+card-image: img/unemployed.jpg
+
+= The Unemployed Movement
+[+ unemployed_2 +]% of the insured workers have no work. The unions look after those who pay dues. The welfare office looks after those who can prove they have sold their furniture. Who looks after the rest?
+
+- @committees
+- @march
+- @kitchen
+- @evictions
+- @k_discard
+
+
+@committees
+title: Form committees at the labour exchanges.
+on-arrival: k_unemployed_movement += 1; unemployed_kpd += 4*(1-k_dissent); k_fervour += 1
+
+Every stamping office elects three delegates. When a clerk refuses an application, he now has to explain it to three delegates and their friends.
+
+
+@march
+title: A hunger march.
+subtitle: Increases fervour and police attention.
+on-arrival: k_fervour += 5; unemployed_kpd += 4*(1-k_dissent); unemployed_nsdap -= 2; k_heat += 2; strife += 1; k_unemployed_movement += 0.5
+
+They come on foot from Neukölln, from Wedding, from Moabit, behind a banner with only two words on it. Mounted police wait at Alexanderplatz. The horses are as thin as the marchers.
+
+
+@kitchen
+title: Red soup kitchens.
+subtitle: -1 resource
+on-arrival: k_resources -= 1; k_unemployed_movement += 1; unemployed_kpd += 6*(1-k_dissent); workers_kpd += 1; catholics_kpd += 1; unemployed_nsdap -= 3
+choose-if: k_resources >= 1
+unavailable-subtitle: Not enough resources.
+
+The kettles come from the Workers' Relief. There is a portrait of Lenin above the counter. The children think he is the cook.
+
+
+@evictions
+title: Rent strikes and resistance to evictions.
+subtitle: "First food, then rent!"
+on-arrival: unemployed_kpd += 3*(1-k_dissent); workers_kpd += 3*(1-k_dissent); k_antifa += 0.25; old_middle_kpd -= 2; k_heat += 1; k_below += 0.25
+
+The bailiff carries the bed downstairs. The tenants carry it upstairs again. By evening red flags hang from both sides of Köpenicker Strasse, and from a few windows hang flags with three arrows.

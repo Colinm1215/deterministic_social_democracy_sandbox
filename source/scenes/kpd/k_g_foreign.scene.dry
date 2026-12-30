@@ -1,0 +1,50 @@
+title: Foreign Policy
+new-page: true
+is-card: true
+tags: k_govt
+view-if: k_g_foreign_timer <= 0
+on-arrival: month_actions += 1; k_g_foreign_timer = 8
+card-image: img/lausanne.jpg
+
+= Foreign Policy
+Paris is worried, London is polite, Warsaw is mobilising, and Moscow has sent a list.
+
+- @soviet
+- @france
+- @reparations
+- @peace
+- @k_discard
+
+
+@soviet
+title: A treaty of friendship and trade with the <span style="color: #750e0e;">Soviet Union</span>.
+subtitle: Orders for German industry.
+on-arrival: soviet_relation += 2; k_moscow += 10; unemployed -= 1.5; economic_growth += 0.5; west_relation -= 1; east_relation -= 1; k_gov_dissent += 0.5; workers_kpd += 3; k_ussr_treaty = 1
+view-if: k_ussr_treaty = 0
+
+Machine tools for grain. In Magdeburg the lathes run on three shifts. In the Ukraine, the grain is loaded.
+
+
+@france
+title: Reconciliation with the French workers.
+subtitle: Against the generals on both sides.
+on-arrival: west_relation += 1; nationalism -= 3; kpd_relation += 3; k_gov_dissent -= 0.5; k_autonomy += 0.5; k_moscow -= 4
+
+Trade unionists from Lens visit Gelsenkirchen. They had last been here in 1923, in uniform.
+
+
+@reparations
+title: Stop all reparations payments.
+subtitle: +1 budget
+on-arrival: budget += 1; reparations -= 1; west_relation -= 2; nationalism -= 1; unemployed_nsdap -= 5; new_middle_kpd += 2; old_middle_kpd += 2; k_reforms += 0.5; k_no_rep = 1
+view-if: k_no_rep = 0
+
+What the nationalists demanded for twelve years is done on a Thursday by a Communist, in four sentences. They are offended.
+
+
+@peace
+title: Cut the budget of the Reichswehr.
+subtitle: +1 budget
+on-arrival: budget += 1; reichswehr_strength -= 10; coup_progress += 1; west_relation += 0.5; pacifism += 2; workers_kpd += 2*(1-k_dissent); hindenburg_angry += 10
+
+The new armoured cruiser is cancelled, and the money pays for school meals. It is the slogan of 1928, five years late, and nobody mentions it.

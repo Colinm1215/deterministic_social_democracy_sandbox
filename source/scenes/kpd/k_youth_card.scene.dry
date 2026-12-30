@@ -1,0 +1,50 @@
+title: The Young Communists
+new-page: true
+is-card: true
+tags: k_party
+view-if: k_youth_card_timer <= 0
+on-arrival: month_actions += 1; k_youth_card_timer = 8
+card-image: img/left_wing.jpg
+
+= The Young Communists
+The Communist Youth League has the fighters of tomorrow, and unemployment has given them time. The <span style="color: #7A3C00;">Nazis</span> compete for exactly the same boys.
+
+- @sport
+- @gangs
+- @pioneers
+- @apprentices
+- @k_discard
+
+
+@sport
+title: Red Sport.
+subtitle: Football, swimming and boxing.
+on-arrival: k_youth += 1; unemployed_kpd += 2*(1-k_dissent); workers_kpd += 1; rfb_militancy += 0.01; unemployed_nsdap -= 1
+
+The league table of Fichte Berlin is followed more closely than the resolutions of the Politburo. The boxing section is popular with the stewards.
+
+
+@gangs
+title: Win over the street gangs.
+subtitle: The "wild cliques" of the tenements.
+on-arrival: k_youth += 1; rfb_strength += 15; unemployed_nsdap -= 2; k_heat += 1; k_center_dissent += 2
+
+The gang is called "Forest Pirates" and wears feathers. After three evenings they agree to discuss imperialism, if someone else brings the beer.
+
+
+@pioneers
+title: The Young Pioneers.
+subtitle: A Red Children's Republic.
+on-arrival: k_youth += 1; k_women += 0.25; workers_kpd += 1.5*(1-k_dissent); catholics_kpd -= 1
+
+A school strike in Neukölln wins free milk. The headmaster asks who the ringleader is. She is nine.
+
+
+@apprentices
+title: Defend the apprentices.
+subtitle: -1 resource
+on-arrival: k_resources -= 1; k_youth += 1; workers_kpd += 3*(1-k_dissent); k_rgo += 1; k_councils += 0.5
+choose-if: k_resources >= 1
+unavailable-subtitle: Not enough resources.
+
+The apprentice sweeps the yard, minds the master's children, and learns the trade in what remains of the day. We print his contract, with commentary.

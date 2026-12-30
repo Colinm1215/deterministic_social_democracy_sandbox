@@ -1,0 +1,57 @@
+title: Berlin and Moscow
+new-page: true
+is-card: true
+tags: k_sov
+view-if: k_s_soviet_union_timer <= 0
+on-arrival: month_actions += 1; k_s_soviet_union_timer = 5
+card-image: img/flags.jpg
+
+= Berlin and Moscow
+With us, the revolution is no longer a Russian matter. Some in Moscow are glad about it. One is not.
+
+Dependence on Moscow: [+ k_soviet_influence +] / 6.
+
+- @grain
+- @own_road
+- @equals
+- @left_opposition
+- @k_discard
+
+
+@grain
+title: Ask for grain and credits.
+subtitle: Supplies and funds, at a price.
+on-arrival: k_supply += 9; k_budget += 2; k_soviet_influence += 1; k_moscow += 4; k_autonomy -= 0.5
+choose-if: k_moscow >= 35 and k_soviet_influence < 6
+unavailable-subtitle: Moscow refuses.
+
+Eleven ships arrive in Stettin. Nobody asks where the grain comes from and who is going without it. An interpreter who knows says nothing.
+
+
+@own_road
+title: The German road to socialism.
+subtitle: Reduces dependence.
+on-arrival: k_soviet_influence -= 1; k_autonomy += 1.5; k_moscow -= 10; k_legit += 4; k_conc_dissent -= 8; k_center_dissent += 5
+choose-if: k_soviet_influence >= 1
+unavailable-subtitle: We are already independent.
+
+The advisers are thanked with a banquet and a train ticket. "Lenin always said that it would be done better in Germany," the toast runs. The guests drink to Lenin.
+
+
+@equals
+title: A treaty between equals.
+subtitle: Machines for raw materials.
+on-arrival: k_soviet_trade += 1; k_industry += 1; k_moscow += 3; k_supply += 2; unemployed -= 1
+choose-if: k_moscow >= 45 and k_autonomy >= 1
+unavailable-subtitle: This needs both good relations and an independent position.
+
+Our engineers go to Magnitogorsk, and they come back with contracts, frostbite, and questions.
+
+
+@left_opposition
+title: Give asylum to Trotsky.
+subtitle: Moscow will foam with rage.
+on-arrival: k_trotsky = 1; k_moscow -= 35; k_autonomy += 2; k_soviet_influence -= 1; k_democracy += 0.5; new_middle_kpd += 2; k_plot_left -= 1.5; k_center_dissent += 12
+view-if: not k_trotsky
+
+He arrives from Prinkipo with eleven crates of books. He finds fault with the station, the constitution and the coffee, and on two points he is right.

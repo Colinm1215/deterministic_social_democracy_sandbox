@@ -1,0 +1,40 @@
+title: Achievements of the <span style="color: #700000;">**KPD**</span> campaign.
+new-page: true
+
+= Achievements of the KPD Campaign
+
+[? if achievement_kpd_deutscher_oktober: ★ **Deutscher Oktober**: Win the civil war. ?][? if not achievement_kpd_deutscher_oktober: ☆ <em>Deutscher Oktober</em>: Win the civil war. ?]
+
+[? if achievement_kpd_raetedeutschland: ★ **Rätedeutschland**: Close the Congress of Councils. ?][? if not achievement_kpd_raetedeutschland: ☆ <em>Rätedeutschland</em>: Close the Congress of Councils. ?]
+
+[? if achievement_kpd_ohne_schuss: ★ **Ohne einen Schuss**: Transfer power to the councils without a civil war. ?][? if not achievement_kpd_ohne_schuss: ☆ <em>Ohne einen Schuss</em>: Transfer power to the councils without a civil war. ?]
+
+[? if achievement_kpd_arbeiterregierung: ★ **Arbeiterregierung**: Form a government of the workers' parties. ?][? if not achievement_kpd_arbeiterregierung: ☆ <em>Arbeiterregierung</em>: Form a government of the workers' parties. ?]
+
+[? if achievement_kpd_einheit: ★ **Einheit**: Save the republic together with the SPD, and govern it. ?][? if not achievement_kpd_einheit: ☆ <em>Einheit</em>: Save the republic together with the SPD, and govern it. ?]
+
+[? if achievement_kpd_lange_marsch: ★ **Der lange Marsch**: Reach the end of the crisis as part of the government. ?][? if not achievement_kpd_lange_marsch: ☆ <em>Der lange Marsch</em>: Reach the end of the crisis as part of the government. ?]
+
+[? if achievement_kpd_luxemburg: ★ **Rosas Republik**: Lead Soviet Germany to a council democracy. ?][? if not achievement_kpd_luxemburg: ☆ <em>Rosas Republik</em>: Lead Soviet Germany to a council democracy. ?]
+
+[? if achievement_kpd_andersdenkende: ★ **Freiheit der Andersdenkenden**: Lead a socialist democracy in which you can be voted out. ?][? if not achievement_kpd_andersdenkende: ☆ <em>Freiheit der Andersdenkenden</em>: Lead a socialist democracy in which you can be voted out. ?]
+
+[? if achievement_kpd_eigener_weg: ★ **Der eigene Weg**: Resist a coup from Moscow. ?][? if not achievement_kpd_eigener_weg: ☆ <em>Der eigene Weg</em>: Resist a coup from Moscow. ?]
+
+[? if achievement_kpd_haende_weg: ★ **Hände weg von Deutschland**: Beat the foreign intervention. ?][? if not achievement_kpd_haende_weg: ☆ <em>Hände weg von Deutschland</em>: Beat the foreign intervention. ?]
+
+[? if achievement_kpd_planerfuellung: ★ **Planerfüllung**: 111 per cent, and no questions. ?][? if not achievement_kpd_planerfuellung: ☆ <em>Planerfüllung</em>: 111 per cent, and no questions. ?]
+
+[? if achievement_kpd_satellit: ★ **Brüderliche Grüße**: Become a satellite. ?][? if not achievement_kpd_satellit: ☆ <em>Brüderliche Grüße</em>: Become a satellite. ?]
+
+[? if achievement_kpd_moorsoldaten: ★ **Moorsoldaten**: Go into illegality under Hitler. ?][? if not achievement_kpd_moorsoldaten: ☆ <em>Moorsoldaten</em>: Go into illegality under Hitler. ?]
+
+[? if achievement_kpd_wahrheit: ★ **Die Wahrheit**: Publish the letters from the Ukraine. ?][? if not achievement_kpd_wahrheit: ☆ <em>Die Wahrheit</em>: Publish the letters from the Ukraine. ?]
+
+- @k_start: Start the campaign.
+- @k_epilogue_back
+
+@k_epilogue_back
+title: Back to the title page.
+on-arrival: play_kpd = 0; started = 0
+go-to: root

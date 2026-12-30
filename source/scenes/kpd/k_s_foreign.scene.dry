@@ -1,0 +1,54 @@
+title: The Republic and the World
+new-page: true
+is-card: true
+tags: k_sov
+view-if: k_s_foreign_timer <= 0
+on-arrival: month_actions += 1; k_s_foreign_timer = 5
+card-image: img/international.jpg
+
+= The Republic and the World
+[? if k_invasion_over: The danger of an intervention has passed for now. ?][? if not k_invasion_over: Paris, Warsaw and London confer. Our agents believe that an intervention could come in [+ k_invasion_in +] months. ?]
+
+- @peace_offer
+- @workers_world
+- @trade_west
+- @border
+- @k_discard
+
+
+@peace_offer
+title: Guarantee all borders. Offer peace.
+subtitle: Delays an intervention.
+on-arrival: k_invasion_time += 5; k_ultra_dissent += 6; k_legit += 2; west_relation += 1; east_relation += 1; nationalism -= 2
+
+"Soviet Germany claims nothing from its neighbours but their friendship." In the Quai d'Orsay they look for the trick for a whole week.
+
+
+@workers_world
+title: Appeal to the workers of the enemy countries.
+subtitle: Weakens the armies that may march against us.
+on-arrival: k_solidarity += 1; k_invasion_time += 2; k_budget -= 1; k_moscow -= 1; k_autonomy += 0.3
+choose-if: k_budget >= 1
+unavailable-subtitle: Not enough state funds.
+
+Dockers in Marseille and Gdynia refuse to load crates that are addressed to a general staff. "Hands off Germany!" is written on the crates in chalk, and later in paint.
+
+
+@trade_west
+title: Pay some of the old debts and trade.
+subtitle: -2 state funds
+on-arrival: k_budget -= 2; k_invasion_time += 7; k_supply += 6; k_industry += 0.5; west_relation += 2; k_ultra_dissent += 8
+choose-if: k_budget >= 2
+unavailable-subtitle: Not enough state funds.
+
+The delegation of the City of London is shown the port of Hamburg. By the third day they no longer talk about principles, but about percentages.
+
+
+@border
+title: Support the revolution abroad.
+subtitle: -1 state funds. Austria, Poland, France.
+on-arrival: k_budget -= 1; k_world_rev += 1; k_invasion_time -= 3; k_ultra_dissent -= 10; k_moscow += 2; k_solidarity += 1
+choose-if: k_budget >= 1
+unavailable-subtitle: Not enough state funds.
+
+In Vienna the workers of Floridsdorf find that someone has replaced the rusted rifles in the cellar. They do not ask who.

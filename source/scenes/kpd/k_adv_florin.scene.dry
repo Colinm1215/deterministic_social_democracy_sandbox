@@ -1,0 +1,44 @@
+title: Wilhelm Florin
+is-pinned-card: true
+tags: k_advisor, k_unionist
+card-image: img/portraits/kpd/k_adv_florin.svg
+view-if: k_adv_florin_on = 1
+new-page: true
+
+= Wilhelm Florin
+Leader of the party in the Ruhr. A former Catholic apprentice from Cologne, broad and stubborn, he can fill any colliery hall between Duisburg and Dortmund.
+
+- @ruhr
+- @relief
+- @pits
+- @root: Return to main
+
+
+@ruhr
+title: Agitate in the Ruhr
+subtitle: Win miners and steelworkers.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; workers_kpd += 4*(1-k_dissent); k_rgo += 1; k_fervour += 2
+
+Florin speaks at the pithead at four in the morning, when the shifts change. The company police stand by. Some of them have brothers in the cage.
+
+
+@relief
+title: Strike relief
+subtitle: The unionists are grateful. -1 resource.
+choose-if: advisor_action_timer = 0 and (k_resources >= 1)
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?] [? if k_resources < 1: The strike fund is empty. ?]
+on-arrival: advisor_action_timer = 6; k_resources -= 1; k_union_dissent -= 15; workers_kpd += 3*(1-k_dissent); k_union_strength += 3
+
+Flour, coal and lard are distributed in Hamborn and Bottrop, without anyone being asked for a party book.
+
+
+@pits
+title: Pit committees
+subtitle: More factory councils.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; k_councils += 1; k_fervour += 1; k_heat += 1
+
+Every shaft elects two men and a deputy. On paper they inspect the timbering. In practice they decide whether anyone goes down.

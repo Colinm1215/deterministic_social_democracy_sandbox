@@ -1,0 +1,35 @@
+title: The Red Front in Spring
+subtitle: The party before the elections.
+new-page: true
+tags: kevent
+view-if: year = 1928 and month >= 3 and month <= 4
+max-visits: 1
+face-image: img/kpd_march.jpg
+
+= The Red Front in Spring
+The Reichstag is to be elected in May. The government of the Centre and the Right is worn out, and the <span style="color: #c00000;">**SPD**</span> will probably form the next one. Our members ask why one should elect a parliament that one wants to abolish. It is a reasonable question, and it is asked every four years.
+
+- @workers
+- @bread
+- @war
+
+
+@workers
+title: Fight for the votes of the <span style="color: #c00000;">**SPD**</span>.
+on-arrival: workers_kpd += 3*(1-k_dissent); workers_spd -= 2; kpd_relation -= 3
+
+In the factory halls we ask what became of the eight-hour day. The Social Democrats ask what became of October 1923. The lunch break ends in a draw.
+
+
+@bread
+title: "Food for children, not for cruisers!"
+on-arrival: workers_kpd += 2*(1-k_dissent); unemployed_kpd += 3*(1-k_dissent); pacifism += 1; k_media += 0.25
+
+The <span style="color: #c00000;">**SPD**</span> likes our slogan so much that it prints it on its own posters. We shall remind them of it in August.
+
+
+@war
+title: Defend the <span style="color: #750e0e;">Soviet Union</span> against the war danger.
+on-arrival: k_moscow += 5; k_fervour += 2; workers_kpd += 1
+
+The workers applaud the <span style="color: #750e0e;">Soviet Union</span>. They would like to know what it has to do with the rent.

@@ -1,0 +1,35 @@
+title: A Shooting in Friedrichshain
+subtitle: A quarrel about rent becomes a legend.
+new-page: true
+tags: kevent
+view-if: year = 1930 and month >= 2 and month <= 3
+max-visits: 1
+face-image: img/sa_rally.jpg
+
+= A Shooting in Friedrichshain
+In January, a landlady asked our comrades for help against a lodger who would not pay: an <span style="color: #7A3C00;">**SA**</span> leader called Horst Wessel. "Ali" Höhler, a pimp with a Red Front past, went there and shot him in the mouth. Now Wessel is dead, and Goebbels has a martyr. The funeral procession is to pass Karl-Liebknecht-Haus.
+
+- @disown
+- @streets
+- @truth
+
+
+@disown
+title: Disown the culprits. Individual terror is not our way.
+on-arrival: k_heat -= 2; k_ultra_dissent += 5; sa_strength += 10; workers_kpd += 1
+
+The *Rote Fahne* writes about the milieu of pimps on both sides. It is not elegant, but it is almost true.
+
+
+@streets
+title: "A last Heil Hitler to the pimp Wessel!"
+on-arrival: k_heat += 3; strife += 1; rfb_militancy += 0.02; sa_militancy += 0.03; k_fervour += 2; k_ultra_dissent -= 5; new_middle_kpd -= 2
+
+The words are painted on the cemetery wall. The coffin almost falls. Goebbels could not have wished for a better photograph.
+
+
+@truth
+title: Tell the story of the landlady.
+on-arrival: unemployed_nsdap -= 2; k_media += 0.25; new_middle_kpd += 1; k_center_dissent += 1
+
+Widow Salm, who receives neither rent nor pension, tells everything in her own words. It is the best article of the year, and it is read by everybody except those who sing the song.

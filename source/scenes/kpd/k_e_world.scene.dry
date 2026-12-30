@@ -1,0 +1,13 @@
+title: The Red Flag over Vienna
+subtitle: The revolution is no longer alone.
+new-page: true
+tags: kevent
+view-if: k_soviet and k_world_rev >= 2 and k_sov_months >= 9
+max-visits: 1
+face-image: img/schutzbund.png
+on-arrival: k_solidarity += 2; k_invasion_time += 4; k_legit += 8; k_ultra_dissent -= 10; k_supply -= 3
+
+= The Red Flag over Vienna
+The Schutzbund had better weapons than Dollfuss expected. After four days, a red flag hangs from the Karl-Marx-Hof, and another from the Ballhausplatz. The Danube bridge at Passau is decorated on both sides. Budapest closes its border, and Prague thinks it over.
+
+- @root: Greetings to the Austrian comrades!

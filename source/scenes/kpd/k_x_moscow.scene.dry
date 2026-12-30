@@ -1,0 +1,40 @@
+title: The Man from Moscow
+subtitle: The Comintern intervenes.
+new-page: true
+tags: kevent
+priority: 2
+view-if: k_moscow <= 18 and k_soviet = 0 and time >= k_mos_again
+face-image: img/international.jpg
+on-arrival: k_mos_again = time + 14; k_mos_n += 1
+
+= The Man from Moscow
+
+He is called "Comrade Michael", and he does not take off his coat. In his briefcase he has a new composition of our Politburo. Until further notice, the subsidies are "subject to review".
+
+- @submit
+- @bargain
+- @refuse
+
+
+@submit
+title: Submit.
+on-arrival: k_moscow += 40; k_line = "Third Period" if year < 1934; k_autonomy -= 2; k_conc_dissent += 25; k_union_dissent += 10; kpd_relation -= 12; k_center_strength += 8; k_ultra_dissent -= 10; kpd_truce = 0 if year < 1934
+
+The new resolution refers to the old one as a relic of an earlier phase. The phase ended on Tuesday.
+
+
+@bargain
+title: Give way on the persons, not on the policy.
+on-arrival: k_moscow += 20; k_autonomy -= 0.5; k_center_strength += 4; k_conc_dissent += 8; k_center_dissent -= 5; k_resources -= 1
+
+Two comrades go to Moscow "for study". One brings back photographs from the Crimea. The other does not come back.
+
+
+@refuse
+title: Show him the door.
+subtitle: The end of the subsidies, and perhaps a split.
+on-arrival: k_moscow = 5; k_autonomy += 4; k_dues -= 0.8; k_center_dissent += 25; k_center_strength -= 10; k_conc_dissent -= 25; k_conc_strength += 10; k_union_dissent -= 15; workers_kpd += 4; new_middle_kpd += 4; kpd_relation += 12; k_mos_again = 9999; k_moscow_break = 1
+choose-if: k_conc_strength + k_union_strength >= 40 and k_autonomy >= 3
+unavailable-subtitle: The apparatus would follow him, and not us.
+
+"Tell them," says the chairwoman of the session, an old Spartacist, "that we buried Rosa and Karl without asking for permission. We shall also live without it." Comrade Michael leaves his hat behind. It hangs in the hall for years.

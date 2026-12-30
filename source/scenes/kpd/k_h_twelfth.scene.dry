@@ -1,0 +1,35 @@
+title: The Wedding Party Congress
+subtitle: The Twelfth Congress meets among the bullet holes.
+new-page: true
+tags: kevent
+view-if: year = 1929 and month >= 6 and month <= 8
+max-visits: 1
+face-image: img/kpd_2.jpg
+
+= The Wedding Party Congress
+The congress meets in the Pharus Halls in Wedding, a few streets away from the barricades of May. When Thälmann enters, the delegates stand, sing, and shout "Heil Moskau!" for several minutes. That is new.
+
+- @cult
+- @work
+- @open
+
+
+@cult
+title: Rally around the leader.
+on-arrival: k_center_strength += 6; k_center_dissent -= 8; k_moscow += 6; k_conc_dissent += 10; workers_kpd += 1; k_ultra_dissent -= 5
+
+"Führer of the German proletariat." The stenographer hesitates over the word, and then writes it down.
+
+
+@work
+title: A congress about the factories.
+on-arrival: k_councils += 1; k_rgo += 1; k_union_dissent -= 10; workers_kpd += 2*(1-k_dissent)
+
+Half the delegates have been fired in the past year. We form a commission about it. It is the first commission in a long time in which people take off their jackets.
+
+
+@open
+title: Let the minority speak.
+on-arrival: k_conc_dissent -= 15; k_moscow -= 6; k_autonomy += 0.7; k_ultra_dissent += 5; new_middle_kpd += 1
+
+Ewert is heard to the end, with interruptions. The minutes are printed, with the interruptions.

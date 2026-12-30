@@ -1,0 +1,51 @@
+title: The Workers' Government
+new-page: true
+is-card: true
+tags: k_govt
+view-if: k_g_coalition_timer <= 0
+on-arrival: month_actions += 1; k_g_coalition_timer = 4
+card-image: img/spd_campaign.jpg
+
+= The Workers' Government
+Cabinet meetings begin at nine and end at three in the morning. The <span style="color: #c00000;">**SPD**</span> fears for the constitution, and we fear for the revolution. Both are right.
+
+Coalition dissent: [+ k_gov_dissent : coalition_dissent +]. Reforms carried out: [+ k_reforms +].
+
+- @compromise
+- @funds
+- @masses
+- @quit
+- @k_discard
+
+
+@compromise
+title: Compromise.
+subtitle: Coalition dissent falls. The ultra-left protests.
+on-arrival: k_gov_dissent -= 2; kpd_relation += 5; k_ultra_dissent += 10; k_fervour -= 3
+
+A formula is found. It contains the word "fundamentally", which both sides understand to mean the opposite of what it says.
+
+
+@funds
+title: Joint institutions of both parties.
+subtitle: -1 resource
+on-arrival: k_resources -= 1; k_gov_dissent -= 1.5; kpd_relation += 8; k_below += 1; k_conc_strength += 2; workers_kpd += 1; workers_spd += 1
+choose-if: k_resources >= 1
+unavailable-subtitle: Not enough resources.
+
+A joint press service, a joint aid fund, and one joint canteen, where the first real talks take place.
+
+
+@masses
+title: Bring the masses onto the streets to push the government left.
+on-arrival: k_fervour += 6; k_gov_dissent += 1; workers_kpd += 4*(1-k_dissent); workers_spd -= 2; k_councils += 1; coup_progress += 0.5
+
+Three hundred thousand people in the Lustgarten demand from the government what the government is demanding from itself.
+
+
+@quit
+title: Leave the government.
+subtitle: "We will not manage capitalism."
+on-arrival: k_gov = 0; k_gov_lead = 0; in_left_front = 0; in_popular_front = 0; kpd_relation -= 25; k_ultra_dissent -= 20; k_conc_dissent += 20; k_fervour += 5; k_moscow += 5; next_election_time = time + 3; next_election_month = month + 3; next_election_year = year; next_election_year += 1 if next_election_month > 12; next_election_month -= 12 if next_election_month > 12; k_quit = 1; spd_in_government = 0
+
+Our ministers clear their desks. One of them leaves the potted plant to the doorman, who has joined the party in the meantime.

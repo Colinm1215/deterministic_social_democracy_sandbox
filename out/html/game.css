@@ -923,3 +923,15 @@ th {
 .progress-text {
   margin-top: 10px;
 }
+/* KPD campaign: newspaper dispatches */
+.k_masthead { text-align: center; font-size: 2.2em; letter-spacing: 0.04em; margin-bottom: 0; }
+.k_mast_sub { text-align: center; font-style: italic; font-size: 0.85em; border-bottom: 3px double currentColor; padding-bottom: 0.6em; }
+details.k_news { border-bottom: 1px solid rgba(128, 128, 128, 0.5); padding: 0.5em 0; }
+details.k_news summary { cursor: pointer; }
+.k_news_body { margin: 0.4em 0 0.4em 0.8em; padding-left: 0.8em; border-left: 3px solid #c00000; font-size: 0.95em; }
+.k_news_body h1 { font-size: 1.15em; }
+.k_decision { font-style: italic; }
+.kw_table { width: 100%; }
+.kw_table td { padding: 0.25em 0.5em; vertical-align: middle; }
+.kw_bar { width: 8em; max-width: 25vw; height: 0.9em; background-color: #4d4d4d; }
+.kw_bar > div { height: 100%; background-color: #b00000; }

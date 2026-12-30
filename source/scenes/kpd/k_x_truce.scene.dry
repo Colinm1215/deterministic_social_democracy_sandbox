@@ -1,0 +1,34 @@
+title: A First Night Watch Together
+subtitle: Social Democrats and Communists before the same door.
+new-page: true
+tags: kevent
+view-if: kpd_truce = 1 and k_soviet = 0 and nsdap_votes >= 12
+max-visits: 1
+face-image: img/iron_front_rally.jpg
+on-arrival: k_antifa += 1; k_fervour += 2
+
+= A First Night Watch Together
+The truce holds. In front of the People's House in Leipzig, a man with three arrows on his cap and one with a clenched fist on his lapel are standing guard. They have not spoken for an hour.
+
+"Were you there, back then in Leuna?" asks one of them at last.
+
+"On the other side," says the other.
+
+The first one offers him a cigarette.
+
+- @build
+- @quiet
+
+
+@build
+title: Propose a common command.
+on-arrival: rb_militancy += 0.04; rfb_militancy += 0.04; kpd_relation += 6; k_ultra_dissent += 5; workers_nsdap -= 3; k_moscow -= 4
+
+Two maps are laid on top of each other. On both, the same bridges are marked.
+
+
+@quiet
+title: Let it grow without resolutions.
+on-arrival: kpd_relation += 4; k_below += 1; workers_kpd += 2
+
+Nobody writes a report about it. This is probably why it lasts.

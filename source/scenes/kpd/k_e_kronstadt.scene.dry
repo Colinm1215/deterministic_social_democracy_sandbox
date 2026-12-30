@@ -1,0 +1,27 @@
+title: The Sailors of Kiel
+subtitle: "The councils without the commissars!"
+new-page: true
+tags: kevent
+view-if: k_soviet and k_sov_months >= 8 and (k_legit <= 30 or k_democracy <= 2)
+max-visits: 1
+face-image: img/protest.jpg
+
+= The Sailors of Kiel
+In 1918 it began here. The sailors, dockers and shipyard workers of Kiel have elected a new council. Of its forty members, eleven are Communists, and they voted for the resolution as well: free elections, a free press, and an end to the privileges of the party.
+
+- @negotiate
+- @storm
+
+
+@negotiate
+title: Go to Kiel and talk.
+on-arrival: k_democracy += 3; k_legit += 15; k_multi = 1 if k_multi = 0; k_constitution = "council democracy" if k_multi = 1; k_center_dissent += 10; k_moscow -= 10; k_kiel = 1
+
+The Chairman climbs onto a crate and is whistled at for ten minutes. Then he says: "You are right in eleven points. In the twelfth you are wrong, and I will tell you why." They let him speak.
+
+
+@storm
+title: Send the <span style="color: #8B0000;">Red Army</span> over the ice.
+on-arrival: k_legit -= 15; k_democracy -= 2; k_army -= 30; k_union_dissent += 25; k_conc_dissent += 25; k_plot_left += 3; k_moscow += 5; k_red_terror = 1
+
+The first two regiments refuse. The third is brought from elsewhere, and is told that they are white guards. Afterwards, the soldiers turn over the dead and find party books.

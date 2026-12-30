@@ -1,0 +1,76 @@
+title: Intervention
+subtitle: Foreign troops cross the borders.
+new-page: true
+tags: kevent
+view-if: k_soviet and time >= k_invasion_time and not k_invasion_over
+max-visits: 1
+face-image: img/france_map.jpg
+on-arrival: k_invasion_over = 1
+
+= Intervention
+French divisions cross the Rhine at Mainz and Strasbourg. Polish cavalry rides through the Silesian fog. The British fleet lies off Heligoland. On the radio a former Chancellor calls on Germans to greet the liberators.
+
+[+ k_army +] thousand men and women of the <span style="color: #8B0000;">Red Army</span> are at the front. Training: [+ k_army_quality +] / 10.
+
+- @defend
+- @revolutionary_war
+- @guerrilla
+
+
+@defend
+title: Hold the Rhine and the Oder.
+subtitle: Relies on training and fortifications.
+on-arrival: k_strategy = 1
+go-to: fight
+
+
+
+@revolutionary_war
+title: Fraternise! Turn the war into revolution.
+subtitle: Relies on international solidarity.
+on-arrival: k_strategy = 2
+go-to: fight
+
+
+
+@guerrilla
+title: Let them in, and let nothing work.
+subtitle: Relies on the support of the people.
+on-arrival: k_strategy = 3
+go-to: fight
+
+
+@fight
+on-arrival: {!
+var power = Q.k_army / 25 + Q.k_army_quality * 1.4 + (Q.k_fort || 0) * 2 + (Q.k_solidarity || 0) * 2 + Q.k_legit / 9 + Q.k_supply / 14 + (Q.k_soviet_base ? 5 : 0) + (Q.k_moscow >= 55 ? 3 : 0);
+if (Q.k_strategy === 1) power += Q.k_army_quality * 0.5 + (Q.k_fort || 0) * 1.5;
+if (Q.k_strategy === 2) power += (Q.k_solidarity || 0) * 2.5 + Q.k_democracy * 0.4;
+if (Q.k_strategy === 3) power += Q.k_legit / 9 + Q.k_councils * 0.2;
+Q.k_def_power = Math.round(power);
+Q.k_def_ok = power >= 40 ? 2 : (power >= 31 ? 1 : 0);
+!}
+go-to: won if k_def_ok = 2; held if k_def_ok = 1; fallen if k_def_ok = 0
+
+@won
+on-arrival: k_legit += 20; k_supply -= 10; k_army -= 30; k_army_quality += 1; k_won_war = 1; k_plot_white -= 3; k_plot_fascist -= 2
+achievement: kpd_haende_weg
+
+[? if k_strategy = 1: They are stopped at the Neckar and at the Oder. It is not a victory of genius but of railway timetables, night shifts and concrete. ?][? if k_strategy = 2: At Mannheim a regiment from Lille puts down its rifles and sings. The refrain is the same in both languages. After three weeks there are mutinies in Toulon and a general strike in Łódź. ?][? if k_strategy = 3: They take Frankfurt, and find no gas, no trams, no mayor, and no one who understands their excellent German. Every night something burns. After two months they negotiate for their own withdrawal. ?]
+
+The armistice is signed in a railway carriage. Someone insists on it.
+
+- @root: Peace, at last.
+
+@held
+on-arrival: k_supply -= 22; k_industry -= 2; k_army -= 70; k_legit += 6; k_budget -= 3; k_won_war = 1; k_ruin += 3
+
+The front holds in the end, west of Kassel and east of Breslau. Whole towns lie in ruins. The peace gives them the mines of the Saar, and gives us eleven years.
+
+- @root: We still exist.
+
+@fallen
+on-arrival: k_end = "invasion"
+
+The <span style="color: #8B0000;">Red Army</span> fights bravely, with too little of everything. Königsberg falls, then Frankfurt, and then Leipzig. The government of the republic holds its last session in the restaurant car of a train.
+
+- @k_epilogue: Order is restored.

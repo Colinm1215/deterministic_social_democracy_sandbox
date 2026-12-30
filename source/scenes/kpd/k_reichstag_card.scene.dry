@@ -1,0 +1,60 @@
+title: Parliamentary Tactics
+new-page: true
+is-card: true
+tags: k_party
+view-if: k_reichstag_card_timer <= 0
+on-arrival: month_actions += 1; k_reichstag_card_timer = 6
+card-image: img/reichstag_1.jpg
+
+= Parliamentary Tactics
+Lenin wrote that one must work even in a pigsty. We hold [+ kpd_r +]% of the seats in this one. Whatever we do here is addressed to the windows, and to the workers beyond them.
+
+- @tribune
+- @vonc
+- @social
+- @republic
+- @referendum
+- @k_discard
+
+
+@tribune
+title: Use the tribune for agitation.
+on-arrival: workers_kpd += 2*(1-k_dissent); unemployed_kpd += 2*(1-k_dissent); k_fervour += 1; pro_republic -= 1; k_parliament += 0.5
+
+Our speaker is called to order three times. At the third call, the group stands up and sings, all eight verses that anyone can remember.
+
+
+@vonc
+title: A motion of no confidence.
+subtitle: Destabilise the government.
+on-arrival: k_fervour += 2; unemployed_kpd += 3*(1-k_dissent); pro_republic -= 2; coalition_dissent += 1 if spd_in_government; kpd_relation -= 4 if spd_in_government; kpd_relation += 1 if not spd_in_government; k_ultra_dissent -= 4; hindenburg_angry_bruning += 5 if chancellor == "Brüning"
+
+[? if spd_in_government: The motion is defeated, but eleven members of the governing coalition are suddenly found to be in the canteen. ?][? if not spd_in_government: The <span style="color: #c00000;">**SPD**</span> has to decide in public between the Chancellor and its own voters. It asks for an adjournment. ?]
+
+
+@social
+title: Bills for the unemployed and the tenants.
+subtitle: Nothing will pass, but everything will be read.
+on-arrival: unemployed_kpd += 3*(1-k_dissent); workers_kpd += 2*(1-k_dissent); k_parliament += 1; kpd_relation += 1; k_conc_dissent -= 3; k_ultra_dissent += 2
+
+Our bill for free school meals fails by a wide margin. We print the roll-call, sorted by constituency, on posters near the schools.
+
+
+@republic
+title: Defend democratic rights, without illusions.
+subtitle: Strengthens the republic as well.
+on-arrival: kpd_relation += 4*(1-k_dissent); pro_republic += 2; new_middle_kpd += 2*(1-k_dissent); k_ultra_dissent += 5; k_moscow -= 3; k_heat -= 2
+choose-if: k_line = "United Front"
+unavailable-subtitle: Our line sees no difference between bourgeois democracy and fascism.
+
+"A bad roof is still a roof," says our speaker. "Whoever wants to build a better house does not set fire to it in the rain."
+
+
+@referendum
+title: A referendum campaign.
+subtitle: -1 resource. As in 1926, for the expropriation of the princes.
+on-arrival: k_resources -= 1; workers_kpd += 4*(1-k_dissent); workers_spd -= 1; unemployed_kpd += 2*(1-k_dissent); k_below += 1; socialism += 2; k_fervour += 2
+choose-if: k_resources >= 1
+unavailable-subtitle: Not enough resources.
+
+The petition lists lie open in every town hall. In the villages, one has to sign under the eyes of the mayor. In the cities, people queue around the block.

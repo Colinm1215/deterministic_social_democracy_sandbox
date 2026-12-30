@@ -1,0 +1,44 @@
+title: Ernst Schneller
+is-pinned-card: true
+tags: k_advisor, k_centrist
+card-image: img/portraits/kpd/k_adv_schneller.svg
+view-if: k_adv_schneller_on = 1
+new-page: true
+
+= Ernst Schneller
+A teacher from Saxony and an officer in the war, responsible for education and military policy. He is one of the few leaders who can explain both surplus value and enfilading fire.
+
+- @educate
+- @officers
+- @militant
+- @root: Return to main
+
+
+@educate
+title: Marxist Workers' School
+subtitle: Lectures for thousands.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; k_culture += 1; new_middle_kpd += 2*(1-k_dissent); workers_kpd += 1; k_center_dissent -= 4
+
+The MASCH offers courses on political economy, Russian, stenography and jiu-jitsu. Albert Einstein gives a lecture entitled "What a worker must know about the theory of relativity". There is standing room only.
+
+
+@officers
+title: Contacts with nationalist officers
+subtitle: Win disillusioned officers.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; reichswehr_loyalty += 0.03; unemployed_nsdap -= 2; k_conc_dissent += 4
+
+Lieutenant Scheringer began by hating Versailles, continued by hating the men who signed it, and ends up in our reading room, hating the men who made money from it.
+
+
+@militant
+title: Officer training for workers
+subtitle: The Red Guards become more militant.
+choose-if: advisor_action_timer = 0 and (k_para >= 1)
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?] [? if k_para < 1: We need 1 paramilitary fund. ?]
+on-arrival: advisor_action_timer = 6; rfb_militancy += 0.07; k_para -= 1
+
+Course one: the map. Course two: the machine gun. Course three: what to do when the first two fail.

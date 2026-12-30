@@ -1,0 +1,55 @@
+title: Factory Councils
+new-page: true
+is-card: true
+tags: k_para
+view-if: k_councils_card_timer <= 0 and (k_councils >= 1 or k_rgo >= 4)
+on-arrival: month_actions += 1; k_councils_card_timer = 6
+card-image: img/factory.jpg
+
+= Factory Councils
+In November 1918 there were councils in every town, and for a few weeks they held the power. The laws of the Republic have left the name. We want to give it back its meaning.
+
+Councils under our influence: [+ k_councils +]
+
+- @elections
+- @control
+- @congress
+- @arming
+- @k_discard
+
+
+@elections
+title: Win the works council elections.
+on-arrival: k_councils += 1; workers_kpd += 3*(1-k_dissent); k_rgo += 0.5; k_union_dissent -= 4
+
+At Leuna, the red list wins an absolute majority. The management asks for the count to be repeated. The second count is worse for the management.
+
+
+@control
+title: Workers' control of production.
+subtitle: Open the books!
+on-arrival: k_councils += 1; k_fervour += 3; workers_kpd += 2*(1-k_dissent); capital_strike_progress += 1; kpd_relation += 1; socialism += 2; economic_growth -= 0.1
+choose-if: k_councils >= 2
+unavailable-subtitle: Too few councils follow us.
+
+"Business secrets," says the director. "Whose business?" asks the council, and takes the ledger home.
+
+
+@congress
+title: A Reich congress of councils.
+subtitle: -1 resource. All currents of the labour movement are invited.
+on-arrival: k_resources -= 1; k_councils += 1; kpd_relation += 5*(1-k_dissent); k_fervour += 5; k_below += 1; k_conc_dissent -= 6; k_union_dissent -= 6; k_moscow -= 2
+choose-if: k_resources >= 1 and k_councils >= 3
+unavailable-subtitle: This needs 1 resource and at least three councils.
+
+Eight hundred delegates from the mines, the ports and the railways. A Social Democrat from Kiel, who was there in 1918, opens the session with the words: "Well, comrades, where were we?"
+
+
+@arming
+title: Factory defence squads.
+subtitle: -1 paramilitary fund
+on-arrival: k_para -= 1; rfb_strength += 40*k_exhaustion; k_fervour += 2; k_heat += 1; rfb_militancy -= 0.01
+choose-if: k_para >= 1 and k_councils >= 2
+unavailable-subtitle: This needs 1 paramilitary fund and at least two councils.
+
+The night shift at the AEG turbine works makes turbines. Between two and four, it makes something else.

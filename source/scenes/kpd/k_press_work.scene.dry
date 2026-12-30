@@ -1,0 +1,65 @@
+title: The Red Press
+new-page: true
+is-card: true
+tags: k_party
+view-if: k_press_work_timer <= 0
+on-arrival: month_actions += 1; k_press_work_timer = 6
+card-image: img/kpd_2.jpg
+
+= The Red Press
+*Die Rote Fahne* appears every day it is not banned. Around it stand thirty-five daily papers, an illustrated weekly, film, records and theatre.
+
+Strength of our press: [+ k_media +]
+
+- @expand
+- @arbeiterfoto
+- @tone
+- @line
+- @satire
+- @k_discard
+
+
+@expand
+title: Expand the press.
+subtitle: -1 resource
+on-arrival: k_resources -= 1; k_media += 1; workers_kpd += 2*(1-k_dissent); unemployed_kpd += 1
+choose-if: k_resources >= 1
+unavailable-subtitle: Not enough resources.
+
+New rotary presses are bought on credit in Leipzig. A second evening paper is launched, with a crime serial, sports results, and a leading article that readers skip.
+
+
+@arbeiterfoto
+title: Worker photographers and correspondents.
+subtitle: Let the factories write for themselves.
+on-arrival: k_media += 0.5; k_councils += 0.5; workers_kpd += 1.5*(1-k_dissent); k_union_dissent -= 4
+
+"Dear editors, our foreman is called Krause, and he sells the first-aid supplies." The letters page becomes the best read in the paper. Mr Krause is suspended.
+
+
+@tone
+title: Films, records and radio.
+subtitle: -1 resource. Reaches the middle classes.
+on-arrival: k_resources -= 1; k_media += 0.5; k_culture += 1; new_middle_kpd += 3*(1-k_dissent); old_middle_kpd += 1
+choose-if: k_resources >= 1
+unavailable-subtitle: Not enough resources.
+
+Prometheus Film brings *Potemkin* back to the cinemas, uncut in the three towns where the censor is asleep. A pirate transmitter interrupts the Chancellor's address with the *Internationale*.
+
+
+@line
+title: A campaign against the social fascists.
+subtitle: Attack the <span style="color: #c00000;">**SPD**</span> leadership.
+on-arrival: workers_spd -= 4*(1-k_dissent); workers_kpd += 2*(1-k_dissent); kpd_relation -= 5; k_moscow += 3; k_ultra_dissent -= 4; k_conc_dissent += 4
+choose-if: k_line = "Third Period"
+unavailable-subtitle: This contradicts our line.
+
+Eleven front pages in eleven days, each with a minister's face. On the twelfth day the Police President of Berlin, a Social Democrat, bans the paper for two weeks, and so provides the thirteenth.
+
+
+@satire
+title: Heartfield and *Der Knüppel*.
+subtitle: Ridicule the Nazis.
+on-arrival: unemployed_nsdap -= 2*(1-k_dissent); workers_nsdap -= 2*(1-k_dissent); new_middle_nsdap -= 2*(1-k_dissent); k_culture += 0.5; k_heat += 0.5
+
+A photomontage shows the Führer with an X-ray of his spine, made of gold coins. "He swallows gold and spouts tin." The original is stolen from the exhibition by an admirer, or by a detective.

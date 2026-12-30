@@ -1,0 +1,35 @@
+title: Stalin's Letter
+subtitle: "On Some Questions Concerning the History of Bolshevism"
+new-page: true
+tags: kevent
+view-if: year = 1931 and month >= 11 and k_soviet = 0
+max-visits: 1
+face-image: img/paper.jpg
+
+= Stalin's Letter
+In a Russian journal, Comrade <span style="color: #8B0000;">Stalin</span> has explained that Rosa Luxemburg made serious mistakes, and that whoever overlooks this is no Bolshevik. In our bookshops, volumes of her works stand on the shelf at the front.
+
+- @obey
+- @defend
+- @shelf
+
+
+@obey
+title: Open a campaign against "Luxemburgism".
+on-arrival: k_moscow += 10; k_conc_dissent += 12; k_union_dissent += 5; new_middle_kpd -= 2; k_autonomy -= 1; k_culture -= 0.5
+
+The volumes are moved to the back room. The comrade who moves them had carried her wreath in 1919.
+
+
+@defend
+title: Defend Rosa.
+on-arrival: k_moscow -= 14; k_autonomy += 2; k_conc_dissent -= 12; k_center_dissent += 4; new_middle_kpd += 3; kpd_relation += 4; left_strength += 1
+
+On the second Sunday in January, a hundred thousand walk to the graves in Friedrichsfelde. It is minus eleven degrees. Nobody has called it a vote, but it is one.
+
+
+@shelf
+title: Publish the letter on page six.
+on-arrival: k_moscow -= 2; k_conc_dissent -= 2
+
+It appears between the chess corner and the fishery news.

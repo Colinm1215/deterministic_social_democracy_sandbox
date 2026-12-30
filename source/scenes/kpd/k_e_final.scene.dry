@@ -1,0 +1,24 @@
+title: The Second Congress of Councils
+subtitle: Three years after the revolution.
+new-page: true
+tags: kevent
+view-if: k_soviet and k_sov_months >= 36
+max-visits: 1
+face-image: img/spartakus.jpg
+
+= The Second Congress of Councils
+Three years have passed. In the plenary hall the red cloth over the eagle has been replaced by a mosaic. The chairman of the credentials committee reads out the number of delegates, and the number of those who have fallen.
+
+What has become of our revolution? The answer lies in the files, the shops and the faces.
+
+- @finish: Deliver the report.
+
+@finish
+on-arrival: {!
+if (Q.k_soviet_influence >= 4) Q.k_end = 'satellite_final';
+else if (Q.k_legit < 30 && Q.k_democracy < 4) Q.k_end = 'barracks';
+else if (Q.k_democracy >= 7 && Q.k_legit >= 60) Q.k_end = Q.k_shared || Q.k_multi === 2 ? 'democratic' : 'councils';
+else if (Q.k_democracy <= 3) Q.k_end = Q.k_industry >= 9 ? 'plan' : 'barracks';
+else Q.k_end = 'republic';
+!}
+go-to: k_epilogue

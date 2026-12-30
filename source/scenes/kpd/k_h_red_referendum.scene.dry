@@ -1,0 +1,38 @@
+title: The Red Referendum
+subtitle: The Right wants to bring down the government of Prussia.
+new-page: true
+tags: kevent
+view-if: year = 1931 and month >= 7 and month <= 8 and spd_prussia
+max-visits: 1
+face-image: img/prussia.png
+
+= The Red Referendum
+The <span style="color: #3E88B3;">**Stahlhelm**</span>, the <span style="color: #3E88B3;">**DNVP**</span> and the <span style="color: #7A3C00;">Nazis</span> are petitioning to dissolve the Prussian parliament and topple Otto Braun, the last bulwark of the <span style="color: #c00000;">**SPD**</span>. Our leadership was against it. Then Heinz Neumann telephoned with Moscow. We are now to support the referendum, and call it "red".
+
+- @support
+- @abstain
+- @oppose
+
+
+@support
+title: Vote with the Right against Braun.
+on-arrival: kpd_relation -= 25; k_moscow += 12; workers_kpd -= 4; workers_spd -= 1; k_union_dissent += 15; k_conc_dissent += 20; k_ultra_dissent -= 10; pro_republic -= 4; k_red_ref = 1; prussian_police_loyalty -= 0.03
+
+In the polling stations of Wedding our comrades stand in the same queue as the men in brown shirts, and look at the floor. The referendum fails. The queue is not forgotten.
+
+
+@abstain
+title: Take no part in it.
+on-arrival: k_moscow -= 12; k_autonomy += 1; k_ultra_dissent += 8; k_union_dissent -= 6; kpd_relation += 3
+
+Moscow receives a telegram about "technical difficulties in the mobilisation". It is not believed.
+
+
+@oppose
+title: Call on the workers to defeat the referendum.
+subtitle: A signal to all Social Democrats.
+on-arrival: kpd_relation += 16; k_moscow -= 24; k_autonomy += 2; workers_kpd += 5*(1-k_dissent); k_conc_dissent -= 20; k_ultra_dissent += 18; pro_republic += 3; k_below += 1
+choose-if: k_line = "United Front" or k_moscow <= 45
+unavailable-subtitle: The party is not independent enough for this.
+
+"Against Braun with our votes, against Hitler with our fists; and never with Hitler against anyone." *Vorwärts* prints it in bold type, and gives no source.

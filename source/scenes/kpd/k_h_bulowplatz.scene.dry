@@ -1,0 +1,27 @@
+title: Two Shots on Bülowplatz
+subtitle: In front of the Babylon cinema, two police captains lie dead.
+new-page: true
+tags: kevent
+view-if: year = 1931 and month >= 8 and k_red_ref = 1
+max-visits: 1
+face-image: img/blutmai_3.jpg
+
+= Two Shots on Bülowplatz
+The captains Anlauf and Lenck were shot in the back. The marksmen were two young men from our own Self-Defence, Erich Mielke and Erich Ziemer. [? if k_ultra_strength >= 20: The order came from high up, from comrades who thought that the masses needed a signal. ?][? if k_ultra_strength < 20: Nobody in the leadership wants to have given the order. ?] Karl-Liebknecht-Haus is surrounded.
+
+- @moscow
+- @condemn
+
+
+@moscow
+title: Smuggle the two to Moscow.
+on-arrival: k_heat += 5; k_ultra_dissent -= 5; k_apparat += 0.5; new_middle_kpd -= 3; workers_kpd -= 1; kpd_relation -= 5
+
+They board a ship as stowaways. One of them will have a career.
+
+
+@condemn
+title: Condemn the murder, and discipline those responsible.
+on-arrival: k_heat += 2; k_ultra_strength -= 5; k_ultra_dissent += 15; k_center_dissent += 3; k_conc_dissent -= 8; workers_kpd += 1; rfb_militancy -= 0.03
+
+"Such acts replace the struggle of the masses with the adventure of individuals." In a corridor someone hisses "traitor". It is not clear at whom.

@@ -1,0 +1,89 @@
+title: Social Democracy
+new-page: true
+is-card: true
+tags: k_party
+view-if: k_spd_relations_timer <= 0
+on-arrival: month_actions += 1; k_spd_relations_timer = 5
+card-image: img/iron_front_rally.jpg
+
+= Social Democracy
+The <span style="color: #c00000;">**SPD**</span> is [+ spd_position +]. Its members earn what our members earn and live where our members live. Between us lie 1914, January 1919, and ten years of insults.
+
+Our relations: [+ kpd_relation : relationships +]
+
+- @below
+- @letter
+- @truce
+- @tolerate
+- @prussia_blow
+- @centre
+- @sapd
+- @k_discard
+
+
+@below
+title: The united front from below.
+subtitle: Win SPD workers without their leaders.
+on-arrival: k_below += 1; workers_kpd += 3*(1-k_dissent); workers_spd -= 2*(1-k_dissent); kpd_relation += 1; left_dissent += 3
+
+In a hundred factories, unity committees are formed. The <span style="color: #c00000;">**SPD**</span> executive warns its members against them, in a circular that our comrades are kind enough to reprint.
+
+
+@letter
+title: An open letter to the <span style="color: #c00000;">**SPD**</span> executive.
+subtitle: A united front from above.
+on-arrival: kpd_relation += 8*(1-k_dissent); k_moscow -= 6; k_ultra_dissent += 6; k_conc_dissent -= 6; left_strength += 2; workers_kpd += 1
+choose-if: k_line = "United Front"
+unavailable-subtitle: Our line forbids negotiations with the leaders.
+
+We propose a joint general strike in case of a coup, joint defence of the workers' districts, and an end to mutual slander. The executive asks for clarification of the third point.
+
+
+@truce
+title: A truce with the <span style="color: #c00000;">Reichsbanner</span> and the Iron Front.
+subtitle: Our fighters will no longer fight theirs, and will stand together in an emergency.
+on-arrival: kpd_truce = 1; kpd_relation += 6; rfb_strength += 20; rb_militancy += 0.02; sa_strength += 20; k_ultra_dissent += 8; k_moscow -= 5; k_antifa += 1; hindenburg_angry += 5
+choose-if: kpd_relation >= 45 and k_line = "United Front"
+unavailable-subtitle: This needs better relations and the line of the United Front.
+view-if: kpd_truce = 0
+
+The two commanders meet in the back room of a pub in Lichtenberg. Both have scars that the other's men gave them. They compare maps.
+
+
+@tolerate
+title: Spare a government of the workers' parties in the Reichstag.
+subtitle: Improves relations; hurts our profile.
+on-arrival: kpd_relation += 6; k_parliament += 1; k_ultra_dissent += 7; unemployed_kpd -= 2; k_moscow -= 3; coup_progress -= 0.5; pro_republic += 1
+choose-if: k_line = "United Front"
+unavailable-subtitle: Our line forbids it.
+
+Our group leaves the hall before the vote of no confidence. The motion fails by nineteen votes. Nobody thanks us in public.
+
+
+@prussia_blow
+title: Strike a blow against the <span style="color: #c00000;">**SPD**</span> in Prussia.
+subtitle: The main enemy first.
+on-arrival: workers_spd -= 3; unemployed_spd -= 3; workers_kpd += 1; unemployed_kpd += 2; kpd_relation -= 12; k_moscow += 6; k_ultra_dissent -= 8; k_conc_dissent += 8; pro_republic -= 2; prussian_police_loyalty -= 0.01; k_heat += 1
+choose-if: k_line != "United Front"
+unavailable-subtitle: This contradicts our line.
+
+Braun and Severing are the "hangmen of the workers". For once our posters and those of the <span style="color: #3E88B3;">**DNVP**</span> hang on the same column, a hand's breadth apart.
+
+
+@centre
+title: Talk to the workers of the <span style="color: #000000;">Center</span> Party.
+subtitle: Relations with the Centre improve. Needed for a Popular Front.
+on-arrival: z_relation += 8; catholics_kpd += 2*(1-k_dissent); k_ultra_dissent += 5; k_moscow -= 3; kpd_relation += 1
+choose-if: k_line = "United Front"
+unavailable-subtitle: Our line forbids it.
+
+Josef Joos and the Christian unionists have little love for us. But they too have cellars in which printing presses would fit, and on this point there is a surprising amount of agreement.
+
+
+@sapd
+title: Co-operate with the left splinter parties.
+subtitle: The <span style="color: #9B0000;">**SAPD**</span> and other left socialists.
+on-arrival: kpd_relation += 2; workers_kpd += 3*(1-k_dissent); k_conc_dissent -= 5; k_moscow -= 4; new_middle_kpd += 1; k_autonomy += 0.4
+view-if: sapd_formed = 1
+
+They have three hundred lecturers and one lorry. But the young people who followed them out of the <span style="color: #c00000;">**SPD**</span> are worth ten brochures each.

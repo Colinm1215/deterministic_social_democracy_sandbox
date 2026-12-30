@@ -495,3 +495,11 @@ Major changes:
 
 Minor changes:
 - some bugs should be fixed now...
+
+KPD campaign
+
+Major changes:
+- The KPD is playable from 1928. The SPD is played by the computer, and the events of the main game appear as reports in Vorwaerts.
+- New party, paramilitary and government decks, 18 party leaders, factions, relations with Moscow, police attention.
+- Red Guards, preparations for revolution, civil war, Congress of Councils and Soviet Germany, adapted from Biennio Rosso.
+- New events, endings, achievements, library pages and sandbox options for the KPD.

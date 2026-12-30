@@ -1,0 +1,37 @@
+title: "Antifaschistische Aktion!"
+subtitle: Two flags in a ring.
+new-page: true
+tags: kevent
+view-if: year = 1932 and month >= 5 and month <= 7
+max-visits: 1
+face-image: img/redfront.jpg
+
+= "Antifaschistische Aktion!"
+In the Prussian Landtag, a brawl has broken out between our deputies and the <span style="color: #7A3C00;">Nazis</span>, one hundred and sixty of them. The hall looked like a sawmill afterwards. The Central Committee calls for an Antifascist Action that is open to workers of all parties.
+
+- @below
+- @leaders
+- @fighters
+
+
+@below
+title: A united front from below, against the <span style="color: #c00000;">**SPD**</span> leaders.
+on-arrival: k_antifa += 2; k_below += 1; workers_kpd += 3*(1-k_dissent); rfb_strength += 20; kpd_relation += 1; k_moscow += 2
+
+The badge is designed by two members of the Association of Revolutionary Artists. It is a good badge. It will outlive the whole Politburo.
+
+
+@leaders
+title: An offer to the whole <span style="color: #c00000;">**SPD**</span>, leaders included.
+on-arrival: k_antifa += 3; kpd_relation += 14; workers_kpd += 4*(1-k_dissent); k_moscow -= 10; k_ultra_dissent += 10; k_conc_dissent -= 12; rb_militancy += 0.02; workers_nsdap -= 3; k_line = "United Front"; k_autonomy += 1
+choose-if: kpd_relation >= 25 or k_conc_strength >= 20
+unavailable-subtitle: After all that has been said, nobody would believe us.
+
+On a hot day in June, Torgler and Pieck go up the steps of the <span style="color: #c00000;">**SPD**</span> building in Lindenstrasse. The doorman does not know which face to put on. They sit in the waiting room for forty minutes, under a portrait of Bebel. Then the door opens.
+
+
+@fighters
+title: A militant core for the coming struggle.
+on-arrival: k_antifa += 1; rfb_strength += 40; rfb_militancy += 0.06; k_heat += 2; k_fervour += 3; k_ultra_dissent -= 6
+
+Every group has a bugler, a medic, and a comrade who knows how one gets across the roofs.

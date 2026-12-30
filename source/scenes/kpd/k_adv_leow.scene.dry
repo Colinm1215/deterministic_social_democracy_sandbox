@@ -1,0 +1,44 @@
+title: Willy Leow
+is-pinned-card: true
+tags: k_advisor, k_ultraleft
+card-image: img/portraits/kpd/k_adv_leow.svg
+view-if: k_adv_leow_on = 1
+new-page: true
+
+= Willy Leow
+Second chairman of the Red Front Fighters' League and its real organiser. Leow loves parades, brass bands and motorcars, and it is not always clear in which order.
+
+- @march
+- @drill
+- @books
+- @root: Return to main
+
+
+@march
+title: A Red Front rally
+subtitle: Recruit fighters.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; rfb_strength += 25*(1-k_dissent); k_fervour += 2; k_heat += 1; unemployed_kpd += 1
+
+A hundred thousand in grey tunics march past, shawm bands playing. At the kerb a boy of twelve practises the salute.
+
+
+@drill
+title: Drill weekend
+subtitle: Train the fighters.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; rfb_militancy += 0.06; k_apparat += 0.2
+
+The hiking club "Falcon" leaves for the forests of the Mark Brandenburg. It takes along no hiking boots and a surprising quantity of oilcloth parcels.
+
+
+@books
+title: The fighters' account books
+subtitle: +2 paramilitary funds, with some embarrassment.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; k_para += 2; k_center_dissent += 4; rfb_strength -= 5
+
+Leow finds money in the uniform fund. Nobody asks how it got lost there. One bookkeeper resigns to breed rabbits.

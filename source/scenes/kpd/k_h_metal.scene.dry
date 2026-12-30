@@ -1,0 +1,35 @@
+title: The Berlin Metal Strike
+subtitle: A hundred and thirty thousand turn off the machines.
+new-page: true
+tags: kevent
+view-if: year = 1930 and month >= 10
+max-visits: 1
+face-image: img/generalstrike.jpg
+
+= The Berlin Metal Strike
+Wages in the metal industry of Berlin are to be cut by eight per cent. For the first time in years, the <span style="color: #8B0000;">**RGO**</span> and the metalworkers' union are on strike against the same thing, and at the same gate.
+
+- @together
+- @alone
+- @siemens
+
+
+@together
+title: Common strike leaderships.
+on-arrival: kpd_relation += 7; k_below += 1; workers_kpd += 4*(1-k_dissent); k_union_dissent -= 10; k_fervour += 3; k_councils += 0.5; k_moscow -= 2
+
+For two weeks, nobody at Borsig asks after a party book. When the union accepts the arbitration, the hall is silent. Then the union men begin to whistle.
+
+
+@alone
+title: Continue the strike under our own leadership.
+on-arrival: k_rgo += 3; workers_kpd += 2*(1-k_dissent); kpd_relation -= 5; k_fervour += 2; k_moscow += 4; k_resources -= 1
+
+On the third day after the official end, eight thousand are still out. On the sixth, four hundred. The four hundred will not find work again until 1936.
+
+
+@siemens
+title: Concentrate on the women at Siemens and Osram.
+on-arrival: k_women += 1; workers_kpd += 4*(1-k_dissent); k_councils += 1; k_union_dissent -= 4
+
+They wind the filaments for bulbs, two thousand a day. They had never been asked. Of all the workshops, theirs is the last to go back.

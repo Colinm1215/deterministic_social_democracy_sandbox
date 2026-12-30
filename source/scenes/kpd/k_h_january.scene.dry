@@ -1,0 +1,37 @@
+title: The Fifteen Thousand
+subtitle: The <span style="color: #7A3C00;">**SA**</span> marches in front of Karl-Liebknecht-Haus.
+new-page: true
+tags: kevent
+view-if: year = 1933 and month = 1 and chancellor_party != "NSDAP" and not sa_banned and k_gov = 0
+max-visits: 1
+face-image: img/sa_rally_2.jpg
+
+= The Fifteen Thousand
+On a Sunday in January, protected by armoured cars, machine guns and policemen on every roof, the <span style="color: #7A3C00;">**SA**</span> marches across Bülowplatz, in front of our windows. All of Berlin is watching what we do.
+
+- @counter
+- @three_days
+- @attack
+
+
+@counter
+title: Keep discipline. Answer with a mass demonstration.
+on-arrival: workers_kpd += 4*(1-k_dissent); k_fervour += 5; k_antifa += 1; kpd_relation += 5; new_middle_kpd += 2
+
+Three days later, at minus eighteen degrees, one hundred and thirty thousand workers walk past the same windows for hours, many without coats. *Vorwärts* sends a reporter, who writes that he was ashamed of his warm gloves.
+
+
+@three_days
+title: Propose a joint demonstration with the <span style="color: #c00000;">**SPD**</span>.
+on-arrival: kpd_relation += 14; k_below += 1; workers_kpd += 4*(1-k_dissent); k_antifa += 2; rb_militancy += 0.02; k_ultra_dissent += 5; workers_nsdap -= 3
+choose-if: kpd_relation >= 40
+unavailable-subtitle: The executive of the <span style="color: #c00000;">**SPD**</span> would refuse.
+
+Three arrows and two flags. In the Lustgarten a quarter of a million stand so close that nobody freezes. There are two speakers' platforms, back to back. By the end, somebody has laid a plank between them.
+
+
+@attack
+title: Attack the march.
+on-arrival: sa_strength -= 30; rfb_strength -= 25; k_heat += 6; strife += 2; k_fervour += 6; rfb_militancy += 0.05; new_middle_kpd -= 3; k_ultra_dissent -= 10
+
+The machine guns stood ready, and it had been known for whom. The Minister of the Interior speaks of an attempted uprising. He has waited for the word for a long time.

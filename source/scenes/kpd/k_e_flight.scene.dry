@@ -1,0 +1,36 @@
+title: Capital Takes Flight
+subtitle: Investors, patents and two hundred directors cross the border.
+new-page: true
+tags: kevent
+view-if: k_soviet and time >= k_sov_start + 3
+max-visits: 1
+face-image: img/industrialists.jpg
+on-arrival: k_industry -= 1; k_supply -= 5; inflation += 2; economic_growth -= 3
+
+= Capital Takes Flight
+In Basel the hotels are full. New York blocks our credits, and London impounds two ships with copper. In some factories the shelves with the blueprints are empty.
+
+- @control
+- @inventors
+- @accept
+
+
+@control
+title: Close the borders to capital and patents.
+on-arrival: k_budget += 2; k_democracy -= 0.5; k_legit -= 1; k_invasion_time -= 1
+
+Customs officers find gold in a pram, in a double bass, and in a very stout priest.
+
+
+@inventors
+title: Appeal to the engineers and skilled workers.
+on-arrival: k_industry += 1.5; k_union_dissent -= 5; k_legit += 2
+
+Without blueprints, the toolmakers draw the machines from memory. In the process they correct four mistakes.
+
+
+@accept
+title: Sell the art treasures of the princes.
+on-arrival: k_budget += 3; k_culture -= 1; new_middle_kpd -= 2
+
+A Vermeer travels to Pittsburgh. For the same amount, Saxony receives penicillin's humbler ancestors, ball bearings, and four hundred lorries.

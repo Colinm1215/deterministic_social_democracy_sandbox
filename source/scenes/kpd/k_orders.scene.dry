@@ -1,0 +1,65 @@
+title: Orders for the Red Guards
+new-page: true
+is-card: true
+tags: k_para
+view-if: k_orders_timer <= 0 and (year >= 1929)
+on-arrival: month_actions += 1; k_orders_timer = 5
+card-image: img/blutmai_2.jpg
+
+= Orders for the Red Guards
+Our fighters grow restless when they only march. There are several things that disciplined groups could do.
+
+- @fight
+- @occupy
+- @strikes
+- @protect
+- @armoury
+- @k_discard
+
+
+@fight
+title: Test our forces against the <span style="color: #7A3C00;">**SA**</span>.
+subtitle: -2 paramilitary funds
+on-arrival: k_para -= 2; rfb_militancy += 0.08; rfb_strength -= 20; sa_strength -= 60*rfb_militancy; sa_militancy -= 0.03; k_fervour += 3; k_exhaustion -= 0.03; strife += 1; k_heat += 2; new_middle_kpd -= 2
+choose-if: k_para >= 2
+unavailable-subtitle: Not enough paramilitary funds.
+
+For three nights there is war between Bülowplatz and Horst-Wessel's old street. Then it rains. On both sides, mothers wait at the Charité.
+
+
+@occupy
+title: Occupy factories.
+subtitle: -1 paramilitary fund
+on-arrival: k_para -= 1; k_councils += 1; k_fervour += 4; workers_kpd += 3*(1-k_dissent); new_middle_kpd -= 2; capital_strike_progress += 1; k_exhaustion -= 0.02; k_heat += 2; unemployed += 0.2
+choose-if: k_para >= 1 and (k_rgo >= 4 or k_councils >= 2)
+unavailable-subtitle: This needs 1 paramilitary fund, and a base in the factories.
+
+The gates are welded shut from the inside. Production continues, under new management. On the third day the red flag on the chimney can be seen from two cities.
+
+
+@strikes
+title: Defend the pickets.
+subtitle: -1 paramilitary fund
+on-arrival: k_para -= 1; k_rgo += 1; workers_kpd += 3*(1-k_dissent); k_fervour += 2; k_union_dissent -= 6; k_heat += 1; kpd_relation += 1
+choose-if: k_para >= 1
+unavailable-subtitle: Not enough paramilitary funds.
+
+The strike-breakers arrive under police escort at half past five. They look at the four hundred men in front of the gate, and discover that they are ill.
+
+
+@protect
+title: Protect tenants, markets and synagogues.
+subtitle: Against pogroms and evictions.
+on-arrival: k_antifa += 0.5; new_middle_kpd += 2*(1-k_dissent); unemployed_kpd += 2*(1-k_dissent); kpd_relation += 2; sa_militancy -= 0.02; k_heat -= 0.5
+
+On the Jewish New Year, the <span style="color: #7A3C00;">**SA**</span> attacks passers-by on Kurfürstendamm. In the Scheunenviertel they find an unexpected number of young men leaning against the doorposts.
+
+
+@armoury
+title: Raid an arsenal.
+subtitle: Weapons, at the price of great danger.
+on-arrival: k_weapons += 1 if k_weapons < 3; rfb_militancy += 0.06; k_heat += 5; reichswehr_loyalty -= 0.01
+choose-if: k_apparat >= 4 and k_weapons < 3
+unavailable-subtitle: This needs a strong underground, and fewer than three weapons depots.
+
+The sentry at the depot at Spandau has an uncle in the party. In twelve minutes, four machine guns and nine cases change their political orientation.

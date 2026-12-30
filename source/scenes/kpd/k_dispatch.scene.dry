@@ -1,0 +1,294 @@
+title: Dispatches
+on-arrival: {!
+// ------------------------------------------------------------------
+// The world outside the KPD.
+// Every event of the main game still happens. Here the SPD leadership is
+// played by the computer: we walk through each event scene exactly as the
+// engine would, choose an option, and keep the text as a newspaper report.
+// ------------------------------------------------------------------
+var E = this, S = this.state, scenes = this.game.scenes;
+
+// options the SPD leadership prefers, by event. Mostly the historical choices.
+var POLICY = {
+    panzerkreuzer_pre: ['anti_ship'], panzerkreuzer: ['vote_no', 'abstain'], panzerkreuzer_b: ['abstain', 'vote_no'], panzerkreuzer_b_2: ['abstain', 'vote_no'],
+    panzerkreuzer_ministry: ['vote_yes'], labor_unrest: ['balance'], black_thursday: ['do_something'], kellogg_briand: ['sign_treaty'],
+    young_plan_campaign: ['pro_plan'], unemployment_insurance_0: ['compromise', 'accept'], unemployment_insurance_0_lvp: ['compromise', 'accept'],
+    unemployment_insurance_1: ['destroy', 'compromise'], unemployment_insurance_1_lvp: ['destroy', 'compromise'], unemployment_insurance_weimar: ['balance'],
+    bruning_vonc: ['vote_no', 'vote_no_nothing'], bruning_vonc_kvp: ['vote_no', 'no_matter'], bruning_vonc_hergt: ['vote_no', 'no_matter'], bruning_vonc_cvp: ['vote_no', 'no_matter'],
+    emergency_decree_bruning: ['nothing_to_do', 'vote_yes'], emergency_decree_bruning_alt: ['nothing_to_do', 'vote_yes'], emergency_cuts: ['nothing_to_do', 'vote_yes'],
+    banking_crisis: ['nothing_to_do', 'stabilization'], hunger_chancellor: ['maintain_toleration'], bruning_no_majority: ['vonc_no', 'vonc_yes'],
+    wtb_conceptualized: ['center_plan'], wtb_proposed: ['center_plan'], weltbuhne: ['pressure_drop', 'nothing'], all_quiet: ['allow_protect', 'allow'], all_quiet_oppo: ['allow_protect', 'allow'],
+    cabinet_sacked: ['tolerate', 'dont_tolerate'], cabinet_sacked_bruning: ['tolerate', 'dont_tolerate'], vote_of_no_confidence: ['let_it_happen'], vote_of_no_confidence_joever: ['let_it_happen'],
+    presidential_election_1932_candidate: ['support_hindenburg'], hindenburg_extention: ['support_resolution'], boxheim: ['pressure_drop', 'nothing'],
+    sa_ban_pre: ['sa_ban', 'sa_ban_braun_2', 'sa_ban_bruning'], rohm_gay: ['no_expose_rohm'], altona_clashes: ['allow_police'], papen_altona_clashes: ['allow_police'],
+    march_on_berlin: ['fight_constitution', 'new_elections', 'accept', 'resign'], capital_strike: ['capital_controls', 'propaganda', 'nothing'], high_inflation: ['taxes', 'bank'],
+    businesses_lose_confidence: ['nothing', 'watch', 'taxes'], death_of_muller: ['breitscheid_chancellor', 'braun_chancellor', 'wels_chancellor'], schacht_vs_hilferding: ['work_with'],
+    reichsbanner_massive: ['lower_militancy'], reichsbanner_zentrum: ['lower_militancy', 'keep_them'], reichsbanner_lvp: ['lower_militancy', 'keep_them'], schleicher_cabinet_13: ['reichstag_reconvene', 'democracy', 'rights', 'schemes'], prussia_reichsexekution_popular: ['surrender'], hitler_takes_power_mini: ['bide_time'], austrian_customs_union: ['let_it_happen']
+};
+// a social democracy that trusts us will dare more
+if (Q.kpd_relation >= 50 && Q.kpd_truce) {
+    POLICY.prussian_coup = ['defend', 'defend_2', 'defend_3', 'surrender'];
+    POLICY.bruning_no_majority = ['vonc_yes'];
+} else {
+    POLICY.prussian_coup = ['surrender'];
+}
+// handled by the KPD's own events
+var OWN = {hitler_takes_power: 1, civil_war: 1, papen_civil_war: 1, game_over: 1, game_over_1934: 1, '1934_end': 1, seldte_takes_power: 1, kpd_goals: 1, kpd_goals_2: 1,
+    kpd_ultimatum: 1, kpd_ultimatum_prussia: 1, kpd_vote_of_no_confidence: 1, kpd_conference: 1, wittorf_affair: 1, blutmai: 1, nazi_2: 1, kpd_policy: 1, test_event: 1, ending_slides: 1};
+var LAST_RESORT = /(boycott|cancel_elections|thalmann_chancellor|left_coalition|left_front|popular_front|support_kpd|unity_government_2|schleicher_dsu_yay|achievement|money_printer|stimulation|snap_election|easy_discard|cancel_advisor|\.fight$|resources$)/;
+var short = function(id, ev) { return id.indexOf(ev + '.') === 0 ? id.slice(ev.length + 1) : id; };
+var html = function(content) {
+    try { return dendryUI.contentToHTML.convert(E._makeDisplayContent(content, true)); } catch (e) { return ''; }
+};
+var plain = function(t) {
+    try { var c = E._makeDisplayContent(t, false); return dendryUI.contentToHTML.convertLine ? dendryUI.contentToHTML.convertLine(c) : html(t).replace(/<\/?p>/g, ''); } catch (e) { return ''; }
+};
+
+// Walk through a scene and everything it leads to. mode: 'event' or 'card'.
+var walk = function(start, mode) {
+    var saved = {sceneId: S.sceneId, prev: S.prevSceneId, top: S.prevTopSceneId, jump: S.jumpSceneId, actions: Q.month_actions};
+    var text = '', chosen = [], seen = {}, id = start, steps = 0, display = [];
+    try {
+    while (id && steps++ < 80) {
+        if (id === 'jumpScene') id = S.jumpSceneId;
+        if (id === 'prevScene') id = S.prevSceneId;
+        if (id === 'prevTopScene') id = S.prevTopSceneId;
+        if (id === 'root' || id === 'return' || id === 'backSpecialScene' || !scenes[id]) break;
+        if (OWN[id.split('.')[0]] && id !== start) {
+            if (id === 'civil_war' || id === 'papen_civil_war') Q.k_republic_war = 1;
+            break;
+        }
+        var s = scenes[id];
+        if (scenes[S.sceneId] && S.sceneId !== 'k_dispatch') E._runActions(scenes[S.sceneId].onDeparture);
+        S.prevSceneId = S.sceneId;
+        if (s.newPage) S.prevTopSceneId = id;
+        S.sceneId = id;
+        if (s.setJump) S.jumpSceneId = s.setJump;
+        if (s.countVisitsMax !== undefined) S.visits[id] = Math.min((S.visits[id] || 0) + 1, s.countVisitsMax);
+        seen[id] = (seen[id] || 0) + 1;
+        E._runActions(s.onArrival);
+        if (s.call && scenes[s.call]) E._runActions(scenes[s.call].onArrival);
+        if (mode === 'event' && s.content !== undefined && seen[id] === 1) text += html(s.content);
+        if (id === 'election_1928.post_election_1928') display.push(id);
+        var next = null, valid;
+        if (s.goTo) {
+            valid = s.goTo.filter(function(g) { return g.predicate === undefined || E._runPredicate(g.predicate); });
+            if (valid.length) next = valid[E.random.uint32() % valid.length].id;
+        } else if (s.goToRef) {
+            valid = s.goToRef.filter(function(g) { return g.predicate === undefined || E._runPredicate(g.predicate); });
+            if (valid.length) next = Q[valid[0].id];
+        }
+        if (!next) {
+            var ch = (E._compileChoices(s) || []).filter(function(c) { return c.canChoose && !c.isChoiceText && (seen[c.id] || 0) < 1; });
+            if (!ch.length) break;
+            var ev = start.split('.')[0], pick = null, pref = POLICY[ev] || [];
+            for (var i = 0; i < pref.length && !pick; i++) {
+                pick = ch.filter(function(c) { return short(c.id, ev) === pref[i]; })[0];
+            }
+            if (!pick) {
+                var good = ch.filter(function(c) { return !LAST_RESORT.test(c.id) && !OWN[c.id.split('.')[0]] && c.id !== 'root'; });
+                if (mode === 'card' && good.length) pick = good[E.random.uint32() % good.length];
+                else pick = good[0] || ch.filter(function(c) { return c.id === 'root'; })[0] || ch.filter(function(c) { return !OWN[c.id.split('.')[0]] && !/coalition|front/.test(c.id); })[0] || ch[0];
+            }
+            next = pick.id;
+            if (mode === 'event' && ch.length > 1) {
+                var tt = dendryUI.contentToHTML.convert([{type: 'paragraph', content: pick.title}]).replace(/<\/?p>/g, '');
+                text += '<p class="k_decision"><b>The SPD executive decides:</b> ' + tt + '</p>';
+            }
+        }
+        id = next;
+    }
+    } catch (err) { console.log('k_dispatch: ' + start + ' at ' + id + ': ' + err); Q.k_errors = (Q.k_errors || 0) + 1; Q.k_last_error = start + ' > ' + id + ': ' + err; }
+    S.sceneId = saved.sceneId; S.prevSceneId = saved.prev; S.prevTopSceneId = saved.top; S.jumpSceneId = saved.jump;
+    Q.month_actions = saved.actions;
+    return {html: text, display: display};
+};
+
+// some paths of the main game can leave a hole in the voter tables
+var mend = function() {
+    Q.classes.forEach(function(c) { Q.parties.forEach(function(p) {
+        var v = Q[c + '_' + p];
+        if (typeof v !== 'number' || !isFinite(v)) Q[c + '_' + p] = (Q.k_voters && Q.k_voters[c + '_' + p]) || 0;
+        else { Q.k_voters = Q.k_voters || {}; Q.k_voters[c + '_' + p] = Math.max(0, v); }
+    }); });
+};
+mend();
+
+var clamp = function(k, lo, hi) { if (!(Q[k] > lo)) Q[k] = lo; if (Q[k] > hi) Q[k] = hi; };
+var month_passed = Q.time !== Q.k_time_checked;
+var week_passed = Q.rubicon && Q.rubicon_time !== Q.k_week_checked;
+
+// ------------------------------------------------------------------ the world acts
+var news = [];
+Q.k_display = [];
+if (!Q.k_soviet && !Q.k_war) {
+    // the SPD plays one of its own cards every month
+    if (month_passed && Q.time > 2) {
+        var pool = ['rally', 'campaigning', 'media', 'reichsbanner', 'confronting_nazis', 'crisis_program', 'iron_front', 'party_organizations', 'party_disunity', 'fundraising'];
+        if (Q.spd_in_government || Q.spd_prussia) pool = pool.concat(['social_welfare', 'labor_rights', 'fiscal_policy', 'police', 'womens_rights', 'education_science', 'economic_policy', 'prussian_affairs', 'labor_affairs', 'agricultural_policy', 'judiciary']);
+        pool = pool.filter(function(c) { return scenes[c] && E._runPredicate(scenes[c].viewIf, true); });
+        if (pool.length) walk(pool[E.random.uint32() % pool.length], 'card');
+        if (Q.resources < 0) Q.resources = 0;
+        // Wels keeps his party together, and its core electorate is hard to move
+        ['left', 'center', 'labor', 'reformist', 'neorevisionist'].forEach(function(x) { if (Q[x + '_dissent'] > 12) Q[x + '_dissent'] -= 1.2; });
+        var core = 20 - (Q.left_split ? 3 : 0) - (Q.unions_independent ? 1 : 0) - Math.max(0, Q.kpd_votes - 17) * (Q.k_unity ? 0.2 : 0.7) + (Q.k_unity ? 4 : 0);
+        if (core < 8) core = 8;
+        if (Q.spd_votes < core) {
+            var back = Math.min(4, 1 + (core - Q.spd_votes) * 0.35);
+            Q.workers_spd += back; Q.unemployed_spd += back * 0.6; Q.new_middle_spd += back * 0.4; Q.catholics_spd += back * 0.4; Q.rural_spd += back * 0.2;
+        }
+        if (Q.rb_strength < 900 && !Q.rb_banned) Q.rb_strength += 15;
+    }
+    var done = {}, guard = 0;
+    while (guard++ < 25) {
+        var best = null;
+        for (var id in this.game.tagLookup.event) {
+            if (done[id] || OWN[id] || id.indexOf('k_') === 0) continue;
+            var sc = scenes[id];
+            if (sc.maxVisits !== undefined && (S.visits[id] || 0) >= sc.maxVisits) continue;
+            var ok = false;
+            try { ok = this._runPredicate(sc.viewIf, true); } catch (e) {}
+            if (!ok) continue;
+            if (!best || (sc.priority || 1) > (scenes[best].priority || 1)) best = id;
+        }
+        if (!best) break;
+        done[best] = 1;
+        var title = plain(scenes[best].title), sub = scenes[best].subtitle ? plain(scenes[best].subtitle) : '';
+        var kpdSeats = Q.kpd_r, r = walk(best, 'event');
+        // ids must stay unique on the page: only the Reichstag election keeps its interactive graphics
+        if (best !== 'election_1928') r.html = r.html.replace(/<svg\b[\s\S]*?<\/svg>/g, '').replace(/<button\b[\s\S]*?<\/button>/g, '').replace(/ id=("[^"]*"|'[^']*'|[^\s>]+)/g, '');
+        if (r.html) news.push({t: title, s: sub, h: r.html, open: best === 'election_1928'});
+        Q.k_display = Q.k_display.concat(r.display);
+        if (best === 'election_1928') { Q.k_election_new = 1; Q.k_seat_change = Math.round((Q.kpd_r - kpdSeats) * 10) / 10; }
+        // update the derived numbers, as the main game does between two events
+        mend();
+        this._runActions(scenes['post_event'].onArrival);
+        if (Q.k_republic_war) break;
+    }
+}
+Q.spd_position = Q.spd_in_government ? 'in government' : (Q.spd_toleration || Q.spd_toleration_right ? 'tolerating the cabinet' : 'in opposition');
+
+// ------------------------------------------------------------------ the KPD
+if (Q.k_gov && !Q.k_soviet && (!(Q.in_left_front || Q.in_popular_front) || !Q.spd_in_government) && !Q.k_gov_alone) {
+    Q.k_gov = 0; Q.k_gov_lead = 0; Q.k_gov_fell = 1;
+}
+if (month_passed || week_passed) {
+    var f = month_passed ? 1 : 0.25;
+    if (month_passed) { Q.k_time_checked = Q.time; Q.k_heat -= 0.35; }
+    Q.k_week_checked = Q.rubicon_time;
+    if (month_passed && !Q.k_soviet) {
+        if (Q.month === 1 || Q.month === 7) {
+            // dues and the subsidy from Moscow
+            Q.k_income = Math.max(1, Math.round(Q.k_dues * (0.6 + Q.kpd_votes / 30) / 1.3));
+            if (Q.k_moscow >= 55) Q.k_income += 1;
+            if (Q.k_dissent_percent > 35) Q.k_income -= 1;
+            Q.k_resources += Q.k_income;
+            Q.k_para += (Q.k_moscow >= 40 ? 1 : 0);
+        }
+        // agitation wears off slowly in good times, builds in bad ones
+        if (Q.unemployed >= 15) Q.k_fervour += 0.35;
+        if (Q.unemployed >= 25) Q.k_fervour += 0.35;
+        if (Q.unemployed >= 35) Q.k_fervour += 0.3;
+        if (Q.unemployed < 12) Q.k_fervour -= 0.25;
+        if (Q.k_unemployed_movement >= 3) { Q.k_fervour += 0.2; Q.unemployed_kpd += 0.3 * (1 - Q.k_dissent); }
+        if (Q.k_councils >= 3) Q.k_fervour += 0.25;
+        if (Q.k_rgo >= 8) Q.workers_kpd += 0.2 * (1 - Q.k_dissent);
+        if (Q.k_media >= 4) { Q.workers_kpd += 0.15 * (1 - Q.k_dissent); Q.unemployed_kpd += 0.15 * (1 - Q.k_dissent); }
+        if (Q.return_to_normalcy) Q.k_fervour -= 0.8;
+        Q.k_fervour -= 0.3 + Math.max(0, Q.k_fervour - 45) * (Q.unemployed < 15 ? 0.09 : (Q.unemployed < 25 ? 0.06 : 0.04));
+        // a working class that stands together attracts others
+        Q.k_unity = Q.k_line === 'United Front' && Q.kpd_relation >= 55 ? 1 : 0;
+        if (Q.k_unity) {
+            Q.workers_spd += 0.7; Q.workers_kpd += 0.4; Q.unemployed_spd += 0.5; Q.unemployed_kpd += 0.5; Q.new_middle_spd += 0.4; Q.catholics_spd += 0.3; Q.catholics_kpd += 0.2;
+            ['workers', 'unemployed', 'new_middle'].forEach(function(c) { Q[c + '_nsdap'] -= 0.6; Q[c + '_other'] -= 0.2; });
+        }
+        // the Nazis too live off the crisis, and not off the mistakes of others alone
+        Q.k_nazi_natural = 5 + Math.max(0, Q.unemployed - 8) * 1.15 + (Q.year >= 1933 ? -4 : 0);
+        if (Q.nsdap_votes > Q.k_nazi_natural) {
+            var ebb = Math.min(3, (Q.nsdap_votes - Q.k_nazi_natural) * 0.15);
+            Q.classes.forEach(function(c) { Q[c + '_nsdap'] -= ebb; });
+        }
+        // a protest vote is borrowed: above the level that the crisis explains, it slowly melts away
+        Q.k_natural = 8 + Math.max(0, Q.unemployed - 8) * 0.32 + (Q.k_councils + Q.k_rgo) * 0.12 + Q.k_media * 0.25 + (Q.k_line === 'United Front' ? 2 : 0) + (Q.k_unity ? 3 : 0) + (Q.k_gov ? 4 : 0);
+        if (Q.kpd_votes > Q.k_natural) {
+            var melt = Math.min(5, (Q.kpd_votes - Q.k_natural) * 0.2);
+            Q.workers_kpd -= melt; Q.unemployed_kpd -= melt * 0.8; Q.new_middle_kpd -= melt * 0.2; Q.catholics_kpd -= melt * 0.2;
+        }
+        if (Q.k_exhaustion < 1) Q.k_exhaustion += 0.01;
+        // red guards on the street
+        var push = Q.rfb_strength * Q.rfb_militancy / 100;
+        if (Q.k_target_sa) { Q.sa_strength -= 1.5 * push; Q.sa_militancy -= 0.002; Q.k_heat += 0.12; }
+        if (Q.k_target_sh) { Q.sh_strength -= 1.5 * push; Q.sh_militancy -= 0.002; Q.k_heat += 0.12; }
+        if (Q.k_target_state) { Q.prussian_police_loyalty -= 0.002; Q.k_heat += 0.3; Q.k_fervour += 0.3; }
+        if (Q.rfb_banned) Q.rfb_strength -= Math.max(0, (Q.rfb_strength - 60 - 12 * Q.k_apparat)) * 0.04;
+        // the line has consequences
+        if (Q.k_line === 'Third Period') { Q.kpd_relation -= 0.6; Q.k_moscow += Q.year < 1934 ? 0.3 : -0.4; Q.k_conc_dissent += 0.3; Q.k_union_dissent += 0.2; Q.k_ultra_dissent -= 0.2; }
+        if (Q.k_line === 'United Front') { Q.kpd_relation += 0.6; Q.k_moscow -= Q.year < 1934 ? 0.7 : -0.6; Q.k_ultra_dissent += 0.4; Q.k_conc_dissent -= 0.4; Q.k_autonomy += 0.05; }
+        if (Q.k_line === 'National Communism') { Q.kpd_relation -= 0.4; Q.k_conc_dissent += 0.5; Q.unemployed_kpd += 0.15; Q.unemployed_nsdap -= 0.15; Q.k_moscow += 0.1; }
+        if (Q.k_gov) { Q.k_ultra_dissent += 0.5; Q.k_gov_months = (Q.k_gov_months || 0) + 1; if (Q.in_popular_front) Q.k_gov_dissent += 0.1; }
+        ['k_center', 'k_ultra', 'k_conc', 'k_union'].forEach(function(x) { Q[x + '_dissent'] -= 0.15; });
+    }
+    if (month_passed && Q.k_soviet) {
+        // Soviet Germany: production, supply and the plots of our enemies
+        Q.k_sov_months += 1;
+        Q.k_supply += Q.k_industry * 0.11 + Q.k_harvest * 0.13 - 1.1 - (Q.k_supply - 40) * 0.035 - (Q.k_terror_white ? 0.25 : 0) + (Q.k_soviet_trade || 0) * 0.15;
+        Q.k_legit += (Q.k_supply - 50) * 0.035 + (Q.k_democracy - 5) * 0.12 - (Q.k_legit - 40) * 0.05 - Q.k_dissent_percent * 0.01;
+        Q.k_industry -= Math.max(0, Q.k_industry - 6) * 0.03; Q.k_harvest -= Math.max(0, Q.k_harvest - 5) * 0.04; Q.k_democracy -= Math.max(0, Q.k_democracy - 6) * 0.03;
+        Q.unemployed -= 0.35 * Math.min(3, Q.k_industry / 3);
+        if (Q.unemployed < 1) Q.unemployed = 1;
+        if (Q.k_terror_fascist) Q.k_plot_fascist += 0.5;
+        if (Q.k_terror_white) Q.k_plot_white += 0.45;
+        if (Q.k_terror_left) Q.k_plot_left += 0.4;
+        if (Q.k_sov_months % 6 === 0) Q.k_budget += Math.round(2 + Q.k_industry / 4);
+        }
+}
+if (Q.k_soviet) { clamp('k_supply', 0, 100); clamp('k_legit', 0, 100); clamp('k_budget', -10, 50); clamp('k_democracy', 0, 10); clamp('k_soviet_influence', 0, 6); clamp('k_cheka', 0, 10); clamp('k_industry', 0, 20); clamp('k_harvest', 0, 20); clamp('k_army', 0, 900); clamp('k_army_quality', 0, 10); ['k_supply', 'k_legit', 'k_democracy', 'k_industry', 'k_harvest', 'k_army', 'k_army_quality', 'k_cheka', 'k_soviet_influence'].forEach(function(x) { Q[x] = Math.round(Q[x] * 10) / 10; }); }
+Q.k_gov_dissent = Math.max(0, Q.k_gov_dissent);
+if (Q.k_conc_expelled) { Q.k_conc_strength = 0; Q.k_conc_dissent = 0; }
+var tot = 0, dis = 0;
+['k_center', 'k_ultra', 'k_conc', 'k_union'].forEach(function(x) { clamp(x + '_strength', 0, 1000); clamp(x + '_dissent', 0, 99); tot += Q[x + '_strength']; });
+['k_center', 'k_ultra', 'k_conc', 'k_union'].forEach(function(x) { Q[x + '_strength'] = 100 * Q[x + '_strength'] / tot; dis += Q[x + '_strength'] * Q[x + '_dissent'] / 100; });
+Q.k_dissent_percent = dis; Q.k_dissent = Math.min(0.95, dis / 100);
+clamp('k_fervour', 0, 100); clamp('k_exhaustion', 0.05, 1); clamp('k_moscow', 0, 100); clamp('k_heat', 0, 20); clamp('k_rgo', 0, 20); clamp('k_apparat', 0, 10);
+clamp('rfb_strength', 5, 5000); clamp('rfb_militancy', 0.05, 2); clamp('sa_strength', 5, 5000); clamp('sh_strength', 5, 5000); clamp('k_resources', 0, 15); clamp('k_para', 0, 12); clamp('kpd_relation', 0, 100);
+clamp('sa_militancy', 0.05, 3); clamp('sh_militancy', 0.05, 3); clamp('reichswehr_loyalty', 0, 0.95); clamp('prussian_police_loyalty', 0, 0.95); clamp('coup_progress', 0, 30);
+// the old game knows only two leaderships of the KPD
+Q.kpd_leader = Q.k_line === 'United Front' ? 'Conciliators' : 'Thälmann';
+
+// the balance of forces for a rising; shown in the sidebar and used by k_revolution
+var mass = Q.workers_kpd_normalized * 1.6 + Q.unemployed_kpd_normalized * 0.7 + (Q.kpd_truce ? Q.workers_spd_normalized * 0.7 : (Q.k_below >= 4 ? Q.workers_spd_normalized * 0.3 : 0));
+Q.k_power_rg = Math.round(Q.rfb_strength * Q.rfb_militancy * (1 - Q.k_dissent / 1.5) * (Q.k_prepared ? 1.35 : 1) * (1 + 0.08 * Q.k_weapons));
+Q.k_power_mass = Math.round(mass * (0.3 + Q.k_fervour / 70) * 1.8 * (1 + Q.k_councils * 0.06 + Q.k_rgo * 0.02) * Q.k_exhaustion);
+Q.k_power_state = Math.round(Q.reichswehr_strength * Q.reichswehr_militancy * Q.reichswehr_loyalty * 0.5 * (0.3 + 0.25 * Q.k_loyalty));
+Q.k_power_rb = Q.kpd_truce ? Math.round(Q.rb_strength * Q.rb_militancy * 0.8) : 0;
+Q.k_power = Q.k_power_rg + Q.k_power_mass + Q.k_power_state + Q.k_power_rb;
+Q.k_enemy_army = Math.round(Q.reichswehr_strength * Q.reichswehr_militancy * (1 - Math.min(0.9, Q.reichswehr_loyalty * 0.6 + 0.07 * Q.k_loyalty)) * 0.75);
+Q.k_enemy_right = Math.round((Q.sa_strength * Q.sa_militancy + Q.sh_strength * Q.sh_militancy) * (1 - 0.06 * Q.k_sabotage) * 0.75);
+Q.k_enemy_police = Math.round(Q.prussian_police_strength * Q.prussian_police_militancy * (Q.k_gov ? 0.25 : (Q.kpd_truce ? 0.35 : 0.8)));
+Q.k_enemy = Q.k_enemy_army + Q.k_enemy_right + Q.k_enemy_police;
+Q.k_odds = Math.round(100 * Q.k_power / Math.max(1, Q.k_enemy));
+
+// rounded numbers for the texts
+Q.k_rfb_s = Math.round(Q.rfb_strength); Q.k_fervour_d = Math.round(Q.k_fervour); Q.k_moscow_d = Math.round(Q.k_moscow); Q.k_heat_d = Math.round(Q.k_heat); Q.k_apparat_d = Math.round(Q.k_apparat);
+Q.unemployed_2 = Q.unemployed.toFixed(1); Q.k_dues_d = Q.k_dues.toFixed(1);
+['k_media', 'k_antifa', 'k_councils'].forEach(function(x) { Q[x] = Math.round(Q[x] * 100) / 100; });
+
+// ------------------------------------------------------------------ the newspaper
+Q.k_news = news.map(function(n) {
+    return '<details class="k_news"' + (n.open ? ' open' : '') + '><summary><b>' + n.t + '</b>' + (n.s ? '<br><small>' + n.s + '</small>' : '') + '</summary><div class="k_news_body">' + n.h + '</div></details>';
+}).join('');
+Q.k_news_n = news.length;
+var months = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+Q.k_log = Array.isArray(Q.k_log) ? Q.k_log : [];
+news.forEach(function(n) { Q.k_log.push({d: months[Q.month] + ' ' + Q.year, t: n.t + (n.s ? ' &ndash; <i>' + n.s + '</i>' : '')}); });
+if (Q.k_log.length > 40) Q.k_log = Q.k_log.slice(-40);
+Q.k_log_n = Q.k_log.length;
+
+Q.k_has_event = 0;
+for (var kid in (this.game.tagLookup.kevent || {})) {
+    var ks = scenes[kid];
+    if (ks.maxVisits !== undefined && (S.visits[kid] || 0) >= ks.maxVisits) continue;
+    if (this._runPredicate(ks.viewIf, true)) { Q.k_has_event = 1; break; }
+}
+!}
+go-to: k_events if k_has_event = 1 or k_news_n > 0; k_main if k_has_event = 0 and k_news_n = 0

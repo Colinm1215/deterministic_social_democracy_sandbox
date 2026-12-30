@@ -1,0 +1,61 @@
+title: The Comintern
+new-page: true
+is-card: true
+tags: k_party
+view-if: k_comintern_timer <= 0
+on-arrival: month_actions += 1; k_comintern_timer = 8
+card-image: img/international.jpg
+
+= The Comintern
+Confidence of Moscow: [+ k_moscow_d +]%. The representatives of the Executive Committee live in Berlin under borrowed names, and they send reports.
+
+- @delegation
+- @selfcrit
+- @independent
+- @soviet_friends
+- @brotherly
+- @k_discard
+
+
+@delegation
+title: Send a delegation of workers to the <span style="color: #750e0e;">Soviet Union</span>.
+subtitle: -1 resource
+on-arrival: k_resources -= 1; k_moscow += 5; workers_kpd += 2*(1-k_dissent); k_fervour += 2; soviet_relation += 0.5
+choose-if: k_resources >= 1
+unavailable-subtitle: Not enough resources.
+
+Twenty-four turners, miners and nurses see the Dnieper, the Bolshoi, and a crèche. One of them, a farmhand, asks to see a village. This is not in the programme.
+
+
+@selfcrit
+title: Self-criticism.
+subtitle: Restores confidence. The Conciliators suffer.
+on-arrival: k_moscow += 12; k_conc_dissent += 8; k_autonomy -= 0.7; k_center_dissent -= 3; workers_kpd -= 1
+
+The letter admits to rightist deviations, leftist deviations, and an insufficient struggle against both.
+
+
+@independent
+title: Stand up for the independence of the German party.
+subtitle: Moscow will not forget it.
+on-arrival: k_moscow -= 12; k_autonomy += 1.5; k_conc_dissent -= 10; k_union_dissent -= 6; workers_kpd += 3*(1-k_dissent); new_middle_kpd += 2; k_center_dissent += 6; kpd_relation += 3
+
+"The German workers will make the German revolution," says the resolution, "with the help of their comrades, and not on their instructions." The representative of the Executive Committee has the sentence repeated to him, twice.
+
+
+@soviet_friends
+title: League of Friends of the <span style="color: #750e0e;">Soviet Union</span>.
+subtitle: Broad and harmless.
+on-arrival: soviet_relation += 0.5; new_middle_kpd += 2*(1-k_dissent); k_culture += 0.5; k_moscow += 2
+
+Slide lectures, tractor collections, and a children's choir. The local pharmacist joins, because of the chess evenings.
+
+
+@brotherly
+title: Ask for Red Army instructors.
+subtitle: +1 paramilitary fund, better training.
+on-arrival: k_para += 1; rfb_militancy += 0.05; k_apparat += 0.5; k_heat += 1; k_autonomy -= 0.5
+choose-if: k_moscow >= 60 and year >= 1929
+unavailable-subtitle: Moscow does not trust us enough.
+
+Three commercial attachés arrive who know nothing of commerce. They are called Fred, Alfred and Max, and one of them once took a bridge at Perekop.

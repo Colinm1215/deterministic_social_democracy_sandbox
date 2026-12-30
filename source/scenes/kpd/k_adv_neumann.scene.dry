@@ -1,0 +1,44 @@
+title: Heinz Neumann
+is-pinned-card: true
+tags: k_advisor, k_ultraleft
+card-image: img/portraits/kpd/k_adv_neumann.svg
+view-if: k_adv_neumann_on = 1
+new-page: true
+
+= Heinz Neumann
+Twenty-six years old, brilliant, and fluent in Russian. In December 1927 he helped to lead the Canton Commune, which lasted three days. He coined the phrase "Beat the fascists wherever you meet them!" and he means everyone he calls a fascist.
+
+- @strike
+- @theory
+- @putsch
+- @root: Return to main
+
+
+@strike
+title: "Beat the fascists wherever you meet them!"
+subtitle: Send the fighters onto the offensive.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; sa_strength -= 0.12*rfb_strength; rfb_militancy += 0.05; strife += 1; k_heat += 2; k_fervour += 3; k_ultra_dissent -= 8
+
+For a week the storm taverns of Neukölln and Friedrichshain are visited by night. Windows, noses, and one piano are broken. Two young men on our side do not come home.
+
+
+@theory
+title: The theory of social fascism
+subtitle: Attack the SPD as the main enemy.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; workers_spd -= 3; workers_kpd += 2*(1-k_dissent); kpd_relation -= 6; k_moscow += 4; k_ultra_strength += 3
+
+His article runs to four pages. The Social Democrats are not the lesser evil but the moderate wing of fascism, he argues. The style is dazzling. In the factories, workers who share a bench with Social Democrats read it in silence.
+
+
+@putsch
+title: Prepare the comrades for insurrection
+subtitle: Raise revolutionary fervour and militancy.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; k_fervour += 5; rfb_militancy += 0.04; k_conc_dissent += 8; k_heat += 1
+
+"Whoever does not play with insurrection today," Neumann tells a closed meeting of district leaders, "will play with it badly tomorrow."

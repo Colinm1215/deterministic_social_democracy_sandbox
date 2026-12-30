@@ -1,0 +1,44 @@
+title: Arthur Ewert
+is-pinned-card: true
+tags: k_advisor, k_conciliator
+card-image: img/portraits/kpd/k_adv_ewert.svg
+view-if: k_adv_ewert_on = 1
+new-page: true
+
+= Arthur Ewert
+A saddler who became a Reichstag deputy, and the spokesman of the Conciliators. He holds that the Third Period is a slogan and not an analysis, and that a party which cannot speak to Social Democratic workers will end up speaking to itself.
+
+- @below
+- @analysis
+- @talks
+- @root: Return to main
+
+
+@below
+title: United front in the factories
+subtitle: Improve relations with SPD workers.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; kpd_relation += 5*(1-k_dissent); k_below += 1; workers_kpd += 2*(1-k_dissent); k_conc_dissent -= 8; k_moscow -= 3
+
+Joint defence committees are formed at Siemens and at the gasworks. Social Democratic shop stewards sign next to ours. Neither party headquarters is informed until the ink is dry.
+
+
+@analysis
+title: A sober analysis
+subtitle: Reduce dissent among unionists and Conciliators.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; k_conc_dissent -= 10; k_union_dissent -= 8; k_ultra_dissent += 4
+
+Ewert reads out figures: membership, turnover, factory cells. Half of all members have left within a year of joining. The room is quiet for some time.
+
+
+@talks
+title: Private talks with the SPD left
+subtitle: Improve relations with the SPD.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; kpd_relation += 7; k_moscow -= 5; left_strength += 2; k_ultra_dissent += 5
+
+Over coffee in a railway restaurant, Ewert meets two deputies of the <span style="color: #c00000;">**SPD**</span> left. They agree about the danger and disagree about 1919. It is more than has been achieved in years.

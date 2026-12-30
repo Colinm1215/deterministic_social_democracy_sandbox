@@ -1,0 +1,28 @@
+title: The First of May
+subtitle: One year of the Council Republic.
+new-page: true
+tags: kevent
+view-if: k_soviet and k_sov_months >= 11 and month = 5
+max-visits: 1
+face-image: img/kpd_march.jpg
+on-arrival: k_legit += 3
+
+= The First of May
+[? if k_legit >= 60: Nobody has been ordered to come. Two million people walk along Unter den Linden, past the tribune, with children on their shoulders. Some of the banners criticise the milk supply. ?][? if k_legit < 60 and k_legit >= 35: The factories march in closed columns. The attendance lists are kept by the shop committees. The applause is on time. ?][? if k_legit < 35: The tribune is guarded on three sides. The columns march past, and look straight ahead. ?]
+
+- @peace_speech
+- @plain_speech
+
+
+@peace_speech
+title: Speak about the future.
+on-arrival: k_ultra_dissent -= 5; k_center_dissent -= 5; k_legit += 2
+
+You describe the cities with their gardens, the six-hour day, and the sea for everybody. An old man in the third row takes off his cap, as if in church, notices it, and puts it on again.
+
+
+@plain_speech
+title: Speak about our mistakes.
+on-arrival: k_legit += 8; k_democracy += 0.5; k_center_dissent += 5; k_moscow -= 4
+
+You read out a list. It is long, and the potatoes come first. At the end there is no applause for a while. Then somebody calls out: "Go on!"

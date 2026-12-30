@@ -2,6 +2,16 @@ title: Post Event
 new-page: true
 on-arrival: {!
 
+// KPD campaign: achievements of the SPD campaign can't be earned by the computer
+if (Q.play_kpd) {
+    var protoAchieve = Object.getPrototypeOf(this).achieve;
+    this.achieve = function(name) {
+        if (String(name).indexOf('kpd_') === 0) return protoAchieve.call(this, name);
+    };
+} else if (Object.prototype.hasOwnProperty.call(this, 'achieve')) {
+    delete this.achieve;
+}
+
 if (Q.social_patriot && Q.neorevisionism && !Q.left_split && !Q.centrists_resign && !Q.reformists_resign && !Q.unions_independent) {
     this.achieve('das_grosste_aller_zelte');
 }
@@ -5135,7 +5145,7 @@ if (!(Q.year == 1928 && Q.month <= 1)) {
     }
 }
 
-if ((!dynamicMode && !historicalMode && Q.difficulty != 1) || (Q.year == 1934 && Q.month > 7) || Q.year >= 1935) {
+if ((!dynamicMode && !historicalMode && Q.difficulty != 1) || (((Q.year == 1934 && Q.month > 7) || Q.year >= 1935) && !Q.play_kpd)) {
   const achievementsKey = 'Social Democracy: An Alternate History_achievements';
   const stored = localStorage[achievementsKey];
 
@@ -5182,7 +5192,7 @@ if (this.ui && this.ui.show_portraits) {
 if (typeof window !== "undefined" && window.generateBar) {
 }
 !}
-go-to: bg_change if rubicon; events_choice if has_event = 1 and not rubicon; main if has_event = 0 and difficulty >= 0 and not rubicon; main.main_easy if has_event = 0 and difficulty < 0 and not rubicon
+go-to: k_dispatch if play_kpd; bg_change if rubicon and not play_kpd; events_choice if has_event = 1 and not rubicon and not play_kpd; main if has_event = 0 and difficulty >= 0 and not rubicon and not play_kpd; main.main_easy if has_event = 0 and difficulty < 0 and not rubicon and not play_kpd
 
 = [+ month : month +] [+ year +][? if rubicon:, Week [+ week +]?]
 

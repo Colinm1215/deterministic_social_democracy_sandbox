@@ -1,0 +1,94 @@
+title: Epilogue
+new-page: true
+is-special: false
+on-arrival: {!
+if (Q.k_end === 'councils' || Q.k_end === 'democratic') this.achieve('kpd_luxemburg');
+if (Q.k_end === 'democratic') this.achieve('kpd_andersdenkende');
+if (Q.k_end === 'plan') this.achieve('kpd_planerfuellung');
+if (Q.k_end === 'satellite' || Q.k_end === 'satellite_final') this.achieve('kpd_satellit');
+if (Q.k_end === 'hitler') this.achieve('kpd_moorsoldaten');
+if (Q.k_end === 'survive' && Q.k_gov) this.achieve('kpd_lange_marsch');
+if (Q.k_peaceful && Q.k_soviet) this.achieve('kpd_ohne_schuss');
+if (Q.k_truth) this.achieve('kpd_wahrheit');
+Q.k_win = ['councils', 'democratic', 'republic', 'plan'].indexOf(Q.k_end) >= 0 ? 1 : 0;
+!}
+
+[? if k_end = "defeat": {!<h1>Order Prevails in Berlin</h1>!} ?]
+
+[? if k_end = "defeat": The German October has been crushed. There are camps on the moors, and there are lists. In Moscow the Executive Committee finds that the line was correct and the German comrades were not up to it. In a hundred cellars, people learn by heart what may no longer be written down. ?]
+
+[? if k_end = "abstain": {!<h1>The Lesser Enemy</h1>!} ?]
+
+[? if k_end = "abstain": We let the Social Democrats fight alone, and proved that we had been right about them. They died as we had said they never would. The reaction then came for us, and there was nobody left to be right in front of. ?]
+
+[? if k_end = "hitler": {!<h1>The Peat Bog Soldiers</h1>!} ?]
+
+[? if k_end = "hitler" and k_ill = 1: The party was the first to resist, and paid for it more than anyone. Of three hundred thousand members, every second was persecuted, and tens of thousands were murdered. They wrote on walls, they printed in cellars, and hardly anyone answered. ?]
+
+[? if k_end = "hitler" and k_ill = 2: What had been impossible in the Reichstag was done in the camps. They shared bread, names and tobacco. After the war some of them wrote a manifesto together, on the back of an SS form. It began with the words: "Never again divided." ?]
+
+[? if k_end = "hitler" and k_ill = 3: "After Hitler, it is our turn." It took twelve years, and fifty million dead. ?]
+
+[? if k_end = "hitler" and k_ill = 4: In Paris they founded committees for a People's Front. In Moscow, the Hotel Lux emptied from floor to floor, night after night. More members of the old Politburo died there than under Hitler. ?]
+
+[? if k_end = "coup": {!<h1>The End of the Council Republic</h1>!} ?]
+
+[? if k_end = "coup" and k_coup_who == "fascist": The swastika flies over the Reichstag, and the new rulers have learned from the old ones how to keep files. ?][? if k_end = "coup" and k_coup_who == "white": The Free Republic promises elections within a year. There will be a trial first. Some of us will be able to say in court that we had wished for something else. ?][? if k_end = "coup" and k_coup_who == "left": The new Council Republic begins with the words of the old one. On the first day, all offices are to be rotated. On the second, an exception is made. ?]
+
+[? if k_end = "satellite" or k_end = "satellite_final": {!<h1>Fraternal Greetings</h1>!} ?]
+
+[? if k_end = "satellite": The People's Republic of Germany is recognised by Moscow within the hour. The radio plays solemn music. The Chairman's portrait remains on the walls until Friday. ?][? if k_end = "satellite_final": Germany has friends: at every ministry, one sits at the side table and takes notes. On paper we are the second Soviet power on earth. On paper we are many things. Comrades disappear now and then, and return as resolutions. ?]
+
+[? if k_end = "supervised": {!<h1>The Ballot Box</h1>!} ?]
+
+[? if k_end = "supervised": Under the eyes of French officers, the Germans vote. The parties of the councils receive [+ k_legit_d +] votes out of a hundred. [? if k_legit >= 50: The observers have the count repeated, twice. Then they go home, and the republic stays, with a new flag on which nobody can agree. ?][? if k_legit < 50: The new government abolishes the councils, but not the seven-hour day. It does not dare to. ?] ?]
+
+[? if k_end = "invasion": {!<h1>The Peace of Compiègne</h1>!} ?]
+
+[? if k_end = "invasion": Germany is divided into zones of occupation. The estates get their squires back, and the factories their owners. In the Ruhr, a French sentry finds a slogan on the wall each morning. He has stopped reporting it. His father was at the Commune. ?]
+
+[? if k_end = "barracks": {!<h1>Barracks Socialism</h1>!} ?]
+
+[? if k_end = "barracks": The republic has survived. It has a flag, an anthem, and a wall of posters behind which one can no longer see the street. People go to work, and lower their voices. In the archive lies a request from 1919 that freedom should always be the freedom of those who think differently. It is stamped: "Not to be lent out." ?]
+
+[? if k_end = "plan": {!<h1>The Plan Has Been Fulfilled</h1>!} ?]
+
+[? if k_end = "plan": One hundred and eleven per cent. There is no unemployment; every flat has a bath; the motorways lead from the steelworks to the steelworks. Nobody goes hungry, and nobody is asked. Delegations from all over the world admire the railway stations. ?]
+
+[? if k_end = "republic": {!<h1>A Republic Like No Other</h1>!} ?]
+
+[? if k_end = "republic": It is neither the kingdom of freedom nor a barracks. The trams run, and the councils argue. Shoes come in three models. Half of the promises have been kept, which is more than any German government has achieved, and the other half is being reported on every Thursday. ?]
+
+[? if k_end = "councils": {!<h1>Rosa's Republic</h1>!} ?]
+
+[? if k_end = "councils": In Friedrichsfelde stands a simple stone. On every second Sunday in January, delegations from Vienna, Lyon, Prague, Turin and Detroit come to see how it is done: how a factory votes, how a delegate is recalled, how a people reads its own budget. "Slowly," they are told. "With many interruptions. You will have to bring chairs." ?]
+
+[? if k_end = "democratic": {!<h1>Freedom of Those Who Think Differently</h1>!} ?]
+
+[? if k_end = "democratic": The Communists have won power, lost elections, and won them again. The economy belongs to everyone. The newspapers belong to those who write them. On the desk of the Chairwoman lies the resignation of her government, which had been voted out on Sunday, and beneath it, a note from her predecessor: "The coffee machine sticks. Good luck, comrade." ?]
+
+[? if k_end = "survive": {!<h1>The Mole Digs On</h1>!} ?]
+
+[? if k_end = "survive" and k_gov: The workers' government has lasted for [+ k_gov_months +] months, and has carried out [+ k_reforms +] reforms. It is not the revolution. But in Wedding there is milk in the schools, and no one has come at night. Some of our comrades say that this is a betrayal. Others say that they would like to go on betraying for a while. ?][? if k_end = "survive" and not k_gov: We hold [+ kpd_r +]% of the seats, eleven newspapers, and an unbroken conviction. Fascism has not won. We have a share in this, and argue about how large it is. The revolution has been postponed, not cancelled. ?]
+
+= What Became of Them
+
+[? if k_adv_thalmann_on or k_leader = "Thälmann": **Ernst Thälmann** [? if k_win: resigned from all offices in his fifty-fifth year, and could be seen in the port of Hamburg, talking shop with the crane drivers. ?][? if k_end = "survive": continued to lead the party. His sentences did not improve, but the halls stayed full. ?][? if not k_win and k_end != "survive": spent eleven years in solitary confinement. He was never told that he had been asked for in exchange, nor that the offer was let drop. ?] ?]
+
+**Clara Zetkin** [? if k_win: was the first to be buried in the new cemetery of the republic. A million people followed the coffin. ?][? if not k_win: died near Moscow. <span style="color: #8B0000;">Stalin</span> helped to carry the urn, and Krupskaya cried. ?]
+
+**Willi Münzenberg** [? if k_autonomy >= 4 or k_end = "democratic" or k_end = "councils": founded three more newspapers, one of them against the government. ?][? if k_autonomy < 4 and k_end != "democratic" and k_end != "councils": broke with Moscow and was found in a French wood in 1940, with a rope around his neck. ?]
+
+**Heinz Neumann** [? if k_moscow_break or k_autonomy >= 5: stayed in Berlin, and wrote a brilliant, malicious history of the party. ?][? if not k_moscow_break and k_autonomy < 5: was shot in Moscow in 1937. His wife learned of it years later, from a file. ?]
+
+**Walter Ulbricht** [? if k_end = "satellite" or k_end = "satellite_final" or k_end = "barracks" or k_end = "plan": became Chairman. Nobody could later say when it had been decided. ?][? if k_end != "satellite" and k_end != "satellite_final" and k_end != "barracks" and k_end != "plan": administered something, somewhere, very correctly. ?]
+
+- @k_achievements
+- @k_library
+- @the_end
+
+@the_end
+title: End the game.
+game-over: true
+
+*"I was, I am, I shall be!"* &mdash; Rosa Luxemburg, 14 January 1919

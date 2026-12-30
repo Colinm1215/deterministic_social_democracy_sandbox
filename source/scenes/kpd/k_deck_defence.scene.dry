@@ -1,0 +1,6 @@
+title: Defence of the Revolution
+view-if: k_soviet = 1
+card-image: img/barricades.jpg
+is-deck: true
+
+- #k_def

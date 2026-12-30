@@ -1,0 +1,44 @@
+title: Ernst Torgler
+is-pinned-card: true
+tags: k_advisor, k_nonfactional
+card-image: img/portraits/kpd/k_adv_torgler.svg
+view-if: k_adv_torgler_on = 1
+new-page: true
+
+= Ernst Torgler
+The chairman of our Reichstag group. A courteous commercial clerk whom even conservatives greet in the corridor, and the best parliamentary speaker we have.
+
+- @tribune
+- @deals
+- @inquiry
+- @root: Return to main
+
+
+@tribune
+title: The tribune of the people
+subtitle: Use the Reichstag as a platform.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; workers_kpd += 1; unemployed_kpd += 2*(1-k_dissent); new_middle_kpd += 2*(1-k_dissent); k_parliament += 1
+
+He reads out the salary of a coal director, and then the diet of a miner's child. He reads both in the same tone. The President of the Reichstag forgets to ring his bell.
+
+
+@deals
+title: Corridor talks
+subtitle: Improve relations with the SPD and calm the police.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; kpd_relation += 4; k_heat -= 2; k_ultra_dissent += 4
+
+Torgler plays cards with men from all parties. He loses on purpose, and learns a great deal.
+
+
+@inquiry
+title: A committee of inquiry
+subtitle: Expose the paramilitaries of the right.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; sa_strength -= 15; sh_strength -= 15; pro_republic += 1; workers_nsdap -= 1
+
+Letters, receipts and one very stupid photograph are laid before the committee. The industrialists concerned have no recollection.

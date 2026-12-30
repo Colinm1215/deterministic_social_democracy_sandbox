@@ -1,0 +1,42 @@
+title: People's Commissar for Labour
+new-page: true
+is-card: true
+tags: k_govt
+view-if: k_g_labour_timer <= 0
+on-arrival: month_actions += 1; k_g_labour_timer = 6
+card-image: img/workers.jpg
+
+= People's Commissar for Labour
+The first Communists ever to sit in a German ministry find the doormen polite and the files missing. The workers expect results by Friday.
+
+Coalition dissent: [+ k_gov_dissent : coalition_dissent +]
+
+- @hours
+- @wages
+- @arbitration
+- @k_discard
+
+
+@hours
+title: The seven-hour day with full pay.
+subtitle: The <span style="color: #c00000;">**SPD**</span> right will object.
+on-arrival: workers_kpd += 7*(1-k_dissent); workers_spd += 2; unemployed -= 1.5; k_reforms += 1; k_gov_dissent += 1; capital_strike_progress += 1.5; k_hours = 1; k_fervour += 2
+view-if: k_hours = 0
+
+The factory sirens go at three. In Essen people stand in the street and do not know what to do with the daylight.
+
+
+@wages
+title: Repeal all wage cuts made by decree.
+on-arrival: workers_kpd += 6*(1-k_dissent); workers_spd += 3; labor_dissent -= 5; k_reforms += 1; budget -= 1; capital_strike_progress += 1; inflation += 1; k_wages = 1
+view-if: k_wages = 0
+
+One line in the Law Gazette repeals two years. The associations of industry call it the end of the economy, as they did in 1889, in 1905 and in 1918.
+
+
+@arbitration
+title: State arbitration in favour of the workers.
+subtitle: Moderate and effective.
+on-arrival: workers_kpd += 3*(1-k_dissent); workers_spd += 3; k_rgo += 1; k_gov_dissent -= 0.5; kpd_relation += 2; capital_strike_progress += 0.5
+
+The arbitrator is a former lathe operator. He asks the employers whether they have brought their books, and then whether they have brought the real ones.

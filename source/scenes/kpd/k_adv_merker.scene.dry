@@ -1,0 +1,44 @@
+title: Paul Merker
+is-pinned-card: true
+tags: k_advisor, k_unionist
+card-image: img/portraits/kpd/k_adv_merker.svg
+view-if: k_adv_merker_on = 1
+new-page: true
+
+= Paul Merker
+A waiter who organised the hotel and restaurant workers, and head of the union department. Merker runs the Revolutionary Union Opposition, and believes that the old unions can be conquered or must be replaced.
+
+- @rgo
+- @wildcat
+- @unionfraction
+- @root: Return to main
+
+
+@rgo
+title: Red lists for the works councils
+subtitle: Strengthen the <span style="color: #8B0000;">**RGO**</span>.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; k_rgo += 2; workers_kpd += 2*(1-k_dissent); kpd_relation -= 3; labor_dissent += 4
+
+At Leuna and in the Ruhr mines, the red lists stand against the lists of the free unions. In some plants we win. In others the bosses win, because there were two lists.
+
+
+@wildcat
+title: Support a wildcat strike
+subtitle: Fervour and factory councils. Costs 1 resource.
+choose-if: advisor_action_timer = 0 and (k_resources >= 1)
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?] [? if k_resources < 1: The strike fund is empty. ?]
+on-arrival: advisor_action_timer = 6; k_resources -= 1; k_fervour += 4; k_councils += 1; workers_kpd += 3*(1-k_dissent); k_heat += 1
+
+Eleven thousand metalworkers walk out without asking their union. The strike kitchen serves pea soup for nineteen days.
+
+
+@unionfraction
+title: Work inside the ADGB
+subtitle: Calm the unionists and improve ties with the SPD.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; k_union_dissent -= 12; kpd_relation += 4; k_ultra_dissent += 5
+
+Merker lets the comrades keep their old union books. "Lenin went into the most reactionary unions," he says. "You can go to a meeting on a Thursday."

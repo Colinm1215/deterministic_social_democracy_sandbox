@@ -1,0 +1,46 @@
+title: Ernst Thälmann
+is-pinned-card: true
+tags: k_advisor, k_centrist
+card-image: img/portraits/ThälmannErnst.jpg
+view-if: k_adv_thalmann_on = 1
+new-page: true
+
+= Ernst Thälmann
+"Teddy", the transport worker from Hamburg, has chaired the party since 1925. He is no theoretician. But workers believe him, because he speaks as they do, and Moscow trusts him, because he listens.
+
+- @speech
+- @discipline
+- @agenda
+- @root: Return to main
+
+
+@speech
+title: Teddy speaks
+subtitle: Rally the workers and the unemployed.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; workers_kpd += 3*(1-k_dissent); unemployed_kpd += 3*(1-k_dissent); k_fervour += 3; k_center_strength += 2
+
+In a hall thick with tobacco smoke, Thälmann speaks for two hours without notes. His sentences lose their way. Nobody minds. When he raises his fist, eight thousand fists rise with it.
+
+
+@discipline
+title: Iron discipline
+subtitle: Reduce dissent across the party.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; k_center_dissent -= 10; k_ultra_dissent -= 6; k_union_dissent -= 6; k_conc_dissent -= 3; k_moscow += 2
+
+A circular from the Central Committee reminds every cell that decisions of the congress are binding on all. Three district secretaries are transferred. The grumbling moves from the meeting halls to the kitchens.
+
+
+@agenda
+title: Clear the desk
+subtitle: Removes all cards from the hand.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: {!
+Q.advisor_action_timer = 6; this.state.currentHands['k_main'] = [];
+!}
+
+Everything on the desk goes into the drawer. The secretary has seen this before, and has already labelled the drawer.

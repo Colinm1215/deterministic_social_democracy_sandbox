@@ -1,0 +1,50 @@
+title: Women and Paragraph 218
+new-page: true
+is-card: true
+tags: k_party
+view-if: k_women_card_timer <= 0
+on-arrival: month_actions += 1; k_women_card_timer = 8
+card-image: img/workers_3.jpg
+
+= Women and Paragraph 218
+"Your body belongs to you!" Every year, hundreds of thousands of women risk prison and death on kitchen tables. No other party speaks about it as we do, and in our own ranks the subject embarrasses many comrades.
+
+- @p218
+- @league
+- @housewives
+- @party_women
+- @k_discard
+
+
+@p218
+title: A campaign against Paragraph 218.
+subtitle: The bourgeois parties and the Church will be outraged.
+on-arrival: k_women += 1; workers_kpd += 3*(1-k_dissent); new_middle_kpd += 3*(1-k_dissent); unemployed_kpd += 2*(1-k_dissent); catholics_kpd -= 2; z_relation -= 4; k_fervour += 1; womens_rights += 0.1
+
+Friedrich Wolf, a doctor, writes a play called *Cyankali*. He is arrested in Stuttgart and released after mass protests. The play runs for a hundred nights.
+
+
+@league
+title: The Red Women's and Girls' League.
+subtitle: -1 resource
+on-arrival: k_resources -= 1; k_women += 1.5; workers_kpd += 3*(1-k_dissent); rfb_strength += 5
+choose-if: k_resources >= 1
+unavailable-subtitle: Not enough resources.
+
+Women who scrub offices from four to seven in the morning meet at eight in the evening. They fix the agenda quickly. They are used to finishing on time.
+
+
+@housewives
+title: The politics of the price of bread.
+subtitle: Delegate conferences of housewives.
+on-arrival: k_women += 1; catholics_kpd += 2*(1-k_dissent); unemployed_kpd += 2*(1-k_dissent); k_unemployed_movement += 0.25; k_below += 0.25
+
+The conference compares the price of margarine in eleven districts. It then marches to the town hall with the margarine.
+
+
+@party_women
+title: Women into the leadership.
+subtitle: A test for our own comrades.
+on-arrival: k_women += 1; k_center_dissent += 3; k_conc_dissent -= 5; workers_kpd += 1; new_middle_kpd += 1
+
+The quota is adopted without a vote against. The coffee is now made by the comrade treasurer, and is much worse.

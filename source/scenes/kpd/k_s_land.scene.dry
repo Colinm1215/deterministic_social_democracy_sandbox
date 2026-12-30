@@ -1,0 +1,51 @@
+title: The Villages
+new-page: true
+is-card: true
+tags: k_sov
+view-if: k_s_land_timer <= 0
+on-arrival: month_actions += 1; k_s_land_timer = 5
+card-image: img/tractors.jpg
+
+= The Villages
+"The city wants bread, and sends us leaflets." Harvest: [+ k_harvest +].
+
+- @tractors
+- @prices
+- @collectives
+- @volunteers
+- @k_discard
+
+
+@tractors
+title: Tractor stations.
+subtitle: -1 state funds
+on-arrival: k_budget -= 1; k_harvest += 1.5; k_legit += 2; rural_kpd += 3
+choose-if: k_budget >= 1
+unavailable-subtitle: Not enough state funds.
+
+The first tractor in Klein Zicker gets a garland, a name, and a dent.
+
+
+@prices
+title: Fair prices for the farmers.
+subtitle: -1 state funds
+on-arrival: k_budget -= 1; k_supply += 6; k_harvest += 0.5; k_legit += 3; k_plot_white -= 1; k_union_dissent += 2
+choose-if: k_budget >= 1
+unavailable-subtitle: Not enough state funds.
+
+The farmers sell. It turns out that this was the whole secret.
+
+
+@collectives
+title: Force the pace of collectivisation.
+subtitle: The Moscow model.
+on-arrival: k_supply += 9; k_harvest -= 2.5; k_legit -= 9; k_moscow += 9; k_plot_white += 2; k_autonomy -= 0.5; rural_kpd -= 8; k_ultra_dissent -= 6
+
+In spring there are forty thousand co-operatives on paper. In autumn there are very few pigs.
+
+
+@volunteers
+title: Harvest volunteers from the cities.
+on-arrival: k_supply += 5; k_legit += 1; k_culture += 1; k_union_dissent += 2
+
+Students, bus conductors and an entire opera chorus cut rye near Prenzlau. They cut it badly, but in four voices.

@@ -1,0 +1,44 @@
+title: Hermann Remmele
+is-pinned-card: true
+tags: k_advisor, k_ultraleft
+card-image: img/portraits/kpd/k_adv_remmele.svg
+view-if: k_adv_remmele_on = 1
+new-page: true
+
+= Hermann Remmele
+A metalworker and veteran of the USPD, with a loud voice and a long memory. Remmele has stood on the left of every party he belonged to. He edits the theoretical journal, and wants a mass self-defence league to replace the banned fighters.
+
+- @kampfbund
+- @sovietstar
+- @remmele_war
+- @root: Return to main
+
+
+@kampfbund
+title: Fighting League against Fascism
+subtitle: Build a legal replacement for the RFB.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; rfb_strength += 30*(1-k_dissent); k_heat += 1; k_apparat += 0.3
+
+The new league has no uniforms, no drums and no history. The police recognise most of its members anyway, and greet them by name.
+
+
+@sovietstar
+title: "The Soviet Union: yes or no?"
+subtitle: A pamphlet on the first Five-Year Plan.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; workers_kpd += 2*(1-k_dissent); unemployed_kpd += 3*(1-k_dissent); k_moscow += 4
+
+There is no unemployment in Magnitogorsk. The pamphlet does not mention what else there is not.
+
+
+@remmele_war
+title: The perspective of civil war
+subtitle: The Red Guards gain fighters and militancy.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; rfb_strength += 15; rfb_militancy += 0.04; k_fervour += 2; k_center_dissent += 3
+
+Remmele insists that the street fighting of today is the first form of the civil war of tomorrow. The young comrades agree with him. They generally do.

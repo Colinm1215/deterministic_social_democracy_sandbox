@@ -1,0 +1,269 @@
+title: The Congress of Councils
+new-page: true
+set-bg: img/spartakus.jpg
+audio: shuffle music/1930_1933/Internationale-de_normalized.ogg music/1930_1933/Einheitsfrontlied.mp3 music/1928_1933/ZurSonne_zurFreiheit.mp3 music/1930_1933/Nation_building.mp3
+max-visits: 1
+on-arrival: {!
+Q.k_soviet = 1; Q.k_war = 0; Q.k_gov = 0; Q.k_gov_lead = 0; Q.rubicon = 0;
+Q.in_left_front = 0; Q.in_popular_front = 0; Q.spd_in_government = 0; Q.spd_toleration = 0;
+Q.chancellor = 'None'; Q.chancellor_party = 'KPD'; Q.president = 'None'; Q.president_ideology = 'Left'; Q.prussia_leader = 'None';
+Q.next_election_time = 9999; Q.next_election_year = 9999; Q.next_election_year_prussia = 9999; Q.next_election_time_prussia = 9999;
+Q.k_ruin = Q.k_ruin || 0;
+Q.k_sov_start = Q.time; Q.k_sov_months = 0;
+Q.k_supply = Math.round(56 - Q.k_ruin * 1.6 + (Q.k_peasants || 0) * 2);
+Q.k_legit = Math.round(38 + (Q.workers_kpd_normalized || 0) * 0.35 + (Q.kpd_relation >= 60 ? 10 : 0) + (Q.k_peaceful ? 8 : 0) - (Q.k_red_terror ? 8 : 0) + (Q.k_mercy ? 4 : 0));
+Q.k_budget = 6; Q.k_democracy = 5; Q.k_industry = Math.max(2, Math.round(5 - Q.k_ruin / 4 + Q.k_councils / 6)); Q.k_harvest = 4 + Math.min(2, Math.round((Q.k_peasants || 0) / 3));
+Q.k_army = Math.round(Math.min(300, Q.rfb_strength * 0.6 + 60)); Q.k_army_quality = Math.round(2 + Q.k_loyalty * 0.7 + Q.rfb_militancy);
+Q.k_cheka = 1 + Math.round(Q.k_apparat / 4); Q.k_soviet_influence = Q.k_aid_debt ? 1 : 0; Q.k_soviet_trade = 0; Q.k_soviet_base = 0;
+Q.k_terror_fascist = 0; Q.k_terror_white = 0; Q.k_terror_left = 0;
+Q.k_plot_fascist = 0; Q.k_plot_white = 0; Q.k_plot_left = 0;
+Q.k_inv_fascist = 0; Q.k_inv_white = 0; Q.k_inv_left = 0;
+Q.k_white_time = Q.time + 8; Q.k_fascist_time = Q.time + 4; Q.k_aid_time = Q.time + 6;
+Q.k_invasion_time = Q.time + 20; Q.k_invasion_over = 0;
+Q.k_constitution = 'provisional'; Q.k_con_seen = 0; Q.k_multi = 0;
+Q.k_center_dissent *= 0.4; Q.k_ultra_dissent *= 0.4; Q.k_conc_dissent *= 0.4; Q.k_union_dissent *= 0.4;
+this.state.currentHands['k_main'] = [];
+Q.unemployed = Math.min(Q.unemployed, 30) ;
+Q.month_actions = 0;
+if (typeof document !== 'undefined' && document.getElementById('emergency_tab')) document.getElementById('emergency_tab').style.display = 'none';
+!}
+go-to: menu
+
+= The Congress of Councils, [+ year +]
+
+We have done it. The delegates sit in the plenary hall of the Reichstag, in overalls, field grey and Sunday suits. Someone has hung a red cloth over the eagle, a little crooked. [? if k_peaceful: No shot has been fired. Nobody knows quite how to celebrate a revolution that began with a vote. ?][? if not k_peaceful: Many seats are empty, with flowers on the desks. ?]
+
+The German Socialist Council Republic has been proclaimed. What it will be must now be decided.
+
+@menu
+
+- @president
+- @parties
+- @chamber
+- @judges
+- @banks
+- @land
+- @army
+- @church
+- @women
+- @done
+
+@president
+title: The old rulers.
+max-visits: 1
+on-arrival: k_con_seen += 1
+
+What is to be done with the President, the generals, and the houses of Hohenzollern, Wittelsbach, Krupp and Thyssen?
+
+- @pres_exile
+- @pres_trial
+- @pres_shot
+
+@pres_exile
+title: Exile and expropriation.
+subtitle: The Conciliators approve.
+on-arrival: k_conc_strength += 6; k_budget += 1; k_invasion_time += 2; k_legit += 3
+go-to: menu
+
+A sealed train leaves for Doorn. It is the second German sealed train to make history, and it travels in the opposite direction.
+
+@pres_trial
+title: Public trials before a people's court.
+subtitle: The apparatus approves.
+on-arrival: k_center_strength += 6; k_legit += 5; k_budget += 1
+go-to: menu
+
+For three weeks, the radio broadcasts the files. The accused say that they do not remember. The files do.
+
+@pres_shot
+title: Revolutionary justice.
+subtitle: The ultra-left approves. The world is horrified.
+on-arrival: k_ultra_strength += 8; k_cheka += 1; k_invasion_time -= 3; k_democracy -= 1; k_red_terror = 1; k_budget += 1; k_legit -= 2
+go-to: menu
+
+It is done at dawn, in a riding school. The photographer is told to go home.
+
+@parties
+title: The political parties.
+max-visits: 1
+on-arrival: k_con_seen += 1
+
+Rosa Luxemburg warned that without a free struggle of opinion, life dies out in every public institution. Lenin gave another answer. Delegates of the <span style="color: #c00000;">**SPD**</span> left, the <span style="color: #9B0000;">**SAPD**</span> and the independent councils sit in the hall, and wait.
+
+- @one_party
+- @soviet_parties
+- @all_parties
+
+@one_party
+title: Only the Communist Party.
+subtitle: Easy to govern, harder to know what is going on.
+choose-if: k_center_strength + k_ultra_strength >= 45
+unavailable-subtitle: The Congress would not vote for it.
+on-arrival: k_constitution = "one-party state"; k_multi = 0; k_democracy -= 3; k_cheka += 1; k_moscow += 10; k_white_time -= 4; k_legit -= 6; k_conc_dissent += 25; k_union_dissent += 10; k_autonomy -= 0.5
+go-to: menu
+
+The vote is taken by show of hands, and the hands are counted by the presidium. A Social Democrat from Kiel who fought at our side for six weeks takes his cap and leaves.
+
+@soviet_parties
+title: All parties that stand on the ground of the councils.
+subtitle: Socialists of every kind. Bourgeois parties are banned.
+on-arrival: k_constitution = "council democracy"; k_multi = 1; k_democracy += 2; k_legit += 6; k_conc_dissent -= 10; k_union_dissent -= 10; k_ultra_dissent += 10; k_moscow -= 8; k_autonomy += 1; kpd_relation += 15
+go-to: menu
+
+Four parties sign the Council Constitution. In the corridor their secretaries immediately quarrel about the allocation of rooms. Somebody remarks that this is what freedom sounds like.
+
+@all_parties
+title: Freedom for all parties that lay down their arms.
+subtitle: The boldest course.
+choose-if: k_conc_strength + k_union_strength >= 30 or kpd_relation >= 70
+unavailable-subtitle: The Congress would not vote for it.
+on-arrival: k_constitution = "socialist democracy"; k_multi = 2; k_democracy += 4; k_legit += 10; k_white_time += 14; k_invasion_time += 4; k_ultra_dissent += 25; k_center_dissent += 12; k_moscow -= 18; k_autonomy += 2; k_plot_fascist += 1
+go-to: menu
+
+"Freedom only for the supporters of the government is no freedom at all." The sentence is read out in full. There is a long silence, and then applause that starts at the back.
+
+@chamber
+title: The Reichstag.
+max-visits: 1
+on-arrival: k_con_seen += 1; k_democracy += 0.5
+go-to: menu
+
+The Reichstag is dissolved for good. The Congress of Councils becomes the highest power in the land. Every delegate can be recalled by those who sent him. In the first week, eleven are.
+
+@judges
+title: The judges.
+max-visits: 1
+on-arrival: k_con_seen += 1
+
+They sent our comrades to prison for poems.
+
+- @judges_new
+- @judges_old
+
+@judges_new
+title: Dismiss them all. Elect people's judges.
+subtitle: -1 state funds
+on-arrival: k_budget -= 1; k_legit += 5; k_democracy += 0.5; k_plot_white += 0.5
+go-to: menu
+
+The new judge in Moabit is a midwife. Her sentences are short, and are generally regarded as fair.
+
+@judges_old
+title: Keep those who swear loyalty.
+subtitle: Order and experience.
+on-arrival: k_plot_fascist += 1; k_plot_white += 1; k_budget += 1
+go-to: menu
+
+They swear. It is the third constitution they have sworn to, and they know the wording.
+
+@banks
+title: The banks and great enterprises.
+max-visits: 1
+on-arrival: k_con_seen += 1
+
+- @banks_seize
+- @banks_partial
+
+@banks_seize
+title: Expropriate without compensation.
+subtitle: +4 state funds. Capital flees, and foreign powers take note.
+on-arrival: k_budget += 4; k_industry -= 1; k_legit += 4; k_invasion_time -= 2; k_union_dissent -= 5; workers_kpd += 4
+go-to: menu
+
+The safes are opened. In one there is only a railway ticket to Zürich, unused. Its owner was in a hurry and took the car.
+
+@banks_partial
+title: Banks, coal and steel first. The rest will be controlled.
+subtitle: +2 state funds, and production continues.
+on-arrival: k_budget += 2; k_industry += 1; k_ultra_dissent += 10; k_invasion_time += 1
+go-to: menu
+
+The owner of a button factory in Lüdenscheid continues to manage it, under the eyes of nineteen button makers. Both sides learn something.
+
+@land
+title: The land.
+max-visits: 1
+on-arrival: k_con_seen += 1
+
+- @land_peasants
+- @land_collective
+
+@land_peasants
+title: The land to those who work it.
+on-arrival: k_harvest += 1; k_supply += 4; k_legit += 4; rural_kpd += 8; k_ultra_dissent += 5
+go-to: menu
+
+A hundred thousand new farms are measured with ropes. In Mecklenburg the priest rings the bells without being asked.
+
+@land_collective
+title: The estates become state farms.
+subtitle: Feeds the cities, disappoints the villages.
+on-arrival: k_supply += 10; k_harvest -= 1; rural_kpd -= 4; k_center_dissent -= 4; k_moscow += 5
+go-to: menu
+
+The manor becomes a school for tractor drivers. The labourers get a wage, a canteen, and the feeling that they have moved from one squire to another.
+
+@army
+title: The armed forces.
+max-visits: 1
+on-arrival: k_con_seen += 1
+
+The Reichswehr no longer exists. The <span style="color: #8B0000;">Red Guards</span> do not wish to give up their rifles.
+
+- @army_red
+- @army_militia
+
+@army_red
+title: A regular <span style="color: #8B0000;">Red Army</span>, with trained officers.
+on-arrival: k_army += 60; k_army_quality += 2; k_budget -= 1; k_ultra_dissent += 5; k_plot_fascist += 0.5
+go-to: menu
+
+Beside every commander stands a commissar. In the good units they play chess with each other.
+
+@army_militia
+title: A workers' militia with elected officers.
+on-arrival: k_army += 110; k_army_quality -= 1; k_democracy += 1; k_legit += 3; k_ultra_dissent -= 8
+go-to: menu
+
+The rifle hangs next to the clocking-in card. Drill is on Thursday, unless the shift changes.
+
+@church
+title: The churches.
+max-visits: 1
+on-arrival: k_con_seen += 1
+
+- @church_separate
+- @church_fight
+
+@church_separate
+title: Separate Church and State, and leave the faithful in peace.
+on-arrival: k_legit += 5; k_white_time += 2; k_budget += 1; catholics_kpd += 3
+go-to: menu
+
+The bishop of Münster protests in a letter that is printed in full. He had expected martyrdom, and is a little out of step.
+
+@church_fight
+title: Close the monasteries, confiscate their property.
+subtitle: +2 state funds
+on-arrival: k_budget += 2; k_legit -= 7; k_white_time -= 3; catholics_kpd -= 6; k_ultra_dissent -= 6
+go-to: menu
+
+In the Eifel, women with pitchforks stand at the convent gate. The commander telephones Berlin to ask what he should do. Berlin does not know either.
+
+@women
+title: The rights of women.
+max-visits: 1
+on-arrival: k_con_seen += 1; k_legit += 4; k_women += 1; womens_rights += 2; k_industry += 0.5
+go-to: menu
+
+Paragraph 218 falls without debate, and with it the obedience of wives, the inferiority of children born outside marriage, and wages that stop at two thirds. An old woman asks for the floor. She says that she has waited since 1889, and now does not know what to say.
+
+@done
+title: The Congress is closed.
+view-if: k_con_seen >= 6
+on-arrival: k_constitution = "council democracy" if k_constitution == "provisional"; k_multi = 1 if k_constitution == "council democracy"
+achievement: kpd_raetedeutschland
+
+At the end, they sing. Then they go to work, because it is Monday.
+
+- @root: The Council of People's Commissars convenes.

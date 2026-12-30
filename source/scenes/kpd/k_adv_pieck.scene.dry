@@ -1,0 +1,44 @@
+title: Wilhelm Pieck
+is-pinned-card: true
+tags: k_advisor, k_centrist
+card-image: img/portraits/kpd/k_adv_pieck.svg
+view-if: k_adv_pieck_on = 1
+new-page: true
+
+= Wilhelm Pieck
+A carpenter from Guben, and a founder of the party. Pieck was arrested together with Luxemburg and Liebknecht in January 1919, and walked away alive, a fact his enemies like to mention. He is genial, tireless, and a survivor.
+
+- @aid
+- @mediate
+- @moscow
+- @root: Return to main
+
+
+@aid
+title: Red Aid campaign
+subtitle: Collect money for political prisoners. +1 resource.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; k_resources += 1; workers_kpd += 1; k_heat -= 1
+
+The Red Aid collects groschen in front of factory gates for the families of the imprisoned. Lawyers are paid, children are sent to homes in Worpswede and Elgersburg. Even some Social Democrats drop a coin in the box.
+
+
+@mediate
+title: Mediate between the factions
+subtitle: Reduce dissent among the Conciliators and the ultra-left.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; k_conc_dissent -= 10; k_ultra_dissent -= 10
+
+Pieck invites both sides to his flat, serves potato soup, and lets them shout until midnight. By the end they still disagree, but they have agreed on a resolution.
+
+
+@moscow
+title: Travel to Moscow
+subtitle: Improve relations with the Comintern.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; k_moscow += 8; k_autonomy -= 0.3
+
+Pieck returns from the Hotel Lux with a cold, a fur hat, and the assurance that the comrades in the Executive Committee have full confidence in the German party.

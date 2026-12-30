@@ -1,0 +1,47 @@
+title: A New Society
+new-page: true
+is-card: true
+tags: k_govt
+view-if: k_g_social_timer <= 0
+on-arrival: month_actions += 1; k_g_social_timer = 8
+card-image: img/workers_3.jpg
+
+= A New Society
+Laws that lay in drawers for a generation can suddenly be passed before lunch.
+
+- @p218
+- @welfare
+- @schools
+- @courts
+- @k_discard
+
+
+@p218
+title: Repeal Paragraph 218.
+subtitle: Also Paragraph 175.
+on-arrival: k_218 = 1; abortion_rights = 1; repealed_175 = 1; womens_rights += 1; workers_kpd += 3; new_middle_kpd += 5*(1-k_dissent); new_middle_spd += 2; catholics_kpd -= 4; z_relation -= 8; k_women += 1; k_reforms += 1
+view-if: k_218 = 0
+
+In the women's prison of Barnimstrasse, eleven cells are empty by the evening.
+
+
+@welfare
+title: Restore and extend social insurance.
+subtitle: -1 budget
+on-arrival: budget -= 1; welfare += 1; unemployed_kpd += 5*(1-k_dissent); unemployed_spd += 4; workers_spd += 2; k_gov_dissent -= 1; kpd_relation += 2; k_reforms += 1; unemployed_nsdap -= 3
+
+Pensions, sick pay, maternity leave. The official at window four reads the new scale, and asks a colleague to pinch him.
+
+
+@schools
+title: Unified secular schools.
+on-arrival: catholics_kpd -= 3; new_middle_kpd += 4*(1-k_dissent); k_culture += 1; k_reforms += 0.5; z_relation -= 5; kpd_relation += 1
+
+Karl Marx School in Neukölln becomes the model for the Reich. A thousand village teachers learn that they no longer have to play the organ.
+
+
+@courts
+title: Sack the political judges.
+on-arrival: judicial_reform += 1; k_reforms += 0.5; coup_progress += 0.5; k_heat -= 3; kpd_relation += 2; workers_kpd += 2
+
+The judge who gave Hitler five years and tea, and gave Max Hoelz life, is offered early retirement and a mirror.

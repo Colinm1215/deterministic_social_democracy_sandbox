@@ -1,0 +1,37 @@
+title: The Fall of Heinz Neumann
+subtitle: The cleverest head of the Politburo has made one joke too many.
+new-page: true
+tags: kevent
+view-if: year = 1932 and month >= 4 and k_ultra_strength >= 12
+max-visits: 1
+face-image: img/kpd_2.jpg
+
+= The Fall of Heinz Neumann
+Neumann has written to Remmele that Thälmann must go. He has also told <span style="color: #8B0000;">Stalin</span> what he thinks of the danger from Hitler, and got an answer: "Don't you believe, Neumann, that if the nationalists come to power, they will be so preoccupied with the West that we can build up socialism in peace?"
+
+- @drop
+- @back
+- @listen
+
+
+@drop
+title: Remove him, as Moscow wishes.
+on-arrival: k_adv_neumann_on = 0; k_ultra_strength -= 8; k_ultra_dissent += 12; k_center_strength += 6; k_moscow += 8; rfb_militancy -= 0.02; k_heat -= 1
+
+He travels to Moscow, then to Spain, and then to Zürich, where he is arrested. Then he goes back to Moscow.
+
+
+@back
+title: Back Neumann against Thälmann.
+on-arrival: k_ultra_strength += 10; k_ultra_dissent -= 15; k_center_dissent += 25; k_moscow -= 15; k_leader = "Neumann"; k_fervour += 4; workers_kpd -= 3; unemployed_kpd += 2; k_autonomy += 0.5
+choose-if: k_ultra_strength >= 28
+unavailable-subtitle: The ultra-left is too weak.
+
+A thirty-year-old leads the largest Communist Party in the West. The fighters cheer. The metalworkers wait and see.
+
+
+@listen
+title: Take his warning seriously, but not his methods.
+on-arrival: k_antifa += 1; kpd_relation += 5; k_moscow -= 5; k_ultra_dissent += 2; k_conc_dissent -= 5
+
+If he is right about <span style="color: #8B0000;">Stalin</span>'s calculation, then nobody will help us except ourselves, and those we have been calling social fascists.

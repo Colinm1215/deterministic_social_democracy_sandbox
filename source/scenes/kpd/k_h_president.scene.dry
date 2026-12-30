@@ -1,0 +1,49 @@
+title: The Presidential Election
+subtitle: Hindenburg, Hitler, or...
+new-page: true
+tags: kevent
+view-if: year = 1932 and month >= 2 and month <= 3 and president == "Hindenburg"
+max-visits: 1
+face-image: img/hindenburg_election.jpg
+
+= The Presidential Election
+The Field Marshal is eighty-four. The <span style="color: #c00000;">**SPD**</span> will vote for him, to keep out Hitler. "Whoever votes for Hindenburg votes for Hitler. Whoever votes for Hitler votes for war," we say. The Politburo has to nominate a candidate.
+
+- @thalmann
+- @joint
+- @zetkin
+- @lesser
+
+
+@thalmann
+title: Ernst Thälmann, the workers' candidate.
+on-arrival: workers_kpd += 3*(1-k_dissent); unemployed_kpd += 5*(1-k_dissent); k_fervour += 4; k_moscow += 5; kpd_relation -= 4; k_pres_run = 1; k_center_dissent -= 6
+
+He speaks in fifty-one cities. Five million vote for him in the first round. In the second it is three point seven. Where the others went is something that we establish only in a very small circle.
+
+
+@joint
+title: Propose a joint candidate of all workers' parties.
+on-arrival: kpd_relation += 12; workers_kpd += 4*(1-k_dissent); k_ultra_dissent += 12; k_moscow -= 10; k_below += 1; left_dissent += 10; k_conc_dissent -= 10; k_autonomy += 0.7
+choose-if: k_line = "United Front"
+unavailable-subtitle: Our line rules it out.
+
+We name three: a doctor, a poet, and an old trade unionist from Hamburg. The <span style="color: #c00000;">**SPD**</span> executive refuses all three. In Saxony and Berlin its own members ask why.
+
+
+@zetkin
+title: Clara Zetkin, against the generals.
+on-arrival: workers_kpd += 2*(1-k_dissent); new_middle_kpd += 4*(1-k_dissent); catholics_kpd += 2; k_women += 1; k_pres_run = 1; kpd_relation += 2; k_center_dissent += 5
+choose-if: year < 1933 and k_women >= 2
+unavailable-subtitle: Our women's movement is too weak for it.
+
+A blind woman of seventy-four against the hero of Tannenberg. "He has lost more battles than I have," she says into the microphone.
+
+
+@lesser
+title: Withdraw in the second round, to stop Hitler.
+on-arrival: kpd_relation += 14; pro_republic += 2; k_moscow -= 18; k_ultra_dissent += 20; unemployed_kpd -= 5; k_autonomy += 1; k_heat -= 2
+choose-if: k_line = "United Front"
+unavailable-subtitle: Our line rules it out.
+
+It is the bitterest resolution in the history of the party. We recommend that no worker's vote should help Hitler, and leave the rest of the sentence to the reader.

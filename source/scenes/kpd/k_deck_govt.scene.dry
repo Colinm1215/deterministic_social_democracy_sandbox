@@ -1,0 +1,6 @@
+title: Government Affairs
+view-if: k_gov = 1 and not k_soviet
+card-image: img/reichstag_2.jpg
+is-deck: true
+
+- #k_govt

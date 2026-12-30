@@ -1,0 +1,73 @@
+title: The First of May
+subtitle: Police President Zörgiebel has banned all open-air demonstrations.
+new-page: true
+tags: kevent
+view-if: year = 1929 and month = 5
+max-visits: 1
+face-image: img/blutmai.jpg
+on-arrival: k_blutmai_seen = 1
+
+= The First of May
+For forty years, the workers of Berlin have marched on the First of May: under the Kaiser, under the laws of war, and under Noske. Now a Social Democrat, Karl Zörgiebel, has forbidden it. Thirteen thousand policemen are on the streets, with carbines and armoured cars.
+
+What do we call upon the workers to do?
+
+- @defy
+- @peaceful
+- @halls
+- @joint
+
+
+@defy
+title: The streets belong to us! March!
+on-arrival: blutmai = 1; k_fervour += 10; workers_kpd += 4*(1-k_dissent); unemployed_kpd += 5*(1-k_dissent); workers_spd -= 5; kpd_relation -= 22; k_heat += 4; strife += 1; k_ultra_dissent -= 12; k_moscow += 6; rfb_militancy += 0.05
+go-to: ban
+
+In Wedding and Neukölln, the police fire at windows, at balconies, at a man who is watering his flowers. For three days there are barricades in Kösliner Strasse. Thirty-three people are dead. Not one was a policeman. One was a member of the <span style="color: #c00000;">**SPD**</span>, and he was the first.
+
+
+@peaceful
+title: Small, peaceful marches in the workers' districts.
+on-arrival: blutmai = 1; k_fervour += 6; workers_kpd += 5*(1-k_dissent); unemployed_kpd += 4*(1-k_dissent); workers_spd -= 6; kpd_relation -= 14; k_heat += 2; new_middle_kpd += 3; k_union_dissent -= 5
+go-to: ban
+
+The columns walk without weapons, with children. The police do not make a distinction. Carl von Ossietzky writes that they were not fighting an uprising; they were creating one. Even liberal newspapers ask for an investigation, and it is refused.
+
+
+@halls
+title: Go to the halls. Do not give them a pretext.
+on-arrival: k_fervour -= 4; k_ultra_dissent += 15; k_moscow -= 6; kpd_relation += 3; k_heat -= 2; workers_kpd -= 1; new_middle_kpd += 1
+
+Everything is quiet. In the evening, Zörgiebel receives congratulations on the success of his measures. In the storm centres of the party they say that Teddy has gone soft.
+
+
+@joint
+title: Call on Social Democratic workers to march with us.
+on-arrival: kpd_relation += 8; workers_kpd += 5*(1-k_dissent); k_below += 1.5; left_dissent += 8; k_fervour += 5; k_ultra_dissent += 5; k_conc_dissent -= 10; k_heat += 1; left_strength += 3
+choose-if: kpd_relation >= 32
+unavailable-subtitle: The Social Democratic workers do not trust us enough.
+
+In Neukölln, eleven branches of the <span style="color: #c00000;">**SPD**</span> break the ban of their own Police President. He is asked whether he wants to have his own comrades shot. He thinks about it for a long hour, and withdraws the carbines.
+
+@ban
+on-arrival: rfb_banned = 1; rfb_banned_prussia = 1; rfb_strength -= 45
+
+Within the week, the Prussian Minister of the Interior bans the <span style="color: #8B0000;">**RFB**</span>. Eighty thousand men take off a uniform. [? if k_apparat >= 3: The files had already been burnt. ?][? if k_apparat < 3: The police find the membership lists in a cupboard, sorted alphabetically. ?]
+
+- @underground
+- @league
+
+@underground
+title: Keep the organisation alive in secret.
+subtitle: -1 paramilitary fund
+choose-if: k_para >= 1
+unavailable-subtitle: There is no money for it.
+on-arrival: k_para -= 1; rfb_strength += 30; k_apparat += 1; rfb_militancy += 0.04; k_heat += 1
+
+From now on they call themselves the <span style="color: #8B0000;">Red Guards</span>. They train in forests and gravel pits, and learn that a password is worth more than a brass band.
+
+@league
+title: Found legal successor organisations.
+on-arrival: rfb_strength += 15; k_heat -= 1; unemployed_kpd += 1
+
+"Antifascist Young Guard", "Workers' Protection League", "Musical Society Harmonia 1929". The police compile a list of them, and it is soon as long as the old one.

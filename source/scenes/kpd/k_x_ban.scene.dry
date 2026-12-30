@@ -1,0 +1,53 @@
+title: The Party is Banned
+subtitle: Police occupy Karl-Liebknecht-Haus.
+new-page: true
+tags: kevent
+priority: 3
+view-if: k_heat >= 14 and k_soviet = 0 and k_gov = 0 and k_war = 0 and time >= k_ban_again
+face-image: img/jail.jpg
+on-arrival: k_ban_again = time + 9; k_bans += 1
+
+= The Party is Banned
+
+At six in the morning, eleven lorries stop on Bülowplatz. The decree calls it a temporary measure for the protection of the state. Our press is closed, the accounts are blocked, and four hundred officials are being sought. [? if k_bans >= 2: It is not the first time. ?]
+
+- @court
+- @underground
+- @resist
+- @spd_help
+
+
+@court
+title: Fight it in court and in public.
+subtitle: -2 resources
+on-arrival: k_resources -= 2; k_heat -= 8; new_middle_kpd += 2; workers_kpd += 1; k_media -= 0.5
+choose-if: k_resources >= 2
+unavailable-subtitle: Not enough resources.
+
+Hans Litten, thirty years old, speaks for us. He asks the witnesses such simple questions that they get entangled in the answers. After five weeks the ban is lifted, "for reasons of form".
+
+
+@underground
+title: Disappear.
+subtitle: Relies on our apparatus.
+on-arrival: k_heat -= 9; k_resources -= 1; k_media -= 1; rfb_strength -= 15; k_apparat += 0.5; unemployed_kpd -= 2
+choose-if: k_apparat >= 3
+unavailable-subtitle: There is nothing to disappear into.
+
+On the third day, a *Rote Fahne* appears, the size of a postcard. It has everything: a leading article, news, and the next meeting place, if one holds it over a candle.
+
+
+@resist
+title: Defend the house!
+on-arrival: k_heat -= 5; rfb_strength -= 40; rfb_militancy += 0.06; k_fervour += 7; strife += 2; k_media -= 1; k_resources -= 1; new_middle_kpd -= 3; k_exhaustion -= 0.05
+
+They hold out until noon. The façade shows it for years.
+
+
+@spd_help
+title: Call on the <span style="color: #c00000;">**SPD**</span> and the League for Human Rights.
+on-arrival: k_heat -= 9; kpd_relation += 4; k_ultra_dissent += 6; k_union_dissent -= 4
+choose-if: kpd_relation >= 40
+unavailable-subtitle: They do not lift a finger for us.
+
+"Yesterday they were coming for the Communists," a Social Democratic deputy says, "and I should like to say something before it is my turn." The motion is passed with the votes of the Centre's left wing.

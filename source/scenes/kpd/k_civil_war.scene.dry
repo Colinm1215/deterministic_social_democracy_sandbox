@@ -1,0 +1,183 @@
+title: Civil War
+new-page: true
+set-bg: img/barricades.jpg
+on-arrival: {!
+var F = [
+  ['berlin', 'Berlin', 0.25], ['ruhr', 'The Ruhr', 0.35], ['saxony', 'Saxony & Thuringia', 0.45],
+  ['hamburg', 'Hamburg & the coast', 0.2], ['silesia', 'Silesia & Pomerania', -0.5], ['bavaria', 'Bavaria & the south', -0.75]];
+var ratio = (Q.k_power + (Q.k_war_republic ? Q.rb_strength * Q.rb_militancy * 0.6 : 0)) * Q.k_war_bonus / Math.max(1, Q.k_enemy);
+Q.k_ratio = Math.max(0.2, Math.min(2.2, ratio));
+if (Q.k_council_help === undefined) Q.k_council_help = 0;
+F.forEach(function(f) { Q['kw_' + f[0]] = Math.round((f[2] + (Q.k_ratio - 1) * 1.6) * 10) / 10; });
+if (Q.k_councils >= 4) { Q.kw_ruhr += 0.4; Q.kw_saxony += 0.3; }
+if (Q.k_peasants >= 3) { Q.kw_silesia += 0.6; Q.kw_bavaria += 0.3; }
+if (Q.catholics_kpd_normalized >= 8) Q.kw_bavaria += 0.3;
+Q.kw_round = 0; Q.kw_focus = ''; Q.kw_ruin = 0; Q.kw_done = 0;
+Q.kw_armed = 0; Q.kw_volunteers = 0; Q.kw_decree = 0; Q.kw_terror = 0; Q.kw_truce = 0;
+!}
+go-to: map
+
+@map
+new-page: true
+on-arrival: {!
+var F = [['berlin', 'Berlin'], ['ruhr', 'The Ruhr'], ['saxony', 'Saxony and Thuringia'], ['hamburg', 'Hamburg and the coast'], ['silesia', 'Silesia and Pomerania'], ['bavaria', 'Bavaria and the south']];
+var word = function(v) { return v >= 2.5 ? 'secure in our hands' : v >= 1 ? 'mostly ours' : v > 0 ? 'we hold on' : v > -1 ? 'contested, the enemy gains' : v > -2.5 ? 'mostly lost' : 'crushed'; };
+Q.kw_table = '<table class="kw_table">' + F.map(function(f) {
+    var v = Q['kw_' + f[0]], w = Math.max(3, Math.min(100, (v + 3) / 6 * 100));
+    return '<tr><td>' + f[1] + '</td><td><div class="kw_bar"><div style="width:' + w + '%"></div></div></td><td>' + word(v) + '</td></tr>';
+}).join('') + '</table>';
+Q.kw_sum = Math.round(F.reduce(function(a, f) { return a + Q['kw_' + f[0]]; }, 0) * 10) / 10;
+Q.kw_week = Q.kw_round + 1;
+!}
+
+= Civil War, week [+ kw_week +]
+
+[+ kw_table +]
+
+[? if kw_round = 0: The first shots fell at the police headquarters on Alexanderplatz. By morning nobody can say who fired them. ?][? if kw_round = 1: Shops are shut. Bread is baked by the councils and sold at the price of 1928. ?][? if kw_round = 2: Artillery can be heard in the suburbs. In the occupied opera house, wounded men lie on the scenery of <em>Lohengrin</em>. ?][? if kw_round = 3: Neither side takes many prisoners any longer. ?][? if kw_round = 4: The front runs through families, tenements, and one zoological garden. ?][? if kw_round >= 5: Everyone is tired. It will be decided by the side that is tired last. ?]
+
+Where shall the Revolutionary Military Committee place its weight?
+
+- @f_berlin
+- @f_ruhr
+- @f_saxony
+- @f_hamburg
+- @f_silesia
+- @f_bavaria
+- @s_arm
+- @s_decree
+- @s_volunteers
+- @s_terror
+- @s_mercy
+
+@f_berlin
+title: Hold the capital.
+subtitle: Whoever loses Berlin loses the war.
+on-arrival: kw_focus = "berlin"
+go-to: tick
+
+@f_ruhr
+title: Secure the Ruhr.
+subtitle: Coal and steel. Success strengthens all fronts.
+on-arrival: kw_focus = "ruhr"
+go-to: tick
+
+@f_saxony
+title: Push forward in central Germany.
+subtitle: The bridge between Berlin and the south.
+on-arrival: kw_focus = "saxony"
+go-to: tick
+
+@f_hamburg
+title: Open the port of Hamburg.
+subtitle: Supplies from the sea.
+on-arrival: kw_focus = "hamburg"
+go-to: tick
+
+@f_silesia
+title: Raise the East.
+subtitle: Farm labourers against estate owners.
+on-arrival: kw_focus = "silesia"
+go-to: tick
+
+@f_bavaria
+title: March on Munich.
+subtitle: The stronghold of the counter-revolution.
+on-arrival: kw_focus = "bavaria"
+go-to: tick
+
+@s_arm
+title: Arm every worker who asks for it.
+subtitle: Strengthens the industrial regions. Once only.
+view-if: kw_armed = 0
+on-arrival: kw_armed = 1; kw_focus = ""; k_ratio += 0.12; kw_ruhr += 0.6; kw_saxony += 0.6; kw_berlin += 0.4; kw_ruin += 1
+go-to: tick
+
+@s_decree
+title: Decree on land and peace.
+subtitle: Turns the villages and the conscience of the soldiers. Once only.
+view-if: kw_decree = 0
+on-arrival: kw_decree = 1; kw_focus = ""; kw_silesia += 1.1; kw_bavaria += 0.7; k_ratio += 0.08; rural_kpd += 5
+go-to: tick
+
+@s_volunteers
+title: Call for international volunteers.
+subtitle: From Vienna, Paris, Prague and Warsaw. Once only.
+view-if: kw_volunteers = 0 and kw_round >= 2
+on-arrival: kw_volunteers = 1; kw_focus = ""; k_ratio += 0.14; kw_hamburg += 0.6; kw_bavaria += 0.4
+go-to: tick
+
+@s_terror
+title: Hostages and revolutionary tribunals.
+subtitle: Halts the enemy's advance, and will be remembered. Once only.
+view-if: kw_terror = 0 and kw_round >= 1
+on-arrival: kw_terror = 1; kw_focus = ""; k_ratio += 0.16; kw_ruin += 2; k_red_terror = 1; new_middle_kpd -= 3; kpd_relation -= 10
+go-to: tick
+
+@s_mercy
+title: Offer an amnesty to soldiers who lay down their arms.
+subtitle: Works better if the soldiers are wavering. Once only.
+view-if: kw_truce = 0 and kw_round >= 1 and kw_terror = 0
+on-arrival: kw_truce = 1; kw_focus = ""; k_ratio += 0.05 + reichswehr_loyalty*0.3 + k_loyalty*0.03; k_mercy = 1
+go-to: tick
+
+@tick
+on-arrival: {!
+Q.kw_round += 1;
+Q.kw_ruin += 0.6;
+var names = ['berlin', 'ruhr', 'saxony', 'hamburg', 'silesia', 'bavaria'];
+var base = (Q.k_ratio - 1) * 0.75;
+if (Q.kw_ruhr >= 2) base += 0.12;
+if (Q.kw_hamburg >= 2) base += 0.1;
+names.forEach(function(n) {
+    var d = base;
+    if (Q.kw_focus === n) d += 0.9 + (Q.k_prepared ? 0.15 : 0);
+    else if (Q.kw_focus) d -= 0.08;
+    // fronts tend to run on in the direction they are already moving
+    d += Q['kw_' + n] * 0.06;
+    if (n === 'berlin') d -= 0.05;
+    if (n === 'bavaria') d -= 0.1;
+    Q['kw_' + n] = Math.round(Math.max(-3, Math.min(3, Q['kw_' + n] + d)) * 10) / 10;
+});
+var sum = names.reduce(function(a, n) { return a + Q['kw_' + n]; }, 0);
+var held = names.filter(function(n) { return Q['kw_' + n] >= 1; }).length;
+Q.kw_result = 0;
+if (Q.kw_berlin <= -2.5 || sum <= -11) Q.kw_result = 3;
+else if (Q.kw_berlin >= 1 && held >= 4 && sum >= 7) Q.kw_result = 1;
+else if (Q.kw_round >= 9) Q.kw_result = sum > 1 && Q.kw_berlin > 0 ? 2 : 3;
+!}
+go-to: map if kw_result = 0; victory if kw_result = 1; long_victory if kw_result = 2; defeat if kw_result = 3
+
+@victory
+new-page: true
+on-arrival: k_war = 0; k_revolution_done = 1; k_ruin = kw_ruin
+achievement: kpd_deutscher_oktober
+go-to: k_after_war
+
+= Victory
+
+After [+ kw_round +] weeks the last commander of the Reichswehr in the west asks for terms. On the Brandenburg Gate two men are fastening a flag. One of them was here in January 1919, and has to sit down for a moment.
+
+@long_victory
+new-page: true
+on-arrival: k_war = 0; k_revolution_done = 1; k_ruin = kw_ruin + 3
+achievement: kpd_deutscher_oktober
+go-to: k_after_war
+
+= A Ruined Victory
+
+There is no final battle. In the third month, the enemy's units simply grow smaller, and one morning the trenches opposite are empty. We have won a country of burnt-out factories and widows. In the queue for bread, people stand in the uniforms of both sides.
+
+@defeat
+new-page: true
+on-arrival: k_war = 0; k_defeat = 1; k_end = "defeat"
+
+= Defeat
+
+[? if kw_berlin <= -2: Berlin falls, street by street. The last defenders of Karl-Liebknecht-Haus have eleven cartridges and a gramophone. ?][? if kw_berlin > -2: Nobody can say on which day it was lost. The railwaymen went back to work on Tuesday, the miners on Thursday, and by Sunday the churches were full. ?]
+
+Under martial law it takes a few minutes to sentence a man, and they work through the night.
+
+*"Order prevails in Berlin!" You foolish lackeys! Your order is built on sand.*
+
+- @k_epilogue: The revolution says: I was, I am, I shall be.

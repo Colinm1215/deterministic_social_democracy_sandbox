@@ -1,0 +1,52 @@
+title: The Trade Unions
+new-page: true
+is-card: true
+tags: k_party
+view-if: k_unions_timer <= 0
+on-arrival: month_actions += 1; k_unions_timer = 6
+card-image: img/generalstrike.jpg
+
+= The Trade Unions
+The free unions of the ADGB have over four million members, and its leaders are Social Democrats. Moscow's Red International of Labour Unions wants us to lead strikes against them. Our own shop stewards are not so sure.
+
+- @rgo
+- @independent
+- @inside
+- @strike
+- @k_discard
+
+
+@rgo
+title: Build up the <span style="color: #8B0000;">**RGO**</span>.
+subtitle: The Revolutionary Union Opposition.
+on-arrival: k_rgo += 2; workers_kpd += 2*(1-k_dissent); k_moscow += 3; kpd_relation -= 3; k_union_dissent += 3
+
+Our lists stand in the works council elections. The union expels everyone who signs them. The expelled need an organisation, and now there is one.
+
+
+@independent
+title: Found independent red unions.
+subtitle: -1 resource. A clean break.
+on-arrival: k_resources -= 1; k_rgo += 4; k_moscow += 4; k_union_dissent += 12; kpd_relation -= 6; workers_spd -= 2; labor_strength -= 2; workers_kpd += 1
+choose-if: k_resources >= 1 and k_rgo >= 4 and k_line = "Third Period"
+unavailable-subtitle: This needs 1 resource, a stronger RGO, and the line of the Third Period.
+
+The Red Metalworkers of Berlin receive their own dues stamps. Sixteen thousand join. The other hundred thousand stay where the strike pay is.
+
+
+@inside
+title: Work inside the free unions.
+subtitle: Better relations with SPD workers.
+on-arrival: k_union_dissent -= 12; kpd_relation += 4*(1-k_dissent); k_below += 0.75; workers_kpd += 2*(1-k_dissent); k_rgo -= 1; k_ultra_dissent += 5; k_moscow -= 3; labor_dissent += 3
+
+"Get your union book stamped, sit down, and be the one who does the work." After a year of this, three hundred branches have a Communist treasurer, because nobody else wanted to do it.
+
+
+@strike
+title: Lead a strike over the heads of the officials.
+subtitle: -1 resource
+on-arrival: k_resources -= 1; workers_kpd += 5*(1-k_dissent); k_fervour += 4; k_councils += 0.5; k_rgo += 1; kpd_relation -= 2; capital_strike_progress += 0.5; k_heat += 1; economic_growth -= 0.1
+choose-if: k_resources >= 1
+unavailable-subtitle: The strike fund is empty.
+
+The official union calls it wild. The strikers have been called worse. After three weeks the wage cut is withdrawn at two plants out of five.

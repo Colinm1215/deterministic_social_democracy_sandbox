@@ -1,0 +1,41 @@
+title: Proletarian Culture
+new-page: true
+is-card: true
+tags: k_party
+view-if: k_culture_card_timer <= 0
+on-arrival: month_actions += 1; k_culture_card_timer = 8
+card-image: img/All_Quiet.jpg
+
+= Proletarian Culture
+Brecht, Eisler, Busch and Heartfield. Agitprop troupes called "The Red Megaphone" and "Column Left". Berlin has never seen anything like it, and the apparatus is not sure that it wants to.
+
+- @agitprop
+- @brecht
+- @masch
+- @k_discard
+
+
+@agitprop
+title: Agitprop troupes.
+subtitle: Theatre in courtyards and on lorries.
+on-arrival: k_culture += 1; workers_kpd += 2*(1-k_dissent); unemployed_kpd += 3*(1-k_dissent); k_fervour += 2; k_heat += 0.5
+
+Eight people in blue overalls, one accordion, and eleven minutes until the police arrive. The sketch lasts ten.
+
+
+@brecht
+title: "Forward, and don't forget: solidarity!"
+subtitle: -1 resource. Finance a film.
+on-arrival: k_resources -= 1; k_culture += 2; new_middle_kpd += 4*(1-k_dissent); workers_kpd += 2*(1-k_dissent); k_fervour += 2; k_center_dissent += 2
+choose-if: k_resources >= 1
+unavailable-subtitle: Not enough resources.
+
+The film is called *Kuhle Wampe*. The censor bans it for insulting the President, the judiciary and religion. The scriptwriters thank him for his attentive reading.
+
+
+@masch
+title: Discussions with the intellectuals.
+subtitle: Even when they contradict us.
+on-arrival: k_culture += 1; new_middle_kpd += 3*(1-k_dissent); k_heat -= 1; k_conc_dissent -= 3; k_ultra_dissent += 2
+
+Tucholsky says that he would join us, if only he did not have to read our newspaper.

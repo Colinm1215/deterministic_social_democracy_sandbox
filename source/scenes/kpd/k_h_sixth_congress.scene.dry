@@ -1,0 +1,39 @@
+title: The Sixth World Congress
+subtitle: In Moscow, the line for the coming years is laid down.
+new-page: true
+tags: kevent
+view-if: year = 1928 and month >= 7 and month <= 9
+max-visits: 1
+face-image: img/international.jpg
+on-arrival: k_third_seen = 1
+
+= The Sixth World Congress
+In the Hall of Columns, delegates from fifty-seven parties are told that the stabilisation of capitalism is over. The **Third Period** brings wars and revolutions. Social Democracy is becoming "social fascism". Bukharin, who gives the report, no longer quite believes it himself, and in the corridors one hears that he will not be giving many more.
+
+Our delegation must vote.
+
+- @enthusiastic
+- @loyal
+- @reserve
+
+
+@enthusiastic
+title: Vote in favour, and call for even sharper language.
+on-arrival: k_moscow += 12; k_ultra_dissent -= 10; k_ultra_strength += 4; k_conc_dissent += 15; kpd_relation -= 6; k_line = "Third Period"
+
+Heinz Neumann drafts the amendment on the back of a menu. It is adopted. On the menu there had been sturgeon.
+
+
+@loyal
+title: Vote in favour.
+on-arrival: k_moscow += 4; k_conc_dissent += 5
+
+The hands go up. Clara Zetkin's stays on the table.
+
+
+@reserve
+title: State reservations.
+subtitle: "The German comrades know their Social Democrats."
+on-arrival: k_moscow -= 12; k_autonomy += 1; k_conc_dissent -= 12; k_union_dissent -= 6; kpd_relation += 4; k_ultra_dissent += 8
+
+Ewert speaks for twenty minutes. The interpreters suddenly have difficulties with German.

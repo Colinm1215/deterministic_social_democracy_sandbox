@@ -1,0 +1,12 @@
+title: Return card to hand.
+view-if: difficulty <= 0
+go-to: root
+on-arrival: {!
+if (Q.month_actions > 0) Q.month_actions -= 1;
+var card = this.state.lastPlayedCard;
+if (card) {
+    this.state.currentHands['k_main'] = this.state.currentHands['k_main'] || [];
+    this.state.currentHands['k_main'].push({id: card.id, title: card.title, image: card.cardImage});
+    Q[card.id + '_timer'] = 0;
+}
+!}

@@ -1,0 +1,40 @@
+title: Land Reform
+new-page: true
+is-card: true
+tags: k_govt
+view-if: k_g_land_timer <= 0
+on-arrival: month_actions += 1; k_g_land_timer = 8
+card-image: img/tractors.jpg
+
+= Land Reform
+East of the Elbe, a few thousand families own the land, the police, and the pastor. In the President's house, one of them is reading our draft.
+
+- @expropriate
+- @debts
+- @coops
+- @k_discard
+
+
+@expropriate
+title: Expropriate the great estates.
+subtitle: Land for the labourers. Hindenburg will be furious.
+on-arrival: k_land = 1; k_reforms += 1; rural_kpd += 9*(1-k_dissent); rural_dnvp -= 6; rural_nsdap -= 4; rural_spd += 3; hindenburg_angry += 30; coup_progress += 2; k_gov_dissent += 0.5; k_peasants += 2
+view-if: k_land = 0
+
+Stakes are driven into the frozen ground. An old labourer paces out his eleven hectares, and then paces them out again.
+
+
+@debts
+title: Cancel the debts of small farmers.
+subtitle: -1 budget
+on-arrival: budget -= 1; rural_kpd += 5*(1-k_dissent); rural_nsdap -= 6; k_peasants += 1; k_reforms += 0.5; old_middle_kpd += 1
+
+The auctioneer finds that nobody bids. Then he finds a telegram that explains why.
+
+
+@coops
+title: Village co-operatives.
+subtitle: Slow but solid.
+on-arrival: rural_kpd += 3*(1-k_dissent); k_peasants += 1; rural_spd += 1; k_gov_dissent -= 0.5
+
+A threshing machine belongs to nineteen families. The first year is spent arguing about oil. The harvest is good.

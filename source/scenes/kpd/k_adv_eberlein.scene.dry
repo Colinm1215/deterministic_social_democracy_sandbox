@@ -1,0 +1,44 @@
+title: Hugo Eberlein
+is-pinned-card: true
+tags: k_advisor, k_conciliator
+card-image: img/portraits/kpd/k_adv_eberlein.svg
+view-if: k_adv_eberlein_on = 1
+new-page: true
+
+= Hugo Eberlein
+The delegate who went to Moscow in 1919 with Luxemburg's instruction to vote against founding the <span style="color: #D50000;">Comintern</span>, and abstained. Now he sits on its Control Commission, and knows where the money goes.
+
+- @gold
+- @audit
+- @wary
+- @root: Return to main
+
+
+@gold
+title: The Moscow account
+subtitle: +2 resources from the Comintern.
+choose-if: advisor_action_timer = 0 and (k_moscow >= 40)
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?] [? if k_moscow < 40: Moscow does not answer. ?]
+on-arrival: advisor_action_timer = 6; k_resources += 2; k_moscow -= 5
+
+The courier carries a cheap cardboard suitcase and complains loudly about the price of third class. In the lining are eighteen thousand dollars.
+
+
+@audit
+title: Audit the districts
+subtitle: Reduce corruption. Dissent falls among unionists.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; k_union_dissent -= 8; k_center_dissent -= 4; k_resources += 1
+
+Two treasurers cannot explain their books. One explains them too well. The recovered money pays for a new rotary press.
+
+
+@wary
+title: A warning from the Lux
+subtitle: Reduce Moscow's influence without open conflict.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; k_autonomy += 0.7; k_conc_dissent -= 5
+
+Eberlein says that one should always travel to Moscow with a return ticket. He does not smile.

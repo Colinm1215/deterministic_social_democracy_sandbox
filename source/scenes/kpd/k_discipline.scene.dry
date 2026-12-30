@@ -1,0 +1,52 @@
+title: Party Discipline
+new-page: true
+is-card: true
+tags: k_party
+view-if: k_discipline_timer <= 0 and (k_dissent_percent >= 8)
+on-arrival: month_actions += 1; k_discipline_timer = 6
+card-image: img/jail.jpg
+
+= Party Discipline
+The Central Control Commission has a long list. A party of three hundred thousand members, half of them new, cannot be led with circulars alone.
+
+- @conciliate
+- @purge_conc
+- @purge_ultra
+- @democracy
+- @k_discard
+
+
+@conciliate
+title: Talk to the comrades.
+on-arrival: k_ultra_dissent -= 7*(1-k_dissent); k_conc_dissent -= 7*(1-k_dissent); k_union_dissent -= 7*(1-k_dissent); k_center_dissent -= 5*(1-k_dissent)
+
+Many of the complaints are about the line. More of them are about the district secretary.
+
+
+@purge_conc
+title: Expel the Conciliators.
+subtitle: They will take their experience with them.
+on-arrival: k_conc_expelled = 1; k_adv_ewert_on = 0; k_adv_meyer_on = 0; k_adv_eberlein_on = 0; k_moscow += 15; workers_kpd -= 4; k_union_dissent += 15; k_union_strength -= 3; kpd_relation -= 5; k_autonomy -= 1; k_rgo -= 1; k_resources -= 1
+choose-if: k_moscow >= 50 and k_center_strength + k_ultra_strength >= 50
+unavailable-subtitle: The apparatus and the ultra-left are not strong enough.
+view-if: k_conc_expelled = 0
+
+Shop stewards, mayors, editors, founders of the party: six thousand people. Some of them join Brandler's <span style="color: #9B0000;">**KPO**</span>. Most of them simply stop coming.
+
+
+@purge_ultra
+title: Break the Neumann group.
+subtitle: Condemn "sectarianism" and "individual terror".
+on-arrival: k_ultra_strength *= 0.5; k_ultra_dissent += 10; k_adv_neumann_on = 0; k_center_strength += 5; k_conc_dissent -= 8; k_union_dissent -= 8; rfb_militancy -= 0.04; k_heat -= 2; k_moscow -= 2 if year < 1932; k_moscow += 5 if year >= 1932; k_fervour -= 3
+choose-if: k_ultra_strength >= 10
+unavailable-subtitle: There is nothing left to break.
+
+Heinz Neumann is offered an interesting post in Spain. He understands the offer, and packs the same evening.
+
+
+@democracy
+title: More democracy in the party.
+subtitle: Elections for all officials. Moscow frowns.
+on-arrival: k_conc_dissent -= 15; k_union_dissent -= 12; k_ultra_dissent -= 5; k_center_dissent += 8; k_moscow -= 7; k_autonomy += 1; workers_kpd += 2; k_center_strength -= 4
+
+In a third of all districts the secretary is voted out. In Halle he is re-elected, and is so moved that he forgets to thank Comrade Stalin.

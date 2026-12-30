@@ -1,0 +1,112 @@
+title: The Commission for the Defence of the Revolution
+new-page: true
+is-card: true
+tags: k_def
+view-if: k_d_security_timer <= 0
+on-arrival: month_actions += 1; k_d_security_timer = 3
+card-image: img/jail.jpg
+
+= The Commission for the Defence of the Revolution
+"A revolution is worth something only if it knows how to defend itself." Lenin said it about a cruiser captain's empire. Our Commission has a building, a card index, and [+ k_cheka +] / 10 strength.
+
+[? if k_terror_fascist: The **fascist underground** bombs and murders. Investigated: [+ k_inv_fascist +] / 4. ?]
+
+[? if k_terror_white: The **republican underground** prepares a rising. Investigated: [+ k_inv_white +] / 4. ?]
+
+[? if k_terror_left: The **left opposition** calls for a second revolution. Investigated: [+ k_inv_left +] / 4. ?]
+
+- @build
+- @inv_fascist
+- @end_fascist
+- @inv_white
+- @end_white
+- @talk_white
+- @inv_left
+- @end_left
+- @talk_left
+- @curb
+- @k_discard
+
+
+@build
+title: Expand the Commission.
+subtitle: -1 state funds
+on-arrival: k_budget -= 1; k_cheka += 1.5; k_legit -= 2; k_democracy -= 0.4
+choose-if: k_budget >= 1
+unavailable-subtitle: Not enough state funds.
+
+Every caretaker is asked to keep a book. Some of them have kept one for years, and merely change the address.
+
+
+@inv_fascist
+title: Investigate the fascist underground.
+on-arrival: k_inv_fascist += 1; k_inv_fascist += 1 if k_cheka >= 5; k_plot_fascist -= 2
+view-if: k_terror_fascist = 1
+
+A chemist in Halle is buying more glycerine than Halle has chapped hands.
+
+
+@end_fascist
+title: Smash the fascist underground.
+on-arrival: k_terror_fascist = 0; k_plot_fascist = 0; k_legit += 6; k_fasc_gone = 1
+view-if: k_terror_fascist = 1 and k_inv_fascist >= 4
+
+In a single night, two hundred cellars. Under a coal heap near Dessau lies the card index of the whole organisation, neatly typed, in triplicate.
+
+
+@inv_white
+title: Investigate the republican underground.
+on-arrival: k_inv_white += 1; k_inv_white += 1 if k_cheka >= 5; k_plot_white -= 2; k_legit -= 1
+view-if: k_terror_white = 1
+
+A bishop's chauffeur, a retired general and a professor of constitutional law belong to the same bowling club. None of them has ever been seen to bowl.
+
+
+@end_white
+title: Arrest its leaders.
+on-arrival: k_terror_white = 0; k_plot_white = 0; k_legit += 1; k_democracy -= 0.5; k_white_gone = 1
+view-if: k_terror_white = 1 and k_inv_white >= 4
+
+They declare in court that they defend freedom. The public prosecutor asks whose.
+
+
+@talk_white
+title: Offer amnesty and civil rights.
+subtitle: Politics instead of police.
+on-arrival: k_plot_white -= 4; k_legit += 6; k_democracy += 1; k_ultra_dissent += 8; k_white_talks += 1; k_terror_white = 0 if k_white_talks >= 2
+view-if: k_terror_white = 1 and k_multi >= 1
+
+The negotiator is a Centre Party man who hid one of our couriers in 1933, or would have, if things had gone differently. He brings a list of seven demands. Four of them are reasonable.
+
+
+@inv_left
+title: Investigate the left opposition.
+on-arrival: k_inv_left += 1; k_inv_left += 1 if k_cheka >= 5; k_plot_left -= 2; k_ultra_dissent += 5
+view-if: k_terror_left = 1
+
+The files are painful to read. The suspects were at the barricades with us, and so were their informers.
+
+
+@end_left
+title: Arrest the left opposition.
+on-arrival: k_terror_left = 0; k_plot_left = 0; k_ultra_strength *= 0.4; k_legit -= 4; k_democracy -= 1; k_moscow += 5; k_left_gone = 1
+view-if: k_terror_left = 1 and k_inv_left >= 4
+
+"The revolution devours its children," says one of them when the car arrives. "I had hoped for something more original."
+
+
+@talk_left
+title: Bring the opposition back into the councils.
+on-arrival: k_plot_left -= 4; k_democracy += 1; k_ultra_dissent -= 12; k_left_talks += 1; k_terror_left = 0 if k_left_talks >= 2; k_center_dissent += 5
+view-if: k_terror_left = 1
+
+They get a newspaper, a hall, and four seats. The bombs stop. The speeches do not.
+
+
+@curb
+title: Put the Commission under the control of the councils.
+on-arrival: k_cheka -= 1.5; k_democracy += 1.5; k_legit += 7; k_center_dissent += 5; k_moscow -= 3
+choose-if: k_cheka >= 2
+unavailable-subtitle: There is little to curb.
+
+Nobody may be held for more than three days without a hearing. On the fourth day the doors open, and some people come out who had already been mourned.

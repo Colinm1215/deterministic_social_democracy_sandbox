@@ -1,0 +1,780 @@
+title: <span style="color: #700000;">**KPD**</span> campaign options
+view-if: play_kpd = 1
+new-page: true
+is-special: true
+
+= Sandbox: <span style="color: #700000;">**KPD**</span> Campaign
+
+Values are brought back into their normal limits at the start of the next turn.
+
+- @party
+- @mood
+- @factions
+- @forces
+- @others
+- @votes
+- @soviet
+- @clear
+- @timers
+- @rising
+- @found
+- @workers_government
+- @sandbox.sandbox_menu: Back to the general sandbox.
+- @root: Return to main.
+
+@clear
+title: Clear the desk (hand of cards) for free.
+on-arrival: {!
+this.state.currentHands['k_main'] = [];
+!}
+go-to: k_sandbox
+
+@timers
+title: Reset all card and advisor timers.
+on-arrival: {!
+for (var t of Q.timers) if (t.indexOf('k_') === 0) Q[t + '_timer'] = 0;
+Q.advisor_action_timer = 0;
+!}
+go-to: k_sandbox
+
+@rising
+title: Begin the revolution now.
+view-if: k_soviet = 0 and k_war = 0
+go-to: k_revolution
+
+@found
+title: Found Soviet Germany without a civil war.
+view-if: k_soviet = 0
+on-arrival: k_peaceful = 1
+go-to: k_congress
+
+@workers_government
+title: Form a workers' government with the <span style="color: #c00000;">**SPD**</span> now.
+view-if: k_soviet = 0 and k_gov = 0
+on-arrival: k_line = "United Front"; k_chancellor_kpd = 0; kpd_relation = 80
+go-to: k_x_election.form
+
+@party
+title: Party treasury and paramilitary funds
+
+- @party_0_up
+- @party_0_down
+- @party_1_up
+- @party_1_down
+- @party_2_up
+- @party_2_down
+- @k_sandbox: Back
+
+@party_0_up
+title: Party resources: +5
+subtitle: Now [+ k_resources +]
+on-arrival: k_resources += 5
+go-to: party
+
+@party_0_down
+title: Party resources: -5
+on-arrival: k_resources -= 5
+go-to: party
+
+@party_1_up
+title: Paramilitary funds: +5
+subtitle: Now [+ k_para +]
+on-arrival: k_para += 5
+go-to: party
+
+@party_1_down
+title: Paramilitary funds: -5
+on-arrival: k_para -= 5
+go-to: party
+
+@party_2_up
+title: Strength of the press: +1
+subtitle: Now [+ k_media +]
+on-arrival: k_media += 1
+go-to: party
+
+@party_2_down
+title: Strength of the press: -1
+on-arrival: k_media -= 1
+go-to: party
+
+@mood
+title: Fervour, Moscow and police
+
+- @mood_0_up
+- @mood_0_down
+- @mood_1_up
+- @mood_1_down
+- @mood_2_up
+- @mood_2_down
+- @mood_3_up
+- @mood_3_down
+- @mood_4_up
+- @mood_4_down
+- @k_sandbox: Back
+
+@mood_0_up
+title: Revolutionary fervour: +10
+subtitle: Now [+ k_fervour +]
+on-arrival: k_fervour += 10
+go-to: mood
+
+@mood_0_down
+title: Revolutionary fervour: -10
+on-arrival: k_fervour -= 10
+go-to: mood
+
+@mood_1_up
+title: Confidence of Moscow: +10
+subtitle: Now [+ k_moscow +]
+on-arrival: k_moscow += 10
+go-to: mood
+
+@mood_1_down
+title: Confidence of Moscow: -10
+on-arrival: k_moscow -= 10
+go-to: mood
+
+@mood_2_up
+title: Autonomy from Moscow: +2
+subtitle: Now [+ k_autonomy +]
+on-arrival: k_autonomy += 2
+go-to: mood
+
+@mood_2_down
+title: Autonomy from Moscow: -2
+on-arrival: k_autonomy -= 2
+go-to: mood
+
+@mood_3_up
+title: Police attention: +4
+subtitle: Now [+ k_heat +]
+on-arrival: k_heat += 4
+go-to: mood
+
+@mood_3_down
+title: Police attention: -4
+on-arrival: k_heat -= 4
+go-to: mood
+
+@mood_4_up
+title: Freshness of the movement: +0.2
+subtitle: Now [+ k_exhaustion +]
+on-arrival: k_exhaustion += 0.2
+go-to: mood
+
+@mood_4_down
+title: Freshness of the movement: -0.2
+on-arrival: k_exhaustion -= 0.2
+go-to: mood
+
+@factions
+title: Factions of the <span style="color: #700000;">**KPD**</span>
+
+- @factions_0_up
+- @factions_0_down
+- @factions_1_up
+- @factions_1_down
+- @factions_2_up
+- @factions_2_down
+- @factions_3_up
+- @factions_3_down
+- @factions_4_up
+- @factions_4_down
+- @factions_5_up
+- @factions_5_down
+- @factions_6_up
+- @factions_6_down
+- @factions_7_up
+- @factions_7_down
+- @k_sandbox: Back
+
+@factions_0_up
+title: Apparatus strength: +10
+subtitle: Now [+ k_center_strength +]
+on-arrival: k_center_strength += 10
+go-to: factions
+
+@factions_0_down
+title: Apparatus strength: -10
+on-arrival: k_center_strength -= 10
+go-to: factions
+
+@factions_1_up
+title: Apparatus dissent: +10
+subtitle: Now [+ k_center_dissent +]
+on-arrival: k_center_dissent += 10
+go-to: factions
+
+@factions_1_down
+title: Apparatus dissent: -10
+on-arrival: k_center_dissent -= 10
+go-to: factions
+
+@factions_2_up
+title: Ultra-left strength: +10
+subtitle: Now [+ k_ultra_strength +]
+on-arrival: k_ultra_strength += 10
+go-to: factions
+
+@factions_2_down
+title: Ultra-left strength: -10
+on-arrival: k_ultra_strength -= 10
+go-to: factions
+
+@factions_3_up
+title: Ultra-left dissent: +10
+subtitle: Now [+ k_ultra_dissent +]
+on-arrival: k_ultra_dissent += 10
+go-to: factions
+
+@factions_3_down
+title: Ultra-left dissent: -10
+on-arrival: k_ultra_dissent -= 10
+go-to: factions
+
+@factions_4_up
+title: Conciliators strength: +10
+subtitle: Now [+ k_conc_strength +]
+on-arrival: k_conc_strength += 10
+go-to: factions
+
+@factions_4_down
+title: Conciliators strength: -10
+on-arrival: k_conc_strength -= 10
+go-to: factions
+
+@factions_5_up
+title: Conciliators dissent: +10
+subtitle: Now [+ k_conc_dissent +]
+on-arrival: k_conc_dissent += 10
+go-to: factions
+
+@factions_5_down
+title: Conciliators dissent: -10
+on-arrival: k_conc_dissent -= 10
+go-to: factions
+
+@factions_6_up
+title: Unionists strength: +10
+subtitle: Now [+ k_union_strength +]
+on-arrival: k_union_strength += 10
+go-to: factions
+
+@factions_6_down
+title: Unionists strength: -10
+on-arrival: k_union_strength -= 10
+go-to: factions
+
+@factions_7_up
+title: Unionists dissent: +10
+subtitle: Now [+ k_union_dissent +]
+on-arrival: k_union_dissent += 10
+go-to: factions
+
+@factions_7_down
+title: Unionists dissent: -10
+on-arrival: k_union_dissent -= 10
+go-to: factions
+
+@forces
+title: <span style="color: #8B0000;">Red Guards</span>, councils and preparations
+
+- @forces_0_up
+- @forces_0_down
+- @forces_1_up
+- @forces_1_down
+- @forces_2_up
+- @forces_2_down
+- @forces_3_up
+- @forces_3_down
+- @forces_4_up
+- @forces_4_down
+- @forces_5_up
+- @forces_5_down
+- @forces_6_up
+- @forces_6_down
+- @forces_7_up
+- @forces_7_down
+- @forces_8_up
+- @forces_8_down
+- @k_sandbox: Back
+
+@forces_0_up
+title: <span style="color: #8B0000;">**RFB**</span> strength: +50
+subtitle: Now [+ rfb_strength +]
+on-arrival: rfb_strength += 50
+go-to: forces
+
+@forces_0_down
+title: <span style="color: #8B0000;">**RFB**</span> strength: -50
+on-arrival: rfb_strength -= 50
+go-to: forces
+
+@forces_1_up
+title: <span style="color: #8B0000;">**RFB**</span> militancy: +0.1
+subtitle: Now [+ rfb_militancy +]
+on-arrival: rfb_militancy += 0.1
+go-to: forces
+
+@forces_1_down
+title: <span style="color: #8B0000;">**RFB**</span> militancy: -0.1
+on-arrival: rfb_militancy -= 0.1
+go-to: forces
+
+@forces_2_up
+title: Factory councils: +1
+subtitle: Now [+ k_councils +]
+on-arrival: k_councils += 1
+go-to: forces
+
+@forces_2_down
+title: Factory councils: -1
+on-arrival: k_councils -= 1
+go-to: forces
+
+@forces_3_up
+title: <span style="color: #8B0000;">**RGO**</span>: +2
+subtitle: Now [+ k_rgo +]
+on-arrival: k_rgo += 2
+go-to: forces
+
+@forces_3_down
+title: <span style="color: #8B0000;">**RGO**</span>: -2
+on-arrival: k_rgo -= 2
+go-to: forces
+
+@forces_4_up
+title: Underground apparatus: +2
+subtitle: Now [+ k_apparat +]
+on-arrival: k_apparat += 2
+go-to: forces
+
+@forces_4_down
+title: Underground apparatus: -2
+on-arrival: k_apparat -= 2
+go-to: forces
+
+@forces_5_up
+title: Antifascist Action: +1
+subtitle: Now [+ k_antifa +]
+on-arrival: k_antifa += 1
+go-to: forces
+
+@forces_5_down
+title: Antifascist Action: -1
+on-arrival: k_antifa -= 1
+go-to: forces
+
+@forces_6_up
+title: Weapons depots: +1
+subtitle: Now [+ k_weapons +]
+on-arrival: k_weapons += 1
+go-to: forces
+
+@forces_6_down
+title: Weapons depots: -1
+on-arrival: k_weapons -= 1
+go-to: forces
+
+@forces_7_up
+title: Soldiers won over: +1
+subtitle: Now [+ k_loyalty +]
+on-arrival: k_loyalty += 1
+go-to: forces
+
+@forces_7_down
+title: Soldiers won over: -1
+on-arrival: k_loyalty -= 1
+go-to: forces
+
+@forces_8_up
+title: Sabotage: +1
+subtitle: Now [+ k_sabotage +]
+on-arrival: k_sabotage += 1
+go-to: forces
+
+@forces_8_down
+title: Sabotage: -1
+on-arrival: k_sabotage -= 1
+go-to: forces
+
+@others
+title: The <span style="color: #c00000;">**SPD**</span>, the enemy and the economy
+
+- @others_0_up
+- @others_0_down
+- @others_1_up
+- @others_1_down
+- @others_2_up
+- @others_2_down
+- @others_3_up
+- @others_3_down
+- @others_4_up
+- @others_4_down
+- @others_5_up
+- @others_5_down
+- @others_6_up
+- @others_6_down
+- @others_7_up
+- @others_7_down
+- @k_sandbox: Back
+
+@others_0_up
+title: Relations with the <span style="color: #c00000;">**SPD**</span>: +10
+subtitle: Now [+ kpd_relation +]
+on-arrival: kpd_relation += 10
+go-to: others
+
+@others_0_down
+title: Relations with the <span style="color: #c00000;">**SPD**</span>: -10
+on-arrival: kpd_relation -= 10
+go-to: others
+
+@others_1_up
+title: Relations with the <span style="color: #000000;">Center</span> Party: +10
+subtitle: Now [+ z_relation +]
+on-arrival: z_relation += 10
+go-to: others
+
+@others_1_down
+title: Relations with the <span style="color: #000000;">Center</span> Party: -10
+on-arrival: z_relation -= 10
+go-to: others
+
+@others_2_up
+title: <span style="color: #7A3C00;">**SA**</span> strength: +50
+subtitle: Now [+ sa_strength +]
+on-arrival: sa_strength += 50
+go-to: others
+
+@others_2_down
+title: <span style="color: #7A3C00;">**SA**</span> strength: -50
+on-arrival: sa_strength -= 50
+go-to: others
+
+@others_3_up
+title: <span style="color: #3E88B3;">**Stahlhelm**</span> strength: +50
+subtitle: Now [+ sh_strength +]
+on-arrival: sh_strength += 50
+go-to: others
+
+@others_3_down
+title: <span style="color: #3E88B3;">**Stahlhelm**</span> strength: -50
+on-arrival: sh_strength -= 50
+go-to: others
+
+@others_4_up
+title: Wavering of the Reichswehr: +0.1
+subtitle: Now [+ reichswehr_loyalty +]
+on-arrival: reichswehr_loyalty += 0.1
+go-to: others
+
+@others_4_down
+title: Wavering of the Reichswehr: -0.1
+on-arrival: reichswehr_loyalty -= 0.1
+go-to: others
+
+@others_5_up
+title: Unemployment: +5
+subtitle: Now [+ unemployed +]
+on-arrival: unemployed += 5
+go-to: others
+
+@others_5_down
+title: Unemployment: -5
+on-arrival: unemployed -= 5
+go-to: others
+
+@others_6_up
+title: Danger of a coup: +2
+subtitle: Now [+ coup_progress +]
+on-arrival: coup_progress += 2
+go-to: others
+
+@others_6_down
+title: Danger of a coup: -2
+on-arrival: coup_progress -= 2
+go-to: others
+
+@others_7_up
+title: Coalition dissent: +1
+subtitle: Now [+ k_gov_dissent +]
+on-arrival: k_gov_dissent += 1
+go-to: others
+
+@others_7_down
+title: Coalition dissent: -1
+on-arrival: k_gov_dissent -= 1
+go-to: others
+
+@votes
+title: Support for the <span style="color: #700000;">**KPD**</span>
+
+- @votes_0_up
+- @votes_0_down
+- @votes_1_up
+- @votes_1_down
+- @votes_2_up
+- @votes_2_down
+- @votes_3_up
+- @votes_3_down
+- @votes_4_up
+- @votes_4_down
+- @votes_5_up
+- @votes_5_down
+- @k_sandbox: Back
+
+@votes_0_up
+title: Workers: +10
+subtitle: Now [+ workers_kpd +]
+on-arrival: workers_kpd += 10
+go-to: votes
+
+@votes_0_down
+title: Workers: -10
+on-arrival: workers_kpd -= 10
+go-to: votes
+
+@votes_1_up
+title: Unemployed: +10
+subtitle: Now [+ unemployed_kpd +]
+on-arrival: unemployed_kpd += 10
+go-to: votes
+
+@votes_1_down
+title: Unemployed: -10
+on-arrival: unemployed_kpd -= 10
+go-to: votes
+
+@votes_2_up
+title: White-collar workers: +5
+subtitle: Now [+ new_middle_kpd +]
+on-arrival: new_middle_kpd += 5
+go-to: votes
+
+@votes_2_down
+title: White-collar workers: -5
+on-arrival: new_middle_kpd -= 5
+go-to: votes
+
+@votes_3_up
+title: Old middle class: +5
+subtitle: Now [+ old_middle_kpd +]
+on-arrival: old_middle_kpd += 5
+go-to: votes
+
+@votes_3_down
+title: Old middle class: -5
+on-arrival: old_middle_kpd -= 5
+go-to: votes
+
+@votes_4_up
+title: Rural population: +5
+subtitle: Now [+ rural_kpd +]
+on-arrival: rural_kpd += 5
+go-to: votes
+
+@votes_4_down
+title: Rural population: -5
+on-arrival: rural_kpd -= 5
+go-to: votes
+
+@votes_5_up
+title: Catholics: +5
+subtitle: Now [+ catholics_kpd +]
+on-arrival: catholics_kpd += 5
+go-to: votes
+
+@votes_5_down
+title: Catholics: -5
+on-arrival: catholics_kpd -= 5
+go-to: votes
+
+@soviet
+title: Soviet Germany
+view-if: k_soviet = 1
+
+- @soviet_0_up
+- @soviet_0_down
+- @soviet_1_up
+- @soviet_1_down
+- @soviet_2_up
+- @soviet_2_down
+- @soviet_3_up
+- @soviet_3_down
+- @soviet_4_up
+- @soviet_4_down
+- @soviet_5_up
+- @soviet_5_down
+- @soviet_6_up
+- @soviet_6_down
+- @soviet_7_up
+- @soviet_7_down
+- @soviet_8_up
+- @soviet_8_down
+- @soviet_9_up
+- @soviet_9_down
+- @soviet_10_up
+- @soviet_10_down
+- @soviet_11_up
+- @soviet_11_down
+- @soviet_12_up
+- @soviet_12_down
+- @soviet_13_up
+- @soviet_13_down
+- @k_sandbox: Back
+
+@soviet_0_up
+title: State funds: +5
+subtitle: Now [+ k_budget +]
+on-arrival: k_budget += 5
+go-to: soviet
+
+@soviet_0_down
+title: State funds: -5
+on-arrival: k_budget -= 5
+go-to: soviet
+
+@soviet_1_up
+title: Supply: +10
+subtitle: Now [+ k_supply +]
+on-arrival: k_supply += 10
+go-to: soviet
+
+@soviet_1_down
+title: Supply: -10
+on-arrival: k_supply -= 10
+go-to: soviet
+
+@soviet_2_up
+title: Legitimacy: +10
+subtitle: Now [+ k_legit +]
+on-arrival: k_legit += 10
+go-to: soviet
+
+@soviet_2_down
+title: Legitimacy: -10
+on-arrival: k_legit -= 10
+go-to: soviet
+
+@soviet_3_up
+title: Council democracy: +1
+subtitle: Now [+ k_democracy +]
+on-arrival: k_democracy += 1
+go-to: soviet
+
+@soviet_3_down
+title: Council democracy: -1
+on-arrival: k_democracy -= 1
+go-to: soviet
+
+@soviet_4_up
+title: Industry: +1
+subtitle: Now [+ k_industry +]
+on-arrival: k_industry += 1
+go-to: soviet
+
+@soviet_4_down
+title: Industry: -1
+on-arrival: k_industry -= 1
+go-to: soviet
+
+@soviet_5_up
+title: Harvest: +1
+subtitle: Now [+ k_harvest +]
+on-arrival: k_harvest += 1
+go-to: soviet
+
+@soviet_5_down
+title: Harvest: -1
+on-arrival: k_harvest -= 1
+go-to: soviet
+
+@soviet_6_up
+title: <span style="color: #8B0000;">Red Army</span> strength: +50
+subtitle: Now [+ k_army +]
+on-arrival: k_army += 50
+go-to: soviet
+
+@soviet_6_down
+title: <span style="color: #8B0000;">Red Army</span> strength: -50
+on-arrival: k_army -= 50
+go-to: soviet
+
+@soviet_7_up
+title: <span style="color: #8B0000;">Red Army</span> training: +1
+subtitle: Now [+ k_army_quality +]
+on-arrival: k_army_quality += 1
+go-to: soviet
+
+@soviet_7_down
+title: <span style="color: #8B0000;">Red Army</span> training: -1
+on-arrival: k_army_quality -= 1
+go-to: soviet
+
+@soviet_8_up
+title: Security commission: +1
+subtitle: Now [+ k_cheka +]
+on-arrival: k_cheka += 1
+go-to: soviet
+
+@soviet_8_down
+title: Security commission: -1
+on-arrival: k_cheka -= 1
+go-to: soviet
+
+@soviet_9_up
+title: Months until intervention: +6
+subtitle: Now [+ k_invasion_time +]
+on-arrival: k_invasion_time += 6
+go-to: soviet
+
+@soviet_9_down
+title: Months until intervention: -6
+on-arrival: k_invasion_time -= 6
+go-to: soviet
+
+@soviet_10_up
+title: Dependence on Moscow: +1
+subtitle: Now [+ k_soviet_influence +]
+on-arrival: k_soviet_influence += 1
+go-to: soviet
+
+@soviet_10_down
+title: Dependence on Moscow: -1
+on-arrival: k_soviet_influence -= 1
+go-to: soviet
+
+@soviet_11_up
+title: Fascist plot: +2
+subtitle: Now [+ k_plot_fascist +]
+on-arrival: k_plot_fascist += 2
+go-to: soviet
+
+@soviet_11_down
+title: Fascist plot: -2
+on-arrival: k_plot_fascist -= 2
+go-to: soviet
+
+@soviet_12_up
+title: Republican plot: +2
+subtitle: Now [+ k_plot_white +]
+on-arrival: k_plot_white += 2
+go-to: soviet
+
+@soviet_12_down
+title: Republican plot: -2
+on-arrival: k_plot_white -= 2
+go-to: soviet
+
+@soviet_13_up
+title: Left plot: +2
+subtitle: Now [+ k_plot_left +]
+on-arrival: k_plot_left += 2
+go-to: soviet
+
+@soviet_13_down
+title: Left plot: -2
+on-arrival: k_plot_left -= 2
+go-to: soviet

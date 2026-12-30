@@ -1,0 +1,319 @@
+title: Central Committee
+new-page: true
+view-if: k_leadership_timer <= 0
+choose-if: k_leadership_timer <= 0
+is-special: false
+go-to: k_leadership.menu if k_leadership_timer <= 0; k_leadership.locked if k_leadership_timer > 0
+
+= The Central Committee
+
+The Secretariat can hold at most six comrades. Each belongs to a current in the party, and each promotion or removal is read as a message. [? if k_moscow < 35: Moscow watches our appointments with suspicion. ?]
+
+Members of the Secretariat: [+ k_advisors_n +] / 6
+
+@locked
+
+The composition of the Secretariat was settled only recently. The comrades should be allowed to work.
+
+- @root: Return to main.
+
+@menu
+
+- #k_dismiss
+- #k_appoint
+- @finish
+
+@finish
+title: The Secretariat is complete.
+on-arrival: k_leadership_timer = 3
+go-to: root
+
+@add_thalmann
+title: Appoint Ernst Thälmann (apparatus).
+tags: k_appoint
+view-if: k_adv_thalmann_on = 0
+choose-if: k_advisors_n < 6
+unavailable-subtitle: [? if k_advisors_n >= 6: The Secretariat is full. ?][? if k_advisors_n < 6: Unavailable. ?]
+on-arrival: k_center_strength += 2; k_center_dissent -= 5; k_adv_thalmann_on = 1; k_advisors_n += 1
+go-to: menu
+
+@add_pieck
+title: Appoint Wilhelm Pieck (apparatus).
+tags: k_appoint
+view-if: k_adv_pieck_on = 0
+choose-if: k_advisors_n < 6
+unavailable-subtitle: [? if k_advisors_n >= 6: The Secretariat is full. ?][? if k_advisors_n < 6: Unavailable. ?]
+on-arrival: k_center_strength += 2; k_center_dissent -= 5; k_adv_pieck_on = 1; k_advisors_n += 1
+go-to: menu
+
+@drop_pieck
+title: Remove Wilhelm Pieck.
+tags: k_dismiss
+view-if: k_adv_pieck_on = 1
+on-arrival: k_center_strength -= 2; k_center_dissent += 7; k_adv_pieck_on = 0; k_advisors_n -= 1
+go-to: menu
+
+@add_munzenberg
+title: Appoint Willi Münzenberg (nonfactional).
+tags: k_appoint
+view-if: k_adv_munzenberg_on = 0
+choose-if: k_advisors_n < 6
+unavailable-subtitle: [? if k_advisors_n >= 6: The Secretariat is full. ?][? if k_advisors_n < 6: Unavailable. ?]
+on-arrival: k_adv_munzenberg_on = 1; k_advisors_n += 1
+go-to: menu
+
+@drop_munzenberg
+title: Remove Willi Münzenberg.
+tags: k_dismiss
+view-if: k_adv_munzenberg_on = 1
+on-arrival: k_adv_munzenberg_on = 0; k_advisors_n -= 1
+go-to: menu
+
+@add_neumann
+title: Appoint Heinz Neumann (ultra-left).
+tags: k_appoint
+view-if: k_adv_neumann_on = 0
+choose-if: k_advisors_n < 6 and (k_ultra_strength >= 20 and k_line != "United Front")
+unavailable-subtitle: [? if k_advisors_n >= 6: The Secretariat is full. ?][? if k_advisors_n < 6: The ultra-left is too weak, or our line rules him out. ?]
+on-arrival: k_ultra_strength += 2; k_ultra_dissent -= 5; k_adv_neumann_on = 1; k_advisors_n += 1
+go-to: menu
+
+@drop_neumann
+title: Remove Heinz Neumann.
+tags: k_dismiss
+view-if: k_adv_neumann_on = 1
+on-arrival: k_ultra_strength -= 2; k_ultra_dissent += 7; k_adv_neumann_on = 0; k_advisors_n -= 1
+go-to: menu
+
+@add_remmele
+title: Appoint Hermann Remmele (ultra-left).
+tags: k_appoint
+view-if: k_adv_remmele_on = 0
+choose-if: k_advisors_n < 6 and (k_ultra_strength >= 15)
+unavailable-subtitle: [? if k_advisors_n >= 6: The Secretariat is full. ?][? if k_advisors_n < 6: The ultra-left is too weak. ?]
+on-arrival: k_ultra_strength += 2; k_ultra_dissent -= 5; k_adv_remmele_on = 1; k_advisors_n += 1
+go-to: menu
+
+@drop_remmele
+title: Remove Hermann Remmele.
+tags: k_dismiss
+view-if: k_adv_remmele_on = 1
+on-arrival: k_ultra_strength -= 2; k_ultra_dissent += 7; k_adv_remmele_on = 0; k_advisors_n -= 1
+go-to: menu
+
+@add_leow
+title: Appoint Willy Leow (ultra-left).
+tags: k_appoint
+view-if: k_adv_leow_on = 0
+choose-if: k_advisors_n < 6
+unavailable-subtitle: [? if k_advisors_n >= 6: The Secretariat is full. ?][? if k_advisors_n < 6: Unavailable. ?]
+on-arrival: k_ultra_strength += 2; k_ultra_dissent -= 5; k_adv_leow_on = 1; k_advisors_n += 1
+go-to: menu
+
+@drop_leow
+title: Remove Willy Leow.
+tags: k_dismiss
+view-if: k_adv_leow_on = 1
+on-arrival: k_ultra_strength -= 2; k_ultra_dissent += 7; k_adv_leow_on = 0; k_advisors_n -= 1
+go-to: menu
+
+@add_ewert
+title: Appoint Arthur Ewert (Conciliators).
+tags: k_appoint
+view-if: k_adv_ewert_on = 0
+choose-if: k_advisors_n < 6 and (not k_conc_expelled and k_moscow < 85)
+unavailable-subtitle: [? if k_advisors_n >= 6: The Secretariat is full. ?][? if k_advisors_n < 6: He has been removed from the leadership, or Moscow forbids it. ?]
+on-arrival: k_conc_strength += 2; k_conc_dissent -= 5; k_adv_ewert_on = 1; k_advisors_n += 1
+go-to: menu
+
+@drop_ewert
+title: Remove Arthur Ewert.
+tags: k_dismiss
+view-if: k_adv_ewert_on = 1
+on-arrival: k_conc_strength -= 2; k_conc_dissent += 7; k_adv_ewert_on = 0; k_advisors_n -= 1
+go-to: menu
+
+@add_meyer
+title: Appoint Ernst Meyer (Conciliators).
+tags: k_appoint
+view-if: k_adv_meyer_on = 0
+choose-if: k_advisors_n < 6 and (not k_conc_expelled and year < 1930)
+unavailable-subtitle: [? if k_advisors_n >= 6: The Secretariat is full. ?][? if k_advisors_n < 6: Ernst Meyer is dead, or no longer in the party. ?]
+on-arrival: k_conc_strength += 2; k_conc_dissent -= 5; k_adv_meyer_on = 1; k_advisors_n += 1
+go-to: menu
+
+@drop_meyer
+title: Remove Ernst Meyer.
+tags: k_dismiss
+view-if: k_adv_meyer_on = 1
+on-arrival: k_conc_strength -= 2; k_conc_dissent += 7; k_adv_meyer_on = 0; k_advisors_n -= 1
+go-to: menu
+
+@add_eberlein
+title: Appoint Hugo Eberlein (Conciliators).
+tags: k_appoint
+view-if: k_adv_eberlein_on = 0
+choose-if: k_advisors_n < 6 and (not k_conc_expelled)
+unavailable-subtitle: [? if k_advisors_n >= 6: The Secretariat is full. ?][? if k_advisors_n < 6: He has been removed from the leadership. ?]
+on-arrival: k_conc_strength += 2; k_conc_dissent -= 5; k_adv_eberlein_on = 1; k_advisors_n += 1
+go-to: menu
+
+@drop_eberlein
+title: Remove Hugo Eberlein.
+tags: k_dismiss
+view-if: k_adv_eberlein_on = 1
+on-arrival: k_conc_strength -= 2; k_conc_dissent += 7; k_adv_eberlein_on = 0; k_advisors_n -= 1
+go-to: menu
+
+@add_zetkin
+title: Appoint Clara Zetkin (nonfactional).
+tags: k_appoint
+view-if: k_adv_zetkin_on = 0
+choose-if: k_advisors_n < 6 and (year < 1933 or month < 6 and year = 1933)
+unavailable-subtitle: [? if k_advisors_n >= 6: The Secretariat is full. ?][? if k_advisors_n < 6: Clara Zetkin has died. ?]
+on-arrival: k_adv_zetkin_on = 1; k_advisors_n += 1
+go-to: menu
+
+@drop_zetkin
+title: Remove Clara Zetkin.
+tags: k_dismiss
+view-if: k_adv_zetkin_on = 1
+on-arrival: k_adv_zetkin_on = 0; k_advisors_n -= 1
+go-to: menu
+
+@add_ulbricht
+title: Appoint Walter Ulbricht (apparatus).
+tags: k_appoint
+view-if: k_adv_ulbricht_on = 0
+choose-if: k_advisors_n < 6 and (k_center_strength >= 30)
+unavailable-subtitle: [? if k_advisors_n >= 6: The Secretariat is full. ?][? if k_advisors_n < 6: The apparatus is too weak. ?]
+on-arrival: k_center_strength += 2; k_center_dissent -= 5; k_adv_ulbricht_on = 1; k_advisors_n += 1
+go-to: menu
+
+@drop_ulbricht
+title: Remove Walter Ulbricht.
+tags: k_dismiss
+view-if: k_adv_ulbricht_on = 1
+on-arrival: k_center_strength -= 2; k_center_dissent += 7; k_adv_ulbricht_on = 0; k_advisors_n -= 1
+go-to: menu
+
+@add_merker
+title: Appoint Paul Merker (unionists).
+tags: k_appoint
+view-if: k_adv_merker_on = 0
+choose-if: k_advisors_n < 6
+unavailable-subtitle: [? if k_advisors_n >= 6: The Secretariat is full. ?][? if k_advisors_n < 6: Unavailable. ?]
+on-arrival: k_union_strength += 2; k_union_dissent -= 5; k_adv_merker_on = 1; k_advisors_n += 1
+go-to: menu
+
+@drop_merker
+title: Remove Paul Merker.
+tags: k_dismiss
+view-if: k_adv_merker_on = 1
+on-arrival: k_union_strength -= 2; k_union_dissent += 7; k_adv_merker_on = 0; k_advisors_n -= 1
+go-to: menu
+
+@add_dahlem
+title: Appoint Franz Dahlem (unionists).
+tags: k_appoint
+view-if: k_adv_dahlem_on = 0
+choose-if: k_advisors_n < 6
+unavailable-subtitle: [? if k_advisors_n >= 6: The Secretariat is full. ?][? if k_advisors_n < 6: Unavailable. ?]
+on-arrival: k_union_strength += 2; k_union_dissent -= 5; k_adv_dahlem_on = 1; k_advisors_n += 1
+go-to: menu
+
+@drop_dahlem
+title: Remove Franz Dahlem.
+tags: k_dismiss
+view-if: k_adv_dahlem_on = 1
+on-arrival: k_union_strength -= 2; k_union_dissent += 7; k_adv_dahlem_on = 0; k_advisors_n -= 1
+go-to: menu
+
+@add_florin
+title: Appoint Wilhelm Florin (unionists).
+tags: k_appoint
+view-if: k_adv_florin_on = 0
+choose-if: k_advisors_n < 6 and (k_union_strength >= 10)
+unavailable-subtitle: [? if k_advisors_n >= 6: The Secretariat is full. ?][? if k_advisors_n < 6: The unionists are too weak. ?]
+on-arrival: k_union_strength += 2; k_union_dissent -= 5; k_adv_florin_on = 1; k_advisors_n += 1
+go-to: menu
+
+@drop_florin
+title: Remove Wilhelm Florin.
+tags: k_dismiss
+view-if: k_adv_florin_on = 1
+on-arrival: k_union_strength -= 2; k_union_dissent += 7; k_adv_florin_on = 0; k_advisors_n -= 1
+go-to: menu
+
+@add_kippenberger
+title: Appoint Hans Kippenberger (nonfactional).
+tags: k_appoint
+view-if: k_adv_kippenberger_on = 0
+choose-if: k_advisors_n < 6 and (k_apparat >= 1)
+unavailable-subtitle: [? if k_advisors_n >= 6: The Secretariat is full. ?][? if k_advisors_n < 6: There is no apparatus to lead. ?]
+on-arrival: k_adv_kippenberger_on = 1; k_advisors_n += 1
+go-to: menu
+
+@drop_kippenberger
+title: Remove Hans Kippenberger.
+tags: k_dismiss
+view-if: k_adv_kippenberger_on = 1
+on-arrival: k_adv_kippenberger_on = 0; k_advisors_n -= 1
+go-to: menu
+
+@add_schneller
+title: Appoint Ernst Schneller (apparatus).
+tags: k_appoint
+view-if: k_adv_schneller_on = 0
+choose-if: k_advisors_n < 6
+unavailable-subtitle: [? if k_advisors_n >= 6: The Secretariat is full. ?][? if k_advisors_n < 6: Unavailable. ?]
+on-arrival: k_center_strength += 2; k_center_dissent -= 5; k_adv_schneller_on = 1; k_advisors_n += 1
+go-to: menu
+
+@drop_schneller
+title: Remove Ernst Schneller.
+tags: k_dismiss
+view-if: k_adv_schneller_on = 1
+on-arrival: k_center_strength -= 2; k_center_dissent += 7; k_adv_schneller_on = 0; k_advisors_n -= 1
+go-to: menu
+
+@add_torgler
+title: Appoint Ernst Torgler (nonfactional).
+tags: k_appoint
+view-if: k_adv_torgler_on = 0
+choose-if: k_advisors_n < 6 and (year >= 1929 or k_parliament >= 1)
+unavailable-subtitle: [? if k_advisors_n >= 6: The Secretariat is full. ?][? if k_advisors_n < 6: He is not yet prominent enough. ?]
+on-arrival: k_adv_torgler_on = 1; k_advisors_n += 1
+go-to: menu
+
+@drop_torgler
+title: Remove Ernst Torgler.
+tags: k_dismiss
+view-if: k_adv_torgler_on = 1
+on-arrival: k_adv_torgler_on = 0; k_advisors_n -= 1
+go-to: menu
+
+@add_schehr
+title: Appoint John Schehr (apparatus).
+tags: k_appoint
+view-if: k_adv_schehr_on = 0
+choose-if: k_advisors_n < 6 and (year >= 1929)
+unavailable-subtitle: [? if k_advisors_n >= 6: The Secretariat is full. ?][? if k_advisors_n < 6: He is still needed in Hamburg. ?]
+on-arrival: k_center_strength += 2; k_center_dissent -= 5; k_adv_schehr_on = 1; k_advisors_n += 1
+go-to: menu
+
+@drop_schehr
+title: Remove John Schehr.
+tags: k_dismiss
+view-if: k_adv_schehr_on = 1
+on-arrival: k_center_strength -= 2; k_center_dissent += 7; k_adv_schehr_on = 0; k_advisors_n -= 1
+go-to: menu
+
+@drop_thalmann
+title: Remove Ernst Thälmann from the Secretariat.
+tags: k_dismiss
+view-if: k_adv_thalmann_on = 1
+choose-if: k_conc_strength + k_union_strength >= 45 or k_ultra_strength >= 45
+unavailable-subtitle: The apparatus, and Moscow, would never allow it.
+on-arrival: k_adv_thalmann_on = 0; k_advisors_n -= 1; k_moscow -= 25; k_center_dissent += 25; k_autonomy += 2; workers_kpd -= 3
+go-to: menu

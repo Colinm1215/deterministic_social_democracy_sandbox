@@ -1,0 +1,44 @@
+title: Franz Dahlem
+is-pinned-card: true
+tags: k_advisor, k_unionist
+card-image: img/portraits/kpd/k_adv_dahlem.svg
+view-if: k_adv_dahlem_on = 1
+new-page: true
+
+= Franz Dahlem
+A Lorrainer who speaks French as well as German, a patient organiser, and a man whom Catholics and Social Democrats will sit down with.
+
+- @catholic
+- @paris
+- @org
+- @root: Return to main
+
+
+@catholic
+title: Speak to the Catholic workers
+subtitle: Win support in the Rhineland.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; catholics_kpd += 4*(1-k_dissent); workers_kpd += 1; z_relation -= 1
+
+In Aachen and Trier, Dahlem never says a word against the Church. He talks about wages, and about the bishop's coal contract.
+
+
+@paris
+title: Contacts with the French comrades
+subtitle: Improve international ties.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; west_relation += 0.5; k_autonomy += 0.4; k_moscow += 1
+
+Joint meetings in Strasbourg and Saarbrücken call for the end of Versailles and the end of the men who profit from it, on both banks of the Rhine.
+
+
+@org
+title: Fix the organisation
+subtitle: Reduce fluctuation among the members. +1 resource.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; k_resources += 1; k_center_dissent -= 5; k_union_dissent -= 5; workers_kpd += 1
+
+New members are visited at home within a week. It is a simple idea. Nobody had thought of it because nobody had been asked.

@@ -1,0 +1,54 @@
+title: The Party Treasury
+new-page: true
+is-card: true
+tags: k_party
+view-if: k_funds_timer <= 0
+on-arrival: month_actions += 1; k_funds_timer = 6
+card-image: img/no_money.jpg
+
+= The Party Treasury
+Every revolution runs on paper, and most of the paper is invoices.
+
+- @dues
+- @moscow
+- @firms
+- @transfer
+- @k_discard
+
+
+@dues
+title: A recruitment and dues campaign.
+subtitle: +1 resource
+on-arrival: k_resources += 1; k_union_dissent -= 2; k_dues += 0.2
+
+The dues collector climbs five floors for thirty pfennigs. He also brings the news, which is why he is let in.
+
+
+@moscow
+title: Ask Moscow for a larger subsidy.
+subtitle: +3 resources
+on-arrival: k_resources += 3; k_moscow_funds += 1; k_moscow -= 4; k_autonomy -= 0.5; k_conc_dissent += 2
+choose-if: k_moscow >= 45
+unavailable-subtitle: [? if k_moscow < 45: Moscow is not satisfied with us. ?]
+
+The request is granted, with a covering letter in which the word "expects" appears nine times.
+
+
+@firms
+title: Expand the party enterprises.
+subtitle: -1 resource now; more regular income.
+on-arrival: k_resources -= 1; k_dues += 0.8
+choose-if: k_resources >= 1
+unavailable-subtitle: Not enough resources.
+
+Printing works, bookshops, a cigarette factory whose brand is called "Solidarity" and tastes like it.
+
+
+@transfer
+title: Transfer funds to the underground.
+subtitle: -2 resources, +2 paramilitary funds
+on-arrival: k_resources -= 2; k_para += 2
+choose-if: k_resources >= 2
+unavailable-subtitle: Not enough resources.
+
+The sum is entered in the books as "excursions".

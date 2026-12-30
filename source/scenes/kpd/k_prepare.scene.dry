@@ -1,0 +1,82 @@
+title: Preparing the Revolution
+new-page: true
+is-card: true
+tags: k_para
+view-if: k_prepare_timer <= 0 and (year >= 1929 and k_gov_lead = 0)
+on-arrival: month_actions += 1; k_prepare_timer = 4
+card-image: img/barricades.jpg
+
+= Preparing the Revolution
+In October 1923 the whole plan depended on Saxony. In Saxony nobody rose, and Hamburg learned of it too late. This time nothing will be left to chance.
+
+Weapons [+ k_weapons +] / 3. Soldiers [+ k_loyalty +] / 3. Sabotage [+ k_sabotage +] / 3.
+
+Fervour [+ k_fervour_d +]%. Our forces against the forces of reaction: **[+ k_odds +]%**.
+
+- @weapons
+- @loyalty
+- @sabotage
+- @finish
+- @begin
+- @wait
+- @k_discard
+
+
+@weapons
+title: Secure weapons.
+subtitle: -1 paramilitary fund
+on-arrival: k_para -= 1; k_weapons += 1; rfb_militancy += 0.07*(1-k_dissent); k_heat += 2
+choose-if: k_para >= 1
+unavailable-subtitle: Not enough paramilitary funds.
+view-if: k_weapons < 3
+
+[? if k_weapons = 1: The first depots are laid out in allotments and church towers. ?][? if k_weapons = 2: Rifles from Suhl arrive as sewing machine parts, consigned to a widow in Hamburg. ?][? if k_weapons >= 3: Every district now has a key, and every key has two owners who do not know each other. ?]
+
+
+@loyalty
+title: Win over soldiers and policemen.
+subtitle: -1 paramilitary fund
+on-arrival: k_para -= 1; k_loyalty += 1; reichswehr_loyalty += 0.05*(1-k_dissent); prussian_police_loyalty += 0.02; k_heat += 1
+choose-if: k_para >= 1
+unavailable-subtitle: Not enough paramilitary funds.
+view-if: k_loyalty < 3
+
+A corporal says that his company will not fire on workers. Nor, he adds, will it fire on the captain. One would have to give it a reason.
+
+
+@sabotage
+title: Infiltrate the reactionaries.
+subtitle: -1 paramilitary fund
+on-arrival: k_para -= 1; k_sabotage += 1; sa_strength -= 25; sh_strength -= 25; k_apparat += 0.5; k_heat += 1
+choose-if: k_para >= 1
+unavailable-subtitle: Not enough paramilitary funds.
+view-if: k_sabotage < 3
+
+The adjutant of an <span style="color: #7A3C00;">**SA**</span> brigade is our comrade. He suffers greatly from the poetry evenings.
+
+
+@finish
+title: Complete the plan of insurrection.
+subtitle: Requires all three preparations.
+on-arrival: k_prepared = 1; k_fervour += 6; reichswehr_loyalty += 0.05; rfb_militancy += 0.1; k_ultra_dissent -= 10
+choose-if: k_weapons >= 3 and k_loyalty >= 3 and k_sabotage >= 3
+unavailable-subtitle: The preparations are not finished.
+view-if: k_prepared = 0
+
+Railway junctions, telegraph offices, power stations, barracks. One map, in four pieces. If the signal comes, a certain advertisement for a used piano will appear in eleven newspapers.
+
+
+@begin
+title: Now! Mobilise the <span style="color: #8B0000;">Red Guards</span> and the workers.
+subtitle: This is the uprising. There will be no way back.
+choose-if: k_fervour >= 65 and (unemployed >= 14 or k_councils >= 5 or strife >= 8)
+unavailable-subtitle: [? if k_fervour < 65: The masses are not ready (65% fervour needed). ?][? if k_fervour >= 65: There is no revolutionary situation: neither mass unemployment, nor councils, nor open strife. ?]
+go-to: k_revolution
+
+
+
+@wait
+title: Not yet.
+on-arrival: k_fervour -= 1
+
+"Insurrection is an art," Marx wrote. Part of the art consists in not beginning on a Monday because one has bought the paint.

@@ -1,0 +1,53 @@
+title: Targeting our Enemies
+new-page: true
+is-card: true
+tags: k_para
+view-if: k_targeting_timer <= 0
+on-arrival: month_actions += 1; k_targeting_timer = 6
+card-image: img/blutmai_3.jpg
+
+= Targeting our Enemies
+Everywhere our enemies recruit, march and threaten. Our forces are limited. On whom should they concentrate?
+
+Present target: **[+ k_target +]**
+
+- @sa
+- @sh
+- @state
+- @none
+- @k_discard
+
+
+@sa
+title: Concentrate on the <span style="color: #7A3C00;">**SA**</span>.
+subtitle: Slows its growth month by month.
+on-arrival: k_target = "SA"; k_target_sa = 1; k_target_sh = 0; k_target_state = 0; k_ultra_dissent -= 2
+view-if: k_target_sa = 0
+
+Every storm tavern in the workers' districts receives a number, a file, and a comrade who drinks there.
+
+
+@sh
+title: Concentrate on the <span style="color: #3E88B3;">**Stahlhelm**</span>.
+subtitle: Slows its growth month by month.
+on-arrival: k_target = "Stahlhelm"; k_target_sa = 0; k_target_sh = 1; k_target_state = 0
+view-if: k_target_sh = 0
+
+They have officers, estates and shotguns. They also have to come home from their field exercises by a single road.
+
+
+@state
+title: Concentrate on the state.
+subtitle: Fervour rises, and with it police attention.
+on-arrival: k_target = "State"; k_target_sa = 0; k_target_sh = 0; k_target_state = 1; k_ultra_dissent -= 6; k_conc_dissent += 5; kpd_relation -= 2
+view-if: k_target_state = 0
+
+Police stations, barracks, court buildings. A comrade counts the steps between the guard and the telephone.
+
+
+@none
+title: Avoid confrontations.
+subtitle: Police attention falls.
+on-arrival: k_target = "None"; k_target_sa = 0; k_target_sh = 0; k_target_state = 0; k_heat -= 2; k_ultra_dissent += 4
+
+The fighters are told to distribute newspapers. They do it as if they were delivering a summons.

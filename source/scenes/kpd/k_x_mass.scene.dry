@@ -1,0 +1,29 @@
+title: The Question of Power
+subtitle: The masses are in motion.
+new-page: true
+tags: kevent
+view-if: k_fervour >= 65 and k_soviet = 0 and k_war = 0 and k_gov = 0
+max-visits: 1
+face-image: img/barricades.jpg
+
+= The Question of Power
+Strikes that nobody called for. Rent committees that no one can count any more. In the barracks, soldiers sing the wrong songs. A report from the Ruhr contains only one sentence: "They are asking for the date."
+
+There is a moment in every revolution at which one can no longer wait, and another at which one cannot yet begin. They look very much alike.
+
+- @accelerate
+- @steady
+
+
+@accelerate
+title: Accelerate the preparations.
+on-arrival: k_para += 2; k_heat += 2; k_fervour += 3; k_ultra_dissent -= 10
+
+The card "Preparing the Revolution" now lies on the table of the Politburo. Whoever has a watch compares it with the others.
+
+
+@steady
+title: Deepen the movement first: councils, unions, soldiers.
+on-arrival: k_councils += 1; k_rgo += 1; k_loyalty += 1 if k_loyalty < 3; k_ultra_dissent += 5; k_union_dissent -= 5
+
+"We need not two weeks but two hundred factories," says Merker. He gets his two weeks.

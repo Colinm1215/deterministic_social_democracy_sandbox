@@ -1,0 +1,30 @@
+title: The Workers Rise in Defence of the Republic!
+subtitle: The Social Democrats are fighting. Will we stand beside them?
+new-page: true
+tags: kevent
+view-if: k_republic_war = 1 and k_war = 0 and not k_soviet
+face-image: img/barricades.jpg
+on-arrival: k_republic_war = 2
+
+= The Republic Fights
+
+For years we said that they would never do it. The <span style="color: #c00000;">**SPD**</span> has called for armed resistance against the reactionary coup. The <span style="color: #c00000;">Reichsbanner</span> is being handed rifles from police stores, and the unions have called a general strike.
+
+In front of Karl-Liebknecht-Haus stands a crowd that nobody summoned. They are asking what the party is waiting for.
+
+- @join
+- @wait
+
+@join
+title: Shoulder to shoulder against the reaction!
+on-arrival: k_war_republic = 1; kpd_truce = 1; kpd_relation += 20; k_fervour += 15; k_heat = 0
+go-to: k_revolution
+
+@wait
+title: This is not our republic.
+subtitle: Let the class enemies wear each other down.
+on-arrival: kpd_relation = 0; workers_kpd -= 12; unemployed_kpd -= 8; k_conc_dissent += 40; k_union_dissent += 40; k_ultra_dissent += 20; k_end = "abstain"
+
+The <span style="color: #c00000;">Reichsbanner</span> holds out in Berlin for nine days, and in Hamburg for eleven. On the walls of the prison yards, Social Democrats and Communists stand side by side after all.
+
+- @k_epilogue: What have we done?

@@ -1,0 +1,41 @@
+title: The Wittorf Affair
+subtitle: Money is missing in Hamburg.
+new-page: true
+tags: kevent
+view-if: year = 1928 and month >= 9
+max-visits: 1
+face-image: img/no_money.jpg
+on-arrival: k_wittorf = 1
+
+= The Wittorf Affair
+John Wittorf, secretary of the Wasserkante district and a drinking companion of Thälmann, has embezzled about two thousand marks of election money. Thälmann knew, and kept quiet. The Conciliators have laid the matter before the Central Committee. A majority wants to suspend the chairman.
+
+Meanwhile, a long telegram from Moscow is being decoded.
+
+- @remove
+- @keep
+- @clean
+
+
+@remove
+title: Suspend Thälmann, and publish everything.
+subtitle: Moscow will be furious.
+on-arrival: k_moscow -= 22; k_conc_strength += 10; k_conc_dissent -= 20; k_center_dissent += 20; workers_kpd -= 1; k_autonomy += 1.5; kpd_relation += 5; k_adv_thalmann_on = 0; k_advisors_n -= 1; k_ultra_dissent += 10; k_leader = "Ewert"
+choose-if: k_conc_strength + k_union_strength >= 25
+unavailable-subtitle: The opposition is too weak.
+
+*Die Rote Fahne* prints the resolution on page one. <span style="color: #8B0000;">Stalin</span> telephones Molotov on his holiday. For the first and last time, a decision of the German Central Committee stands for longer than a week.
+
+
+@keep
+title: Stand by Thälmann, as Moscow demands.
+on-arrival: k_moscow += 12; k_center_strength += 6; k_conc_dissent += 18; workers_kpd -= 3; unemployed_kpd -= 2; k_union_dissent += 6
+
+Within ten days, twenty-five members of the Central Committee withdraw their votes. In Hamburg the dockers ask about the two thousand marks. They earn forty a week.
+
+
+@clean
+title: Expel Wittorf, reprimand Thälmann, and open the books.
+on-arrival: k_moscow -= 5; k_conc_dissent -= 4; k_union_dissent -= 6; k_center_dissent += 6; k_resources -= 1; workers_kpd += 1
+
+Nobody is satisfied, and so the matter is closed.

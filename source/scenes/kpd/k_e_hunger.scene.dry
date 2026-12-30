@@ -1,0 +1,36 @@
+title: "We Want Bread!"
+subtitle: The shelves are empty.
+new-page: true
+tags: kevent
+view-if: k_soviet and k_supply <= 22 and time >= k_hunger_again
+face-image: img/poorpeople.jpg
+on-arrival: k_hunger_again = time + 6; k_legit -= 6
+
+= "We Want Bread!"
+
+Women with empty shopping nets walk through Wedding. It is the same route on which they once walked with us. In front of the Ministry they do not shout. They hold up the nets.
+
+- @reserves
+- @requisition
+- @police
+
+@reserves
+title: Open the army's stores and buy grain abroad.
+subtitle: -2 state funds
+choose-if: k_budget >= 2
+unavailable-subtitle: There is no money left.
+on-arrival: k_budget -= 2; k_supply += 16; k_legit += 6
+
+The commissar comes out to them without a guard. He cannot promise anything except the hour at which the lorries will arrive. They arrive an hour earlier.
+
+@requisition
+title: Requisition from the villages.
+on-arrival: k_supply += 14; k_harvest -= 1.5; k_plot_white += 2; rural_kpd -= 8
+
+In the cities, the bread is dark and heavy. In the villages, they count the sacks, and then the rifles.
+
+@police
+title: Disperse the demonstration.
+on-arrival: k_legit -= 14; k_plot_left += 2; k_plot_white += 2; k_democracy -= 1
+
+Someone fires, or a tyre bursts. Eleven people lie on the pavement of Chausseestrasse. We know the street. We know the place, too. We put up a memorial there for the dead of May 1929.

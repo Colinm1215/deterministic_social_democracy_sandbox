@@ -1,0 +1,156 @@
+title: Play as the <span style="color: #700000;">**KPD**</span>
+subtitle: Lead the Communist Party of Germany, from the Third Period to the German October.
+new-page: true
+set-bg: img/spartakus.jpg
+on-arrival: {!
+// The KPD campaign shares the world simulation of the main game. The SPD is run by the AI in k_dispatch.
+Q.play_kpd = 1;
+Q.dynamic_mode = 1;
+Q.difficulty = -1;
+Q.kpd_relation = 25;
+Q.k_level = 0;
+Q.spd_position = 'in opposition';
+
+// everything the KPD scenes refer to starts at zero
+['k_218', 'k_aid_debt', 'k_aid_n', 'k_aid_time', 'k_antifa', 'k_apparat', 'k_apparat_d', 'k_army', 'k_army_quality', 'k_autonomy', 'k_ban_again', 'k_banks', 
+ 'k_bans', 'k_below', 'k_biggest_left', 'k_blutmai_seen', 'k_bomb_f', 'k_bomb_l', 'k_bomb_w', 'k_budget', 'k_bvg', 'k_center_d', 'k_center_dissent', 'k_center_s', 
+ 'k_center_strength', 'k_chancellor_kpd', 'k_cheka', 'k_ck', 'k_coalition_councils', 'k_con_seen', 'k_conc_d', 'k_conc_dissent', 'k_conc_expelled', 'k_conc_s', 
+ 'k_conc_strength', 'k_control', 'k_council_help', 'k_councils', 'k_coup_again', 'k_coup_def', 'k_coup_ok', 'k_coup_plot', 'k_coups_beaten', 'k_culture', 
+ 'k_def_ok', 'k_def_power', 'k_defeat', 'k_democracy', 'k_democracy_d', 'k_dissent', 'k_dissent_d', 'k_dissent_percent', 'k_dues', 'k_dues_d', 'k_election_new', 
+ 'k_elections_n', 'k_elections_seen', 'k_enemy', 'k_enemy_army', 'k_enemy_police', 'k_enemy_right', 'k_epilogue_back', 'k_errors', 'k_exhaustion', 'k_fasc_gone', 
+ 'k_fascist_time', 'k_fervour', 'k_fervour_d', 'k_form_again', 'k_fort', 'k_gov', 'k_gov_alone', 'k_gov_dissent', 'k_gov_fell', 'k_gov_lead', 'k_gov_months', 
+ 'k_harvest', 'k_harvest_d', 'k_has_event', 'k_heat', 'k_heat_d', 'k_hitler_seen', 'k_hours', 'k_hunger_again', 'k_ill', 'k_income', 'k_industry', 'k_industry_d', 
+ 'k_inv_fascist', 'k_inv_left', 'k_inv_white', 'k_invasion_in', 'k_invasion_over', 'k_invasion_time', 'k_kiel', 'k_kpo', 'k_land', 'k_left_gone', 'k_left_sum', 
+ 'k_left_talks', 'k_legit', 'k_legit_d', 'k_log_n', 'k_lost_election', 'k_loyalty', 'k_media', 'k_mercy', 'k_mines', 'k_mos_again', 'k_mos_n', 'k_moscow', 
+ 'k_moscow_break', 'k_moscow_d', 'k_moscow_funds', 'k_multi', 'k_net', 'k_nk', 'k_no_rep', 'k_odds', 'k_parliament', 'k_peaceful', 'k_peasants', 'k_plot_fascist', 
+ 'k_plot_left', 'k_plot_white', 'k_pol_loyal', 'k_power', 'k_power_mass', 'k_power_rb', 'k_power_rg', 'k_power_state', 'k_prepared', 'k_pres_run', 'k_program', 
+ 'k_quit', 'k_ratio', 'k_rb_m', 'k_rb_s', 'k_red_ref', 'k_red_terror', 'k_reforms', 'k_reichswehr_s', 'k_republic_war', 'k_resources', 'k_revolution_done', 
+ 'k_rfb_m', 'k_rfb_s', 'k_rgo', 'k_rgo_d', 'k_rk', 'k_ruin', 'k_rw_loyal', 'k_rw_s', 'k_sa_m', 'k_sa_s', 'k_sabotage', 'k_seat_change', 'k_sh_m', 'k_sh_s', 
+ 'k_shared', 'k_silence', 'k_socialised', 'k_solidarity', 'k_sov_months', 'k_sov_start', 'k_soviet', 'k_soviet_base', 'k_soviet_influence', 'k_soviet_trade', 
+ 'k_strategy', 'k_strike_force', 'k_supply', 'k_supply_d', 'k_target_sa', 'k_target_sh', 'k_target_state', 'k_terror_fascist', 'k_terror_left', 'k_terror_white', 
+ 'k_third_seen', 'k_time_checked', 'k_trotsky', 'k_truth', 'k_turn', 'k_uk', 'k_ultra_d', 'k_ultra_dissent', 'k_ultra_s', 'k_ultra_strength', 'k_un', 'k_unemployed_movement', 
+ 'k_union_d', 'k_union_dissent', 'k_union_s', 'k_union_strength', 'k_us', 'k_ussr_treaty', 'k_vote', 'k_vote_oth', 'k_vote_soc', 'k_wages', 'k_war', 'k_war_army', 
+ 'k_war_bonus', 'k_war_calls', 'k_war_moscow', 'k_war_republic', 'k_war_spd', 'k_war_strike', 'k_war_surprise', 'k_was_election', 'k_weapons', 'k_week_checked', 
+ 'k_white_gone', 'k_white_talks', 'k_white_time', 'k_win', 'k_wittorf', 'k_wk', 'k_wn', 'k_women', 'k_women_rg', 'k_won_war', 'k_world_rev', 'k_ws', 'k_youth', 
+ 'k_z_name', 'k_zetkin_speech', 'kw_', 'kw_armed', 'kw_bavaria', 'kw_berlin', 'kw_decree', 'kw_done', 'kw_hamburg', 'kw_result', 'kw_round', 'kw_ruhr', 
+ 'kw_ruin', 'kw_saxony', 'kw_silesia', 'kw_sum', 'kw_terror', 'kw_truce', 'kw_volunteers', 'kw_week'].forEach(function(v) { Q[v] = 0; });
+Q.k_end = ''; Q.k_constitution = ''; Q.k_coup_who = '';
+if (Q.kpd_truce === undefined) Q.kpd_truce = 0;
+
+// party resources: k_resources is the party treasury, k_para is reserved for paramilitary and underground work
+Q.k_resources = 3;
+Q.k_dues = 3;
+Q.k_para = 1;
+
+// factions of the KPD
+Q.k_factions = ['k_center', 'k_ultra', 'k_conc', 'k_union'];
+Q.k_center_strength = 45; Q.k_center_dissent = 5;
+Q.k_ultra_strength = 22; Q.k_ultra_dissent = 15;
+Q.k_conc_strength = 18; Q.k_conc_dissent = 30;
+Q.k_union_strength = 15; Q.k_union_dissent = 15;
+Q.k_conc_expelled = 0;
+Q.k_dissent = 0.12;
+Q.k_dissent_percent = 12;
+
+Q.k_leader = "Thälmann";
+Q.k_line = "Third Period";   // or "United Front", or "National Communism"
+Q.k_moscow = 60;             // confidence of the Comintern, 0-100
+Q.k_autonomy = 0;            // distance from Moscow; matters after a revolution
+Q.k_moscow_funds = 0;
+
+// revolution
+Q.k_fervour = 35;            // revolutionary fervour of the working class, 0-100
+Q.k_exhaustion = 1;          // 1 = fresh, 0 = broken
+Q.k_weapons = 0; Q.k_loyalty = 0; Q.k_sabotage = 0;
+Q.k_prepared = 0;
+Q.k_councils = 0;            // factory councils and occupations
+Q.k_rgo = 2;                 // strength of the revolutionary union opposition, 0-20
+Q.k_apparat = 1;             // underground M-Apparat, 0-10
+Q.k_heat = 2;                // police attention, 0-20
+Q.k_antifa = 0;              // Antifaschistische Aktion
+Q.k_target = "None";
+Q.k_target_sa = 0; Q.k_target_sh = 0; Q.k_target_state = 0;
+Q.k_unemployed_movement = 0;
+Q.k_media = 1;
+Q.k_youth = 0; Q.k_women = 0; Q.k_culture = 0; Q.k_peasants = 0;
+Q.k_program = 0;             // 1 = national and social liberation, 2 = workers' and peasants' aid, 3 = soviet Germany
+Q.k_below = 0;               // united front from below
+Q.k_parliament = 0;
+
+// government
+Q.k_gov = 0;                 // the KPD is in the Reich government
+Q.k_gov_lead = 0;            // the KPD holds the chancellorship
+Q.k_gov_dissent = 0;
+Q.k_reforms = 0;
+
+// civil war and soviet Germany
+Q.k_war = 0;
+Q.k_soviet = 0;
+Q.k_time_checked = Q.time;
+Q.k_week_checked = 0;
+Q.k_elections_seen = 0;
+Q.k_log = [];
+Q.k_news = "";
+Q.k_news_n = 0;
+
+for (var id in this.game.scenes) {
+    if (id.indexOf('k_') !== 0) continue;
+    var sc = this.game.scenes[id];
+    if (sc.isCard) {
+        Q[id + '_timer'] = 0;
+        Q.timers.push(id);
+        Q.rubicon_timers.push(id);
+    }
+    if (id.indexOf('k_adv_') === 0 && sc.isPinnedCard) Q[id + '_on'] = 0;
+}
+Q.k_adv_thalmann_on = 1;
+Q.k_adv_pieck_on = 1;
+Q.k_adv_munzenberg_on = 1;
+Q.k_advisors_n = 3;
+Q.k_leadership_timer = 0;
+Q.timers.push('k_leadership'); Q.rubicon_timers.push('k_leadership');
+!}
+
+= The Vanguard of the Proletariat
+
+> *"Communists disdain to conceal their views and aims. They openly declare that their ends can be attained only by the forcible overthrow of all existing social conditions. Let the ruling classes tremble."*
+
+You lead the **Communist Party of Germany**, the <span style="color: #700000;">**KPD**</span>: the largest Communist party outside the <span style="color: #750e0e;">Soviet Union</span>. It was founded in the last days of 1918, and lost Luxemburg and Liebknecht within two weeks. It rose and failed in 1919, 1921 and 1923. Now it is January 1928. The Republic seems stable, the bourgeoisie is dancing, and in Moscow the <span style="color: #D50000;">Comintern</span> is about to announce that capitalism has entered its **Third Period**: the period of its final collapse.
+
+You will face the choices that the party faced. Do you follow the line from Moscow and fight the <span style="color: #c00000;">**SPD**</span> as "social fascists"? Do you build a united front, from below or from above? Do you prepare the uprising, and if it succeeds, what will Soviet Germany become?
+
+The <span style="color: #c00000;">**SPD**</span>, the bourgeois parties, the Reichswehr and the <span style="color: #7A3C00;">Nazis</span> will all act on their own. You will read of much of it through the pages of *Vorwärts*, the social democratic newspaper, which speaks for the <span style="color: #c00000;">**SPD**</span> and not for us.
+
+- @begin_normal
+- @begin_easy
+- @begin_hard
+- @k_library
+- @k_achievements
+- @back
+
+@begin_normal
+title: Begin (<span style="color: #C4B156;">normal</span> difficulty)
+subtitle: The party as it was in January 1928.
+go-to: begin
+
+@begin_easy
+title: Begin (<span style="color: #5B9A8D;">easy</span> difficulty)
+subtitle: More funds, more fighters, and a more united party.
+on-arrival: k_level = -1; k_resources = 6; k_dues = 4; k_para = 3; k_fervour = 45; rfb_strength += 40; k_ultra_dissent = 5; k_conc_dissent = 10; k_union_dissent = 5; kpd_relation = 32
+go-to: begin
+
+@begin_hard
+title: Begin (<span style="color: #A05252;">hard</span> difficulty)
+subtitle: Empty coffers, a watchful police, and a faction war.
+on-arrival: k_level = 1; k_resources = 1; k_dues = 2; k_para = 0; k_fervour = 28; rfb_strength -= 30; k_ultra_dissent = 28; k_conc_dissent = 45; k_union_dissent = 28; kpd_relation = 20; k_heat = 5
+go-to: begin
+
+@back
+title: Return to the previous menu.
+on-arrival: play_kpd = 0; started = 0
+go-to: root
+
+@begin
+audio: shuffle music/1928_1933/arbeiter_marseille.mp3 music/1928_1933/ZurSonne_zurFreiheit.mp3 music/1930_1933/Internationale-de_normalized.ogg music/1930_1933/Einheitsfrontlied.mp3 music/1930_1933/Warszawianka.mp3 music/communist/workers_of_vienna_normalized.mp3
+set-bg: img/map_2.jpg
+go-to: root

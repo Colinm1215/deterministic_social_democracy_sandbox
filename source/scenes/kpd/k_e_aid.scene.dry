@@ -1,0 +1,56 @@
+title: A Letter from Moscow
+subtitle: The Soviet Union offers help.
+new-page: true
+tags: kevent
+view-if: k_soviet and time >= k_aid_time and k_soviet_influence < 5 and k_moscow >= 35 and not k_trotsky
+on-arrival: k_aid_time = time + 9; k_aid_n += 1
+go-to: credit if k_aid_n = 1; base if k_aid_n = 2; experts if k_aid_n >= 3
+
+= A Letter from Moscow
+
+@credit
+
+The ambassador brings a credit on generous terms, wheat, and four hundred tractors. In return, the <span style="color: #750e0e;">Soviet Union</span> would like "regular consultations" on questions of the economy.
+
+- @credit_yes
+- @no
+
+@credit_yes
+title: Accept with thanks.
+subtitle: +3 state funds
+on-arrival: k_budget += 3; k_supply += 8; k_soviet_influence += 1; k_harvest += 0.5
+
+The tractors are well built. The consultations take place on Tuesdays, and last until Wednesday.
+
+@base
+
+In view of the danger of intervention, Moscow proposes to station a division and a squadron on the island of Rügen. "At your request, of course."
+
+- @base_yes
+- @no
+
+@base_yes
+title: Request it.
+subtitle: Protection against intervention and coups.
+on-arrival: k_soviet_base = 1; k_soviet_influence += 1.5; k_moscow += 8; k_invasion_time += 4; k_legit -= 4; k_autonomy -= 1
+
+The soldiers are polite, homesick, and forbidden to speak with anyone. The children of Sassnitz learn to swear in Russian within a week.
+
+@experts
+
+Moscow has noticed "certain weaknesses in vigilance" and offers experienced specialists for the Commission for the Defence of the Revolution.
+
+- @experts_yes
+- @no
+
+@experts_yes
+title: Welcome them.
+on-arrival: k_cheka += 3; k_soviet_influence += 1.5; k_democracy -= 2; k_moscow += 8; k_legit -= 5; k_plot_left += 1
+
+They ask for lists, first of the enemies, then of the friends of the enemies, and then of the friends.
+
+@no
+title: Decline politely.
+on-arrival: k_moscow -= 9; k_autonomy += 1; k_conc_dissent -= 4
+
+The ambassador nods and folds the paper twice. He does not take a second glass of tea.

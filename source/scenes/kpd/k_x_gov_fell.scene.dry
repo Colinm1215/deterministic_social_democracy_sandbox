@@ -1,0 +1,13 @@
+title: The Workers' Government Has Fallen
+subtitle: [+ chancellor +] takes over.
+new-page: true
+tags: kevent
+view-if: k_gov_fell = 1
+face-image: img/hindenburg_gang_rise_up.jpg
+on-arrival: k_gov_fell = 0; k_fervour += 6; k_conc_dissent += 8; workers_kpd += 2
+
+= The Workers' Government Has Fallen
+
+It was not the voters who ended it, but a signature. On the last evening, our ministers take the portraits down from the walls. [? if k_reforms >= 5: The laws remain for the time being. Someone will have to take them away from the workers again, and not everyone wants to be that person. ?][? if k_reforms < 5: Little remains of it but a few laws, and the memory that it was possible. ?]
+
+- @root: We shall be back.

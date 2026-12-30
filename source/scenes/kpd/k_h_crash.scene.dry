@@ -1,0 +1,28 @@
+title: The Crash
+subtitle: In New York, the market falls. In Moscow, they had predicted it.
+new-page: true
+tags: kevent
+view-if: black_thursday_seen = 1 and year >= 1929
+max-visits: 1
+face-image: img/bankrun.jpg
+on-arrival: k_fervour += 5; k_moscow += 4
+
+= The Crash
+[? if k_line = "Third Period": For a year the newspapers have laughed at our Third Period. They are no longer laughing. American banks recall their loans, and one works after another closes its gates. ?][? if k_line != "Third Period": We take no pleasure in having been right. American banks recall their loans, and one works after another closes its gates. ?] The first ones to be dismissed are always our own comrades.
+
+- @organise
+- @offensive
+
+
+@organise
+title: Prepare for a long winter.
+on-arrival: k_unemployed_movement += 1; unemployed_kpd += 3*(1-k_dissent); k_union_dissent -= 5
+
+A party of the employed is becoming a party of the unemployed. That gives us time, bitterness and numbers. It takes from us the ability to bring anything to a halt.
+
+
+@offensive
+title: "The final crisis of capitalism has begun!"
+on-arrival: k_fervour += 5; k_ultra_dissent -= 8; k_moscow += 3; workers_kpd += 1
+
+How long does a final crisis last? The speaker says: one year, two at the most.

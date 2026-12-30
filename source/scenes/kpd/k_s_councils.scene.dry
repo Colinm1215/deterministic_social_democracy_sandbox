@@ -1,0 +1,92 @@
+title: Councils and Party
+new-page: true
+is-card: true
+tags: k_sov
+view-if: k_s_councils_timer <= 0
+on-arrival: month_actions += 1; k_s_councils_timer = 5
+card-image: img/spartakus.jpg
+
+= Councils and Party
+Who governs: the councils, or the party that speaks in their name? Constitution: [+ k_constitution +]. Council democracy: [+ k_democracy_d +] / 10.
+
+- @elections
+- @press
+- @centralise
+- @bureaucracy
+- @reopen
+- @k_discard
+
+
+@elections
+title: Free council elections.
+subtitle: A gamble when legitimacy is low.
+on-arrival: k_democracy += 1.5; k_elections_n += 1
+choose-if: k_multi >= 1
+unavailable-subtitle: There is only one party to elect.
+go-to: election
+
+
+@election
+on-arrival: {!
+Q.k_vote = Math.round(Math.max(12, Math.min(84, Q.k_legit * 0.75 + (Q.k_supply - 45) * 0.35 - Q.k_dissent_percent * 0.25 + 8 - (Q.k_multi === 2 ? 6 : 0))));
+Q.k_vote_soc = Math.round((100 - Q.k_vote) * (Q.k_multi === 2 ? 0.55 : 0.8));
+Q.k_vote_oth = 100 - Q.k_vote - Q.k_vote_soc;
+if (Q.k_vote >= 50) { Q.k_legit += 12; Q.k_plot_white -= 1.5; Q.k_plot_left -= 1.5; }
+else if (Q.k_vote >= 35) { Q.k_legit += 7; Q.kpd_relation += 10; Q.k_coalition_councils = 1; Q.k_center_dissent += 6; Q.k_democracy += 0.5; }
+else { Q.k_legit -= 4; Q.k_lost_election = 1; }
+!}
+
+Results: **Communists [+ k_vote +]%**, Socialists and Social Democrats [+ k_vote_soc +]%, [? if k_multi = 2: Catholics, liberals and others ?][? if k_multi < 2: Independents and syndicalists ?] [+ k_vote_oth +]%.
+
+[? if k_vote >= 50: A clear majority. Even the enemies of the republic must now admit that it has voters. ?][? if k_vote < 50 and k_vote >= 35: We are the strongest party, but not a majority. A coalition of the socialist parties forms the new Council of People's Commissars. Our comrades have to learn to ask. ?]
+
+[? if k_vote < 35: We have lost. A delegation from the districts wants to know what the Central Committee intends to do about it. ?]
+
+- @accept
+- @annul
+- @root: To work.
+
+@accept
+title: Accept the result. Share power.
+view-if: k_vote < 35
+on-arrival: k_democracy += 2; k_legit += 18; k_coalition_councils = 1; k_ultra_dissent += 25; k_center_dissent += 15; k_moscow -= 20; k_autonomy += 1; k_shared = 1
+
+For the first time in history, a Communist Party hands over half of its ministries because it has lost a vote. The next morning the trams run as usual. This is reported around the world as a sensation.
+
+@annul
+title: Annul the elections.
+view-if: k_vote < 35
+on-arrival: k_democracy -= 5; k_legit -= 18; k_plot_white += 3; k_plot_left += 3; k_constitution = "one-party state"; k_multi = 0; k_moscow += 10; k_conc_dissent += 30; k_union_dissent += 20
+
+"The people have forfeited the confidence of the government," a playwright notes in his diary. Would it not be easier to dissolve the people and elect another?
+
+
+@press
+title: Freedom of the press.
+on-arrival: k_democracy += 1.5; k_legit += 5; k_plot_white -= 0.5; k_center_dissent += 6; k_moscow -= 5; k_culture += 1
+view-if: k_democracy < 9
+
+Eleven newspapers appear on the first day. Ten of them attack us. The sales of the eleventh rise, too.
+
+
+@centralise
+title: Strengthen the central power.
+on-arrival: k_democracy -= 2; k_industry += 1; k_supply += 4; k_legit -= 4; k_center_dissent -= 8; k_center_strength += 5; k_moscow += 6; k_plot_left += 1; k_cheka += 0.5
+
+Decisions are now taken more quickly, by fewer people, on the basis of better-looking reports.
+
+
+@bureaucracy
+title: Fight the bureaucracy.
+subtitle: Rotation of offices, workers' wages for officials.
+on-arrival: k_democracy += 1; k_legit += 6; k_center_dissent += 8; k_union_dissent -= 8; k_plot_left -= 1; k_budget += 1
+
+The People's Commissar for Transport drives a tram one day a week. The number 41 has never been so punctual, or so full of petitions.
+
+
+@reopen
+title: Legalise the other socialist parties.
+on-arrival: k_multi = 1; k_constitution = "council democracy"; k_democracy += 3; k_legit += 10; k_moscow -= 10; k_autonomy += 1; k_plot_white -= 2; k_center_dissent += 8
+view-if: k_multi = 0
+
+The office in Lindenstrasse is unsealed. The dust on the desks is two fingers thick. On one stands a cup with a dried tea bag, and the note "back soon".

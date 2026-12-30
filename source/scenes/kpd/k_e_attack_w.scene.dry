@@ -1,0 +1,12 @@
+title: Strikes and Sermons
+subtitle: The republican underground agitates.
+new-page: true
+tags: kevent
+view-if: k_soviet and k_terror_white = 1 and time >= k_bomb_w
+on-arrival: k_bomb_w = time + 8; k_plot_white += 1; k_legit -= 4; k_supply -= 3
+
+= Strikes and Sermons
+
+In the Münsterland a pastoral letter is read from every pulpit, and then the milk no longer arrives in the cities. In Stuttgart an arsenal is robbed by men who leave a receipt.
+
+- @root: They have learned from us.

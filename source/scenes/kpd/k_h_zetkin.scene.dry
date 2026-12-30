@@ -1,0 +1,28 @@
+title: The Oldest Member of the House
+subtitle: By tradition, the oldest deputy opens the Reichstag.
+new-page: true
+tags: kevent
+view-if: year = 1932 and month >= 8 and nsdap_r >= 20
+max-visits: 1
+face-image: img/reichstag_3.jpg
+on-arrival: k_zetkin_speech = 1
+
+= The Oldest Member of the House
+Clara Zetkin is seventy-five, almost blind, and terminally ill. The <span style="color: #7A3C00;">Nazis</span> have announced that they will kill her if she dares to come. She is carried in through a side entrance, and led up to the chair between two comrades. Two hundred and thirty men in brown uniforms sit in front of her.
+
+- @unity
+- @soviet
+
+
+@unity
+title: She calls for the united front of all working people.
+on-arrival: kpd_relation += 10; workers_kpd += 4*(1-k_dissent); new_middle_kpd += 3; k_antifa += 1; workers_nsdap -= 2; k_women += 1; k_moscow -= 3; k_conc_dissent -= 10
+
+"The most important immediate task is the formation of a united front of all workers in order to turn back fascism." She speaks for forty minutes, and stops for breath after each sentence. Nobody interrupts her. Then she passes the chair to Hermann Göring.
+
+
+@soviet
+title: She calls for a Soviet Germany.
+on-arrival: k_fervour += 6; workers_kpd += 2*(1-k_dissent); k_moscow += 6; new_middle_kpd += 1; k_ultra_dissent -= 5
+
+"I hope to live to open, as the oldest member, the first Congress of Councils of a Soviet Germany." In the brown benches someone laughs, and is told to be quiet by his neighbour.

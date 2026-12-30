@@ -1,0 +1,48 @@
+title: Know Your Enemy
+new-page: true
+is-card: true
+tags: k_party
+view-if: k_enemies_card_timer <= 0 and (year >= 1929)
+on-arrival: month_actions += 1; k_enemies_card_timer = 8
+card-image: img/industrialists.jpg
+
+= Know Your Enemy
+The Politburo has to decide on what our propaganda, our informants and our money are to be concentrated in the coming months.
+
+- @nazis
+- @capital
+- @generals
+- @barons
+- @k_discard
+
+
+@nazis
+title: The <span style="color: #7A3C00;">Nazis</span> and their paymasters.
+subtitle: -1 resource
+on-arrival: k_resources -= 1; workers_nsdap -= 4*(1-k_dissent); unemployed_nsdap -= 4*(1-k_dissent); old_middle_nsdap -= 2; new_middle_nsdap -= 2; nazi_urgency += 0.5; nazi_funds -= 0.5
+choose-if: k_resources >= 1
+unavailable-subtitle: Not enough resources.
+
+A list of donors, a ledger from Munich, and the bill of the Hotel Kaiserhof. "Workers' party", reads the headline, above the bill.
+
+
+@capital
+title: The lords of coal and steel.
+on-arrival: workers_kpd += 4*(1-k_dissent); socialism += 2; k_fervour += 1; capital_strike_progress += 0.3; k_councils += 0.25
+
+We print the balance sheet of the United Steelworks beside the accident book. Both have grown.
+
+
+@generals
+title: The Reichswehr and its secret armaments.
+subtitle: The soldiers read it too.
+on-arrival: reichswehr_loyalty += 0.02; nationalism -= 2; k_heat += 2; new_middle_kpd += 2*(1-k_dissent); k_moscow -= 2
+
+[? if k_moscow >= 50: Somebody in the Soviet embassy asks us, politely, to leave out the tank school at Kazan. ?] The trial for treason begins in May. The accused uses it to read the article aloud.
+
+
+@barons
+title: The estate owners and the Eastern Aid scandal.
+on-arrival: rural_kpd += 2*(1-k_dissent); rural_dnvp -= 3; workers_kpd += 1; hindenburg_angry += 2; rural_nsdap -= 1
+
+With public money meant to save farms from ruin, a neighbour of the President has bought a motorcar, a racehorse, and a stay on the Riviera.

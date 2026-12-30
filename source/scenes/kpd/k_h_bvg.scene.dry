@@ -1,0 +1,38 @@
+title: The Berlin Transport Strike
+subtitle: Trams stand still, five days before the election.
+new-page: true
+tags: kevent
+view-if: year = 1932 and month >= 10 and chancellor == "Papen"
+max-visits: 1
+face-image: img/transit_strike.jpg
+
+= The Berlin Transport Strike
+The Berlin Transport Company wants to cut wages by two pfennigs an hour. The union leadership is against a strike, since the necessary majority was narrowly missed. The <span style="color: #8B0000;">**RGO**</span> is for it. So is the <span style="color: #7A3C00;">Nazi</span> cell organisation. In front of the depots, their collecting boxes rattle beside ours.
+
+- @accept
+- @drive_out
+- @union
+
+
+@accept
+title: A strike is a strike.
+subtitle: The <span style="color: #7A3C00;">Nazis</span> stand on the picket line.
+on-arrival: workers_kpd += 4*(1-k_dissent); unemployed_kpd += 2; k_fervour += 5; kpd_relation -= 15; new_middle_kpd -= 4; k_rgo += 2; workers_spd -= 3; capital_strike_progress += 1; k_bvg = 1
+
+For five days Berlin goes on foot. Ulbricht and Goebbels are said to have been seen on one platform. The photograph does not exist. Everyone has seen it.
+
+
+@drive_out
+title: Lead the strike, and drive the <span style="color: #7A3C00;">Nazis</span> from the gates.
+on-arrival: workers_kpd += 5*(1-k_dissent); k_fervour += 5; workers_nsdap -= 4; unemployed_nsdap -= 3; rfb_strength -= 10; k_rgo += 2; strife += 1; kpd_relation += 3; k_heat += 2
+choose-if: k_rgo >= 5 or k_antifa >= 3
+unavailable-subtitle: We are not strong enough for a fight on two sides.
+
+At the depot in Schöneberg, a conductor of twenty-six years' service asks an <span style="color: #7A3C00;">**SA**</span> man what line he drives. He does not drive one. That settles it.
+
+
+@union
+title: Win over the members of the free union.
+on-arrival: kpd_relation += 8; k_below += 1; workers_kpd += 3*(1-k_dissent); k_union_dissent -= 10; k_ultra_dissent += 6; k_councils += 0.5; k_moscow -= 3
+
+We postpone the strike for four days and hold a second ballot. This time, seventy-eight per cent vote for it. The union cannot do otherwise than to lead it.

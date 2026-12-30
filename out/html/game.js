@@ -205,7 +205,12 @@ window.disableGrayMode = function() {
 
   window.updateSidebar = function() {
       $('#qualities').empty();
-      var scene = dendryUI.game.scenes[window.statusTab];
+      var tab = window.statusTab;
+      // the KPD campaign has its own versions of the sidebar tabs
+      if (dendryUI.dendryEngine.state.qualities.play_kpd && dendryUI.game.scenes['k_' + tab]) {
+          tab = 'k_' + tab;
+      }
+      var scene = dendryUI.game.scenes[tab];
       dendryUI.dendryEngine._runActions(scene.onArrival);
       var displayContent = dendryUI.dendryEngine._makeDisplayContent(scene.content, true);
       $('#qualities').append(dendryUI.contentToHTML.convert(displayContent));

@@ -1,0 +1,35 @@
+title: The Right Opposition
+subtitle: Brandler and Thalheimer return.
+new-page: true
+tags: kevent
+view-if: year = 1928 and month = 12 and k_conc_expelled = 0 or year = 1929 and month <= 2 and k_conc_expelled = 0
+max-visits: 1
+face-image: img/left_wing.jpg
+
+= The Right Opposition
+Heinrich Brandler, who led the party in 1923, has come back from Moscow without permission. With August Thalheimer he calls for a united front and for work inside the free unions. In Thuringia, Stuttgart and Breslau, he has the ear of the best shop stewards.
+
+- @expel
+- @tolerate
+- @dialogue
+
+
+@expel
+title: Expel them and all who support them.
+on-arrival: k_moscow += 8; workers_kpd -= 3; k_union_strength -= 4; k_union_dissent += 10; k_conc_dissent += 10; k_rgo -= 1; k_kpo = 1; k_autonomy -= 0.5
+
+At New Year they found the <span style="color: #9B0000;">**KPO**</span>. It has six thousand members, and in every quarrel of the coming years it will be right. It will be no use to anyone.
+
+
+@tolerate
+title: Warn them, but let them stay.
+on-arrival: k_moscow -= 12; k_conc_strength += 6; k_conc_dissent -= 10; k_ultra_dissent += 12; k_union_dissent -= 8; k_autonomy += 1
+
+Brandler, who is small and hunched, sits down in the third row and takes notes.
+
+
+@dialogue
+title: Let every district decide after a debate.
+on-arrival: k_moscow -= 7; k_conc_dissent -= 5; k_union_dissent -= 5; k_center_dissent += 5; k_autonomy += 0.5; workers_kpd += 1
+
+In nine districts, they are expelled by a clear majority. In four, by an unclear one. In Offenbach the ones expelled are those who made the motion.

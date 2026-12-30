@@ -1,0 +1,72 @@
+title: Mass Rally
+new-page: true
+is-card: true
+tags: k_party
+view-if: k_rally_timer <= 0
+on-arrival: month_actions += 1; k_rally_timer = 5
+card-image: img/protest.jpg
+
+= Mass Rally
+[? if sa_force > 30 and not sa_banned: Columns of the <span style="color: #7A3C00;">**SA**</span> have been seen near the hall. Our stewards carry walking sticks, although none of them limps. ?]
+
+The Sportpalast is booked, the red cloth is hung, and the shawm bands are ready. What do our speakers put at the centre?
+
+- @class
+- @unemployed
+- @antifascism
+- @soviet
+- @national
+- @unity
+- @k_discard
+
+
+@class
+title: Class against class!
+subtitle: The workers of the great factories.
+on-arrival: workers_kpd += 4*(1-k_dissent); workers_kpd += 2*(1-k_dissent) if k_rgo >= 6; k_fervour += 2; k_center_dissent -= 2; new_middle_kpd -= 1; workers_kpd += 2*(1-k_dissent) if k_program >= 2
+
+The speaker holds up a wage packet, takes out the deductions one by one, and lets the coins fall into a tin bucket. The hall counts along.
+
+
+@unemployed
+title: Work and bread!
+subtitle: The unemployed.
+on-arrival: unemployed_kpd += 4*(1-k_dissent); unemployed_kpd += 3*(1-k_dissent) if unemployed >= 15; unemployed_kpd += 2*(1-k_dissent) if k_unemployed_movement >= 2; k_fervour += 2; unemployed_nsdap -= 2 if unemployed >= 15
+
+[? if unemployed < 15: There are not yet many in the queues at the labour exchange. But those who stand there listen. ?][? if unemployed >= 15: The hall is full by three in the afternoon. Nobody here has anywhere else to be. ?]
+
+
+@antifascism
+title: Against fascism and war!
+subtitle: Weakens the Nazis.
+on-arrival: workers_nsdap -= 3*(1-k_dissent); unemployed_nsdap -= 3*(1-k_dissent); workers_kpd += 2*(1-k_dissent); kpd_relation += 1; sa_militancy -= 0.01; k_antifa += 0.25; nationalism -= 1
+
+"Whoever votes for Hindenburg votes for Hitler, and whoever votes for Hitler votes for war." The slogan is shorter than the *Vorwärts* editorial against it, and will last longer.
+
+
+@soviet
+title: For a Soviet Germany!
+subtitle: Raises revolutionary fervour.
+on-arrival: k_fervour += 5; k_moscow += 4; workers_kpd += 2*(1-k_dissent); old_middle_kpd -= 1; new_middle_kpd -= 1; k_ultra_dissent -= 5; k_conc_dissent += 3; k_heat += 1; pro_republic -= 1
+
+A film from Dneprostroi is shown. The projector breaks twice. When the great dam finally appears, people stand on their seats.
+
+
+@national
+title: Against the Versailles slavery!
+subtitle: Compete with the Nazis for the nationalist unemployed.
+on-arrival: unemployed_kpd += 3*(1-k_dissent); unemployed_nsdap -= 4*(1-k_dissent); old_middle_kpd += 1; rural_kpd += 1; nationalism += 1; k_conc_dissent += 5; workers_kpd -= 1; west_relation -= 0.2
+choose-if: k_program = 1 or k_line = "National Communism"
+unavailable-subtitle: This needs the programme for national and social liberation.
+
+A former lieutenant speaks, and wears his medals. Half the hall applauds. The other half looks at its shoes.
+
+
+@unity
+title: Red workers' unity!
+subtitle: Appeal to Social Democratic workers.
+on-arrival: kpd_relation += 4*(1-k_dissent); workers_kpd += 3*(1-k_dissent); k_below += 0.5; k_ultra_dissent += 3; k_conc_dissent -= 4; k_moscow -= 2; workers_spd -= 1
+choose-if: k_line != "Third Period"
+unavailable-subtitle: Our line does not allow it.
+
+Three Social Democrats are invited to the platform. The whistles last only a minute, then someone at the back begins to sing, and it is a song that everyone in the hall knows.

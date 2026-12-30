@@ -1,0 +1,53 @@
+title: Illegality
+new-page: true
+set-bg: img/reichstag_fire.jpg
+on-arrival: {!
+Q.k_ill = 0; Q.k_net = Math.round(Q.k_apparat + (Q.rfb_banned ? 2 : 0) + (Q.k_antifa >= 3 ? 1 : 0) + (Q.k_adv_schehr_on ? 1 : 0) + (Q.k_adv_kippenberger_on ? 1 : 0));
+!}
+
+= The Reichstag Burns
+
+On the night of the 27th of February, the Reichstag stands in flames. Before the fire brigade has arrived, the culprits have been named. By dawn, thousands of our comrades have been arrested.
+
+[? if k_net >= 7: The apparatus holds. Those who had to disappear have disappeared: two hours before the police came, and through the cellar. ?][? if k_net < 7 and k_net >= 4: Many are caught in their own beds, at their registered address. Enough escape for the presses to keep running. ?][? if k_net < 4: We had resolved on the preparation of illegality eleven times. Now the resolutions are found, too. ?]
+
+- @leaflets
+- @spd
+- @moscow_line
+- @exile
+
+@leaflets
+title: Print, distribute, paint the walls.
+subtitle: Show that the party lives.
+on-arrival: k_ill = 1; k_net -= 1
+go-to: after
+
+A chorus of the *Internationale* rises from a courtyard in Wedding, and is gone before the lorry arrives. A chimney in Essen carries the words "The <span style="color: #700000;">**KPD**</span> lives". The man who painted it does not.
+
+@spd
+title: Seek out the Social Democrats, who are now hunted as we are.
+on-arrival: k_ill = 2; kpd_relation += 20
+go-to: after
+
+In a barrack on the Emsland moor a deputy of the Prussian parliament shares his blanket with a man who once broke up his meetings. They sing the same song: "We are the peat bog soldiers."
+
+@moscow_line
+title: "After Hitler, it is our turn!"
+subtitle: Hold to the line.
+on-arrival: k_ill = 3; k_moscow += 10; k_net -= 2
+go-to: after
+
+The Politburo, or those who are left, declares that the establishment of an open dictatorship destroys all democratic illusions, and so accelerates the tempo of the revolution. The courier with the resolution is arrested at the border.
+
+@exile
+title: Send the leadership abroad.
+subtitle: Paris, Prague, Moscow.
+on-arrival: k_ill = 4; k_net += 1
+go-to: after
+
+They sit in cafés at the Gare de l'Est and quarrel about who was right in 1931. The ones who go to Moscow have better rooms, for four years.
+
+@after
+on-arrival: k_end = "hitler"
+
+- @k_epilogue: The long night.

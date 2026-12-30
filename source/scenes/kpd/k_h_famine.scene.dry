@@ -1,0 +1,36 @@
+title: Letters from the Ukraine
+subtitle: What the comrades write, and what they do not write.
+new-page: true
+tags: kevent
+view-if: year = 1933 and month >= 5 and k_soviet = 0
+max-visits: 1
+face-image: img/poorpeople.jpg
+
+= Letters from the Ukraine
+An engineer from Essen, a loyal comrade, has returned from Kharkov. He does not want to speak in front of others. He says that people are lying on the roads there. He says that the grain is being taken out by train. He says that he has not told his wife.
+
+- @silence
+- @ask
+- @publish
+
+
+@silence
+title: Forbid him to speak about it.
+on-arrival: k_moscow += 5; k_conc_dissent += 6; k_autonomy -= 0.5; k_silence = 1
+
+He hands in his party book, without a word. On the last page, all the stamps are there.
+
+
+@ask
+title: Ask Moscow for an explanation.
+on-arrival: k_moscow -= 10; k_autonomy += 1; k_conc_dissent -= 4
+
+The answer speaks of temporary difficulties and of kulak sabotage. Among the "slanderers" that it lists, there is the name of the engineer. We had not mentioned it.
+
+
+@publish
+title: Tell the truth.
+subtitle: It will cost us dearly.
+on-arrival: k_moscow -= 40; k_autonomy += 3; new_middle_kpd += 5; workers_kpd -= 4; unemployed_kpd -= 3; k_center_dissent += 25; k_ultra_dissent += 10; k_conc_dissent -= 20; kpd_relation += 15; k_truth = 1
+
+"If this is socialism," the leading article begins, "then we have fought for something else. And if we have fought for something else, then this must be said, by us before anybody." Subscriptions are cancelled by the thousand. Some are renewed after a month.

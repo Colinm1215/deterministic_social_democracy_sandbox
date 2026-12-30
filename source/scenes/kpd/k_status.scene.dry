@@ -1,0 +1,192 @@
+title: Status
+new-page: true
+is-special: true
+on-arrival: {!
+var n = function(x, d) { return (Q[x] || 0).toFixed(d === undefined ? 1 : d); };
+Q.unemployed_2 = n('unemployed'); Q.inflation_2 = n('inflation'); Q.economic_growth_2 = n('economic_growth');
+Q.k_fervour_d = n('k_fervour', 0); Q.k_dissent_d = n('k_dissent_percent', 0); Q.k_moscow_d = n('k_moscow', 0); Q.k_heat_d = n('k_heat', 0);
+Q.k_supply_d = n('k_supply', 0); Q.k_legit_d = n('k_legit', 0); Q.k_democracy_d = n('k_democracy', 0); Q.k_industry_d = n('k_industry', 0); Q.k_harvest_d = n('k_harvest', 0);
+Q.k_invasion_in = Math.max(0, (Q.k_invasion_time || 0) - Q.time);
+Q.kpd_relation_disp = Math.round(Q.kpd_relation);
+Q.k_z_name = Q.z_party_name + ' + BVP';
+!}
+
+= Status
+
+[+ month : month +] [+ year +][? if rubicon:, Week [+ week +]?]
+
+[? if not k_soviet: Party treasury: [+ k_resources +] ?]
+
+[? if not k_soviet: Paramilitary funds: [+ k_para +] ?]
+
+[? if not k_soviet: <span style="color: #700000;">**KPD**</span> position: [? if k_gov_lead = 1: leading the government ?][? if k_gov = 1 and k_gov_lead = 0: in government ?][? if k_gov = 0: opposition ?] ?]
+
+[? if not k_soviet: Line: [+ k_line +] ?]
+
+[? if k_gov: Coalition dissent: [+ k_gov_dissent : coalition_dissent +] ?]
+
+Internal dissent: [+ k_dissent_percent : dissent +] [+ k_dissent_d +]
+
+[? if not k_soviet: <span class="tooltip-text" title="The readiness of the working class for revolution. A rising needs at least 65.">Revolutionary fervour</span>: [+ k_fervour_d +]% ?]
+
+[? if not k_soviet: <span class="tooltip-text" title="High confidence means money and support. Low confidence means intervention from Moscow.">Confidence of Moscow</span>: [+ k_moscow_d +]% ?]
+
+[? if not k_soviet: <span class="tooltip-text" title="At 14, the state will try to ban the party.">Police attention</span>: [+ k_heat_d +] / 20 ?]
+
+[? if k_soviet: State funds: [+ k_budget +] ?]
+
+[? if k_soviet: Supply of the cities: [+ k_supply_d +]% ?]
+
+[? if k_soviet: Popular legitimacy: [+ k_legit_d +]% ?]
+
+[? if k_soviet: Council democracy: [+ k_democracy_d +] / 10 ?]
+
+[? if k_soviet: Industry: [+ k_industry_d +], Harvest: [+ k_harvest_d +] ?]
+
+[? if k_soviet: Relations with Moscow: [+ k_moscow_d +]%, dependence: [+ k_soviet_influence +] / 6 ?]
+
+[? if k_soviet and not k_invasion_over: Foreign intervention feared in: [+ k_invasion_in +] months ?]
+
+= Government
+
+[? if not k_soviet: President: [+ president +] ?]
+
+[? if not k_soviet: Chancellor: [+ chancellor +] ([+ chancellor_party +]) ?]
+
+[? if not k_soviet: Prussia: [+ prussia_leader +] ?]
+
+[? if not k_soviet: <span style="color: #c00000;">**SPD**</span>: [+ spd_position +] ?]
+
+[? if k_soviet: Chairman of the Council of People's Commissars: [+ k_leader +] ?]
+
+[? if k_soviet: Constitution: [+ k_constitution +] ?]
+
+[? if not k_soviet: {!<h1>Reichstag</h1>!} ?]
+
+[? if not k_soviet: <span style="color: #700000;">**KPD**</span>: [+ kpd_r +]% ?]
+
+[? if not k_soviet: <span style="color: #c00000;">**SPD**</span>: [+ spd_r +]% ?]
+
+[? if not k_soviet and sapd_formed: <span style="color: #9B0000;">**SAPD**</span>: [+ sapd_r +]% ?]
+
+[? if not k_soviet: [+ k_z_name +]: [+ z_r +]% ?]
+
+[? if not k_soviet and lvp_formed: LVP: [+ lvp_r +]% ?]
+
+[? if not k_soviet and not lvp_formed: [+ ddp_name +]: [+ ddp_r +]% ?]
+
+[? if not k_soviet and not lvp_formed and dvp_exist: DVP: [+ dvp_r +]% ?]
+
+[? if not k_soviet and kvp_formed: KVP: [+ kvp_r +]% ?]
+
+[? if not k_soviet and not cvp_formed and not dnvp_defunct: <span style="color: #3E88B3;">**DNVP**</span>: [+ dnvp_r +]% ?]
+
+[? if not k_soviet and dnf_formed: DNF: [+ dnf_r +]% ?]
+
+[? if not k_soviet and dnef_formed: DNEF: [+ dnef_r +]% ?]
+
+[? if not k_soviet: <span style="color: #7A3C00;">**NSDAP**</span>: [+ nsdap_r +]% ?]
+
+[? if not k_soviet: Others: [+ other_r +]% ?]
+
+[? if not k_soviet: Next election: [+ next_election_month : month +] [+ next_election_year +] ?]
+
+= Economics
+
+Inflation: [+ inflation_2 +]%
+
+Unemployment: [+ unemployed_2 +]%
+
+Economic growth: [+ economic_growth_2 +]%
+
+@politics
+on-arrival: {!
+['k_center', 'k_ultra', 'k_conc', 'k_union'].forEach(function(x) { Q[x + '_s'] = Math.round(Q[x + '_strength']); Q[x + '_d'] = Math.round(Q[x + '_dissent']); });
+Q.kpd_relation_disp = Math.round(Q.kpd_relation);
+Q.k_wk = Math.round(Q.workers_kpd_normalized || 0); Q.k_ws = Math.round(Q.workers_spd_normalized || 0); Q.k_wn = Math.round(Q.workers_nsdap_normalized || 0);
+Q.k_uk = Math.round(Q.unemployed_kpd_normalized || 0); Q.k_us = Math.round(Q.unemployed_spd_normalized || 0); Q.k_un = Math.round(Q.unemployed_nsdap_normalized || 0);
+Q.k_rk = Math.round(Q.rural_kpd_normalized || 0); Q.k_nk = Math.round(Q.new_middle_kpd_normalized || 0); Q.k_ck = Math.round(Q.catholics_kpd_normalized || 0);
+Q.k_apparat_d = Math.round(Q.k_apparat); Q.k_rgo_d = Math.round(Q.k_rgo);
+!}
+
+= Factions of the <span style="color: #700000;">**KPD**</span>
+
+<span class="tooltip-text" title="Thälmann's apparatus. Loyal to Moscow, suspicious of adventures.">Apparatus</span> strength: [+ k_center_strength : strength +] [+ k_center_s +], dissent: [+ k_center_dissent : dissent +] [+ k_center_d +]
+
+<span class="tooltip-text" title="The ultra-left of Heinz Neumann. Wants to strike now, everywhere.">Ultra-left</span> strength: [+ k_ultra_strength : strength +] [+ k_ultra_s +], dissent: [+ k_ultra_dissent : dissent +] [+ k_ultra_d +]
+
+[? if not k_conc_expelled: <span class="tooltip-text" title="The Conciliators, around Ewert and Meyer. Want a united front with social democratic workers.">Conciliators</span> strength: [+ k_conc_strength : strength +] [+ k_conc_s +], dissent: [+ k_conc_dissent : dissent +] [+ k_conc_d +] ?]
+
+[? if k_conc_expelled: Conciliators: expelled ?]
+
+<span class="tooltip-text" title="Union officials, shop stewards and the RGO. Care about factories more than theory.">Unionists</span> strength: [+ k_union_strength : strength +] [+ k_union_s +], dissent: [+ k_union_dissent : dissent +] [+ k_union_d +]
+
+= Relations
+
+<span style="color: #c00000;">**SPD**</span>: [+ kpd_relation : relationships +] [+ kpd_relation_disp +]
+
+[? if kpd_truce: There is a truce with the <span style="color: #c00000;">Reichsbanner</span>. ?]
+
+Revolutionary unions (<span style="color: #8B0000;">**RGO**</span>): [+ k_rgo_d +] / 20
+
+Factory councils: [+ k_councils +]
+
+Underground apparatus: [+ k_apparat_d +] / 10
+
+= Support
+
+Workers: <span style="color: #700000;">**KPD**</span> [+ k_wk +]%, <span style="color: #c00000;">**SPD**</span> [+ k_ws +]%, <span style="color: #7A3C00;">**NSDAP**</span> [+ k_wn +]%
+
+Unemployed: <span style="color: #700000;">**KPD**</span> [+ k_uk +]%, <span style="color: #c00000;">**SPD**</span> [+ k_us +]%, <span style="color: #7A3C00;">**NSDAP**</span> [+ k_un +]%
+
+Rural: <span style="color: #700000;">**KPD**</span> [+ k_rk +]%
+
+White-collar: <span style="color: #700000;">**KPD**</span> [+ k_nk +]%
+
+Catholics: <span style="color: #700000;">**KPD**</span> [+ k_ck +]%
+
+@paramilitaries
+on-arrival: {!
+['rfb', 'rb', 'sa', 'sh', 'reichswehr'].forEach(function(x) { Q['k_' + x + '_s'] = Math.round(Q[x + '_strength']); Q['k_' + x + '_m'] = (Q[x + '_militancy'] || 0).toFixed(2); });
+Q.k_rw_loyal = Math.round(100 * Q.reichswehr_loyalty); Q.k_pol_loyal = Math.round(100 * Q.prussian_police_loyalty);
+!}
+
+[? if not k_soviet: {!<h1>Paramilitaries</h1>!} ?]
+
+[? if not k_soviet: <span style="color: #8B0000;">Red Guards</span> / <span style="color: #8B0000;">**RFB**</span>: [+ k_rfb_s +] thousand[? if rfb_banned: (illegal)?], militancy [+ rfb_militancy : militancy +] [+ k_rfb_m +] ?]
+
+[? if not k_soviet: <span style="color: #c00000;">Reichsbanner</span>: [+ k_rb_s +] thousand, militancy [+ k_rb_m +] ?]
+
+[? if not k_soviet: <span style="color: #7A3C00;">**SA**</span>: [+ k_sa_s +] thousand[? if sa_banned: (banned)?], militancy [+ k_sa_m +] ?]
+
+[? if not k_soviet: <span style="color: #3E88B3;">**Stahlhelm**</span>: [+ k_sh_s +] thousand[? if sh_banned: (banned)?], militancy [+ k_sh_m +] ?]
+
+[? if not k_soviet: Reichswehr: [+ k_reichswehr_s +] thousand, wavering [+ k_rw_loyal +]% ?]
+
+[? if not k_soviet: Prussian police: republican [+ k_pol_loyal +]% ?]
+
+[? if not k_soviet: Target of the <span style="color: #8B0000;">Red Guards</span>: [+ k_target +] ?]
+
+[? if not k_soviet: {!<h1>The Rising</h1>!} ?]
+
+[? if not k_soviet: Weapons [+ k_weapons +] / 3, soldiers [+ k_loyalty +] / 3, sabotage [+ k_sabotage +] / 3 [? if k_prepared: &mdash; **plans complete** ?] ?]
+
+[? if not k_soviet: Our forces: [+ k_power +] ?]
+
+[? if not k_soviet: <span style="color: #8B0000;">Red Guards</span> [+ k_power_rg +], workers [+ k_power_mass +], soldiers [+ k_power_state +][? if kpd_truce:, <span style="color: #c00000;">Reichsbanner</span> [+ k_power_rb +]?] ?]
+
+[? if not k_soviet: Forces of reaction: [+ k_enemy +] ?]
+
+[? if not k_soviet: Army [+ k_enemy_army +], far right [+ k_enemy_right +], police [+ k_enemy_police +] ?]
+
+[? if k_soviet: {!<h1>Defence</h1>!} ?]
+
+[? if k_soviet: <span style="color: #8B0000;">Red Army</span>: [+ k_army +] thousand, training [+ k_army_quality +] / 10 ?]
+
+[? if k_soviet: Commission for the Defence of the Revolution: [+ k_cheka +] / 10 ?]
+
+[? if k_terror_fascist: Fascist underground: active, [+ k_inv_fascist +] / 4 investigated ?]
+
+[? if k_terror_white: Republican underground: active, [+ k_inv_white +] / 4 investigated ?]
+
+[? if k_terror_left: Left opposition underground: active, [+ k_inv_left +] / 4 investigated ?]

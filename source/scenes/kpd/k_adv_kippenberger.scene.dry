@@ -1,0 +1,44 @@
+title: Hans Kippenberger
+is-pinned-card: true
+tags: k_advisor, k_nonfactional
+card-image: img/portraits/kpd/k_adv_kippenberger.svg
+view-if: k_adv_kippenberger_on = 1
+new-page: true
+
+= Hans Kippenberger
+Head of the military-political apparatus, which officially does not exist. As a student he led the barricades of Hamburg-Barmbek in 1923. As a Reichstag deputy he enjoys immunity, and uses all of it.
+
+- @infiltrate
+- @arsenal
+- @counter
+- @root: Return to main
+
+
+@infiltrate
+title: Work in the Reichswehr
+subtitle: Win over soldiers and policemen.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; reichswehr_loyalty += 0.04; prussian_police_loyalty += 0.01; k_apparat += 0.5; k_heat += 1
+
+A leaflet disguised as a cigarette advertisement appears in the barracks at Ulm, Jüterbog and Spandau. Eleven soldiers write back. Two of them are genuine.
+
+
+@arsenal
+title: A delivery by night
+subtitle: +1 weapons, if we have fewer than three. -1 paramilitary funds.
+choose-if: advisor_action_timer = 0 and (k_para >= 1)
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?] [? if k_para < 1: We need 1 paramilitary fund. ?]
+on-arrival: advisor_action_timer = 6; k_para -= 1; k_weapons += 1 if k_weapons < 3; rfb_militancy += 0.05; k_heat += 2
+
+A furniture van from Suhl delivers eleven wardrobes to an allotment colony in Lichtenberg. The wardrobes are remarkably heavy.
+
+
+@counter
+title: Counter-intelligence
+subtitle: Reduce police attention.
+choose-if: advisor_action_timer = 0
+unavailable-subtitle: [? if advisor_action_timer > 0 : [+ advisor_action_timer +] months before next advisor action. ?]
+on-arrival: advisor_action_timer = 6; k_heat -= 4; k_apparat += 0.3
+
+Three informers are uncovered. Their photographs appear in *Die Rote Fahne*, with their addresses.

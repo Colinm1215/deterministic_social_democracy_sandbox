@@ -1,0 +1,54 @@
+title: Antifaschistische Aktion
+new-page: true
+is-card: true
+tags: k_party
+view-if: k_antifa_card_timer <= 0 and (year >= 1930 and nsdap_votes >= 10)
+on-arrival: month_actions += 1; k_antifa_card_timer = 6
+card-image: img/redfront.jpg
+
+= Antifaschistische Aktion
+Two red flags in a ring. Antifascist Action is meant to be more than a party organisation: a movement open to every worker who is ready to defend his street.
+
+Development: [+ k_antifa +]
+
+- @found
+- @streets
+- @joint
+- @expose
+- @k_discard
+
+
+@found
+title: Hold an Antifascist Unity Congress.
+subtitle: -1 resource
+on-arrival: k_resources -= 1; k_antifa += 2; workers_kpd += 3*(1-k_dissent); kpd_relation += 3; rfb_strength += 20; workers_nsdap -= 2; k_below += 1
+choose-if: k_resources >= 1
+unavailable-subtitle: Not enough resources.
+view-if: k_antifa < 4
+
+Fifteen hundred delegates meet in the Philharmonic Hall under a banner ten metres high. Three hundred and seventy-nine of them have no party. A hundred and thirty-two are Social Democrats.
+
+
+@streets
+title: Mass self-defence in the workers' districts.
+on-arrival: k_antifa += 1; sa_militancy -= 0.04; sa_strength -= 10; rfb_militancy += 0.03; strife += 0.5; k_heat += 1; unemployed_nsdap -= 2
+
+When the lorries come round the corner, pots and coal ash rain from the windows. The <span style="color: #7A3C00;">**SA**</span> returns with the police. The pots return as well.
+
+
+@joint
+title: Joint defence squads with Social Democrats and unionists.
+subtitle: Strengthens both of us.
+on-arrival: k_antifa += 1.5; kpd_relation += 6*(1-k_dissent); rb_militancy += 0.03; rfb_strength += 20; k_below += 1; sa_militancy -= 0.03; k_ultra_dissent += 5; workers_kpd += 2
+choose-if: k_line != "Third Period" and k_antifa >= 1
+unavailable-subtitle: This needs an existing Antifascist Action and a different line.
+
+One squad leader is from the <span style="color: #c00000;">Reichsbanner</span>, and his deputy is from the <span style="color: #8B0000;">**RFB**</span>. They argue about 1919 on every patrol. It keeps them awake.
+
+
+@expose
+title: Win over the proletarians in the <span style="color: #7A3C00;">**SA**</span>.
+subtitle: "Proletarian, you are marching with the wrong side."
+on-arrival: sa_strength -= 25*(1-k_dissent); unemployed_nsdap -= 3*(1-k_dissent); rfb_strength += 8; workers_nsdap -= 2; k_apparat += 0.25; k_conc_dissent += 2
+
+In the storm tavern the unemployed ask when the socialism is due to begin. Our leaflet with the same question is found in the pocket of the platoon leader, who had written it.

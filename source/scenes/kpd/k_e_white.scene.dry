@@ -1,0 +1,13 @@
+title: The Republicans Take Up Arms
+subtitle: "Neither Hitler nor Thälmann!"
+new-page: true
+tags: kevent
+view-if: k_soviet and time >= k_white_time and not (k_multi = 2 and k_democracy >= 7) and k_legit < 85
+max-visits: 1
+face-image: img/barricades.jpg
+on-arrival: k_terror_white = 1; k_plot_white += 1
+
+= The Republicans Take Up Arms
+Social Democrats of the right, Catholics, liberals, and officers with clean records have formed a "Committee for a Free Germany" in Strasbourg. It sends leaflets, and lately parcels. [? if k_multi = 0: Since we banned all parties, they have had no other way to speak. ?][? if k_multi >= 1: They reject the councils' constitution, although it would let some of them stand for election. ?]
+
+- @root: Another enemy, then.

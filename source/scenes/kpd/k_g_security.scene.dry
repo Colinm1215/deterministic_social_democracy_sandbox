@@ -1,0 +1,61 @@
+title: The Republic's Sword
+new-page: true
+is-card: true
+tags: k_govt
+view-if: k_g_security_timer <= 0
+on-arrival: month_actions += 1; k_g_security_timer = 6
+card-image: img/Reichswehr.jpg
+
+= The Republic's Sword
+The cabinet belongs to the workers' parties. The barracks do not.
+
+Danger of a coup: [+ coup_progress +]
+
+- @ban_sa
+- @purge_army
+- @police
+- @arm
+- @legalise
+- @k_discard
+
+
+@ban_sa
+title: Dissolve the <span style="color: #7A3C00;">**SA**</span> and the <span style="color: #3E88B3;">**Stahlhelm**</span>.
+on-arrival: sa_strength *= 0.6; sh_strength *= 0.6; sa_banned = 1; sh_banned = 1; coup_progress += 1; unemployed_nsdap -= 4; workers_nsdap -= 4; k_reforms += 0.5; hindenburg_angry += 10
+view-if: sa_banned = 0 or sh_banned = 0
+
+In one night eleven hundred storm taverns are closed. Their landlords had been unpaid for months, and help carry the furniture.
+
+
+@purge_army
+title: Dismiss the reactionary generals.
+subtitle: Dangerous without preparation.
+on-arrival: reichswehr_loyalty += 0.15; coup_progress += 2.5; hindenburg_angry += 25; k_loyalty += 1 if k_loyalty < 3; reichswehr_strength -= 5
+choose-if: coup_progress <= 7 or k_loyalty >= 2
+unavailable-subtitle: The danger of a coup is already too great.
+
+Hammerstein goes quietly. Others go to their estates, and telephone.
+
+
+@police
+title: A democratic people's police.
+subtitle: Recruit from the <span style="color: #c00000;">Reichsbanner</span> and the <span style="color: #8B0000;">**RFB**</span>.
+on-arrival: prussian_police_loyalty += 0.12; coup_progress -= 1; k_heat -= 6; kpd_relation += 2; workers_kpd += 2*(1-k_dissent); k_reforms += 0.5
+
+The new recruits know every back entrance in Wedding, from professional experience.
+
+
+@arm
+title: Arm the workers' defence squads.
+subtitle: The <span style="color: #c00000;">**SPD**</span> will hesitate.
+on-arrival: rfb_militancy += 0.12; rfb_strength += 60; k_gov_dissent += 1.5; coup_progress += 1; k_fervour += 4; k_weapons += 1 if k_weapons < 3; rb_militancy += 0.05
+
+"A people that cannot use arms deserves to be ruled by those who can," reads the order of the day. It is signed by two parties. One signature is noticeably smaller.
+
+
+@legalise
+title: Lift the ban on the <span style="color: #8B0000;">**RFB**</span>.
+on-arrival: rfb_banned = 0; rfb_banned_prussia = 0; rfb_strength += 50; k_fervour += 2; hindenburg_angry += 5; k_gov_dissent += 0.5
+view-if: rfb_banned = 1
+
+The old flags come out from behind the wallpaper. Some have been eaten by mice, but only at the edges.

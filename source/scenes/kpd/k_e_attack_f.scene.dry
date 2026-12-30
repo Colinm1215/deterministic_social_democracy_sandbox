@@ -1,0 +1,12 @@
+title: Bombs in the Night
+subtitle: The fascist underground strikes.
+new-page: true
+tags: kevent
+view-if: k_soviet and k_terror_fascist = 1 and time >= k_bomb_f
+on-arrival: k_bomb_f = time + 7; k_plot_fascist += 1; k_legit -= 3; k_supply -= 2
+
+= Bombs in the Night
+
+[? if k_plot_fascist < 5: A bridge near Magdeburg, a clinic in Chemnitz, two editors in Cologne. ?][? if k_plot_fascist >= 5: The attacks no longer look like revenge. Railway junctions, telephone exchanges, barracks: somebody is working through a list. ?] At the funeral, the street is black with people. They look at us, and wait.
+
+- @root: The Commission must do its work.

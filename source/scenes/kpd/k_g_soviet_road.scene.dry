@@ -1,0 +1,35 @@
+title: The Road to Power
+new-page: true
+is-card: true
+tags: k_govt
+view-if: k_g_soviet_road_timer <= 0 and (k_reforms >= 5 and k_councils >= 5)
+on-arrival: month_actions += 1; k_g_soviet_road_timer = 8
+card-image: img/barricades.jpg
+
+= The Road to Power
+We have ministries, but the power still lies elsewhere: in boardrooms, barracks and clubs. The councils have grown. One could now transfer power to them, by law, with a majority, and with the state's own seal.
+
+- @transfer
+- @k_discard
+
+
+@transfer
+title: All power to the councils, by an act of the Reichstag.
+subtitle: A peaceful revolution, if nobody resists.
+on-arrival: k_peaceful = 1
+choose-if: (kpd_r + spd_r >= 45 and kpd_relation >= 75 or kpd_r >= 50) and coup_progress < 10 and k_fervour >= 55
+unavailable-subtitle: [? if k_fervour < 55: The masses are not active enough (55% fervour needed). ?][? if kpd_r < 50 and kpd_relation < 70: The <span style="color: #c00000;">**SPD**</span> does not trust us enough. ?][? if coup_progress >= 10: The generals would strike first. ?]
+go-to: resistance
+
+
+@resistance
+go-to: peaceful if reichswehr_loyalty >= 0.4 or k_loyalty >= 3 or k_power >= k_enemy; k_revolution if reichswehr_loyalty < 0.4 and k_loyalty < 3 and k_power < k_enemy
+
+The act has three paragraphs. While the votes are counted, the galleries are so quiet that one can hear the rain on the dome.
+
+@peaceful
+on-arrival: k_revolution_done = 1
+
+The act is passed. President [+ president +] refuses to sign it, and is informed that his signature is no longer required. In the barracks the soldiers elect councils, and the officers telephone each other until they learn that the switchboard has elected one too.
+
+- @k_congress: The Congress of Councils meets.

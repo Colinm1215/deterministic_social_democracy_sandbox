@@ -1,0 +1,28 @@
+title: The Conciliators Break Away
+subtitle: The best shop stewards leave the party.
+new-page: true
+tags: kevent
+view-if: k_conc_expelled = 0 and k_conc_dissent >= 65 and k_soviet = 0
+max-visits: 1
+face-image: img/left_wing.jpg
+
+= The Conciliators Break Away
+
+Arthur Ewert, Ernst Meyer's friends, and some sixty editors and union officials have signed an open letter: "The party is running towards the greatest defeat in its history, and forbids us to say so."
+
+- @let_go
+- @win_back
+
+
+@let_go
+title: Let them go.
+on-arrival: k_conc_expelled = 1; k_adv_ewert_on = 0; k_adv_meyer_on = 0; k_adv_eberlein_on = 0; workers_kpd -= 6; new_middle_kpd -= 2; k_union_dissent += 12; k_rgo -= 1; k_councils -= 1; k_moscow += 8
+
+In the following week, the cells discuss "the treason of the renegades". It is a short discussion, since those who could have contradicted are not there.
+
+
+@win_back
+title: Offer them a public debate and seats in the leadership.
+on-arrival: k_conc_dissent -= 35; k_conc_strength += 6; k_ultra_dissent += 15; k_center_dissent += 8; k_moscow -= 14; k_autonomy += 1.5; workers_kpd += 1
+
+The debate lasts for two months and spares nobody. The paper has not been so interesting since 1920.

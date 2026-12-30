@@ -7,6 +7,7 @@ go-to: sandbox_menu
 
 @sandbox_menu
 
+- @k_sandbox
 - @disable_end: Disable End In 1934
 - @enable_end: Enable End In 1934
 - @nat_rep_support: Increase/Decrease Repub Support/Nationalism

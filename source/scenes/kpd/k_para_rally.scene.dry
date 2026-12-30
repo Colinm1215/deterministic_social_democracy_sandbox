@@ -1,0 +1,53 @@
+title: Red Front March
+new-page: true
+is-card: true
+tags: k_para
+view-if: k_para_rally_timer <= 0
+on-arrival: month_actions += 1; k_para_rally_timer = 5
+card-image: img/kpd_march.jpg
+
+= Red Front March
+[? if rfb_banned: The uniform is forbidden. The marchers wear their Sunday jackets, all of them, with the same red tie. ?][? if not rfb_banned: Grey tunics, raised fists, and the boots of twenty companies on the paving stones. ?]
+
+- @defence
+- @revolution
+- @peace
+- @hunger
+- @k_discard
+
+
+@defence
+title: March against the <span style="color: #7A3C00;">**SA**</span>.
+subtitle: -1 paramilitary fund
+on-arrival: k_para -= 1; rfb_strength += 25*(1-k_dissent); rfb_militancy += 0.03; workers_nsdap -= 2; sa_militancy -= 0.02; strife += 0.5; k_heat += 0.5
+choose-if: k_para >= 1
+unavailable-subtitle: Not enough paramilitary funds.
+
+The route passes three storm taverns. The curtains move in all of them.
+
+
+@revolution
+title: March for the revolution.
+subtitle: -1 paramilitary fund
+on-arrival: k_para -= 1; rfb_strength += 25*(1-k_dissent); k_fervour += 6*(1-k_dissent); workers_kpd += 2*(1-k_dissent); k_heat += 2; kpd_relation -= 1; coup_progress += 0.3
+choose-if: k_para >= 1
+unavailable-subtitle: Not enough paramilitary funds.
+
+"We are the armed uprising of tomorrow," shouts the leader. The police stenographer asks him to repeat the last word.
+
+
+@peace
+title: March against war.
+subtitle: Weakens nationalism.
+on-arrival: nationalism -= 4; pacifism += 1; workers_kpd += 2*(1-k_dissent); new_middle_kpd += 1; k_fervour += 1; west_relation += 0.1
+
+At the front walk the war-blinded, each with a hand on the shoulder of the man before him. Nobody shouts anything.
+
+
+@hunger
+title: March with the unemployed.
+on-arrival: unemployed_kpd += 4*(1-k_dissent); k_fervour += 3; k_unemployed_movement += 0.5; k_heat += 1
+choose-if: unemployed >= 12
+unavailable-subtitle: There are too few unemployed for a movement.
+
+The columns have learned to march. The unemployed have not. By Frankfurter Allee the columns have given it up as well.

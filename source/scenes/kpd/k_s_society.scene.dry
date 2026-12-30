@@ -1,0 +1,50 @@
+title: The New Human Being
+new-page: true
+is-card: true
+tags: k_sov
+view-if: k_s_society_timer <= 0
+on-arrival: month_actions += 1; k_s_society_timer = 6
+card-image: img/workers_3.jpg
+
+= The New Human Being
+A revolution that only changes the owners of the factories has not changed much.
+
+- @schools
+- @arts
+- @health
+- @minorities
+- @k_discard
+
+
+@schools
+title: Schools and universities for all.
+subtitle: -1 state funds
+on-arrival: k_budget -= 1; k_legit += 5; k_industry += 0.5; k_culture += 1; k_democracy += 0.3
+choose-if: k_budget >= 1
+unavailable-subtitle: Not enough state funds.
+
+In the lecture theatre of Berlin University sits a miner of fifty. He raises his hand at every foreign word. By the end of term, the professor uses half as many.
+
+
+@arts
+title: Freedom for the arts.
+on-arrival: k_culture += 2; k_legit += 2; k_democracy += 0.5; new_middle_kpd += 5; k_center_dissent += 4; k_moscow -= 3
+
+The Bauhaus designs a tenement block. The tenants redesign the kitchen. Both versions are built, and an exhibition shows which one is still in use after a year.
+
+
+@health
+title: Health centres and rest homes.
+subtitle: -1 state funds
+on-arrival: k_budget -= 1; k_legit += 7; k_women += 1; k_union_dissent -= 5
+choose-if: k_budget >= 1
+unavailable-subtitle: Not enough state funds.
+
+In Heringsdorf, in what was once the Kaiser's villa, women from the Wedding laundries lie in deckchairs. They take turns to complain about the food, because they can.
+
+
+@minorities
+title: Equality for Jews, Poles and Sorbs.
+on-arrival: k_legit += 2; k_solidarity += 1; east_relation += 1; k_plot_fascist += 0.3; k_democracy += 0.5; new_middle_kpd += 2; k_invasion_time += 1
+
+Incitement to race hatred becomes a crime. In Bautzen the street signs appear in two languages. In the Scheunenviertel, an old man takes the bars off his shop window.

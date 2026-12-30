@@ -1,0 +1,102 @@
+title: After the Election
+subtitle: The <span style="color: #700000;">**KPD**</span> holds [+ kpd_r +]% of the seats.
+new-page: true
+tags: kevent
+priority: 6
+view-if: k_soviet = 0 and k_war = 0 and k_republic_war = 0 and (k_election_new = 1 or k_gov = 0 and (spd_r + kpd_r >= 50 or popular_front_coalition >= 50) and kpd_relation >= 60 and k_line = "United Front" and time >= k_form_again and chancellor_party != "NSDAP")
+face-image: img/reichstag_2.jpg
+on-arrival: {!
+Q.k_was_election = Q.k_election_new; Q.k_election_new = 0; Q.k_form_again = Q.time + 10;
+Q.k_pf_sum = Math.round((Q.popular_front_coalition || 0) * 10) / 10;
+Q.k_left_sum = Math.round((Q.spd_r + Q.kpd_r + (Q.sapd_r || 0)) * 10) / 10;
+if (Q.k_was_election) {
+    if (Q.k_seat_change >= 2) { Q.k_fervour += 4; Q.k_center_dissent -= 5; Q.k_resources += 1; Q.k_moscow += 3; }
+    if (Q.k_seat_change <= -2) { Q.k_center_dissent += 6; Q.k_conc_dissent += 5; Q.k_ultra_dissent += 5; }
+    if (Q.kpd_r > Q.spd_r) Q.k_biggest_left = 1;
+}
+!}
+
+= [? if k_was_election: After the Election ?][? if not k_was_election: A Majority Without the Right ?]
+
+[? if k_was_election and k_seat_change >= 2: A great success! In Karl-Liebknecht-Haus the lights are on all night. The map with the red pins has run out of pins. ?][? if k_was_election and k_seat_change < 2 and k_seat_change > -2: Little has changed. The Politburo analyses the result, and finds that it confirms the line. ?][? if k_was_election and k_seat_change <= -2: A defeat. The leading article blames the terror of the police, the betrayal of the <span style="color: #c00000;">**SPD**</span>, and the weather. ?]
+
+[? if k_was_election and kpd_r > spd_r: For the first time, we have become the strongest party of the German working class. ?]
+
+The <span style="color: #c00000;">**SPD**</span> and the <span style="color: #700000;">**KPD**</span> together hold **[+ k_left_sum +]%** of the seats in the Reichstag. [? if k_left_sum < 50 and k_pf_sum >= 50: Together with the left liberals and the Centre there would be a majority: [+ k_pf_sum +]%. ?]
+
+- @front
+- @lead
+- @popular
+- @soviet
+- @opposition
+
+@front
+title: Offer the <span style="color: #c00000;">**SPD**</span> a government of the workers' parties.
+subtitle: A coalition under a Social Democratic Chancellor.
+view-if: k_left_sum >= 50 and k_gov = 0
+choose-if: kpd_relation >= 50 and k_line = "United Front"
+unavailable-subtitle: [? if k_line != "United Front": Our line rules it out. ?][? if k_line = "United Front": The <span style="color: #c00000;">**SPD**</span> does not trust us enough (50 needed). ?]
+achievement: kpd_arbeiterregierung
+on-arrival: {!
+Q.k_chancellor_kpd = 0;
+!}
+go-to: form
+
+@lead
+title: Claim the Chancellorship for Ernst Thälmann.
+subtitle: We are the stronger party of the two.
+view-if: k_left_sum >= 50 and k_gov = 0 and kpd_r > spd_r
+choose-if: kpd_relation >= 60 and k_line = "United Front" and (president_ideology == "Left" or k_fervour >= 55)
+unavailable-subtitle: This needs the trust of the <span style="color: #c00000;">**SPD**</span> (60), the line of the United Front, and either a friendly President or masses on the streets (55% fervour).
+achievement: kpd_arbeiterregierung
+on-arrival: {!
+Q.k_chancellor_kpd = 1;
+!}
+go-to: form
+
+@popular
+title: Propose a Popular Front from the <span style="color: #700000;">**KPD**</span> to the <span style="color: #000000;">Center</span> Party.
+subtitle: Not a workers' government, but one against fascism. The ultra-left and Moscow will protest before 1934.
+view-if: k_left_sum < 50 and k_pf_sum >= 50 and k_gov = 0
+choose-if: kpd_relation >= 55 and k_line = "United Front" and z_relation >= 15
+unavailable-subtitle: This needs the line of the United Front, the trust of the <span style="color: #c00000;">**SPD**</span> (55), and a <span style="color: #000000;">Center</span> Party that has not broken with it.
+achievement: kpd_arbeiterregierung
+on-arrival: {!
+Q.k_chancellor_kpd = 2;
+Q.k_moscow -= Q.year < 1934 ? 6 : -4; Q.k_ultra_dissent += 8;
+!}
+go-to: form
+
+@form
+on-arrival: {!
+var self = this;
+(Q.k_chancellor_kpd === 2 ? ['election_1928.popular_front_success', 'election_1928.popular_front_no_civil_war'] : ['election_1928.left_coalition_success', 'election_1928.left_coalition_no_civil_war']).forEach(function(id) {
+    try { self._runActions(self.game.scenes[id].onArrival); } catch (e) { console.log(e); }
+});
+Q.in_social_catholic_coalition = 0; Q.in_social_liberal_coalition = 0; Q.in_right_coalition = 0; Q.in_center_right_coalition = 0; Q.in_minority_government = 0;
+Q.spd_toleration = 0; Q.spd_toleration_right = 0; Q.coalition_dissent = 0; Q.coup_progress = Math.min(Q.coup_progress, 7);
+Q.k_gov = 1; Q.k_gov_lead = Q.k_chancellor_kpd === 1 ? 1 : 0; Q.k_gov_dissent = 0; Q.k_gov_months = 0; Q.k_gov_fell = 0;
+if (Q.k_chancellor_kpd === 1) { Q.chancellor = 'Thälmann'; Q.chancellor_party = 'KPD'; Q.coup_progress += 1.5; }
+Q.k_ultra_dissent += 15; Q.k_conc_dissent -= 15; Q.k_fervour += 8; Q.k_heat = Math.max(0, Q.k_heat - 8);
+Q.k_moscow += Q.year >= 1934 ? 5 : -10;
+!}
+
+[? if k_chancellor_kpd = 1: Hindenburg, or whoever sits in the palace, keeps the transport worker from Hamburg waiting for an hour. Outside, one can hear that he has not come alone. Then the old hand signs. ?][? if k_chancellor_kpd = 2: At the big table in the Reichstag sit a prelate, a professor, a locksmith and a tram driver. They agree on nothing except on what must not happen. That turns out to be enough. For the first time, a German cabinet is formed against someone who is not yet in power. ?][? if k_chancellor_kpd = 0: Negotiations last for six nights. On the last one, a cleaning woman comes in with her bucket, looks at the two delegations asleep on opposite sofas, and turns off the light. In the morning Germany has a workers' government. ?]
+
+Our ministers take over Labour, Economics, Agriculture and Transport. The decks on the desk now include **Government Affairs**.
+
+- @root: To work.
+
+@soviet
+title: Demand all power for the councils.
+subtitle: We do not enter bourgeois governments.
+on-arrival: k_fervour += 5; workers_kpd += 1; k_ultra_dissent -= 6; k_moscow += 3; kpd_relation -= 4; k_conc_dissent += 4
+view-if: k_gov = 0
+
+"The road to power does not lead through the cloakroom of the Reichstag." The applause comes from the younger ones.
+
+@opposition
+title: Remain in opposition, and work.
+on-arrival: k_union_dissent -= 3; k_center_dissent -= 2; workers_kpd += 1
+
+The posters are washed off. The dues collectors set out again. Somebody has to mend the banner.

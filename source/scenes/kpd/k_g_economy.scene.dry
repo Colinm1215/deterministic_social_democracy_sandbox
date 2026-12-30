@@ -1,0 +1,55 @@
+title: Socialisation
+new-page: true
+is-card: true
+tags: k_govt
+view-if: k_g_economy_timer <= 0
+on-arrival: month_actions += 1; k_g_economy_timer = 6
+card-image: img/factory.jpg
+
+= Socialisation
+Behind every ministry stands an economy that belongs to others. Socialisation completed: [+ k_socialised +].
+
+- @banks
+- @mines
+- @control
+- @works
+- @k_discard
+
+
+@banks
+title: Nationalise the great banks.
+subtitle: +2 budget. Capital will hit back.
+on-arrival: k_socialised += 1; k_banks = 1; budget += 2; workers_kpd += 5*(1-k_dissent); new_middle_kpd += 1; k_gov_dissent += 1.5; capital_strike_progress += 2.5; coup_progress += 1; k_reforms += 1; west_relation -= 0.5
+choose-if: kpd_relation >= 55
+unavailable-subtitle: The <span style="color: #c00000;">**SPD**</span> does not trust us enough to follow.
+view-if: k_banks = 0
+
+On Monday morning, workers' delegations stand in the counting halls. In the safe of the Danat Bank, they find loans to nine newspapers, four parties and one racing stable.
+
+
+@mines
+title: Socialise coal, iron and steel.
+subtitle: The old demand of 1918.
+on-arrival: k_socialised += 1; k_mines = 1; workers_kpd += 7*(1-k_dissent); workers_spd += 3; unemployed -= 1.5; k_councils += 1; capital_strike_progress += 2.5; coup_progress += 1.5; k_gov_dissent += 1; k_reforms += 1; labor_dissent -= 6
+choose-if: k_banks = 1 or kpd_relation >= 70
+unavailable-subtitle: This needs control over the banks, or the full confidence of the <span style="color: #c00000;">**SPD**</span>.
+view-if: k_mines = 0
+
+In 1919 the posters announced: "Socialisation is on the march!" It has taken fourteen years to arrive, on foot.
+
+
+@control
+title: Workers' control by law.
+subtitle: Councils inspect the books of every enterprise.
+on-arrival: k_councils += 2; workers_kpd += 4*(1-k_dissent); k_fervour += 3; capital_strike_progress += 1; k_gov_dissent += 0.5; k_reforms += 1; k_control = 1
+view-if: k_control = 0
+
+The law has six paragraphs. Every paragraph is written by a commission of people who have worked in a factory, and can therefore be understood in one.
+
+
+@works
+title: Public works for a million unemployed.
+subtitle: -1 budget
+on-arrival: budget -= 1; unemployed -= 3.5; unemployed_kpd += 5*(1-k_dissent); unemployed_spd += 3; workers_spd += 2; works_program += 1; k_gov_dissent -= 0.5; unemployed_nsdap -= 5; economic_growth += 0.5; k_reforms += 1
+
+Housing, canals, electric railways. In the queue at the labour exchange stands, for the first time in years, a man who is told to come on Monday, and to bring boots.

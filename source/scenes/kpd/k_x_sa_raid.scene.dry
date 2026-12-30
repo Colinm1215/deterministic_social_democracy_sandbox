@@ -1,0 +1,35 @@
+title: The Storm Tavern Around the Corner
+subtitle: The <span style="color: #7A3C00;">**SA**</span> attacks a workers' district.
+new-page: true
+tags: kevent
+view-if: sa_force > 25 and year >= 1930 and k_soviet = 0 and k_gov = 0
+max-visits: 1
+face-image: img/sa_rally.jpg
+
+= The Storm Tavern Around the Corner
+Eleven lorries with <span style="color: #7A3C00;">**SA**</span> men from outside drive into the Old Town. In the evening there are two dead, a sixteen-year-old boy from our youth league, and a carpenter who had only gone out for beer.
+
+- @guard
+- @revenge
+- @funeral
+
+
+@guard
+title: Organise house and street guards.
+on-arrival: k_antifa += 1; rfb_militancy += 0.03; sa_militancy -= 0.02; workers_kpd += 2*(1-k_dissent)
+
+At night, whistles answer each other from roof to roof. People sleep better, though in shifts.
+
+
+@revenge
+title: An eye for an eye.
+on-arrival: sa_strength -= 20; rfb_strength -= 10; k_heat += 3; strife += 1; k_ultra_dissent -= 8; k_fervour += 2; new_middle_kpd -= 1
+
+The storm leader is found the next morning. He was nineteen.
+
+
+@funeral
+title: A funeral for both.
+on-arrival: kpd_relation += 5; workers_kpd += 3*(1-k_dissent); k_fervour += 2; new_middle_kpd += 2; unemployed_nsdap -= 2; k_below += 0.5
+
+The carpenter was a Social Democrat. The two coffins are carried by the same men. At the grave the pastor, too, says something that he had not written down.

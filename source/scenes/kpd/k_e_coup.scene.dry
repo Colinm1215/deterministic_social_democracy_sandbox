@@ -1,0 +1,38 @@
+title: Rising Against the Council Republic!
+subtitle: One of the plots has ripened.
+new-page: true
+tags: kevent
+priority: 4
+view-if: k_soviet and (k_plot_fascist >= 8 or k_plot_white >= 8 or k_plot_left >= 8) and time >= k_coup_again
+face-image: img/barricades.jpg
+on-arrival: {!
+Q.k_coup_again = Q.time + 6;
+Q.k_coup_who = Q.k_plot_fascist >= Q.k_plot_white && Q.k_plot_fascist >= Q.k_plot_left ? 'fascist' : (Q.k_plot_white >= Q.k_plot_left ? 'white' : 'left');
+Q.k_coup_plot = Math.max(Q.k_plot_fascist, Q.k_plot_white, Q.k_plot_left);
+Q.k_coup_def = Q.k_army / 40 + Q.k_army_quality + Q.k_cheka + Q.k_legit / 8 + (Q.k_soviet_base ? 6 : 0);
+Q.k_coup_ok = Q.k_coup_def >= Q.k_coup_plot + 9 ? 1 : 0;
+!}
+go-to: beaten if k_coup_ok = 1; lost if k_coup_ok = 0
+
+= Rising Against the Council Republic
+
+[? if k_coup_who == "fascist": At four in the morning, lorries without lights drive into Munich, Nuremberg and Berlin. The old anthem comes from the radio, first verse. ?][? if k_coup_who == "white": The garrisons of Cologne and Stuttgart declare for the "Free Republic". Church bells ring in the whole of the south-west. ?][? if k_coup_who == "left": In Hamburg, Leuna and Wedding, the factory sirens sound at an hour when no shift begins. "All power to the councils," the posters say, "and this time in earnest." ?]
+
+@beaten
+on-arrival: {!
+if (Q.k_coup_who === 'fascist') { Q.k_plot_fascist = 0; Q.k_inv_fascist += 2; }
+if (Q.k_coup_who === 'white') { Q.k_plot_white = 0; Q.k_inv_white += 2; }
+if (Q.k_coup_who === 'left') { Q.k_plot_left = 0; Q.k_inv_left += 2; }
+Q.k_army -= 20; Q.k_supply -= 6; Q.k_legit += 5; Q.k_coups_beaten = (Q.k_coups_beaten || 0) + 1;
+!}
+
+By the evening of the second day it is over. [? if k_soviet_base: The Soviet garrison at Rügen "assisted". It has not yet returned to its base. ?][? if k_legit >= 60: It was not the army that decided the matter, but the railwaymen, who sent the insurgents' trains to eleven different destinations. ?]
+
+- @root: We survived. This time.
+
+@lost
+on-arrival: k_end = "coup"
+
+Too many people had waited for this day, and too few came down into the street for us. The Council of People's Commissars is arrested during a session on the potato supply.
+
+- @k_epilogue: The end of the Council Republic.
