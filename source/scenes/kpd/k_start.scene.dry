@@ -3,6 +3,9 @@ subtitle: Lead the Communist Party of Germany, from the Third Period to the Germ
 new-page: true
 set-bg: img/spartakus.jpg
 on-arrival: {!
+// coming straight from the title page: set up the common world first
+if (!Q.started) this._runActions(this.game.scenes['root.start'].onArrival);
+
 // The KPD campaign shares the world simulation of the main game. The SPD is run by the AI in k_dispatch.
 Q.play_kpd = 1;
 Q.dynamic_mode = 1;
