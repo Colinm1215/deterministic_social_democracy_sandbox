@@ -1,0 +1,30 @@
+title: "Agrarian Bolshevism"
+subtitle: The squires have a word for it.
+new-page: true
+tags: kevent
+priority: 4
+view-if: k_b_eastaid_due = 1 and k_soviet = 0 and k_war = 0
+max-visits: 1
+face-image: img/tractors.jpg
+on-arrival: k_b_eastaid_due = 0
+
+= "Agrarian Bolshevism"
+
+A Catholic trade unionist wants to settle unemployed people on bankrupt estates. The squires have rushed to Neudeck to the President and called it Bolshevism. We know something about Bolshevism, and can only say: unfortunately not.
+
+- @villages
+- @claim
+
+
+@villages
+title: Go to the villages with the draft of the law.
+on-arrival: rural_kpd += 5*(1-k_dissent); rural_nsdap -= 3; rural_dnvp -= 3; k_peasants += 1; hindenburg_angry_bruning += 5
+
+On each estate we read out what it owes the state, and how many families could live off it. At Januschau the dogs are let loose. The dogs know us by now.
+
+
+@claim
+title: "If that is Bolshevism, then we would like some more of it."
+on-arrival: rural_kpd += 2*(1-k_dissent); workers_kpd += 1; new_middle_kpd += 1; k_media += 0.25; k_fervour += 1
+
+A caricature by George Grosz: a squire, clutching three hectares of sand, before the ghost of a smallholder. It is reprinted in London.

@@ -935,3 +935,5 @@ details.k_news summary { cursor: pointer; }
 .kw_table td { padding: 0.25em 0.5em; vertical-align: middle; }
 .kw_bar { width: 8em; max-width: 25vw; height: 0.9em; background-color: #4d4d4d; }
 .kw_bar > div { height: 100%; background-color: #b00000; }
+details.k_flash { margin: 0.5em 0; padding: 0.4em 0.8em; border: 1px solid rgba(128, 128, 128, 0.5); max-height: 22em; overflow-y: auto; }
+details.k_flash summary { cursor: pointer; }

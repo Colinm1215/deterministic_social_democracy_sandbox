@@ -7,6 +7,7 @@ on-arrival: month_actions += 1; k_d_security_timer = 3
 card-image: img/jail.jpg
 
 = The Commission for the Defence of the Revolution
+
 "A revolution is worth something only if it knows how to defend itself." Lenin said it about a cruiser captain's empire. Our Commission has a building, a card index, and [+ k_cheka +] / 10 strength.
 
 [? if k_terror_fascist: The **fascist underground** bombs and murders. Investigated: [+ k_inv_fascist +] / 4. ?]

@@ -7,6 +7,7 @@ on-arrival: month_actions += 1; k_apparat_card_timer = 5
 card-image: img/spartakus.jpg
 
 = The M-Apparat
+
 The secret apparatus: couriers, forgers, radio operators, safe houses. When the ban comes, it will be the party.
 
 Strength: [+ k_apparat_d +] / 10. Police attention: [+ k_heat_d +] / 20.

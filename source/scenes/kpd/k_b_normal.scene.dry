@@ -1,0 +1,39 @@
+title: Chimneys Are Smoking Again
+subtitle: The crisis is over, they say.
+new-page: true
+tags: kevent
+priority: 4
+view-if: k_b_normal_due = 1 and k_soviet = 0 and k_war = 0
+max-visits: 1
+face-image: img/steady.png
+on-arrival: k_b_normal_due = 0
+
+= Chimneys Are Smoking Again
+
+For three years our calendar was the unemployment statistics. Now the numbers are falling. People are buying curtains. At the stamping office, our agitator stands almost alone, and talks to a man who only came to deregister.
+
+- @dig
+- @wages
+- @deny
+
+
+@dig
+title: Prepare for a long struggle.
+subtitle: Councils, unions, co-operatives, culture.
+on-arrival: k_councils += 1; k_rgo += 1; k_culture += 1; k_conc_dissent -= 8; k_ultra_dissent += 10; k_fervour -= 4; workers_kpd += 2
+
+"It will take longer," says Pieck. It is the shortest speech of his life, and gets the longest applause.
+
+
+@wages
+title: "The profits are back. Where are the wages?"
+on-arrival: workers_kpd += 5*(1-k_dissent); k_rgo += 2; k_union_dissent -= 10; k_fervour += 2; capital_strike_progress += 0.5
+
+Whoever has a job again can also strike again. In spring they go out for the pay of 1929, and get two thirds of it.
+
+
+@deny
+title: "The final crisis is only taking a breath."
+on-arrival: k_ultra_dissent -= 8; workers_kpd -= 2; unemployed_kpd -= 2; k_fervour += 1; new_middle_kpd -= 2
+
+The article contains eleven quotations and not a single number.

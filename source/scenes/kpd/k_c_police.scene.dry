@@ -1,0 +1,101 @@
+title: Internal Security
+new-page: true
+is-card: true
+tags: k_govt
+view-if: k_gov = 1 and k_c_police_timer <= 0
+on-arrival: month_actions += 1; k_c_police_timer = 6
+card-image: img/blutmai.jpg
+
+= Internal Security
+
+In the Ministry of the Interior there is a room with our files. Our comrades have been in there for three days, reading. Some come out laughing, and some come out pale. Now the same apparatus could be turned around.
+
+- @loyalty: Improve the loyalty of the Interior Ministry forces.
+- @investigate_corruption: Investigate corruption by big businesses.
+- @investigate_far_right: Investigate illegal activity among the <span style="color: #7A3C00;">far</span> <span style="color: #3E88B3;">right</span>.
+- @ban_sa: Ban the <span style="color: #7A3C00;">**SA**</span>.
+- @persecute_sa
+- @ban_sh: Ban the <span style="color: #3E88B3;">**Stahlhelm**</span>.
+- @persecute_sh
+- @unban_rfb: Lift the ban on the <span style="color: #8B0000;">**RFB**</span>.
+- @root: Take no action for now.
+- @k_discard
+
+@loyalty
+on-arrival: interior_police_loyalty += 0.1
+
+As with the Prussian state police, there are measures we can take to root out <span style="color: #808080;">reactionary</span> and anti-democratic sentiment in the police. We can improve training and recruiting procedures, and identify and remove known <span style="color: #7A3C00;">fascists</span> and the like.
+
+Current interior police loyalty: [+ interior_police_loyalty : loyalty +]
+
+@investigate_corruption
+go-to: investigate_corruption_success if interior_police_loyalty >= 0.5; investigate_corruption_failure if interior_police_loyalty < 0.5
+
+@investigate_corruption_success
+on-arrival: investigate_corruption += 1; workers_kpd += 0.7*5*(1-k_dissent); workers_spd += 0.4*5*(1-dissent); inflation -= 0.1 if inflation > 3; inflation -= 0.2 if inflation >= 8; dvp_relation -= 3; dvp_right += 1; ddp_relation -= 1; ddp_left += 0.5; ddp_cohesion -= 0.5; lvp_relation -= 2; lvp_right += 1; k_reforms += 0.5
+
+Corruption in big business is rampant, of course. We have uncovered a number of scandals, and publicizing them brings new attention to the work of Interior Minister [+ interior_minister +], and of the workers' government as a whole.
+
+@investigate_corruption_failure
+
+Unfortunately, our investigations have failed to turn up anything. Rumors are that the targets of our investigation were tipped off by infiltrators within the police.
+
+@investigate_far_right
+go-to: investigate_far_right_success if interior_police_loyalty >= 0.55; investigate_far_right_failure if interior_police_loyalty < 0.55
+
+@investigate_far_right_success
+on-arrival: investigate_far_right += 1; sa_strength *= 0.96; sa_strength *= 0.96 if investigate_far_right == 2; workers_nsdap -= 1; new_middle_nsdap -= 2; nazi_urgency += 1 if investigate_far_right == 2; nazi_urgency += 2 if investigate_far_right == 3; workers_nsdap -= 2 if investigate_far_right == 3; new_middle_nsdap -= 3 if investigate_far_right == 3; old_middle_nsdap -= 3 if investigate_far_right == 3; unemployed_kpd += 0.7*3 if investigate_far_right == 3; unemployed_spd += 0.4*3 if investigate_far_right == 3; coup_progress -= 1 if coup_progress >= 6
+
+[? if investigate_far_right == 1 : We have discovered collusion between Hjalmar Schacht, president of the Reichsbank, and the <span style="color: #7A3C00;">Nazis</span>. This is very useful information. ?]
+[? if investigate_far_right == 2 : We have discovered illegal arms smuggling by the <span style="color: #7A3C00;">**SA**</span>, the <span style="color: #7A3C00;">Nazi</span> paramilitary. ?]
+[? if investigate_far_right == 3 : We have discovered a secret cache of documents from the <span style="color: #7A3C00;">**NSDAP**</span> detailing their plan to violently take over the country if they enter into power. This is an anti-constitutional plot, and will be publicized and persecuted. ?]
+[? if investigate_far_right > 3 : Of course the <span style="color: #7A3C00;">Nazis</span> are doing crimes; everyone knows that. Now, we finally have proof. ?]
+
+[? if coup_progress >= 6: There are reports of an imminent coup by the <span style="color: #7A3C00;">far</span>-<span style="color: #3E88B3;">right</span>. We have attempted to disrupt some of these plans, but the threat is still present. ?]
+
+@investigate_far_right_failure
+
+Unfortunately, our investigations have failed to turn up anything. Rumors are that the targets of our investigation were tipped off by infiltrators within the police.
+
+@ban_sa
+view-if: nazi_urgency >= 3 and sa_banned == 0
+on-arrival: sa_strength *= 0.85; sa_strength *= 0.7 if interior_police_loyalty >= 0.7; sa_banned_pro = 1 if interior_police_loyalty >= 0.7; sa_banned_pro = 0 if interior_police_loyalty < 0.7; sa_banned = 1; dvp_relation -= 3; prussian_police_loyalty -= 0.05; interior_police_loyalty -= 0.05; sa_militancy -= 0.05; sa_ban_timer = 6; sa_coup_progress = coup_progress; coup_progress -= 2 if coup_progress >= 6
+
+As it turns out, the <span style="color: #7A3C00;">Nazi</span> <span style="color: #7A3C00;">**SA**</span> has many allies in the police and bureaucracy. Our relationship with the police weakens, and the <span style="color: #7A3C00;">**SA**</span> can still organize illegally, right under the police's noses. [? if sa_banned_pro : Nevertheless, the <span style="color: #7A3C00;">**SA**</span> is substantially weakened by our ban. ?]
+
+[? if coup_progress >= 6: There are reports of an imminent coup by the <span style="color: #7A3C00;">far</span>-<span style="color: #3E88B3;">right</span>. We have disrupted some of these plans, but the threat is still present. ?]
+
+@persecute_sa
+title: Further persecute the <span style="color: #7A3C00;">**SA**</span>.
+view-if: sa_banned = 1
+choose-if: judicial_reform >= 3 and interior_police_loyalty >= 0.7
+unavailable-subtitle: [? if judicial_reform < 3 : The judiciary would not allow this. ?] [? if interior_police_loyalty < 0.7 : The police are too disloyal to be trusted with this. ?]
+on-arrival: sa_strength *= 0.7; sa_militancy -= 0.05; coup_progress -= 2 if coup_progress >= 4
+
+We have arrested more of the <span style="color: #7A3C00;">**SA**</span>'s leaders and confiscated their weapons.
+
+[? if coup_progress >= 4: There are reports of a planned coup by the <span style="color: #7A3C00;">far</span>-<span style="color: #3E88B3;">right</span>. We have cracked down on some of these plans, but the threat still lingers. ?]
+
+@ban_sh
+on-arrival: sh_strength *= 0.85; sh_strength *= 0.7 if interior_police_loyalty >= 0.7; sh_banned = 1; dvp_relation -= 5; prussian_police_loyalty -= 0.1; interior_police_loyalty -= 0.05; sh_ban_timer = 6; sh_coup_progress = coup_progress; coup_progress -= 1 if coup_progress >= 6; hindenburg_angry += 8
+view-if: sh_banned == 0
+
+[? if president == "Hindenburg": Banning the <span style="color: #3E88B3;">**Stahlhelm**</span> weakens our relationship with President Hindenburg, as well as the political right and the police. ?][? if president != "Hindenburg": Banning the <span style="color: #3E88B3;">**Stahlhelm**</span> weakens our relationship with the political right and the police. ?] [? if spd_in_government = 1 and in_grand_coalition = 1 and president = "Hindenburg" : It also weakens our coalition due to the influence of Hindenburg on the right wing of our coalition. ?] In addition, the <span style="color: #3E88B3;">**Stahlhelm**</span> still operates out of public sight.
+
+@persecute_sh
+title: Further persecute the <span style="color: #3E88B3;">**Stahlhelm**</span>.
+view-if: sh_banned = 1
+choose-if: judicial_reform >= 4 and interior_police_loyalty >= 0.7
+unavailable-subtitle: [? if judicial_reform < 4 : The judiciary would not allow this. ?] [? if interior_police_loyalty < 0.7 : The police are too disloyal to be trusted with this. ?]
+on-arrival: sh_strength *= 0.7; sh_militancy -= 0.05; dvp_relation -= 5; lvp_relation -= 3; prussian_police_loyalty -= 0.1; interior_police_loyalty -= 0.05; dvp_right += 1; coup_progress -= 1 if coup_progress >= 4; hindenburg_angry += 5
+
+We have arrested more of the <span style="color: #3E88B3;">**Stahlhelm**</span>'s leaders and confiscated their weapons.
+
+[? if coup_progress >= 4: There are reports of a planned coup by the <span style="color: #7A3C00;">far</span>-<span style="color: #3E88B3;">right</span>. We have cracked down on some of these plans, but the threat still lingers. ?]
+
+@unban_rfb
+view-if: rfb_banned = 1
+on-arrival: rfb_banned = 0; kpd_relation += 5; rfb_strength += 50; prussian_police_loyalty -= 0.05; interior_police_loyalty -= 0.05; hindenburg_angry += 8
+
+The ban on the <span style="color: #8B0000;">**RFB**</span> is lifted. In Wedding, a tailor has been keeping eleven hundred armbands under his floorboards for years, and now asks for payment.
+

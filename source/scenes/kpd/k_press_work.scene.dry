@@ -7,6 +7,7 @@ on-arrival: month_actions += 1; k_press_work_timer = 6
 card-image: img/kpd_2.jpg
 
 = The Red Press
+
 *Die Rote Fahne* appears every day it is not banned. Around it stand thirty-five daily papers, an illustrated weekly, film, records and theatre.
 
 Strength of our press: [+ k_media +]

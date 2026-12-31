@@ -7,6 +7,7 @@ on-arrival: month_actions += 1; k_s_economy_timer = 4
 card-image: img/factory.jpg
 
 = The Economic Council
+
 The largest industry on the continent now belongs to those who work in it. Industry: [+ k_industry +]. Supply of the cities: [+ k_supply_d +]%. State funds: [+ k_budget +].
 
 - @plan

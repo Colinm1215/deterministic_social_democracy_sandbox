@@ -1,0 +1,30 @@
+title: A Year's Grace
+subtitle: Washington suspends all payments.
+new-page: true
+tags: kevent
+priority: 4
+view-if: k_b_hoover_due = 1 and k_soviet = 0 and k_war = 0
+max-visits: 1
+face-image: img/industrialists.jpg
+on-arrival: k_b_hoover_due = 0
+
+= A Year's Grace
+
+President Hoover proposes a holiday from reparations and war debts for a year. The Chancellor has an iron cross pinned to his patience. For the unemployed, nothing changes, except for the headline.
+
+- @use
+- @expose
+
+
+@use
+title: "The money is there. Give it to the unemployed!"
+on-arrival: unemployed_kpd += 4*(1-k_dissent); workers_kpd += 1; k_unemployed_movement += 0.5; kpd_relation += 1; left_dissent += 2
+
+One and a half billion marks that need not go to Paris this year. We have a list where they could go instead, sorted by street.
+
+
+@expose
+title: "American capital is saving its investments, not you."
+on-arrival: workers_kpd += 1; k_culture += 0.25; west_relation -= 0.2; k_moscow += 2; new_middle_kpd += 1
+
+There is a table with it. Eleven American banks, and what they are owed in Germany.

@@ -1,0 +1,41 @@
+title: By Decree
+subtitle: Wages, pensions, benefits: everything is being cut.
+new-page: true
+tags: kevent
+priority: 4
+view-if: k_b_decree_due = 1 and k_soviet = 0 and k_war = 0
+max-visits: 1
+face-image: img/article48.jpg
+on-arrival: k_b_decree_due = 0
+
+= By Decree
+
+Sixty-four pages. War invalids lose, civil servants lose, the unemployed lose, women lose twice. It has not been passed by anyone. It has been signed.
+
+- @strike
+- @reichstag
+- @toleration
+
+
+@strike
+title: Call for strikes against the wage cuts.
+on-arrival: workers_kpd += 4*(1-k_dissent); k_rgo += 1; k_fervour += 3; k_heat += 1; k_councils += 0.5; unemployed_kpd += 2
+
+In the Ruhr, the pits come out for nine days. The unions advise against it. The pit horses are brought up into the light, and stand there, blinking.
+
+
+@reichstag
+title: Demand that the Reichstag be recalled to repeal it.
+on-arrival: workers_kpd += 2*(1-k_dissent); unemployed_kpd += 3*(1-k_dissent); workers_spd -= 2; kpd_relation -= 1; k_parliament += 1; left_dissent += 6
+
+The Council of Elders votes. The <span style="color: #c00000;">**SPD**</span> turns the scale, against us. We have the photograph of the show of hands reproduced as a postcard.
+
+
+@toleration
+title: Offer the <span style="color: #c00000;">**SPD**</span> an alternative to tolerating Brüning.
+subtitle: A joint bill for the taxation of millionaires.
+on-arrival: kpd_relation += 6; k_conc_dissent -= 6; k_ultra_dissent += 5; k_f_emergency_decree_bruning = "vote_no" if kpd_relation >= 60; k_f_emergency_decree_bruning_alt = "vote_no" if kpd_relation >= 60; left_dissent += 5; k_moscow -= 4
+choose-if: k_line = "United Front"
+unavailable-subtitle: Our line rules it out.
+
+The bill brings in more than the decree does, and nobody has to go hungry for it. The experts of the <span style="color: #c00000;">**SPD**</span> check the figures twice. They are right. "That is the problem," says one of them.

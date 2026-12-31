@@ -1,0 +1,42 @@
+title: The Government Totters
+subtitle: The Right wants to bring down a Social Democratic Chancellor.
+new-page: true
+tags: kevent
+priority: 4
+view-if: k_b_mullerfall_due = 1 and k_soviet = 0 and k_war = 0
+max-visits: 1
+face-image: img/reichstag_2.jpg
+on-arrival: k_b_mullerfall_due = 0
+
+= The Government Totters
+
+The bourgeois parties are withdrawing their confidence from the <span style="color: #c00000;">**SPD**</span>'s Chancellor. Our votes might decide it. On the desk lie two drafts, and neither is signed yet.
+
+- @down
+- @abstain
+- @price
+
+
+@down
+title: Vote with the Right.
+subtitle: "Down with the social fascist government!"
+on-arrival: k_ultra_dissent -= 6; k_moscow += 4; kpd_relation -= 12; unemployed_kpd += 2; workers_kpd -= 2; k_union_dissent += 6; pro_republic -= 2
+
+It falls. The members of the <span style="color: #3E88B3;">**DNVP**</span> are clapping, and some of them are looking over at us, which spoils the evening.
+
+
+@abstain
+title: Abstain.
+on-arrival: kpd_relation += 5; k_ultra_dissent += 5; k_moscow -= 4; k_conc_dissent -= 5
+
+We remain seated. It is not sympathy. We would merely like someone else to have done it.
+
+
+@price
+title: Offer to save it, for a price.
+subtitle: The seven-hour day and an amnesty.
+on-arrival: kpd_relation += 8; workers_kpd += 3*(1-k_dissent); k_conc_dissent -= 8; k_moscow -= 8; k_ultra_dissent += 8; left_dissent += 6
+choose-if: k_line = "United Front"
+unavailable-subtitle: Our line rules it out.
+
+The Chancellor has the note passed back, with thanks. On the back he has written: "Ten months ago I would have said yes."

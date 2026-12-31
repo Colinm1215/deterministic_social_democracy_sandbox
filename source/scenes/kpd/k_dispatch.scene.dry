@@ -35,6 +35,21 @@ if (Q.kpd_relation >= 50 && Q.kpd_truce) {
 // handled by the KPD's own events
 var OWN = {hitler_takes_power: 1, civil_war: 1, papen_civil_war: 1, game_over: 1, game_over_1934: 1, '1934_end': 1, seldte_takes_power: 1, kpd_goals: 1, kpd_goals_2: 1,
     kpd_ultimatum: 1, kpd_ultimatum_prussia: 1, kpd_vote_of_no_confidence: 1, kpd_conference: 1, wittorf_affair: 1, blutmai: 1, nazi_2: 1, kpd_policy: 1, test_event: 1, ending_slides: 1};
+// Before these events happen, the KPD decides what it does about them (scenes k_b_...).
+// A decision can set k_f_<event> to the option that the SPD is then most likely to choose.
+var BEFORE = {
+    altona_clashes: 'k_b_altona', papen_altona_clashes: 'k_b_altona', austrian_parliament: 'k_b_austria', schleicher_cabinet_12: 'k_b_ban33', schleicher_cabinet_12_alt: 'k_b_ban33',
+    banking_crisis: 'k_b_bank', papen_cabinet_1: 'k_b_barons', boxheim: 'k_b_boxheim', bruning_vonc: 'k_b_bruning', bruning_vonc_cvp: 'k_b_bruning', bruning_vonc_hergt: 'k_b_bruning',
+    bruning_vonc_kvp: 'k_b_bruning', hitler_naturalization: 'k_b_citizen', austrian_customs_union: 'k_b_customs', emergency_act_bruning: 'k_b_decree', emergency_act_bruning_alt: 'k_b_decree',
+    emergency_decree_bruning: 'k_b_decree', emergency_decree_bruning_alt: 'k_b_decree', agrarian_bolshevism: 'k_b_eastaid', schleicher_cabinet_1: 'k_b_general',
+    harzburg_front: 'k_b_harzburg', harzburg_front_dnf: 'k_b_harzburg', hoover_moratorium: 'k_b_hoover', hunger_chancellor: 'k_b_hunger', unemployment_insurance_0: 'k_b_insurance',
+    unemployment_insurance_0_lvp: 'k_b_insurance', unemployment_insurance_1: 'k_b_insurance', unemployment_insurance_1_lvp: 'k_b_insurance', death_of_levi: 'k_b_levi',
+    local_election_lippe_campaign: 'k_b_lippe', death_of_muller: 'k_b_muller', vote_of_no_confidence: 'k_b_mullerfall', return_to_normalcy: 'k_b_normal',
+    panzerkreuzer_pre: 'k_b_panzer', papenomics: 'k_b_papenomics', prussia_reichsexekution: 'k_b_prussia', all_quiet: 'k_b_quiet', all_quiet_oppo: 'k_b_quiet',
+    landtag_referendum_petition: 'k_b_referendum', sa_ban_pre: 'k_b_saban', saxon_collapse: 'k_b_saxony', austrian_civil_war: 'k_b_schutzbund', papen_cabinet_reichstag_3: 'k_b_session',
+    left_split: 'k_b_split', nazi_3: 'k_b_strasser', streetfighting_unlock: 'k_b_streets', death_of_stresemann: 'k_b_stresemann', weltbuhne: 'k_b_weltbuhne',
+    wtb_conceptualized: 'k_b_wtb', young_plan_campaign: 'k_b_young'
+};
 var LAST_RESORT = /(boycott|cancel_elections|thalmann_chancellor|left_coalition|left_front|popular_front|support_kpd|unity_government_2|schleicher_dsu_yay|achievement|money_printer|stimulation|snap_election|easy_discard|cancel_advisor|\.fight$|resources$)/;
 var short = function(id, ev) { return id.indexOf(ev + '.') === 0 ? id.slice(ev.length + 1) : id; };
 var html = function(content) {
@@ -81,7 +96,7 @@ var walk = function(start, mode) {
         if (!next) {
             var ch = (E._compileChoices(s) || []).filter(function(c) { return c.canChoose && !c.isChoiceText && (seen[c.id] || 0) < 1; });
             if (!ch.length) break;
-            var ev = start.split('.')[0], pick = null, pref = POLICY[ev] || [];
+            var ev = start.split('.')[0], pick = null, pref = (Q['k_f_' + ev] ? [Q['k_f_' + ev]] : []).concat(POLICY[ev] || []);
             for (var i = 0; i < pref.length && !pick; i++) {
                 pick = ch.filter(function(c) { return short(c.id, ev) === pref[i]; })[0];
             }
@@ -91,6 +106,7 @@ var walk = function(start, mode) {
                 else pick = good[0] || ch.filter(function(c) { return c.id === 'root'; })[0] || ch.filter(function(c) { return !OWN[c.id.split('.')[0]] && !/coalition|front/.test(c.id); })[0] || ch[0];
             }
             next = pick.id;
+            if (mode === 'event') { Q.k_decided = Q.k_decided || {}; (Q.k_decided[ev] = Q.k_decided[ev] || []).push(short(pick.id, ev)); if (Q.k_decided[ev].length > 12) Q.k_decided[ev].shift(); }
             if (mode === 'event' && ch.length > 1) {
                 var tt = dendryUI.contentToHTML.convert([{type: 'paragraph', content: pick.title}]).replace(/<\/?p>/g, '');
                 text += '<p class="k_decision"><b>The SPD executive decides:</b> ' + tt + '</p>';
@@ -120,6 +136,7 @@ var week_passed = Q.rubicon && Q.rubicon_time !== Q.k_week_checked;
 
 // ------------------------------------------------------------------ the world acts
 var news = [];
+Q.kpd_leader = Q.k_line === 'United Front' ? 'Conciliators' : 'Thälmann';
 Q.k_display = [];
 if (!Q.k_soviet && !Q.k_war) {
     // the SPD plays one of its own cards every month
@@ -140,7 +157,7 @@ if (!Q.k_soviet && !Q.k_war) {
         if (Q.rb_strength < 900 && !Q.rb_banned) Q.rb_strength += 15;
     }
     var done = {}, guard = 0;
-    while (guard++ < 25) {
+    while (guard++ < 40) {
         var best = null;
         for (var id in this.game.tagLookup.event) {
             if (done[id] || OWN[id] || id.indexOf('k_') === 0) continue;
@@ -153,6 +170,10 @@ if (!Q.k_soviet && !Q.k_war) {
         }
         if (!best) break;
         done[best] = 1;
+        var before = BEFORE[best];
+        if (before && scenes[before] && !(S.visits[before] > 0)) { Q[before + '_due'] = 1; continue; }
+        // some decisions of the KPD settle the matter themselves
+        if (Q['k_skip_' + best]) { S.visits[best] = 1; Q['k_skip_' + best] = 0; continue; }
         var title = plain(scenes[best].title), sub = scenes[best].subtitle ? plain(scenes[best].subtitle) : '';
         var kpdSeats = Q.kpd_r, r = walk(best, 'event');
         // ids must stay unique on the page: only the Reichstag election keeps its interactive graphics

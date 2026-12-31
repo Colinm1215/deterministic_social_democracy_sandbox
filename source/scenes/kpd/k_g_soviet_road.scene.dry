@@ -7,6 +7,7 @@ on-arrival: month_actions += 1; k_g_soviet_road_timer = 8
 card-image: img/barricades.jpg
 
 = The Road to Power
+
 We have ministries, but the power still lies elsewhere: in boardrooms, barracks and clubs. The councils have grown. One could now transfer power to them, by law, with a majority, and with the state's own seal.
 
 - @transfer

@@ -1,0 +1,38 @@
+title: The Left Leaves the <span style="color: #c00000;">**SPD**</span>
+subtitle: Rosenfeld and Seydewitz have had enough.
+new-page: true
+tags: kevent
+priority: 4
+view-if: k_b_split_due = 1 and k_soviet = 0 and k_war = 0
+max-visits: 1
+face-image: img/SAPD_logo.png
+on-arrival: k_b_split_due = 0
+
+= The Left Leaves the <span style="color: #c00000;">**SPD**</span>
+
+The <span style="color: #c00000;">**SPD**</span> has expelled its left wing for disobedience. Whole youth groups go with it. A Socialist Workers' Party is being founded. It wants what the Conciliators want: a united front of both parties. Moscow has a name for that: "left social fascists, the most dangerous kind".
+
+- @win
+- @alliance
+- @attack
+
+
+@win
+title: Win over their members for ourselves.
+on-arrival: workers_kpd += 4*(1-k_dissent); unemployed_kpd += 2; new_middle_kpd += 2; k_moscow += 1; k_youth += 0.5
+
+A branch in Breslau comes over as a body, with its library. They want to know whether they may keep Trotsky. They may, on the top shelf.
+
+
+@alliance
+title: Offer them an alliance.
+on-arrival: kpd_relation += 5; k_conc_dissent -= 10; k_moscow -= 8; k_autonomy += 1; k_below += 1; workers_kpd += 2; k_ultra_dissent += 5
+
+A boy of eighteen comes from Lübeck to the negotiations, on a fishing cutter. He is called Herbert Frahm, talks a great deal, and is usually right.
+
+
+@attack
+title: "The most dangerous enemies are the ones closest to us."
+on-arrival: k_moscow += 6; k_ultra_dissent -= 5; workers_kpd -= 2; k_conc_dissent += 8; kpd_relation -= 2
+
+We produce more paper about the <span style="color: #9B0000;">**SAPD**</span> than it has members.

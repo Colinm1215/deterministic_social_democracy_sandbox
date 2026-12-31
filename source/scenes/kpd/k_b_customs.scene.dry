@@ -1,0 +1,38 @@
+title: Anschluss by Tariff
+subtitle: Berlin and Vienna plan a customs union.
+new-page: true
+tags: kevent
+priority: 4
+view-if: k_b_customs_due = 1 and k_soviet = 0 and k_war = 0
+max-visits: 1
+face-image: img/france_map.jpg
+on-arrival: k_b_customs_due = 0
+
+= Anschluss by Tariff
+
+The Foreign Office has sprung a surprise on Europe: a customs union with Austria. Paris is beside itself, and begins to withdraw money from Viennese and Berlin banks. The nationalists are cheering, and in some cells our own comrades ask whether this is not, after all, progress.
+
+- @against
+- @soviet
+- @workers
+
+
+@against
+title: Oppose it. It is a matter for bankers, and will end with them.
+on-arrival: west_relation += 0.3; new_middle_kpd += 1; kpd_relation += 2; nationalism -= 1; k_conc_dissent -= 2
+
+Our economic editor calculates which bank will fall first, and is off by only four weeks.
+
+
+@soviet
+title: "Not a customs union, but a Union of Soviet Germany and Soviet Austria!"
+on-arrival: k_fervour += 2; k_moscow += 3; k_ultra_dissent -= 3; unemployed_kpd += 1
+
+In Vienna, our sister party has eleven thousand members. They are touched.
+
+
+@workers
+title: Joint conference of the Austrian and German labour movements.
+on-arrival: kpd_relation += 4; sdapo_strength += 1; k_below += 0.5; workers_kpd += 1; k_solidarity += 1
+
+In Linz the chairs are set out by the Schutzbund. One of its commanders, a certain Bernaschek, takes our delegate aside, and asks what one needs in order not to be too late.

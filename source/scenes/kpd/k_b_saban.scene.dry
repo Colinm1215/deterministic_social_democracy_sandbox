@@ -1,0 +1,38 @@
+title: Raids on the <span style="color: #7A3C00;">**SA**</span>
+subtitle: The Prussian police have found the marching orders.
+new-page: true
+tags: kevent
+priority: 4
+view-if: k_b_saban_due = 1 and k_soviet = 0 and k_war = 0
+max-visits: 1
+face-image: img/sa_rally_2.jpg
+on-arrival: k_b_saban_due = 0
+
+= Raids on the <span style="color: #7A3C00;">**SA**</span>
+
+On the night of the election, the <span style="color: #7A3C00;">**SA**</span> was ready to encircle Berlin. The Prussian police have the papers. Now the Reich is considering a ban. Our own fighters have been banned for years. Do we welcome a ban by the same state, with the same paragraphs?
+
+- @welcome
+- @warn
+- @fight
+
+
+@welcome
+title: Demand the ban, and offer our own evidence.
+on-arrival: k_f_sa_ban_pre = "sa_ban"; kpd_relation += 5; k_ultra_dissent += 5; k_apparat -= 0.3; sa_strength -= 15; k_heat -= 1
+
+Kippenberger's apparatus has a card index with nine thousand names. A cardboard box stands in the porter's lodge of the police headquarters one morning, without a sender.
+
+
+@warn
+title: "The state that bans them today will ban us tomorrow."
+on-arrival: k_ultra_dissent -= 3; k_moscow += 2; workers_kpd += 1
+
+This is correct, except for the word "tomorrow".
+
+
+@fight
+title: Use the hour. While they hide their uniforms, take back the streets.
+on-arrival: rfb_militancy += 0.04; rfb_strength += 20; sa_strength -= 20; sa_militancy -= 0.03; k_heat += 2; strife += 1; k_antifa += 0.5
+
+For nine weeks, one can sit outside on Bülowplatz in the evening. The old people say that they had forgotten how it was.

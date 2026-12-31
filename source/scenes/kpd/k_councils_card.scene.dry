@@ -7,6 +7,7 @@ on-arrival: month_actions += 1; k_councils_card_timer = 6
 card-image: img/factory.jpg
 
 = Factory Councils
+
 In November 1918 there were councils in every town, and for a few weeks they held the power. The laws of the Republic have left the name. We want to give it back its meaning.
 
 Councils under our influence: [+ k_councils +]

@@ -1,0 +1,45 @@
+title: The Reichswehr Budget
+new-page: true
+is-card: true
+tags: k_govt
+view-if: k_gov = 1 and k_c_military_policy_timer <= 0
+on-arrival: month_actions += 1; k_c_military_policy_timer = 6
+card-image: img/reichswehr_skibidi.jpg
+
+= The Reichswehr Budget
+
+The generals salute the workers' government with two fingers. Officially we now command them. What do we do with an army that was built in order to shoot us?
+
+- @increase_funding: Increase funding for the military to purchase its loyalty.
+- @decrease_funding: Reduce funding for the military so we have more for social spending.
+- @reform: Conduct a thorough reform of the ranks, reducing the influence of <span style="color: #808080;">reactionaries</span> and making it more hospitable to us.
+- @root: No change to military policy.
+- @k_discard
+
+@increase_funding
+subtitle: -1 budget
+choose-if: budget >= 1
+unavailable-subtitle: We do not have the budget.
+on-arrival: budget -= 1; k_gov_dissent -= 0.5; reichswehr_loyalty += 0.07 if reichswehr_loyalty < 1; reichswehr_strength += 20; k_ultra_dissent += 0.6*5; west_relation -= 1; east_relation -= 1; reparations_negotiation -= 1; eu_progress -= 1; dvp_left += 1; dvp_relation += 4; lvp_relation += 4; ddp_relation += 2; ddp_cohesion -= 1; ddp_right += 1; lvp_left += 1; hindenburg_angry -= 10; economic_growth += 0.1
+
+The generals and the bourgeois parties are astonished that, of all people, Communists would increase their funds. Our comrades are speechless, and some of them say so. Germany's neighbors are watching our military buildup with worry. [? if reparations >= 0 : This is not good for the reparations negotiations. ?]
+
+@decrease_funding
+subtitle: +1 budget
+unavailable-subtitle: There is nothing left to cut.
+choose-if: reichswehr_strength > 0
+on-arrival: budget += 1; dvp_relation -= 8; ddp_relation -= 4; lvp_relation -= 6; z_relation -= 4; reichswehr_militancy -= 1; reichswehr_strength -= 20; sh_strength += 15; sa_strength += 5; sh_militancy += 0.05; reichswehr_loyalty -= 0.05 if reichswehr_loyalty > 0; coup_progress += 1; coup_progress += 1 if reichswehr_loyalty < 0.2; coup_progress += 1 if reichswehr_loyalty < 0.1; coup_progress += 1 if reichswehr_loyalty <= 0; dvp_right += 3; ddp_right += 1; ddp_cohesion -= 1; lvp_right += 2; hindenburg_angry += 10; economic_growth -= 0.1
+
+The military has fewer guns and fewer soldiers. There is no hint of a coup yet, but we do not know where the line will be drawn. The bourgeois parties are committed to the military and deeply opposed to our budget cuts.
+
+Many demobilized soldiers have joined the right-wing paramilitaries such as the <span style="color: #3E88B3;">**Stahlhelm**</span> and <span style="color: #7A3C00;">**SA**</span>, and weapons are missing from our stockpiles.
+
+@reform
+subtitle: -1 budget
+choose-if: budget >= 1 and reichswehr_loyalty < 1
+unavailable-subtitle: [? if budget < 1 : We do not have the budget. ?][? if reichswehr_loyalty >= 1 : The Reichswehr is already fully loyal to the democratic government. ?]
+on-arrival: reichswehr_loyalty += 0.15; reichswehr_militancy -= 0.5 if reichswehr_loyalty < 0.5; budget -= 1; coup_progress += 1; dvp_relation -= 5; pacifism += 1; democratization += 1; dvp_right += 2; ddp_left += 1; lvp_right += 1; hindenburg_angry += 5
+
+Our efforts are at least somewhat successful; we have changed the recruiting and training patterns so that more soldiers from non-<span style="color: #808080;">reactionary</span> backgrounds can join, hopefully changing the culture of the forces. We have also removed some of the officers who supported the previous Kapp putsch.
+
+The center-right parties are committed to the military and deeply suspicious of our efforts to reform it.

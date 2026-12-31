@@ -1,0 +1,30 @@
+title: A Crack in the Brown House
+subtitle: Gregor Strasser has thrown in the towel.
+new-page: true
+tags: kevent
+priority: 4
+view-if: k_b_strasser_due = 1 and k_soviet = 0 and k_war = 0
+max-visits: 1
+face-image: img/strasser.jpg
+on-arrival: k_b_strasser_due = 0
+
+= A Crack in the Brown House
+
+The second man in the <span style="color: #7A3C00;">Nazi</span> party has resigned and gone on holiday to Italy. In the <span style="color: #7A3C00;">**SA**</span>, the pay is overdue, and winter coats are being pawned. The storm troopers are asking questions.
+
+- @reach
+- @finish
+
+
+@reach
+title: Address the storm troopers directly.
+on-arrival: sa_strength -= 30*(1-k_dissent); unemployed_nsdap -= 5*(1-k_dissent); workers_nsdap -= 4*(1-k_dissent); rfb_strength += 15; unemployed_kpd += 3*(1-k_dissent); k_conc_dissent += 2
+
+In Kassel, an entire storm changes sides, complete with drum. The older comrades count their spoons. After a month, they stop counting.
+
+
+@finish
+title: Press home the attack.
+on-arrival: sa_strength -= 25; sa_militancy -= 0.04; nazi_funds -= 0.5; k_fervour += 3; strife += 1; k_heat += 2; rfb_militancy += 0.03; workers_kpd += 1
+
+"In the new year we will settle accounts with them," is written in the diary of a certain Goebbels, in reverse. He writes that he is very depressed.

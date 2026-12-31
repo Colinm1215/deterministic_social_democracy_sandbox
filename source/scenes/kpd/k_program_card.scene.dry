@@ -7,6 +7,7 @@ on-arrival: month_actions += 1; k_program_card_timer = 10
 card-image: img/poster_2.jpg
 
 = The Economic Programme
+
 [? if return_to_normalcy = 0: Six years after the last inflation, the machinery stops. Capitalism has no answer. What is ours? ?][? if return_to_normalcy = 1: The crisis eases. But the workers have not forgotten it. ?]
 
 - @national

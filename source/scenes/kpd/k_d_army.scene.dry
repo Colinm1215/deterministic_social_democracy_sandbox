@@ -7,6 +7,7 @@ on-arrival: month_actions += 1; k_d_army_timer = 4
 card-image: img/Reichswehr.jpg
 
 = The Red Army
+
 [+ k_army +] thousand under arms. Training: [+ k_army_quality +] / 10.
 
 - @recruit

@@ -7,6 +7,7 @@ on-arrival: month_actions += 1; k_s_land_timer = 5
 card-image: img/tractors.jpg
 
 = The Villages
+
 "The city wants bread, and sends us leaflets." Harvest: [+ k_harvest +].
 
 - @tractors

@@ -7,6 +7,7 @@ on-arrival: month_actions += 1; k_g_land_timer = 8
 card-image: img/tractors.jpg
 
 = Land Reform
+
 East of the Elbe, a few thousand families own the land, the police, and the pastor. In the President's house, one of them is reading our draft.
 
 - @expropriate

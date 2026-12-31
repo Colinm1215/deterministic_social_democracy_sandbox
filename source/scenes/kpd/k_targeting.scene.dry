@@ -7,6 +7,7 @@ on-arrival: month_actions += 1; k_targeting_timer = 6
 card-image: img/blutmai_3.jpg
 
 = Targeting our Enemies
+
 Everywhere our enemies recruit, march and threaten. Our forces are limited. On whom should they concentrate?
 
 Present target: **[+ k_target +]**

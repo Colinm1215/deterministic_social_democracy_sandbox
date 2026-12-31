@@ -8,6 +8,7 @@ face-image: img/industrialists.jpg
 on-arrival: k_industry -= 1; k_supply -= 5; inflation += 2; economic_growth -= 3
 
 = Capital Takes Flight
+
 In Basel the hotels are full. New York blocks our credits, and London impounds two ships with copper. In some factories the shelves with the blueprints are empty.
 
 - @control

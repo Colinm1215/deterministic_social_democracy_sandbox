@@ -7,6 +7,7 @@ on-arrival: month_actions += 1; k_s_soviet_union_timer = 5
 card-image: img/flags.jpg
 
 = Berlin and Moscow
+
 With us, the revolution is no longer a Russian matter. Some in Moscow are glad about it. One is not.
 
 Dependence on Moscow: [+ k_soviet_influence +] / 6.

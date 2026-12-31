@@ -1,0 +1,40 @@
+title: A Plan for a Million Jobs
+subtitle: The trade unions have come up with something.
+new-page: true
+tags: kevent
+priority: 4
+view-if: k_b_wtb_due = 1 and k_soviet = 0 and k_war = 0
+max-visits: 1
+face-image: img/wtb_gang.jpg
+on-arrival: k_b_wtb_due = 0
+
+= A Plan for a Million Jobs
+
+A Russian statistician, a woodworkers' leader and an agricultural expert have worked out how the state could put a million people to work, on credit. The leadership of the <span style="color: #c00000;">**SPD**</span> thinks the plan is inflationary and un-Marxist. Our economists also think it un-Marxist.
+
+- @reject
+- @go_beyond
+- @support
+
+
+@reject
+title: "A plaster on a corpse."
+on-arrival: k_moscow += 3; k_ultra_dissent -= 4; k_union_dissent += 8; workers_kpd -= 1
+
+For once our theoreticians agree with Hilferding. This disturbs neither side.
+
+
+@go_beyond
+title: Support work creation, and demand that the rich pay for it.
+on-arrival: workers_kpd += 3*(1-k_dissent); unemployed_kpd += 4*(1-k_dissent); k_union_dissent -= 8; k_program = 2 if k_program = 0; labor_dissent += 2; kpd_relation += 3; k_ultra_dissent += 3
+
+"Woytinsky counts the jobs, we count the millionaires," goes the line in the *Rote Fahne*. In the union offices it is laughed at, with some relish.
+
+
+@support
+title: Offer the unions to campaign for it together.
+on-arrival: kpd_relation += 7; wtb_support += 2; wtb_points += 20; k_union_dissent -= 14; k_moscow -= 8; k_ultra_dissent += 8; unemployed_kpd += 2; labor_strength += 25 if kpd_relation >= 50; k_f_wtb_conceptualized = "wtb_plan" if kpd_relation >= 50
+choose-if: k_line = "United Front"
+unavailable-subtitle: Our line rules out agreements with union leaders.
+
+Leipart does not reply. Tarnow, the woodworker, does. He suggests a café, and pays for his own coffee.

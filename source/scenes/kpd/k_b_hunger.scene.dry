@@ -1,0 +1,42 @@
+title: The Hunger Chancellor
+subtitle: A word of ours has caught on.
+new-page: true
+tags: kevent
+priority: 4
+view-if: k_b_hunger_due = 1 and k_soviet = 0 and k_war = 0
+max-visits: 1
+face-image: img/Kollwitz_Arbeitslosigkeit.jpg
+on-arrival: k_b_hunger_due = 0
+
+= The Hunger Chancellor
+
+We used the name first. Now it is chalked on the walls of barracks and chanted in village inns. The <span style="color: #7A3C00;">Nazis</span> would like to have invented it.
+
+- @march
+- @winter
+- @spd
+
+
+@march
+title: A national day of hunger marches.
+on-arrival: k_fervour += 5; unemployed_kpd += 5*(1-k_dissent); unemployed_nsdap -= 2; k_heat += 3; strife += 1; k_unemployed_movement += 0.5
+
+In a hundred and forty towns, they walk. In eleven of them, the police fire. In Freital, the police take off their caps.
+
+
+@winter
+title: Winter aid, organised by the party.
+subtitle: -1 resource
+on-arrival: k_resources -= 1; unemployed_kpd += 5*(1-k_dissent); catholics_kpd += 2; k_women += 0.5; k_unemployed_movement += 1; kpd_relation += 2
+choose-if: k_resources >= 1
+unavailable-subtitle: Not enough resources.
+
+Coal, potatoes, and shoes that have been resoled in the cellar of the district office. The vicar of St. Paul's lends us his handcart.
+
+
+@spd
+title: Call on the <span style="color: #c00000;">**SPD**</span> to end the toleration of Brüning.
+subtitle: "How long will you hold his umbrella?"
+on-arrival: k_f_hunger_chancellor = "break_toleration" if kpd_relation >= 50; workers_spd -= 2; workers_kpd += 2*(1-k_dissent); left_dissent += 8; kpd_relation += 2
+
+[? if kpd_relation >= 50: The <span style="color: #c00000;">**SPD**</span> group debates it for two nights. We have promised in writing not to exploit the elections against them. That has never happened before. ?][? if kpd_relation < 50: The answer is that one would sooner hold Brüning's umbrella than Hitler's coat. It is not a stupid answer. ?]

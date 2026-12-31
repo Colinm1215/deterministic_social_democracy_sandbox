@@ -7,6 +7,7 @@ on-arrival: month_actions += 1; k_para_rally_timer = 5
 card-image: img/kpd_march.jpg
 
 = Red Front March
+
 [? if rfb_banned: The uniform is forbidden. The marchers wear their Sunday jackets, all of them, with the same red tie. ?][? if not rfb_banned: Grey tunics, raised fists, and the boots of twenty companies on the paving stones. ?]
 
 - @defence

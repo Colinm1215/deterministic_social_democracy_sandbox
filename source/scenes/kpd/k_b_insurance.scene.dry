@@ -1,0 +1,40 @@
+title: Half a Per Cent
+subtitle: The government is quarrelling about unemployment insurance.
+new-page: true
+tags: kevent
+priority: 4
+view-if: k_b_insurance_due = 1 and k_soviet = 0 and k_war = 0
+max-visits: 1
+face-image: img/poorpeople.jpg
+on-arrival: k_b_insurance_due = 0
+
+= Half a Per Cent
+
+It is about half a per cent of the wage. The People's Party wants to cut benefits, the unions want higher contributions from employers, and the Chancellor wants peace and quiet. In front of the ministry, the people it is about are standing in the rain.
+
+- @pressure
+- @united
+- @unmask
+
+
+@pressure
+title: Mass deputations of the unemployed.
+subtitle: "Not one pfennig from the unemployed!"
+on-arrival: unemployed_kpd += 4*(1-k_dissent); k_unemployed_movement += 0.5; k_fervour += 2; k_heat += 1; k_f_unemployment_insurance_0 = "compromise"; k_f_unemployment_insurance_1 = "destroy"
+
+Three hundred delegates occupy the corridor of the parliamentary group. A deputy climbs over them to reach the vote, and his resolve grows with every pair of worn-out soles.
+
+
+@united
+title: Encourage the union wing of the <span style="color: #c00000;">**SPD**</span> to stand firm.
+subtitle: Votes from us, without conditions.
+on-arrival: kpd_relation += 5; labor_strength += 3; workers_kpd += 1; k_union_dissent -= 6; k_ultra_dissent += 4; k_f_unemployment_insurance_0 = "destroy" if kpd_relation >= 30; k_f_unemployment_insurance_1 = "destroy"
+
+Merker speaks to Wissell, whom he has known since the lathe. Wissell says that he can bring down a government, but not swallow this.
+
+
+@unmask
+title: Whatever they decide, it will be treason.
+on-arrival: workers_spd -= 2; unemployed_spd -= 3; unemployed_kpd += 3*(1-k_dissent); kpd_relation -= 5; k_ultra_dissent -= 4
+
+Two leading articles have been set in advance, one for each outcome.

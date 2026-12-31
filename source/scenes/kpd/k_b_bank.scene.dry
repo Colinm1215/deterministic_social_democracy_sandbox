@@ -1,0 +1,39 @@
+title: The Counters Are Closed
+subtitle: The Danat Bank has stopped payment.
+new-page: true
+tags: kevent
+priority: 4
+view-if: k_b_bank_due = 1 and k_soviet = 0 and k_war = 0
+max-visits: 1
+face-image: img/bankrun.jpg
+on-arrival: k_b_bank_due = 0
+
+= The Counters Are Closed
+
+On Monday, the thirteenth of July, a notice hangs on the bronze doors. Behind it are the savings of a million people. The director had been the cleverest banker in Germany. In front of the doors stand maids, pensioners and shopkeepers, and for the first time they are looking for someone to explain it to them.
+
+- @nationalise
+- @savers
+- @final
+
+
+@nationalise
+title: "Expropriate the banks! Now!"
+on-arrival: workers_kpd += 3*(1-k_dissent); socialism += 3; k_fervour += 3; new_middle_kpd += 2*(1-k_dissent); k_program = 2 if k_program = 0
+
+The state puts hundreds of millions into the banks and leaves them to their owners. Nobody has ever agitated so well for us.
+
+
+@savers
+title: Defend the small savers.
+subtitle: Committees in front of every branch.
+on-arrival: old_middle_kpd += 4*(1-k_dissent); new_middle_kpd += 4*(1-k_dissent); old_middle_nsdap -= 3; new_middle_nsdap -= 3; k_conc_dissent -= 3; k_ultra_dissent += 3
+
+A milliner chairs the committee in Steglitz. She has never read Marx. She has read the small print of her savings book.
+
+
+@final
+title: "Capitalism is breathing its last!"
+on-arrival: k_fervour += 5; k_ultra_dissent -= 6; k_heat += 1; k_moscow += 3; new_middle_kpd -= 1
+
+The exchanges stay closed for weeks. Then they open again.

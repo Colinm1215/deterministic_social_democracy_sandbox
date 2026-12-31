@@ -1,0 +1,33 @@
+title: How One Becomes a German
+subtitle: A stateless man wants to be President.
+new-page: true
+tags: kevent
+priority: 4
+view-if: k_b_citizen_due = 1 and k_soviet = 0 and k_war = 0
+max-visits: 1
+face-image: img/hitler_campaign.jpg
+on-arrival: k_b_citizen_due = 0
+
+= How One Becomes a German
+
+The candidate is still not a German citizen. In Brunswick they want to appoint him as a surveyor, or as a police constable, or as a professor. Each of these would come with a passport.
+
+- @mock
+- @strike
+
+
+@mock
+title: Laugh him out of the country.
+subtitle: -1 resource. Heartfield has ideas.
+on-arrival: k_resources -= 1; new_middle_nsdap -= 3; workers_nsdap -= 2; k_culture += 0.5; unemployed_nsdap -= 2; new_middle_kpd += 1
+choose-if: k_resources >= 1
+unavailable-subtitle: Not enough resources.
+
+"Government Councillor Hitler, Land Survey Office, reports for duty: living space, one cupboard." For a week, even his own newspapers do not know what title to use.
+
+
+@strike
+title: Protest strikes in Brunswick.
+on-arrival: workers_kpd += 3*(1-k_dissent); k_fervour += 2; kpd_relation += 3; k_antifa += 0.5; k_f_hitler_naturalization = "brunswick_fail" if kpd_relation >= 50
+
+[? if kpd_relation >= 50: The <span style="color: #c00000;">**SPD**</span> mayor and our district secretary speak from the same cart. The minister who was to sign suddenly discovers doubts of a legal nature. ?][? if kpd_relation < 50: For a day the city stands still. On the next day, the certificate of appointment is handed over, with a stamp. ?]

@@ -1,0 +1,39 @@
+title: Beat the Fascists?
+subtitle: Politburo debate on violence in the streets.
+new-page: true
+tags: kevent
+priority: 4
+view-if: k_b_streets_due = 1 and k_soviet = 0 and k_war = 0
+max-visits: 1
+face-image: img/blutmai_2.jpg
+on-arrival: k_b_streets_due = 0
+
+= Beat the Fascists?
+
+Every weekend there are dead. Neumann's slogan, "Beat the fascists wherever you meet them!", has become a way of life for some of our lads. Others say that one does not win over an unemployed man in a brown shirt by breaking his jaw.
+
+- @beat
+- @argue
+- @masses
+
+
+@beat
+title: The slogan stands.
+on-arrival: rfb_militancy += 0.05; sa_strength -= 15; strife += 1; k_heat += 2; k_ultra_dissent -= 8; new_middle_kpd -= 1; sa_militancy += 0.02
+
+The map in the back room has two colours of pins. By spring they are standing very close together.
+
+
+@argue
+title: Win over their proletarian followers.
+subtitle: "Ideological struggle."
+on-arrival: unemployed_nsdap -= 3; workers_nsdap -= 2; sa_strength -= 10; k_ultra_dissent += 6; k_culture += 0.25; k_heat -= 1
+
+Our speakers go to their meetings and ask for the floor. Eleven of them are thrown out. The twelfth is listened to, because the hall wants to know what he would have said.
+
+
+@masses
+title: Mass self-defence, not individual terror.
+on-arrival: k_antifa += 0.5; kpd_relation += 3; workers_kpd += 2*(1-k_dissent); rfb_militancy += 0.02; k_heat -= 1; k_union_dissent -= 3
+
+"One shot from a doorway needs a hero," says the resolution. "A closed street needs three hundred tenants. We prefer the tenants."

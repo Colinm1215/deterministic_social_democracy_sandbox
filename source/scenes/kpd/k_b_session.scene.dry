@@ -1,0 +1,40 @@
+title: The Twelfth of September
+subtitle: Papen comes to the Reichstag with a dissolution order.
+new-page: true
+tags: kevent
+priority: 4
+view-if: k_b_session_due = 1 and k_soviet = 0 and k_war = 0
+max-visits: 1
+face-image: img/reichstag_3.jpg
+on-arrival: k_b_session_due = 0
+
+= The Twelfth of September
+
+Papen's group in the Reichstag is so small that it could meet in a tram. On the agenda is his government declaration. Torgler has a quite different item in mind. If nobody objects, the vote of no confidence could be held at once, before the Chancellor has even found his red folder.
+
+- @motion
+- @speech
+- @joint
+
+
+@motion
+title: Torgler moves: vote immediately!
+on-arrival: k_parliament += 2; workers_kpd += 3*(1-k_dissent); unemployed_kpd += 3*(1-k_dissent); k_fervour += 3; pro_republic += 1; new_middle_kpd += 2
+
+Nobody objects, because everybody thinks that somebody else will. Papen waves his folder. Göring, in the chair, looks the other way. Five hundred and twelve against forty-two. No Chancellor has ever been so thoroughly refuted, and by a motion of the <span style="color: #700000;">**KPD**</span>.
+
+
+@speech
+title: Use the hour for a great reckoning.
+on-arrival: workers_kpd += 2*(1-k_dissent); unemployed_kpd += 2*(1-k_dissent); k_fervour += 2; k_culture += 0.25
+
+Our speaker has got as far as the third baron when the House is dissolved. The speech appears as a pamphlet, with the missing five barons.
+
+
+@joint
+title: Agree the motion with the <span style="color: #c00000;">**SPD**</span> beforehand.
+on-arrival: kpd_relation += 8; k_parliament += 1; workers_kpd += 3*(1-k_dissent); k_conc_dissent -= 5; k_moscow -= 3
+choose-if: kpd_relation >= 35
+unavailable-subtitle: There is nobody over there who would agree anything with us.
+
+Torgler moves it, Löbe seconds it. For a moment, the Chancellor looks at the left half of the House as if it had spoken with a single voice. That would be his nightmare.

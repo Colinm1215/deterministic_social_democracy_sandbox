@@ -1,0 +1,42 @@
+title: Red Saxony
+subtitle: In Dresden the government has fallen. What now?
+new-page: true
+tags: kevent
+priority: 4
+view-if: k_b_saxony_due = 1 and k_soviet = 0 and k_war = 0
+max-visits: 1
+face-image: img/redthuringia.png
+on-arrival: k_b_saxony_due = 0
+
+= Red Saxony
+
+In October 1923, our ministers sat in the government of Saxony for nineteen days, until the Reichswehr carried them out. [? if left_coalition_saxony >= 50: Now the two workers' parties together have a majority in the Landtag of Dresden again. ?][? if left_coalition_saxony < 50: Now nobody has a majority in Dresden. The workers' parties would have to hold together in order to win one in new elections. ?]
+
+- @offer
+- @conditions
+- @refuse
+
+
+@offer
+title: Offer the Saxon <span style="color: #c00000;">**SPD**</span> a workers' government.
+subtitle: It will come about only if they trust us.
+on-arrival: kpd_relation += 8; k_f_saxon_collapse = "united_left_saxony"; workers_kpd += 2*(1-k_dissent); k_conc_dissent -= 12; k_union_dissent -= 6; k_ultra_dissent += 10; k_moscow -= 8; hindenburg_angry += 3
+choose-if: k_line = "United Front" and left_coalition_saxony >= 50
+unavailable-subtitle: [? if k_line != "United Front": Our line rules out any agreement with the social fascists. ?][? if k_line = "United Front" and left_coalition_saxony < 50: The two parties have no majority in the Landtag. ?]
+
+The Saxon <span style="color: #c00000;">**SPD**</span> is the reddest in the Reich. Its chairman looks at our list of demands, takes out his pencil, and crosses out two. We cross out one more. Then everything depends on whether Berlin lets them.
+
+
+@conditions
+title: Demand the arming of the workers as a condition.
+subtitle: They will refuse, and everyone will see it.
+on-arrival: workers_kpd += 3*(1-k_dissent); left_dissent += 5; kpd_relation -= 4; k_moscow += 3; k_fervour += 2
+
+The answer comes by return of post. It is polite. We print both letters side by side.
+
+
+@refuse
+title: "We are not a nurse at the sickbed of capitalism."
+on-arrival: k_ultra_dissent -= 6; k_moscow += 4; k_conc_dissent += 8; workers_kpd -= 1; kpd_relation -= 6
+
+So the liberals form a cabinet of civil servants. In Zwickau, a textile worker asks us at a meeting what exactly we had been elected for.

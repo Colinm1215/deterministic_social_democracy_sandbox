@@ -7,6 +7,7 @@ on-arrival: month_actions += 1; k_antifa_card_timer = 6
 card-image: img/redfront.jpg
 
 = Antifaschistische Aktion
+
 Two red flags in a ring. Antifascist Action is meant to be more than a party organisation: a movement open to every worker who is ready to defend his street.
 
 Development: [+ k_antifa +]

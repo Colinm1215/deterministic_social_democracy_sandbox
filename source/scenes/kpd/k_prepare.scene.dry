@@ -7,6 +7,7 @@ on-arrival: month_actions += 1; k_prepare_timer = 4
 card-image: img/barricades.jpg
 
 = Preparing the Revolution
+
 In October 1923 the whole plan depended on Saxony. In Saxony nobody rose, and Hamburg learned of it too late. This time nothing will be left to chance.
 
 Weapons [+ k_weapons +] / 3. Soldiers [+ k_loyalty +] / 3. Sabotage [+ k_sabotage +] / 3.

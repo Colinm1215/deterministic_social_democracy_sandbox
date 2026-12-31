@@ -1,0 +1,38 @@
+title: Harzburg
+subtitle: The entire old Germany in one spa town.
+new-page: true
+tags: kevent
+priority: 4
+view-if: k_b_harzburg_due = 1 and k_soviet = 0 and k_war = 0
+max-visits: 1
+face-image: img/stahlhelm2.jpg
+on-arrival: k_b_harzburg_due = 0
+
+= Harzburg
+
+Hugenberg, Hitler, the <span style="color: #3E88B3;">**Stahlhelm**</span>, two sons of the Kaiser, Schacht, and Seeckt: at Bad Harzburg they are standing in a field in the rain and disliking one another. Together they have more men under arms than the state.
+
+- @unity
+- @split
+- @arms
+
+
+@unity
+title: Call for a front of all workers' organisations.
+on-arrival: kpd_relation += 6*(1-k_dissent); k_antifa += 1; workers_kpd += 3*(1-k_dissent); k_below += 1; k_moscow -= 3; k_conc_dissent -= 5; k_ultra_dissent += 3
+
+"Against the front of Harzburg, the front of Wedding!" In Brunswick, where they march past eight days later, our men and the <span style="color: #c00000;">Reichsbanner</span> hold the same street. Nobody had arranged it.
+
+
+@split
+title: Tell the <span style="color: #7A3C00;">**SA**</span> man who was sitting on the platform.
+on-arrival: unemployed_nsdap -= 4*(1-k_dissent); workers_nsdap -= 3*(1-k_dissent); sa_strength -= 15; k_culture += 0.25
+
+A list of the guests of honour, with title, estate and dividend. On the back: "Did you want to march with *these*?"
+
+
+@arms
+title: Put the <span style="color: #8B0000;">Red Guards</span> on alert.
+on-arrival: rfb_militancy += 0.04; k_apparat += 0.5; k_heat += 2; k_ultra_dissent -= 5; sh_militancy += 0.02
+
+For eleven nights, someone sits by every telephone. It rings only once. Wrong number.

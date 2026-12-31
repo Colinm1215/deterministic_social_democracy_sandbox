@@ -7,6 +7,7 @@ max-visits: 1
 face-image: img/blutmai_3.jpg
 
 = Two Shots on Bülowplatz
+
 The captains Anlauf and Lenck were shot in the back. The marksmen were two young men from our own Self-Defence, Erich Mielke and Erich Ziemer. [? if k_ultra_strength >= 20: The order came from high up, from comrades who thought that the masses needed a signal. ?][? if k_ultra_strength < 20: Nobody in the leadership wants to have given the order. ?] Karl-Liebknecht-Haus is surrounded.
 
 - @moscow

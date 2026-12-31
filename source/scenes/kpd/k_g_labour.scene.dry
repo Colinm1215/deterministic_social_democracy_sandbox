@@ -7,6 +7,7 @@ on-arrival: month_actions += 1; k_g_labour_timer = 6
 card-image: img/workers.jpg
 
 = People's Commissar for Labour
+
 The first Communists ever to sit in a German ministry find the doormen polite and the files missing. The workers expect results by Friday.
 
 Coalition dissent: [+ k_gov_dissent : coalition_dissent +]

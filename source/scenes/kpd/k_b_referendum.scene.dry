@@ -1,0 +1,39 @@
+title: The Stahlhelm Collects Signatures
+subtitle: Prussia is to be toppled by petition.
+new-page: true
+tags: kevent
+priority: 4
+view-if: k_b_referendum_due = 1 and k_soviet = 0 and k_war = 0
+max-visits: 1
+face-image: img/stahlhelm_poster.jpg
+on-arrival: k_b_referendum_due = 0
+
+= The Stahlhelm Collects Signatures
+
+The <span style="color: #3E88B3;">**Stahlhelm**</span> is petitioning to dissolve the Prussian Landtag. It needs a fifth of the electorate. Some of our people think that this is no concern of ours. Others think that one could join in. Both will be asked about it later.
+
+- @counter
+- @prepare
+- @wait
+
+
+@counter
+title: Campaign against the <span style="color: #3E88B3;">**Stahlhelm**</span>'s petition.
+on-arrival: kpd_relation += 7; sh_strength -= 10; k_moscow -= 5; k_ultra_dissent += 5; prussian_police_loyalty += 0.01; workers_kpd += 1
+
+"No worker signs for Hindenburg's veterans!" At the town halls our pickets stand beside those of the <span style="color: #c00000;">**SPD**</span>. For the time being, they share only the pavement.
+
+
+@prepare
+title: Put our own ultimatum to the Prussian government.
+subtitle: Lift the ban on the <span style="color: #8B0000;">**RFB**</span>, restore wages, or we will join in.
+on-arrival: k_moscow += 4; kpd_relation -= 8; k_ultra_dissent -= 6; workers_kpd += 1; k_heat += 1; k_conc_dissent += 6
+
+Severing reads the four demands aloud to his officials, and asks for the file on us to be brought.
+
+
+@wait
+title: Say nothing for now.
+on-arrival: k_center_dissent += 1
+
+The *Rote Fahne* reports on the weather in Magnitogorsk.

@@ -1,0 +1,38 @@
+title: Hermann Müller
+subtitle: The last Chancellor who still had a majority.
+new-page: true
+tags: kevent
+priority: 4
+view-if: k_b_muller_due = 1 and k_soviet = 0 and k_war = 0
+max-visits: 1
+face-image: img/portraits/MüllerHermann.jpg
+on-arrival: k_b_muller_due = 0
+
+= Hermann Müller
+
+He signed Versailles. In 1920 he had the Ruhr marched into. He was also a decent man, says Pieck, who sat with him on the same school bench of the party. Hundreds of thousands will follow the coffin, and many of them live next door to ours.
+
+- @join
+- @silence
+- @attack
+
+
+@join
+title: Allow our members to walk in the procession.
+on-arrival: kpd_relation += 7; k_below += 0.5; k_ultra_dissent += 5; k_moscow -= 3; workers_kpd += 1
+
+They come without flags, singly, and at some distance. At Wedding station somebody makes room for them.
+
+
+@silence
+title: A short, factual notice.
+on-arrival: k_center_dissent -= 1
+
+Born, elected, resigned, died.
+
+
+@attack
+title: "The Chancellor of the armoured cruiser."
+on-arrival: kpd_relation -= 9; k_ultra_dissent -= 5; workers_spd -= 1; k_moscow += 3; k_union_dissent += 4
+
+It is all true. In the factories, it is not read as an analysis but as bad manners.

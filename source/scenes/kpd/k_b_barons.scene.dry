@@ -1,0 +1,38 @@
+title: The Cabinet of Barons
+subtitle: Seven noblemen, and not a single one who has ever queued.
+new-page: true
+tags: kevent
+priority: 4
+view-if: k_b_barons_due = 1 and k_soviet = 0 and k_war = 0
+max-visits: 1
+face-image: img/papen_cabinet.jpg
+on-arrival: k_b_barons_due = 0
+
+= The Cabinet of Barons
+
+Nobody had thought of Franz von Papen, not even his friends. He governs for the estates, the generals and the Gentlemen's Club, and wants to lift the ban on the <span style="color: #7A3C00;">**SA**</span>. [? if k_line = "Third Period": For years our articles have described this cabinet. Only we had called it Müller, and Brüning. ?]
+
+- @front
+- @strike
+- @line
+
+
+@front
+title: "This is an enemy of a new kind." Offer the <span style="color: #c00000;">**SPD**</span> a pact.
+on-arrival: kpd_relation += 12*(1-k_dissent); k_antifa += 1; k_moscow -= 8; k_ultra_dissent += 6; k_conc_dissent -= 10; workers_kpd += 2; k_below += 1
+
+Both parties' letters cross in the post. It is not an agreement yet, but at least the postman has noticed.
+
+
+@strike
+title: Mobilise the masses against the emergency government.
+on-arrival: k_fervour += 5; workers_kpd += 3*(1-k_dissent); unemployed_kpd += 4*(1-k_dissent); k_heat += 2; strife += 1; k_rgo += 0.5
+
+The new decree cuts benefits by almost a quarter. In the welfare offices, chairs fly.
+
+
+@line
+title: "Whoever is surprised has not read our resolutions."
+on-arrival: k_ultra_dissent -= 5; k_moscow += 3; kpd_relation -= 4; k_conc_dissent += 5
+
+The Politburo notes that its prognosis has been confirmed. The prognosis did not say what to do.

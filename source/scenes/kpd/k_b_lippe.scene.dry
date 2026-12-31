@@ -1,0 +1,44 @@
+title: The Little Land of Lippe
+subtitle: A hundred thousand voters, and Hitler in every village.
+new-page: true
+tags: kevent
+priority: 4
+view-if: k_b_lippe_due = 1 and k_soviet = 0 and k_war = 0
+max-visits: 1
+face-image: img/lippe.png
+on-arrival: k_b_lippe_due = 0
+
+= The Little Land of Lippe
+
+To show that he is not finished, Hitler is speaking sixteen times in ten days, in tents, in a state that can be crossed by bicycle. If he fails here, then his creditors will come.
+
+- @all
+- @joint
+- @no
+
+
+@all
+title: Send our best speakers.
+subtitle: -1 resource
+on-arrival: k_resources -= 1; rural_kpd += 2; workers_kpd += 1; rural_nsdap -= 3; nazi_funds -= 0.3; k_peasants += 0.5
+choose-if: k_resources >= 1
+unavailable-subtitle: Not enough resources.
+
+Florin sleeps in barns, and speaks standing on a dung cart. A farmer says that it is the first time someone has stood on it on purpose.
+
+
+@joint
+title: Agree with the <span style="color: #c00000;">**SPD**</span> not to campaign against each other.
+subtitle: Every speech against the Nazis.
+on-arrival: kpd_relation += 8; rural_nsdap -= 3; workers_nsdap -= 2; k_antifa += 0.5; k_f_local_election_lippe_campaign = "campaign_med"
+choose-if: kpd_relation >= 40
+unavailable-subtitle: The <span style="color: #c00000;">**SPD**</span> declines.
+
+In Lemgo, the two bill-stickers share a ladder and a bucket.
+
+
+@no
+title: It is not worth it.
+on-arrival: k_ultra_dissent += 1; rural_nsdap += 2; nazi_funds += 0.3
+
+The <span style="color: #7A3C00;">Nazis</span> gain a few thousand votes, and drum a miracle out of them.

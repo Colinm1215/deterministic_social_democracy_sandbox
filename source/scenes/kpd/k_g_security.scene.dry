@@ -7,6 +7,7 @@ on-arrival: month_actions += 1; k_g_security_timer = 6
 card-image: img/Reichswehr.jpg
 
 = The Republic's Sword
+
 The cabinet belongs to the workers' parties. The barracks do not.
 
 Danger of a coup: [+ coup_progress +]

@@ -7,6 +7,7 @@ on-arrival: month_actions += 1; k_s_foreign_timer = 5
 card-image: img/international.jpg
 
 = The Republic and the World
+
 [? if k_invasion_over: The danger of an intervention has passed for now. ?][? if not k_invasion_over: Paris, Warsaw and London confer. Our agents believe that an intervention could come in [+ k_invasion_in +] months. ?]
 
 - @peace_offer

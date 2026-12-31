@@ -7,6 +7,7 @@ on-arrival: month_actions += 1; k_red_guards_timer = 4
 card-image: img/redfront.jpg
 
 = The Red Guards
+
 The <span style="color: #8B0000;">**RFB**</span> was founded in 1924 as a veterans' league. It has [+ k_rfb_s +] thousand members and a militancy of [+ rfb_militancy : militancy +]. [? if rfb_banned: It has been illegal since the ban, and is known as the <span style="color: #8B0000;">Red Guards</span> by its own members. ?][? if not rfb_banned: In the workers' districts people already call them the <span style="color: #8B0000;">Red Guards</span>. ?]
 
 - @militant

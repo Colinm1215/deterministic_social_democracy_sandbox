@@ -1,0 +1,40 @@
+title: Vouchers for the Rich
+subtitle: Papen has an economic programme.
+new-page: true
+tags: kevent
+priority: 4
+view-if: k_b_papenomics_due = 1 and k_soviet = 0 and k_war = 0
+max-visits: 1
+face-image: img/capitalism.jpg
+on-arrival: k_b_papenomics_due = 0
+
+= Vouchers for the Rich
+
+Whoever pays taxes gets vouchers for them. Whoever takes on workers may cut the wages of the others by up to half. "Ankurbelung", he calls it, cranking up the engine. But he has not asked who is standing in front of the car.
+
+- @strikes
+- @unemployed
+- @compare
+
+
+@strikes
+title: Strike against every single wage cut.
+on-arrival: workers_kpd += 5*(1-k_dissent); k_rgo += 2; k_councils += 0.5; k_fervour += 4; k_heat += 1; k_union_dissent -= 10; capital_strike_progress += 0.5
+
+Nine hundred strikes in two months, nearly all of them small, and most of them are won. For the first time in years, workers with a job have a reason to walk alongside us.
+
+
+@unemployed
+title: Prevent them from being played off against the employed.
+on-arrival: unemployed_kpd += 4*(1-k_dissent); workers_kpd += 2*(1-k_dissent); k_unemployed_movement += 1; unemployed_nsdap -= 2
+
+In front of the factory in Tegel stand two hundred unemployed people, and do not go in. The recruiter checks whether his watch has stopped.
+
+
+@compare
+title: Compare his plan with ours.
+on-arrival: workers_kpd += 2*(1-k_dissent); new_middle_kpd += 3*(1-k_dissent); k_culture += 0.25; k_conc_dissent -= 3
+choose-if: k_program >= 2
+unavailable-subtitle: We have no economic programme of our own worth comparing.
+
+Two columns, two sums, one table. Even the *Frankfurter Zeitung* discusses it. It finds the right-hand column "surprisingly concrete".

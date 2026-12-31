@@ -1,0 +1,41 @@
+title: Vienna, March 1933
+subtitle: A Chancellor has locked the doors of his parliament.
+new-page: true
+tags: kevent
+priority: 4
+view-if: k_b_austria_due = 1 and k_soviet = 0 and k_war = 0
+max-visits: 1
+face-image: img/Dollfuss.jpg
+on-arrival: k_b_austria_due = 0
+
+= Vienna, March 1933
+
+Three presidents of the National Council resigned in the same session, over a formality, and little Dollfuss told the police to see to it that they did not come back. The largest Social Democratic party in the world has sixty thousand men under arms, and waits.
+
+- @weapons
+- @letter
+- @lesson
+
+
+@weapons
+title: Send weapons.
+subtitle: -1 paramilitary fund
+on-arrival: k_para -= 1; sdapo_strength += 3; k_solidarity += 1; kpd_relation += 5; k_heat += 1
+choose-if: k_para >= 1
+unavailable-subtitle: We have no weapons to spare.
+
+On Danube barges, under Hungarian grain. In Floridsdorf, a tram conductor signs for "spare parts".
+
+
+@letter
+title: An open letter to Otto Bauer.
+on-arrival: sdapo_strength += 1; kpd_relation += 2; k_culture += 0.25
+
+"Comrade, you have written the best books about why one has to wait. We have read them all. Do not wait." He replies, at length.
+
+
+@lesson
+title: Hold up the <span style="color: #c00000;">**SPD**</span>'s sister party as a warning.
+on-arrival: workers_kpd += 1; k_ultra_dissent -= 3; kpd_relation -= 4
+
+We will be right. It will be of no use to those in the Karl-Marx-Hof.

@@ -8,6 +8,7 @@ face-image: img/kpd_march.jpg
 on-arrival: k_legit += 3
 
 = The First of May
+
 [? if k_legit >= 60: Nobody has been ordered to come. Two million people walk along Unter den Linden, past the tribune, with children on their shoulders. Some of the banners criticise the milk supply. ?][? if k_legit < 60 and k_legit >= 35: The factories march in closed columns. The attendance lists are kept by the shop committees. The applause is on time. ?][? if k_legit < 35: The tribune is guarded on three sides. The columns march past, and look straight ahead. ?]
 
 - @peace_speech

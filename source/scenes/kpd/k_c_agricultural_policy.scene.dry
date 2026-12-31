@@ -1,0 +1,45 @@
+title: Bread and Farms
+new-page: true
+is-card: true
+tags: k_govt
+view-if: k_gov = 1 and k_c_agricultural_policy_timer <= 0
+on-arrival: month_actions += 1; k_c_agricultural_policy_timer = 6
+card-image: img/tractors.jpg
+
+= Bread and Farms
+
+The city wants cheap bread, and the village wants a fair price. The grain merchant lives very well between the two. If the workers' government does not reconcile them, somebody else will play them off against each other.
+
+- @agricultural_finance
+- @pro_consumer
+- @state_buyer
+- @root: Do not enact any policies for now.
+- @k_discard
+
+@agricultural_finance
+title: Agricultural Financing
+subtitle: -1 budget - Increase financing for agricultural credit and insurance.
+choose-if: budget >= 1
+on-arrival: budget -= 1; agricultural_finance += 1; rural_kpd += 0.7*5*(1-k_dissent); rural_spd += 0.4*5*(1-dissent); rural_nsdap -= 3*(1-dissent); k_center_dissent += 0.6*5; k_ultra_dissent += 0.6*4; rural_sol += 4; rural_policy += 1; economic_growth += 0.2
+
+We have increased financial support for small farmers, providing access to credit and insurance, saving them from privation. The ultra-left of our party grumbles about gifts to the petty bourgeoisie. The farmers do not grumble.
+
+@pro_consumer
+title: Food Procurement
+subtitle: -1 budget - Provide inexpensive food for workers.
+choose-if: budget >= 1
+on-arrival: budget -= 1; pro_consumer += 1; workers_kpd += 0.7*4*(1-k_dissent); workers_spd += 0.4*4*(1-dissent); unemployed_kpd += 0.7*4*(1-k_dissent); unemployed_spd += 0.4*4*(1-dissent); workers_sol += 4; k_gov_dissent += 0.4*1 if black_thursday_seen; dvp_right += 1 if black_thursday_seen; lvp_right += 1 if black_thursday_seen; economic_growth += 0.2; k_reforms += 0.5
+
+We have increased state purchasing of food staples to provide to urban workers and the poor. This benefits workers more than it benefits farmers, as we are negotiating for lower purchase prices. [? if black_thursday_seen and (in_weimar_coalition or in_grand_coalition) : Our coalition partners consider this policy to be a wasteful handout. ?]
+
+@state_buyer
+title: State Buyer
+subtitle: -2 budget - Create a state monopoly for grain purchases, guaranteeing prices for farmers and stable prices for consumers. [? if judicial_reform < 2 : The judiciary would never allow this. ?]
+choose-if: budget >= 2 and judicial_reform >= 2
+on-arrival: budget -= 2; state_buyer = 1; rural_kpd += 0.7*5*(1-k_dissent); rural_spd += 0.4*5*(1-dissent); rural_nsdap -= 3*(1-dissent); workers_kpd += 0.7*4*(1-k_dissent); workers_spd += 0.4*4*(1-dissent); unemployed_kpd += 0.7*5*(1-k_dissent); unemployed_spd += 0.4*5*(1-dissent); dvp_relation -= 5; lvp_relation -= 4; z_relation -= 3; rural_policy += 2; capital_strike_progress += 1; dvp_right += 2; ddp_relation -= 3; lvp_right += 2; ddp_right += 1; ddp_cohesion -= 0.5; hindenburg_angry += 5; economic_growth += 0.4; k_reforms += 0.5
+max-visits: 1
+
+Our new purchasing agency guarantees fair prices for farmers, while also providing lower food prices for workers and the urban poor. This policy necessitates heavy spending and an unprecedented level of state intervention in the economy, raising the ire of conservative economists.
+
+[? if president == "Hindenburg": This policy has earned us the ire of President Hindenburg and his inner circle. ?]
+

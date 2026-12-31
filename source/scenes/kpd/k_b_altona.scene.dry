@@ -1,0 +1,50 @@
+title: Sunday in Altona
+subtitle: Seven thousand SA men are to march through our streets.
+new-page: true
+tags: kevent
+priority: 4
+view-if: k_b_altona_due = 1 and k_soviet = 0 and k_war = 0
+max-visits: 1
+face-image: img/blutmai_3.jpg
+on-arrival: k_b_altona_due = 0
+
+= Sunday in Altona
+
+They have chosen the route on purpose: Grosse Bergstrasse, Schauenburger Strasse, right through the narrow streets where every second window has a red flag. The <span style="color: #c00000;">**SPD**</span> police president is on holiday.
+
+- @roofs
+- @block
+- @together
+- @away
+
+
+@roofs
+title: Men on the roofs.
+subtitle: If they come, they will be shot at.
+on-arrival: k_skip_altona_clashes = 1; k_skip_papen_altona_clashes = 1; altona_seen = 1; sa_strength -= 35; rfb_militancy += 0.05; k_heat += 5; strife += 2; workers_kpd += 1; kpd_relation -= 6; new_middle_kpd -= 3; k_fervour += 4; k_ultra_dissent -= 8
+
+Two <span style="color: #7A3C00;">**SA**</span> men fall first. Then the police fire at everything that moves behind a curtain. In the evening there are eighteen dead, sixteen of them residents. Four of our comrades will be beheaded for it, with an axe, and one of them is twenty years old and is called Bruno Tesch.
+
+
+@block
+title: Fill the streets with people.
+subtitle: Women, children, old people. No weapons.
+on-arrival: k_skip_altona_clashes = 1; k_skip_papen_altona_clashes = 1; altona_seen = 1; altona_good = 1; workers_kpd += 4*(1-k_dissent); k_antifa += 1; k_fervour += 3; kpd_relation += 4; sa_militancy -= 0.02; k_heat += 1
+
+At nine in the morning there are eleven thousand people standing in Grosse Bergstrasse, with chairs. They have brought coffee. A column cannot march through people who are having breakfast. The police call it off "for reasons of traffic".
+
+
+@together
+title: Defend Altona together with the <span style="color: #c00000;">Reichsbanner</span>.
+on-arrival: k_skip_altona_clashes = 1; k_skip_papen_altona_clashes = 1; altona_seen = 1; altona_good = 1; kpd_relation += 10; k_antifa += 1.5; sa_strength -= 30; workers_kpd += 3*(1-k_dissent); rb_militancy += 0.02; hindenburg_angry += 5
+choose-if: kpd_truce = 1 or kpd_relation >= 50
+unavailable-subtitle: The <span style="color: #c00000;">Reichsbanner</span> would not come.
+
+Three arrows, two flags, and the football club. The <span style="color: #7A3C00;">**SA**</span> march ends at the railway station, where it began. Somebody plays an accordion.
+
+
+@away
+title: Tell the people to stay at home.
+on-arrival: k_skip_altona_clashes = 1; k_skip_papen_altona_clashes = 1; altona_seen = 1; altona_good = 1; k_ultra_dissent += 10; sa_strength += 25; workers_nsdap += 2; k_heat -= 1; workers_kpd -= 2
+
+They march through empty streets and sing. Behind the curtains stand those who will not forget it, neither theirs nor ours.

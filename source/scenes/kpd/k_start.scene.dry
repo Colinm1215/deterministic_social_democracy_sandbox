@@ -43,6 +43,9 @@ Q.spd_position = 'in opposition';
 Q.k_end = ''; Q.k_constitution = ''; Q.k_coup_who = '';
 if (Q.kpd_truce === undefined) Q.kpd_truce = 0;
 
+for (var hid in this.game.scenes) if (/^k_b_[a-z0-9]+$/.test(hid)) Q[hid + '_due'] = 0;
+for (var fid in Q) if (fid.indexOf('k_f_') === 0 || fid.indexOf('k_skip_') === 0) delete Q[fid];
+
 // party resources: k_resources is the party treasury, k_para is reserved for paramilitary and underground work
 Q.k_resources = 3;
 Q.k_dues = 3;

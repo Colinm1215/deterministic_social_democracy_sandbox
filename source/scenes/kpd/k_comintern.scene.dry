@@ -7,6 +7,7 @@ on-arrival: month_actions += 1; k_comintern_timer = 8
 card-image: img/international.jpg
 
 = The Comintern
+
 Confidence of Moscow: [+ k_moscow_d +]%. The representatives of the Executive Committee live in Berlin under borrowed names, and they send reports.
 
 - @delegation

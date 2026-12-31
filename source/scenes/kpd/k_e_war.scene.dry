@@ -8,6 +8,7 @@ face-image: img/france_map.jpg
 on-arrival: k_invasion_over = 1
 
 = Intervention
+
 French divisions cross the Rhine at Mainz and Strasbourg. Polish cavalry rides through the Silesian fog. The British fleet lies off Heligoland. On the radio a former Chancellor calls on Germans to greet the liberators.
 
 [+ k_army +] thousand men and women of the <span style="color: #8B0000;">Red Army</span> are at the front. Training: [+ k_army_quality +] / 10.

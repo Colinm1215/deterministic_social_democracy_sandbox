@@ -1,0 +1,38 @@
+title: February in Vienna
+subtitle: Howitzers are firing at tenements.
+new-page: true
+tags: kevent
+priority: 4
+view-if: k_b_schutzbund_due = 1 and k_soviet = 0 and k_war = 0
+max-visits: 1
+face-image: img/schutzbund.png
+on-arrival: k_b_schutzbund_due = 0
+
+= February in Vienna
+
+In Linz, a man named Bernaschek has had enough of waiting, and has opened fire. Now it is burning in Steyr, in Bruck, in Vienna. In the Karl-Marx-Hof, women carry ammunition in shopping bags. We hear it on the wireless, between two waltzes.
+
+- @volunteers
+- @strike
+- @funds
+
+
+@volunteers
+title: Volunteers across the border!
+on-arrival: rfb_strength -= 25; rfb_militancy += 0.05; sdapo_strength += 2; k_solidarity += 2; k_fervour += 3; kpd_relation += 8; k_heat += 2
+
+A ski party from Saxony, which cannot ski, crosses the pass by night. Eleven come back. They bring a flag with nineteen holes.
+
+
+@strike
+title: Solidarity strikes in every port and railway yard.
+on-arrival: k_solidarity += 1; sdapo_strength += 1; workers_kpd += 3*(1-k_dissent); kpd_relation += 6; k_fervour += 2; k_rgo += 0.5
+
+A train with shells for the Austrian army stands on a siding in Passau. Nobody can explain what is wrong with the engine.
+
+
+@funds
+title: Collect for the widows and refugees.
+on-arrival: kpd_relation += 6; new_middle_kpd += 2; workers_kpd += 2; k_below += 0.5
+
+Social Democratic and Communist collectors ring the same doorbells. After the second evening they divide up the staircases.

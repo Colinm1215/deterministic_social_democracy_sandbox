@@ -1,0 +1,52 @@
+title: The <span style="color: #700000;">**KPD**</span> Is to Be Banned
+subtitle: A warning at three in the morning.
+new-page: true
+tags: kevent
+priority: 4
+view-if: k_b_ban33_due = 1 and k_soviet = 0 and k_war = 0
+max-visits: 1
+face-image: img/jail.jpg
+on-arrival: k_b_ban33_due = 0
+
+= The <span style="color: #700000;">**KPD**</span> Is to Be Banned
+
+Kippenberger has a man in the ministry. The decree is ready: weapons that they have placed themselves, a plan for a rising that nobody has written, and the arrest of the entire Central Committee, at dawn. We have about three hours.
+
+Strength of the underground: [+ k_apparat_d +] / 10.
+
+- @vanish
+- @resist
+- @spd
+- @walk
+
+
+@vanish
+title: Everyone to their quarters. The party goes under.
+on-arrival: k_heat = 4; k_resources -= 2; k_media -= 1.5; k_apparat += 0.5; k_ban_again = time + 12; rfb_strength -= 15; unemployed_kpd -= 2
+choose-if: k_apparat >= 4
+unavailable-subtitle: The underground cannot hide so many.
+
+When the lorries stop on Bülowplatz, the house is empty and the stoves are cold. On the desk of the chairman lies a chessboard with a finished game. White has been mated.
+
+
+@resist
+title: Occupy the factories. General strike!
+on-arrival: k_fervour += 12; k_councils += 1; k_heat = 10; rfb_strength -= 25; rfb_militancy += 0.06; strife += 3; k_exhaustion -= 0.1; k_ban_again = time + 6; workers_kpd += 3*(1-k_dissent); k_resources -= 1
+
+In Wedding, in Leuna and in Hamburg, it holds for four days. In these four days, thousands decide whose side they are on.
+
+
+@spd
+title: Warn the <span style="color: #c00000;">**SPD**</span>. Today it is us; tomorrow it will be them.
+on-arrival: kpd_relation += 12; kpd_truce = 1 if k_line = "United Front"; k_heat = 6; k_resources -= 1; k_media -= 1; k_ban_again = time + 9; k_antifa += 1; k_conc_dissent -= 8
+choose-if: kpd_relation >= 40
+unavailable-subtitle: They would think it a trick.
+
+At four in the morning, in the kitchen of a Social Democratic printer, our matrices are handed over. *Die Rote Fahne* appears that day on the presses of *Vorwärts*, a page long, and without an imprint.
+
+
+@walk
+title: Stand trial openly. Let the world watch.
+on-arrival: k_heat = 3; k_resources -= 2; new_middle_kpd += 5; west_relation += 0.5; k_fervour += 3; rfb_strength -= 30; k_ultra_dissent += 12; k_media -= 1; k_ban_again = time + 12; k_center_dissent += 5
+
+In the dock, Torgler asks the Minister if he can read. Correspondents from eleven countries write it down.

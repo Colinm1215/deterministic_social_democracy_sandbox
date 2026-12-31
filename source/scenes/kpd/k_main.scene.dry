@@ -3,6 +3,37 @@ new-page: true
 is-hand: true
 max-cards: 4
 on-arrival: {!
+// The monthly news of the main game. It is written by Social Democrats, so "we" becomes "the Social Democrats".
+Q.k_flash = '';
+if (!Q.k_soviet) {
+    try { this._runActions(this.game.scenes['main.main_easy'].onArrival); } catch (e) { console.log('k_main news: ' + e); }
+    var holder = document.createElement('div');
+    holder.innerHTML = dendryUI.contentToHTML.convert(this._makeDisplayContent(this.game.scenes['main.main_easy'].content, true));
+    var S_ = 'the Social Democrats', cap = function(t, m) { return /^[A-Z]/.test(m) ? t.charAt(0).toUpperCase() + t.slice(1) : t; };
+    var third = function(t) {
+        return t
+            .replace(/\b(our) (neighbou?rs?|reparations?|eastern|western|exports?|foreign|fiscal|debts?|borders?|country|nation|economy|shores|citizens|top|system|Freikorps|request|own)\b/gi, function(m, a, b) { return cap("Germany's ", a) + b; })
+            .replace(/\bWe have won second place/g, 'Germany has won second place')
+            .replace(/\bWe[’']ve\b/g, 'The Social Democrats have').replace(/\bwe[’']ve\b/g, S_ + ' have')
+            .replace(/\bgrant us\b/g, 'grant Germany')
+            .replace(/\bourselves\b/gi, function(m) { return cap('themselves', m); })
+            .replace(/\bours\b/gi, function(m) { return cap("the Social Democrats'", m); })
+            .replace(/\bour\b/gi, function(m) { return cap("the Social Democrats'", m); })
+            .replace(/\bwe(?=\b)/gi, function(m) { return cap(S_, m); })
+            .replace(/\bus\b/g, S_)
+            .replace(/(^|[.!?]\s+)the Social/g, '$1The Social');
+    };
+    var text = function(n) { n.childNodes.forEach(function(c) { if (c.nodeType === 3) { if (c.nodeValue !== 'We' || n.nodeName !== 'SPAN') c.nodeValue = third(c.nodeValue); } else text(c); }); };
+    var general = [], right = [];
+    holder.querySelectorAll('p.both, p.other, p.dnvp').forEach(function(p) {
+        if (!p.textContent.trim()) return;
+        text(p);
+        (p.className === 'dnvp' ? right : general).push('<p>' + p.innerHTML + '</p>');
+    });
+    if (general.length) Q.k_flash += '<details class="k_flash" open><summary><b>News from the Reich</b></summary>' + general.join('') + '</details>';
+    if (right.length) Q.k_flash += '<details class="k_flash"><summary><b>From the camp of the Right</b></summary>' + right.join('') + '</details>';
+}
+
 // as in the main game: 4 cards in easy and dynamic games, otherwise 3
 this.game.scenes['k_main'].maxCards = Q.difficulty < 0 ? 4 : 3;
 var unit = Q.rubicon ? 'week' : 'month';
@@ -25,6 +56,8 @@ if (typeof window !== 'undefined') window.pinnedCardsDescription = Q.pinnedCards
 [? if k_heat >= 10 and not k_soviet: The political police watch our offices day and night. One more incident may bring a ban on the whole party. ?]
 
 [? if k_soviet and k_invasion_time - time <= 4: **Foreign armies are massing on our borders.** ?]
+
+[+ k_flash +]
 
 - @k_deck_party
 - @k_deck_para

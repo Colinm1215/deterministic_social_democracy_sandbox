@@ -7,6 +7,7 @@ max-visits: 1
 face-image: img/portraits/hindenburg_dead.jpg
 
 = The Old Man is Dead
+
 [? if hindenburg_dead: Hindenburg has died at Neudeck. The Field Marshal, the Kaiser, the inflation, the crisis: so much that seemed eternal has gone. ?][? if not hindenburg_dead: The worst years are over. The crisis, the emergency decrees, the brown columns: so much that seemed eternal has passed. ?] Capitalism still stands, contrary to our predictions. So do we, contrary to theirs.
 
 [? if k_gov: In the ministries our comrades sit at the desks of the old Reich, and have learned to find the files. ?]

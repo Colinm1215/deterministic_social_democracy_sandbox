@@ -7,6 +7,7 @@ on-arrival: month_actions += 1; k_rally_timer = 5
 card-image: img/protest.jpg
 
 = Mass Rally
+
 [? if sa_force > 30 and not sa_banned: Columns of the <span style="color: #7A3C00;">**SA**</span> have been seen near the hall. Our stewards carry walking sticks, although none of them limps. ?]
 
 The Sportpalast is booked, the red cloth is hung, and the shawm bands are ready. What do our speakers put at the centre?

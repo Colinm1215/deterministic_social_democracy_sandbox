@@ -7,6 +7,7 @@ on-arrival: month_actions += 1; k_g_economy_timer = 6
 card-image: img/factory.jpg
 
 = Socialisation
+
 Behind every ministry stands an economy that belongs to others. Socialisation completed: [+ k_socialised +].
 
 - @banks

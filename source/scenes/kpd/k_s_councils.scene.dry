@@ -7,6 +7,7 @@ on-arrival: month_actions += 1; k_s_councils_timer = 5
 card-image: img/spartakus.jpg
 
 = Councils and Party
+
 Who governs: the councils, or the party that speaks in their name? Constitution: [+ k_constitution +]. Council democracy: [+ k_democracy_d +] / 10.
 
 - @elections

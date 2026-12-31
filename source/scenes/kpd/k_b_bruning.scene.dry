@@ -1,0 +1,41 @@
+title: Our Votes Against Brüning
+subtitle: The Reichstag votes on the new Chancellor.
+new-page: true
+tags: kevent
+priority: 4
+view-if: k_b_bruning_due = 1 and k_soviet = 0 and k_war = 0
+max-visits: 1
+face-image: img/bruning.jpg
+on-arrival: k_b_bruning_due = 0
+
+= Our Votes Against Brüning
+
+Heinrich Brüning governs without a majority, with the President's signature in his pocket. A motion of no confidence is on the table. If it is passed, there will be elections, and the <span style="color: #7A3C00;">Nazis</span> are looking forward to them. So are we. That is just what worries some of our comrades.
+
+- @topple
+- @joint
+- @spare
+
+
+@topple
+title: Bring him down. Let the people vote!
+on-arrival: k_fervour += 2; unemployed_kpd += 3*(1-k_dissent); k_ultra_dissent -= 4; pro_republic -= 1; k_f_bruning_vonc = "vote_no"
+
+Our group votes as one. On the way out, a Centre deputy says to Torgler: "You do not know what you are calling up." "We know very well," says Torgler. Later he thinks about it.
+
+
+@joint
+title: Bring him down together with the <span style="color: #c00000;">**SPD**</span>, and say what should come next.
+on-arrival: kpd_relation += 6; workers_kpd += 2*(1-k_dissent); k_below += 0.5; k_moscow -= 4; k_conc_dissent -= 5; k_f_bruning_vonc = "vote_no"
+
+We table a programme of six points for the time after the vote. The <span style="color: #c00000;">**SPD**</span> does not sign it. It does quote point four.
+
+
+@spare
+title: Let it be known that we would not mind if the motion failed.
+subtitle: To avoid elections in which the Nazis triumph.
+on-arrival: kpd_relation += 8; k_ultra_dissent += 14; k_moscow -= 10; unemployed_kpd -= 3; k_autonomy += 0.7; k_f_bruning_vonc = "vote_yes"; k_f_bruning_vonc_kvp = "vote_yes"; k_f_bruning_vonc_hergt = "vote_yes"; k_f_bruning_vonc_cvp = "vote_yes"
+choose-if: k_line = "United Front"
+unavailable-subtitle: Our line rules it out.
+
+Nine of our deputies have the flu. Never has a wave of illness been discussed so heatedly in the party press.

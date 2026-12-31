@@ -7,6 +7,7 @@ on-arrival: month_actions += 1; k_orders_timer = 5
 card-image: img/blutmai_2.jpg
 
 = Orders for the Red Guards
+
 Our fighters grow restless when they only march. There are several things that disciplined groups could do.
 
 - @fight

@@ -1,0 +1,31 @@
+title: Stresemann is Dead
+subtitle: The cleverest man of the other side.
+new-page: true
+tags: kevent
+priority: 4
+view-if: k_b_stresemann_due = 1 and k_soviet = 0 and k_war = 0
+max-visits: 1
+face-image: img/portraits/StresemannGustav.jpg
+on-arrival: k_b_stresemann_due = 0
+
+= Stresemann is Dead
+
+At six in the morning, a stroke. He was fifty-one. In 1923 he sent the Reichswehr into Saxony against our ministers. He was also the only one of his class to grasp that it needed peace in order to rule.
+
+- @warn
+- @cold
+
+
+@warn
+title: "After him come the ones without a waistcoat."
+subtitle: An obituary that is a warning.
+on-arrival: new_middle_kpd += 2*(1-k_dissent); kpd_relation += 2; nazi_urgency += 0.5; k_culture += 0.25
+
+The *Rote Fahne* prints a sober page on what German capital has lost, and on what it will now reach for instead. Copies are read in editorial offices where we are not usually read.
+
+
+@cold
+title: "An enemy has died. The class he served lives."
+on-arrival: workers_kpd += 1; k_ultra_dissent -= 3
+
+Four sentences. They are correct.

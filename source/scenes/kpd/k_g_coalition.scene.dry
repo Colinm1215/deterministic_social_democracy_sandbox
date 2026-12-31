@@ -7,6 +7,7 @@ on-arrival: month_actions += 1; k_g_coalition_timer = 4
 card-image: img/spd_campaign.jpg
 
 = The Workers' Government
+
 Cabinet meetings begin at nine and end at three in the morning. The <span style="color: #c00000;">**SPD**</span> fears for the constitution, and we fear for the revolution. Both are right.
 
 Coalition dissent: [+ k_gov_dissent : coalition_dissent +]. Reforms carried out: [+ k_reforms +].

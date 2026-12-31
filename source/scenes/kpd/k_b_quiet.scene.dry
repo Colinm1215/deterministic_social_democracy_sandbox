@@ -1,0 +1,38 @@
+title: White Mice in the Cinema
+subtitle: The Nazis want to stop a film.
+new-page: true
+tags: kevent
+priority: 4
+view-if: k_b_quiet_due = 1 and k_soviet = 0 and k_war = 0
+max-visits: 1
+face-image: img/All_Quiet.jpg
+on-arrival: k_b_quiet_due = 0
+
+= White Mice in the Cinema
+
+At the Mozartsaal on Nollendorfplatz, *All Quiet on the Western Front* is being shown. Goebbels has let white mice and stink bombs loose in the auditorium. Now the authorities are to ban the film, "for the sake of public order".
+
+- @guard
+- @show
+- @criticise
+
+
+@guard
+title: Send stewards. The film is shown.
+on-arrival: rfb_strength += 5; sa_militancy -= 0.02; new_middle_kpd += 3*(1-k_dissent); kpd_relation += 3; k_heat += 1; strife += 0.5; k_f_all_quiet = "allow_protect"; k_f_all_quiet_oppo = "allow_protect"
+
+On the third evening there are forty dockers in the stalls. They have brought a cat.
+
+
+@show
+title: Show it in workers' halls, licence or not.
+on-arrival: workers_kpd += 3*(1-k_dissent); k_culture += 1; pacifism += 2; nationalism -= 2; k_heat += 1
+
+In Neukölln the hall is so quiet that one hears the projector. In the scene with the butterfly, a man with one arm gets up and goes outside to smoke.
+
+
+@criticise
+title: "Pacifist kitsch from Hollywood."
+on-arrival: k_ultra_dissent -= 3; k_culture -= 0.5; new_middle_kpd -= 3; k_moscow += 2
+
+Our critic explains over three columns that the film does not show the economic roots of the war. This is true. It shows the war.

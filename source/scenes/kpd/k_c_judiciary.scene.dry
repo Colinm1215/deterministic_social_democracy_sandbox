@@ -1,0 +1,32 @@
+title: The Judges
+new-page: true
+is-card: true
+tags: k_govt
+view-if: k_gov = 1 and k_c_judiciary_timer <= 0
+on-arrival: month_actions += 1; k_c_judiciary_timer = 6
+card-image: img/jail.jpg
+
+= The Judges
+
+Since 1919 these judges have given our comrades a total of several thousand years. For the murderers of Luxemburg and Liebknecht they found a few months. They cannot be dismissed, they say. So it is written in a law, and laws are now made by us.
+
+- @reform: Carry out substantial judicial reforms.
+- @minor_reforms: Carry out minor judicial reforms.
+- @as_is: Leave the judiciary as it is.
+- @k_discard
+
+@reform
+subtitle: -1 budget
+unavailable-subtitle: Not enough budget.
+choose-if: budget >= 1
+on-arrival: budget -= 1; democratization += 2; workers_kpd += 0.7*5*(1-k_dissent) if democratization >= 3; workers_spd += 0.4*5*(1-dissent) if democratization >= 3; judicial_reform += 2; pro_republic += 4*(1-dissent); coup_progress += 1; k_gov_dissent += 0.4*1 if historical_mode; dvp_left += 2; ddp_left += 1; lvp_left += 1.5; hindenburg_angry += 5
+
+We investigate jurists who have shown themselves to have biased or corrupt behavior, and try to remove them, replacing them with more democratically-oriented jurists. This obviously raises quite a great deal of ire in conservative circles, and even the right wing of our coalition partner feels queasy. 
+
+@minor_reforms
+on-arrival: democratization += 1; workers_kpd += 0.7*3*(1-k_dissent) if democratization >= 3; workers_spd += 0.4*3*(1-dissent) if democratization >= 3; judicial_reform += 1; pro_republic += 2*(1-dissent); judiciary_timer += 6; dvp_left += 1; ddp_left += 0.5; lvp_left += 0.5
+
+We try to remove the most obviously biased and corrupt jurists, while leaving most of the system intact. It is slow work reforming the judiciary.
+
+@as_is
+go-to: root

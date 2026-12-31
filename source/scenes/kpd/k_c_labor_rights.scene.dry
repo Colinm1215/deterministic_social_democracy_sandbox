@@ -1,0 +1,70 @@
+title: Labour Law
+new-page: true
+is-card: true
+tags: k_govt
+view-if: k_gov = 1 and k_c_labor_rights_timer <= 0
+on-arrival: month_actions += 1; k_c_labor_rights_timer = 10
+card-image: img/workers_2.jpg
+go-to: labor_rights_menu
+
+= Labour Law
+
+The revolution of 1918 decreed the eight-hour day. The employers have had fifteen years to find the loopholes. Our shop stewards have made a list of the loopholes, by factory and shift.
+
+@labor_rights_menu
+
+- @working_hours: Enforce the 40-hour work week.
+- @shorten_hours: Shorten work hours less than 40 hours.
+- @safety: Develop and enforce safety regulations.
+- @unemployment_insurance: Fund the unemployment insurance program.
+- @root: Do not enact any policies.
+- @k_discard
+
+@working_hours
+view-if: working_hours < 2
+on-arrival: working_hours += 1; k_union_dissent -= 0.6*8; k_ultra_dissent -= 0.6*5; workers_kpd += 0.7*7*(1-k_dissent); workers_spd += 0.4*7*(1-dissent); dvp_relation -= 4; ddp_relation -= 2; lvp_relation -= 3; k_gov_dissent += 0.4*1; capital_strike_progress += 1 if (dvp_relation <= 30 and not lvp_formed); capital_strike_progress += 1 if (lvp_relation <= 30 and lvp_formed); inflation += 0.1; dvp_right += 1; ddp_left += 1; ddp_cohesion -= 0.5; lvp_right += 1; pro_labor += 1; economic_growth -= 0.1; k_reforms += 0.5
+
+While a 40-hour work week was declared during the German Revolution in 1918, enforcement has become increasingly porous over the years. The capitalists have successfully added numerous exceptions and loopholes, returning to the old regime of forced overtime for workers.
+
+Now, with the force of the Labor Ministry, we are finally enforcing the rights of workers to their own time. The bourgeoisie and their political representatives are displeased.
+
+@shorten_hours
+view-if: working_hours >= 2 and black_thursday_seen = 1
+subtitle: Could we induce more hiring and reduce unemployment by reducing work hours?
+on-arrival: working_hours += 1; k_union_dissent -= 0.6*8; k_ultra_dissent -= 0.6*5; workers_kpd += 0.7*7*(1-k_dissent); workers_spd += 0.4*7*(1-dissent); dvp_relation -= 4; ddp_relation -= 3; lvp_relation -= 4; k_gov_dissent += 0.4*1; capital_strike_progress += 1; unemployed -= 0.3; dvp_right += 2; ddp_right += 1; ddp_cohesion -= 0.5; lvp_right += 2; pro_labor += 1; economic_growth -= 0.2; k_reforms += 0.5
+
+Some in the labor movement argue that by reducing the maximum number of hours worked, employers would be induced to hire more workers, reducing unemployment. The argument also goes that this would be complementary to deflation, maintaining the same purchasing power for workers by cutting hours without cutting wages. Employers, however, resist this policy, arguing for more flexibility in hiring and firing.
+
+@safety
+on-arrival: workers_safety += 1; k_union_dissent -= 0.6*5; workers_kpd += 0.7*5*(1-k_dissent); workers_spd += 0.4*5*(1-dissent); capital_strike_progress += 1 if workers_safety >= 3; ddp_right += 1 if workers_safety >= 3; dvp_right += 1 if workers_safety >= 3; lvp_right += 1 if workers_safety >= 3; k_reforms += 0.5
+
+The Labor Ministry works on developing and enforcing safety regulations, in order to ensure healty working conditions for the proletariat. [? if workers_safety >= 3 : Businesses have begun to argue that our focus on safety is overbearing and unnecessary, interfering with the economy. ?]
+
+@unemployment_insurance
+view-if: unemployed >= unemployment_insurance_threshold + 4
+subtitle: With increasing unemployment, we must find new ways to fund our signature program.
+
+With the onset of the Depression and its throngs of unemployed, our unemployment insurance program is under strain. The program was never designed for this many claimants; something must be done to balance the budget.
+
+- @cut_benefits: Cut benefits.
+- @increase_employers: Increase employer contributions.
+- @balance: Increase both employer and employee contributions.
+- @labor_rights_menu: We can defer this decision for now.
+
+@cut_benefits
+subtitle: The workers will regard this as a betrayal.
+on-arrival: workers_kpd -= 0.7*0.12*workers_kpd; workers_spd -= 0.4*0.12*workers_spd; unemployed_kpd -= 0.7*0.2*unemployed_kpd; unemployed_spd -= 0.4*0.2*unemployed_spd; workers_nsdap += 5; workers_nsdap += 5; unemployed_nsdap += 5; unemployed_nsdap += 5; k_ultra_dissent += 0.6*15; k_center_dissent += 0.6*10; k_union_dissent += 0.6*15; k_conc_dissent += 0.6*5; welfare -= 2; budget += 1; unemployed += 3; pro_republic -= 4; inflation -= 2; unemployment_insurance_threshold = unemployed; unemployment_insurance_timer = 10; dvp_left += 2; ddp_left += 2 if ddp_ideology == "Left"; workers_ddp += 3 if ddp_ideology == "Left"; lvp_left += 1; economic_growth -= 0.2
+
+For budgetary reasons, we have cut unemployment insurance benefits. Unfortunately, our reasons for fiscal discipline are alien to the workers. They had expected it from Brüning, and not from us. Whole factory cells hand in their books, and the <span style="color: #7A3C00;">Nazis</span> are collecting them at the gate.
+
+@increase_employers
+subtitle: Employers are strongly against this. [? if in_grand_coalition: The [? if not lvp_formed: <span style="color: #C0A054;">**DVP**</span>?][? if lvp_formed: <span style="color: #FFCC00;">**LVP**</span>?] will likely break the coalition. ?][? if in_weimar_coalition and lvp_formed: The <span style="color: #FFCC00;">**LVP**</span> will likely break the coalition. ?]
+on-arrival: capital_strike_progress += 2; k_gov_dissent += 0.4*1; welfare += 1; workers_kpd += 0.7*6*(1-k_dissent); workers_spd += 0.4*6*(1-dissent); unemployed_kpd += 0.7*6*(1-k_dissent); unemployed_spd += 0.4*6*(1-dissent); old_middle_kpd -= 0.7*6*(1-k_dissent); old_middle_spd -= 0.4*6*(1-dissent); new_middle_kpd -= 0.7*2*(1-k_dissent); new_middle_spd -= 0.4*2*(1-dissent); unemployment_insurance_threshold = unemployed; unemployment_insurance_timer = 10; dvp_right += 2; ddp_right += 2; ddp_cohesion -= 1; lvp_right += 2; dvp_relation -= 6; z_relation -= 4; ddp_relation -= 4; lvp_relation -= 4; economic_growth -= 0.2; k_reforms += 0.5
+
+We have increased employer contributions to the unemployment insurance fund, allowing the program to continue without hurting workers and the unemployed. Perhaps understandably, the capitalists and their political parties are furious, while our base in the unions and among the unemployed are pleased.
+
+@balance
+subtitle: Neither workers nor employers will be entirely satisfied or dissatisfied. [? if in_grand_coalition and ((dvp_ideology == "Right") or (dvp_ideology == "Moderate" and dvp_relation < 40) or (dvp_ideology == "Left" and dvp_relation < 30)) and not lvp_formed: The <span style="color: #C0A054;">**DVP**</span> will likely consider the compromise unacceptable. ?][? if in_grand_coalition and ((dvp_ideology == "Left" and dvp_relation >= 30) or (dvp_ideology == "Moderate" and dvp_relation >= 40)) and dvp_ideology != "Right" and not lvp_formed: The <span style="color: #C0A054;">**DVP**</span> might grudgingly accept the compromise for now. ?][? if (in_grand_coalition or in_weimar_coalition) and ((lvp_ideology == "Right") or (lvp_ideology == "Moderate" and lvp_relation < 40) or (lvp_ideology == "Left" and lvp_relation < 30)) and lvp_formed: The <span style="color: #FFCC00;">**LVP**</span> will likely consider the compromise unacceptable. ?][? if (in_grand_coalition or in_weimar_coalition) and ((lvp_ideology == "Left" and lvp_relation >= 30) or (lvp_ideology == "Moderate" and lvp_relation >= 40)) and lvp_ideology != "Right" and lvp_formed: The <span style="color: #FFCC00;">**LVP**</span> might grudgingly accept the compromise for now. ?]
+on-arrival: workers_kpd -= 0.7*4; workers_spd -= 0.4*4; unemployed_kpd -= 0.7*5; unemployed_spd -= 0.4*5; workers_nsdap += 3; unemployed_nsdap += 3; unemployed_nsdap += 3; k_ultra_dissent += 0.6*10; k_union_dissent += 0.6*8; k_center_dissent += 0.6*5; welfare -= 1; budget += 1; inflation -= 1; unemployment_insurance_threshold = unemployed; unemployment_insurance_timer = 10; dvp_right += 1; ddp_right += 1; lvp_right += 1; economic_growth -= 0.1
+
+Neither side is entirely satisfied by our compromise solution. Many of the workers and unemployed see this as a betrayal, although we present it as the successful aversion of a much worse alternative. [? if (in_grand_coalition or (in_weimar_coalition and lvp_formed)): Meanwhile, the [? if not lvp_formed: <span style="color: #C0A054;">**DVP**</span>?][? if lvp_formed: <span style="color: #FFCC00;">**LVP**</span>?] is aghast at the prospect of raising any taxes on businesses at all. ?]

@@ -7,6 +7,7 @@ on-arrival: month_actions += 1; k_funds_timer = 6
 card-image: img/no_money.jpg
 
 = The Party Treasury
+
 Every revolution runs on paper, and most of the paper is invoices.
 
 - @dues

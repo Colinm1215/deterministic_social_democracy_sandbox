@@ -1,0 +1,41 @@
+title: Eighty Million for a Warship
+subtitle: How shall we campaign against Panzerkreuzer A?
+new-page: true
+tags: kevent
+priority: 4
+view-if: k_b_panzer_due = 1 and k_soviet = 0 and k_war = 0
+max-visits: 1
+face-image: img/panzerkreuzer.jpg
+on-arrival: k_b_panzer_due = 0
+
+= Eighty Million for a Warship
+
+The Reichswehr wants an armoured cruiser. Eighty million marks, for a ship that would last three days in a war. At the same moment, the government has struck five million for school meals from the budget. One could not have invented it.
+
+- @food
+- @spd
+- @navy
+
+
+@food
+title: "Children's meals, not armoured cruisers!"
+subtitle: The shortest slogan of the year.
+on-arrival: workers_kpd += 3*(1-k_dissent); unemployed_kpd += 3*(1-k_dissent); pacifism += 1; workers_spd += 1
+
+It fits on a matchbox. Within a week the <span style="color: #c00000;">**SPD**</span> is using it as well, and so binds itself to a promise. We keep a copy of every one of its posters.
+
+
+@spd
+title: Challenge the <span style="color: #c00000;">**SPD**</span>: will you vote against it even in government?
+subtitle: A trap that can only be escaped honestly.
+on-arrival: workers_kpd += 2*(1-k_dissent); workers_spd -= 1; left_dissent += 5; kpd_relation -= 3; k_media += 0.25
+
+In forty assemblies the same question is asked. In thirty-nine of them the answer is "Of course". The stenographic records will be useful in autumn.
+
+
+@navy
+title: Agitate among the sailors in Kiel and Wilhelmshaven.
+subtitle: They have a tradition there.
+on-arrival: reichswehr_loyalty += 0.02; k_apparat += 0.5; k_heat += 1; k_fervour += 1
+
+A leaflet called "Remember Köbis and Reichpietsch" turns up in hammocks. An officer collects all copies. He counts one fewer than there were.

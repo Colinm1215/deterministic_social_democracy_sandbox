@@ -7,6 +7,7 @@ on-arrival: month_actions += 1; k_spd_relations_timer = 5
 card-image: img/iron_front_rally.jpg
 
 = Social Democracy
+
 The <span style="color: #c00000;">**SPD**</span> is [+ spd_position +]. Its members earn what our members earn and live where our members live. Between us lie 1914, January 1919, and ten years of insults.
 
 Our relations: [+ kpd_relation : relationships +]

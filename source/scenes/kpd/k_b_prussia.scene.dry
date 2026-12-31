@@ -1,0 +1,38 @@
+title: The Reich Reaches for Prussia
+subtitle: Hindenburg dismisses a state government.
+new-page: true
+tags: kevent
+priority: 4
+view-if: k_b_prussia_due = 1 and k_soviet = 0 and k_war = 0
+max-visits: 1
+face-image: img/prussia_v_reich.jpg
+on-arrival: k_b_prussia_due = 0
+
+= The Reich Reaches for Prussia
+
+Prussia has no majority any more, and the President has sent a commissioner. Three fifths of Germany, ninety thousand policemen, and all the files about us now belong to the reactionaries.
+
+- @protest
+- @files
+- @indifferent
+
+
+@protest
+title: Protest strikes in the Prussian cities.
+on-arrival: workers_kpd += 3*(1-k_dissent); k_fervour += 3; kpd_relation += 6; k_antifa += 0.5; k_heat += 1
+
+It lasts two hours. It is, however, the first strike for a constitution in which we have taken part, and we have to look up the wording of our own appeal.
+
+
+@files
+title: Use the confusion. Get our files out.
+on-arrival: k_heat -= 5; k_apparat += 1.5; prussian_police_loyalty += 0.01
+
+A clerk in Department IA, a Social Democrat for twenty years, forgets to lock a cupboard. In the courtyard, someone is burning leaves. It is the wrong time of year for leaves.
+
+
+@indifferent
+title: "Braun or a baron, it is all the same."
+on-arrival: k_ultra_dissent -= 5; k_moscow += 2; kpd_relation -= 6; workers_kpd -= 1; k_heat += 1
+
+Within a week the new masters explain the difference.

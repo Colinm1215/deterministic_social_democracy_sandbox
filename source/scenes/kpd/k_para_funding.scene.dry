@@ -7,6 +7,7 @@ on-arrival: month_actions += 1; k_para_funding_timer = 4
 card-image: img/no_money.jpg
 
 = Paramilitary Funding
+
 A revolver costs forty marks and a leaflet a third of a pfennig. How should the party's money be divided?
 
 - @big

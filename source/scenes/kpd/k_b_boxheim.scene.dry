@@ -1,0 +1,44 @@
+title: The Boxheim Documents
+subtitle: The enemy's plan has fallen into our hands.
+new-page: true
+tags: kevent
+priority: 4
+view-if: k_b_boxheim_due = 1 and k_soviet = 0 and k_war = 0
+max-visits: 1
+face-image: img/boxheim.jpg
+on-arrival: k_b_boxheim_due = 0
+
+= The Boxheim Documents
+
+A judge in Hesse has written down what the <span style="color: #7A3C00;">Nazis</span> will do on the first day: whoever resists will be shot; whoever hides a weapon will be shot; whoever does not work gets nothing to eat. It is signed. The Reich Attorney can see no treason in it, since it is directed "only against Communists".
+
+- @print
+- @together
+- @prepare
+
+
+@print
+title: Print it, with commentary, in two million copies.
+subtitle: -1 resource
+on-arrival: k_resources -= 1; workers_nsdap -= 3*(1-k_dissent); new_middle_nsdap -= 4*(1-k_dissent); catholics_nsdap -= 2; workers_kpd += 2*(1-k_dissent); k_f_boxheim = "pressure_drop"
+choose-if: k_resources >= 1
+unavailable-subtitle: Not enough resources.
+
+The commentary consists of a single sentence: "They mean it."
+
+
+@together
+title: Go to the <span style="color: #c00000;">**SPD**</span> and lay both our lists side by side.
+subtitle: On their list are the same names as on ours.
+on-arrival: kpd_relation += 9; k_antifa += 0.5; k_moscow -= 4; k_apparat += 0.5; nazi_urgency += 1; k_f_boxheim = "pressure_drop"
+choose-if: kpd_relation >= 30
+unavailable-subtitle: They would not receive us.
+
+In a flat in Charlottenburg, Kippenberger and a man from the <span style="color: #c00000;">Reichsbanner</span> compare what they know. Between them, they have the entire staff plan. Each had been missing exactly the other half.
+
+
+@prepare
+title: Draw our own conclusions.
+on-arrival: k_apparat += 1.5; k_heat -= 1; k_center_dissent -= 2
+
+Everyone who is on a list moves house. The lists get old. This is all one can do about lists.

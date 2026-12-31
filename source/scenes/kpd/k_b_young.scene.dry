@@ -1,0 +1,39 @@
+title: The Young Plan
+subtitle: Reparations until 1988.
+new-page: true
+tags: kevent
+priority: 4
+view-if: k_b_young_due = 1 and k_soviet = 0 and k_war = 0
+max-visits: 1
+face-image: img/dnvp_poster.jpg
+on-arrival: k_b_young_due = 0
+
+= The Young Plan
+
+Children who are not yet born will pay for a war that their grandfathers lost. The <span style="color: #7A3C00;">Nazis</span> and Hugenberg are collecting signatures against the Plan. The <span style="color: #c00000;">**SPD**</span> defends it as the lesser evil. And we?
+
+- @both
+- @capital
+- @silent
+
+
+@both
+title: Against the Plan, and against Hugenberg.
+subtitle: "Neither New York nor Harzburg!"
+on-arrival: workers_kpd += 2*(1-k_dissent); unemployed_kpd += 3*(1-k_dissent); unemployed_nsdap -= 2; k_moscow += 2; kpd_relation -= 2
+
+Hugenberg wants somebody else to pay. We say who: he himself. At the end of the meeting, a man in a brown shirt asks for the text.
+
+
+@capital
+title: Explain the Plan as a business of the banks on both sides.
+on-arrival: workers_kpd += 2*(1-k_dissent); new_middle_kpd += 1; nationalism -= 2; west_relation += 0.2; k_conc_dissent -= 3; k_culture += 0.25
+
+Comrades from Paris and Berlin tour together, and present two sets of figures: what the German worker pays, and what the French worker never sees of it.
+
+
+@silent
+title: Stay out of the nationalists' campaign.
+on-arrival: kpd_relation += 3; k_ultra_dissent += 4; k_moscow -= 2; pro_republic += 1
+
+We say little, and what we say is about wages. The referendum fails without us and without mentioning us.
